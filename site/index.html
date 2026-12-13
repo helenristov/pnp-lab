@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="One twelve-dial 3-SAT lock: see how overlapping clauses eliminate groups of combinations, and compare brute force with DPLL.">
+<title>The Boolean Lock Lab — P vs NP</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top"><svg width="31" height="34" viewBox="0 0 31 34" aria-hidden="true"><path d="M7 15V10a8.5 8.5 0 0117 0v5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2.5" y="14" width="26" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 23h7m-3.5-3.5v7" stroke="currentColor" stroke-width="2"/></svg><span>BOOLEAN<span class="brand-sep">/</span>LOCK <small>LAB</small></span></a>
+  <nav aria-label="Page sections"><a href="#lab">Lock lab</a><a href="#filters">Combination filters</a><a href="#smart">Smart search</a><a href="#growth">Search growth</a><a href="#explanation">The question</a></nav>
+  <span class="tag"><span class="status-dot"></span> 12-dial experiment</span>
+</header>
+<main id="top">
+<section class="hero">
+  <div><div class="eyebrow"><span class="line"></span> A THOUGHT EXPERIMENT IN COMPLEXITY</div><h1>4,096 guesses.<br><em>One combination.</em></h1><p>A single 12-dial constraint lock. Sixteen overlapping rules leave exactly one valid setting. Instead of testing every possibility, can we use the internal relationships to skip entire groups of guesses?</p><div class="hero-question"><span class="hero-pnp">P <span>=?</span> NP</span><span>Does efficient verification imply efficient solving?<br><span class="open-tag">OPEN PROBLEM</span></span></div>
+    <div class="lab-papers" id="research" role="group" aria-labelledby="papers-label">
+      <div class="micro" id="papers-label">RESEARCH PAPERS</div>
+      <div class="paper-row">
+        <a href="one-safe-dial.html" class="read-note" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><span>Can we open any 3-SAT lock?</span></a>
+        <a href="../papers/One-Safe-Dial.pdf" class="get-note" download="One-Safe-Dial.pdf" aria-label="Download PDF of Can we open any 3-SAT lock?"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> PDF</a>
+      </div>
+      <div class="paper-row">
+        <a href="paper.html" class="read-note" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><span>Can every lock open on all ones?</span></a>
+        <a href="../papers/All-Ones-Orientation.pdf" class="get-note" download="All-Ones-Orientation.pdf" aria-label="Download PDF of Can every lock open on all ones?"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> PDF</a>
+      </div>
+    </div></div>
+  <figure class="hero-mechanism shortcut-mechanism">
+    <img class="concept-cutaway" src="mechanical-lock-12.webp" width="1536" height="1024" alt="Conceptual mechanical cutaway of the 12-dial 3-SAT lock showing twelve labeled rotary dials, seven core clause assemblies, nine linked clause assemblies, shared rails, and a master bolt."/>
+    <details class="schematic-disclosure"><summary>View the logical mechanism schematic</summary>
+    <div class="schematic"><div class="schematic-top"><span class="micro">12-DIAL MECHANICAL LOGIC · SCHEMATIC</span><span class="open-tag">16 INTERLOCKS</span></div>
+      <div class="schematic-dial-groups"><div class="schematic-group core"><div class="micro">CORE DIALS</div><div class="schematic-dials" id="coreDiagram"></div></div><div class="schematic-group links"><div class="micro">LINKED DIALS</div><div class="schematic-dials" id="linkedDiagram"></div></div></div>
+      <div class="schematic-wire"><span></span><span></span></div>
+      <div class="schematic-gates"><div class="schematic-gate"><strong>7 OR gates</strong><span>C₁–C₇ · x₁, x₂, x₃</span></div><div class="schematic-gate"><strong>9 OR gates</strong><span>C₈–C₁₆ · shared x₁, x₂</span></div></div>
+      <div class="schematic-junction"><span>AND · all 16 must be true</span></div>
+      <div class="schematic-bolt"><span class="bolt-track"><span class="bolt-piece"></span></span><strong>MASTER BOLT</strong></div>
+      <p class="schematic-caption">Two shared dials connect the two groups. The schematic represents logical linkages, not a validated mechanical design.</p>
+    </div></details><figcaption><div><strong>12-dial constraint lock</strong><span>Conceptual mechanical visualization, not a fabrication-ready design.</span><span>12 binary dials · 16 clauses · 1 solution</span></div><a class="button subtle" href="#lab">Try the lock</a></figcaption>
+  </figure>
+</section>
+<section id="lab" class="lab-section">
+  <div class="section-heading"><div><div class="eyebrow">THE EXPERIMENT</div><h2>Operate the 12-dial lock.</h2></div><p>Flip any one of twelve dials. Every one of the same sixteen rules must be true before the bolt can release.</p></div>
+  <div class="lab-grid">
+    <article class="panel machine-panel">
+      <div class="panel-header"><div><div class="micro">COMBINATION CHAMBER</div><h3>The lock</h3></div><div class="state-badge" id="lockBadge"><span class="status-dot"></span> LOCKED</div></div>
+      <div class="lock-visual" id="lockVisual">
+        <div class="lock-art" aria-hidden="true">
+          <svg viewBox="0 0 180 157" fill="none" class="lock-svg">
+            <defs><linearGradient id="metal" x1="30" y1="5" x2="150" y2="155" gradientUnits="userSpaceOnUse"><stop stop-color="#9aabae"/><stop offset=".45" stop-color="#485155"/><stop offset="1" stop-color="#1d292e"/></linearGradient><linearGradient id="plate" x1="25" y1="70" x2="145" y2="148" gradientUnits="userSpaceOnUse"><stop stop-color="#243b3b"/><stop offset="1" stop-color="#142124"/></linearGradient></defs>
+            <circle cx="90" cy="79" r="72" stroke="#29413f" stroke-dasharray="2 8"/><circle cx="90" cy="79" r="65" stroke="#233937"/>
+            <g class="shackle"><path d="M51 75V49a39 39 0 0178 0v29" stroke="#101719" stroke-width="14" stroke-linecap="round"/><path d="M51 75V49a39 39 0 0178 0v29" stroke="url(#metal)" stroke-width="10" stroke-linecap="round"/><path d="M49 47a41 41 0 0141-39" stroke="#cad2d0" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></g>
+            <path d="M41 73h98a10 10 0 0110 10v55a10 10 0 01-10 10H41a10 10 0 01-10-10V83a10 10 0 0110-10Z" fill="url(#plate)" stroke="#54706e" stroke-width="1.5"/><path d="M40 82h100v56H40z" stroke="#3a5553"/>
+            <circle cx="90" cy="109" r="17" fill="#0e1e20" stroke="#536d6a" stroke-width="1.5"/><circle cx="90" cy="106" r="5" class="keyhole"/><path d="M88 109h4l3 12H85z" class="keyhole"/>
+            <circle cx="43" cy="86" r="2" fill="#91a3a0"/><circle cx="137" cy="86" r="2" fill="#91a3a0"/><circle cx="43" cy="134" r="2" fill="#91a3a0"/><circle cx="137" cy="134" r="2" fill="#91a3a0"/>
+          </svg>
+        </div>
+        <div class="lock-status" role="status" aria-live="polite"><div id="lockTitle">Awaiting a combination</div><div id="lockHint">Change a dial to satisfy the rules.</div></div>
+        <div class="progress-track"><div id="satisfiedBar"></div></div><div class="progress-label"><span id="satisfactionText">0 / 16 rules satisfied</span><span id="satisfactionPercent">0%</span></div>
+      </div>
+      <div class="assignment-line"><div><span class="micro">CURRENT ASSIGNMENT</span><code id="assignment">000000000000</code></div><div class="dial-legend"><span class="legend-zero">0</span> FALSE <span class="legend-one">1</span> TRUE</div></div>
+      <div class="dials" id="dials" aria-label="Boolean dials"></div>
+      <div id="flipInsight" class="flip-insight" role="status"><span class="micro">SHARED DEPENDENCIES</span><p>Flip a dial to see which clauses it changes.</p></div><div class="machine-actions"><button class="button subtle" id="zeroBtn">Reset dials</button><button class="button subtle" id="randomBtn">Random assignment</button></div>
+      <div class="divider"></div>
+      <button class="button primary" id="solveBtn"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><circle cx="7.5" cy="8" r="4.5" stroke="currentColor" stroke-width="2"/><path d="M11 11.5l9 9m-3-3 2-2m-5 0 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Reveal a solution</button>
+      <p class="solve-help">Exhaustively checks every assignment until it finds one that works, or proves that none exist.</p>
+      <div id="solveResult" class="solve-result" role="status" hidden></div>
+    </article>
+    <article class="panel rules-panel">
+      <div class="panel-header"><div><div class="micro">THE RULEBOOK</div><h3>3-SAT clauses</h3></div><div class="count-pill" id="clauseCount">16 rules</div></div>
+      <div class="fixed-lock-info"><strong>Single fixed puzzle</strong><span>12 dials · 16 three-literal clauses</span></div>
+      <p class="rule-intro"><strong>OR</strong> within each rule. <strong>AND</strong> between rules. A negation (¬) means the dial must be 0 for that literal to be true.</p>
+      <div class="column-labels"><span>RULE</span><span>THREE LITERALS</span><span>STATE</span></div>
+      <div id="clauses" class="clauses" aria-label="Sixteen fixed three-literal rules"></div>
+      <div class="formula-box"><div class="micro">THE BOOLEAN FORMULA</div><div id="formula" class="formula"></div><p>All three literals use distinct dials. The formula is satisfied only when every clause evaluates to true. <a class="inline-link" href="#filters">See how clauses filter combinations.</a></p></div>
+    </article>
+  </div>
+  <div class="mini-insight"><span class="pulse-icon">∴</span><p><strong>The “click” is feedback, not a compass.</strong> A green clause tells you that one rule is satisfied. Flipping a dial to fix a red rule can break a green one. Local progress is not proof that you are approaching a solution.</p></div>
+  <div class="mechanism-grid">
+    <article class="panel mechanism-explainer"><div class="concept-label"><span class="concept-dot teal"></span> CORE · C₁–C₇</div><h3>Three dials constrain the first group.</h3><p>Seven rules exclude seven of the eight settings for x₁, x₂, x₃. Each excluded setting rules out 512 full combinations, regardless of the other nine dials. The only surviving core is 111.</p></article>
+    <article class="panel mechanism-explainer"><div class="concept-label"><span class="concept-dot violet"></span> LINKS · C₈–C₁₆</div><h3>Two shared dials activate nine constraints.</h3><p>Every linked rule has the form ¬x₁ ∨ ¬x₂ ∨ xᵢ. Once both x₁ and x₂ are 1, each such rule requires its own remaining dial to be 1. These overlapping constraints connect all twelve dials to one unique valid assignment.</p></article>
+  </div>
+</section>
+<section id="filters" class="filters-section">
+  <div class="section-heading"><div><div class="eyebrow">FROM COMBINATIONS TO CONSTRAINTS</div><h2>Clauses filter groups of guesses.</h2></div><p>See the same 4,096 combinations grouped by the first three dials. Each group contains 512 possible settings of the remaining nine.</p></div>
+  <article class="panel filter-panel">
+    <div class="filter-intro">
+      <div><div class="micro">12 BINARY DIALS · 2¹² POSSIBILITIES</div><h3>Reject a whole family, not one guess.</h3><p>Each three-literal OR rule is false for exactly one of the eight settings of its three dials. Rules C₁–C₇ cover the seven forbidden prefixes. No need to inspect every assignment to see that a prefix cannot work.</p></div>
+      <aside class="filter-deduction"><div class="micro">THE FIRST SHORTCUT</div><strong>x₁ ∨ x₂ ∨ x₃</strong><p>If x₁ = x₂ = 0, this rule demands x₃ = 1. C₂, x₁ ∨ x₂ ∨ ¬x₃, demands x₃ = 0. The contradiction excludes <b>1,024</b> combinations beginning with 00.</p></aside>
+    </div>
+    <div class="filter-workspace">
+      <div class="filter-controls">
+        <div class="micro">TURN THE SAME LOCK'S RULES ON OR OFF</div>
+        <div id="filterRuleList" class="filter-rule-list"></div>
+        <label class="filter-rule"><input type="checkbox" id="filterLinks"><span><strong>C₈–C₁₆ · Nine linked clauses</strong><small>When x₁ = x₂ = 1, require x₄ through x₁₂ to be 1.</small></span></label>
+        <div class="filter-buttons"><button class="button subtle" id="filterNone">Clear all</button><button class="button subtle" id="filterFirstTwo">First two</button><button class="button subtle" id="filterAll">Enable all 16</button></div>
+        <div class="filter-caption"><strong>Same formula.</strong> These switches illustrate the filter effect only; the manual lock and smart search always use all sixteen rules.</div>
+      </div>
+      <div class="filter-results">
+        <div class="filter-result-header"><div class="micro">GROUPS · x₁ x₂ x₃ + 9 MORE DIALS</div><div class="filter-legend"><span><i></i> Allowed</span><span><i></i> Excluded</span></div></div>
+        <div id="filterCombinations" class="filter-combinations shortcut-groups" aria-label="Eight groups of 512 assignments"></div>
+        <div class="filter-stats" aria-live="polite" role="status"><div><span class="micro">TOTAL</span><strong>4,096</strong></div><div><span class="micro">ALLOWED</span><strong id="filterAllowed">3,072</strong></div><div><span class="micro">EXCLUDED</span><strong id="filterExcluded">1,024</strong></div></div>
+        <div class="filter-progress" aria-hidden="true"><div id="filterAllowedBar"></div><div id="filterExcludedBar"></div></div>
+        <p id="filterConclusion" class="filter-conclusion"></p>
+        <div class="filter-guide"><strong>Try First two, then Enable all 16.</strong><p>First, one contradiction rules out all 00 prefixes. With the full rulebook, only the 111 prefix remains; nine linked rules then eliminate 511 of its 512 settings.</p></div>
+      </div>
+    </div>
+  </article>
+  <div class="mini-insight"><span class="pulse-icon">∴</span><p><strong>These counts come from the logical structure of this particular puzzle.</strong> For arbitrary problems, excluded sets overlap in complicated ways. A SAT solver must find useful deductions without exhaustively enumerating the combinations.</p></div>
+</section>
+<section id="smart" class="smart-section">
+  <div class="section-heading"><div><div class="eyebrow">THE SHORTCUT EXPERIMENT</div><h2>Don't try every combination.</h2></div><p>Watch DPLL solve the same fixed 12-dial formula by using contradictions and forced dial positions.</p></div>
+  <article class="panel smart-panel">
+    <div class="smart-top"><div><div class="micro">BRUTE FORCE VS. LOGICAL DEDUCTION</div><h3>Compare two approaches to the one lock</h3><p>Both algorithms decide SAT or UNSAT exactly. Smart search uses DPLL: partial assignments, forced values, and backtracking, not clause learning.</p></div><div class="compare-actions"><button class="button primary" id="compareBtn">Compare searches</button></div></div>
+    <div class="active-trace-lock"><span class="micro">ACTIVE LOCK</span><div><strong id="activeLockName">12-dial shortcut lock</strong><span id="activeLockSize">12 dials · 16 clauses</span></div><p id="activeLockFormula"></p><a class="inline-link" href="#lab">Review the sixteen clauses</a><p id="activeExampleNote" class="active-example-note" hidden></p></div>
+    <div class="smart-comparison">
+      <div class="comparison-box"><div class="concept-label"><span class="concept-dot violet"></span> EXHAUSTIVE SEARCH</div><strong id="bruteMetric">—</strong><span>full assignments checked</span><p id="bruteSummary">Tries combinations in binary order.</p><div class="work-count"><span>Literal inspections</span><b id="bruteWork">—</b></div></div>
+      <div class="comparison-box"><div class="concept-label"><span class="concept-dot teal"></span> DPLL · FINAL RESULT</div><strong id="smartMetric">—</strong><span>combinations ruled out by deduction</span><p id="smartSummary">Reasons about partially set dials.</p><div class="work-count"><span>Literal inspections</span><b id="smartWork">—</b></div></div>
+    </div>
+    <p id="workComparison" class="work-comparison" hidden></p><div class="trace-box" id="traceBox" hidden>
+      <div class="trace-heading"><div><span class="micro">SEARCH TRACE</span><h3 id="traceKind">Start</h3><p id="traceLockName" class="trace-lock-name"></p></div><span class="count-pill" id="traceStep">Step 1 / 1</span></div>
+      <div id="traceBits" class="trace-bits"></div><p id="traceMessage" class="trace-message" role="status"></p>
+      <div id="traceFree" class="trace-free" hidden></div>
+      <div class="trace-actions"><button class="button subtle" id="stepPrev">Previous</button><button class="button subtle" id="stepNext">Next step</button><button class="button subtle" id="stepConflict">First contradiction</button><button class="button subtle" id="stepEnd">Jump to result</button><button class="button subtle" id="applySmart" hidden>Apply solution to lock</button></div>
+      <div id="traceProof" class="trace-proof"><div class="trace-proof-head"><div><span class="micro">VERIFY EACH CLAUSE</span><p>One TRUE literal is enough to satisfy an OR rule. A negation is true when its dial is 0.</p></div><b id="traceProofCount"></b></div><div id="traceClauseRows" class="trace-clause-rows"></div></div>
+      <div class="trace-progress"><div id="traceBar"></div></div><div class="trace-statline"><span><b id="traceExcluded">0</b> ruled out by search / <span id="traceTotal">0</span> total</span><span id="tracePct">0%</span></div>
+      <div class="trace-stats"><span><b id="traceDecisions">0</b> decisions</span><span><b id="traceForced">0</b> forced dials</span><span><b id="traceConflicts">0</b> conflicts</span><span><b id="traceWork">0</b> literal inspections</span></div>
+
+    </div>
+    <p id="smartNote" class="chart-note" role="status">Select First contradiction to see how 1,024 combinations are ruled out. Next, follow the forced assignments to the unique result. Literal inspections count evaluations of a literal’s current value in both algorithms (including DPLL’s branching heuristic); they are a comparable work metric, not wall-clock timing. The solver stops after finding a witness, so ruled out is not a count of every invalid combination.</p>
+  </article>
+  <div class="mini-insight"><span class="pulse-icon">∴</span><p><strong>A powerful deduction can rule out many guesses.</strong> Yet the cost of obtaining deductions matters too. DPLL can still take exponential time on difficult formulas; a fast run in the lab does not establish P = NP.</p></div>
+</section>
+<section id="growth" class="growth-section">
+  <div class="section-heading"><div><div class="eyebrow">THE SCALE PROBLEM</div><h2>What if the 12-dial lock grows?</h2></div><p>Every additional dial doubles the full search space. This is an illustrative scaling comparison, not a second lock puzzle.</p></div>
+  <article class="panel growth-panel">
+    <div class="growth-control"><div><label for="growthRange" class="micro">NUMBER OF BOOLEAN DIALS</label><div class="range-label"><strong id="growthN">12</strong><span>variables</span></div></div><div class="slider-area"><input type="range" min="12" max="40" value="12" id="growthRange"><div class="range-ticks"><span>12</span><span>20</span><span>30</span><span>40</span></div></div></div>
+    <div class="growth-metrics"><div><span class="micro">CHECK ONE GUESS</span><strong id="verifyRules">16</strong><span>clauses in this extended family (n + 4)</span></div><div><span class="micro">POSSIBLE GUESSES</span><strong id="combinationCount">4,096</strong><span id="powerLabel">2¹² assignments</span></div><div><span class="micro">FULL SWEEP, ILLUSTRATIVE</span><strong id="timeEstimate">4.10 ms</strong><span>at a fixed 1 million guesses/sec</span></div></div>
+    <div class="chart-head"><h3>Verification vs. exhaustive search</h3><div class="chart-legend"><span><i class="legend-check"></i>n + 4 clause checks</span><span><i class="legend-search"></i>2ⁿ candidate assignments</span></div></div>
+    <div class="chart-wrap"><svg id="growthChart" viewBox="0 0 720 290" role="img" aria-label="Logarithmic chart comparing linear clause checks to exponentially many candidate assignments"></svg></div>
+    <p class="chart-note">Logarithmic scale • These are illustrative counts, not equal-cost operations or measured running times. This constructed family keeps seven core clauses and extends it with one linked clause per additional dial, so m = n + 4. Verification scans at most m clauses; brute force can require 2ⁿ assignments, each with up to m clause checks. A different formula may have different structure and difficulty.</p>
+  </article>
+</section>
+<section id="explanation" class="explanation-section">
+  <div class="section-heading"><div><div class="eyebrow">THE CENTRAL DISTINCTION</div><h2>Checking is not finding.</h2></div><p>3-SAT is a decision problem: does any assignment make the entire formula true?</p></div>
+  <div class="concept-grid">
+    <article class="panel concept"><div class="concept-label"><span class="concept-dot teal"></span> VERIFY A CANDIDATE</div><h3>One key. Inspect every rule.</h3><div class="verify-flow"><div class="code-chip">111111111111</div><span class="connector"></span><div class="flow-clauses"><span>✓ Rule 1</span><span>✓ Rule 2</span><span>✓ … Rule 16</span></div><span class="connector"></span><div class="flow-valid">✓<small>VALID</small></div></div><p>A proposed assignment is a certificate for a YES instance. Evaluate each three-literal clause once: <b>O(m)</b> clause evaluations for m clauses.</p></article>
+    <article class="panel concept"><div class="concept-label"><span class="concept-dot violet"></span> FIND A CANDIDATE</div><h3>Many keys. Which one fits?</h3><div class="search-tree"><svg viewBox="0 0 320 110" role="img" aria-label="Three-level binary tree of possible assignments, showing many branches and one possible satisfying leaf"><g stroke="#52606a" stroke-width="1.5" fill="none"><path d="M160 12L80 39m80-27 80 27M80 39L40 67m40-28 40 28m120-28-40 28m40-28 40 28M40 67L20 94m20-27 20 27m60-27-20 27m20-27 20 27m60-27-20 27m20-27 20 27m60-27-20 27m20-27 20 27"/></g><g fill="#9191b3"><circle cx="160" cy="12" r="4"/><circle cx="80" cy="39" r="4"/><circle cx="240" cy="39" r="4"/><circle cx="40" cy="67" r="4"/><circle cx="120" cy="67" r="4"/><circle cx="200" cy="67" r="4"/><circle cx="280" cy="67" r="4"/><circle cx="20" cy="94" r="4"/><circle cx="60" cy="94" r="4"/><circle cx="100" cy="94" r="4"/><circle cx="140" cy="94" r="4"/><circle cx="180" cy="94" r="4"/><circle cx="260" cy="94" r="4"/><circle cx="300" cy="94" r="4"/></g><circle cx="220" cy="94" r="8" fill="#95e4ce" fill-opacity=".18"/><circle cx="220" cy="94" r="5" fill="#95e4ce"/></svg></div><p>Brute force explores at most <b>2ⁿ</b> assignments. Better algorithms can prune or exploit structure. No deterministic polynomial-time algorithm for general 3-SAT is known.</p></article>
+  </div>
+  <article class="panel truth-panel"><div class="truth-title"><div class="eyebrow">WHAT WOULD COUNT AS A BREAKTHROUGH?</div><h3>Faster does not automatically mean polynomial.</h3><p>3-SAT is NP-complete: a deterministic polynomial-time algorithm deciding every instance would imply P = NP. Conversely, P = NP would give such an algorithm; a satisfying assignment can also be found efficiently by repeatedly asking the decision question with variables fixed.</p></div>
+    <div class="truth-grid"><div><span class="truth-type">PRACTICAL SPEEDUP</span><div class="truth-math">2ⁿ <span>→</span> 1.5ⁿ</div><p>A hypothetical smaller exponential base is a genuine speedup. It is still exponential, and common-case performance is not a worst-case guarantee.</p><span class="truth-verdict">Does not settle P vs NP</span></div><div><span class="truth-type">SUBEXPONENTIAL</span><div class="truth-math">2ⁿ <span>→</span> 2<sup>√n</sup></div><p>A worst-case subexponential-time algorithm for general 3-SAT would refute the Exponential Time Hypothesis (ETH), yet could still be superpolynomial.</p><span class="truth-verdict">Does not settle P vs NP</span></div><div class="decisive"><span class="truth-type">POLYNOMIAL TIME</span><div class="truth-math">2ⁿ <span>→</span> L<sup>k</sup></div><p>A correct deterministic algorithm polynomial in total input length L, for a fixed k, on every 3-SAT instance would settle P = NP.</p><span class="truth-verdict">Would prove P = NP</span></div></div>
+    <div class="truth-foot"><strong>Neither brute-force growth nor a successful small-lock demonstration proves P ≠ NP or P = NP.</strong> P and NP are classes of decision problems; the mystery is whether the two classes coincide.</div>
+  </article>
+  <div class="sources"><span class="micro">FURTHER READING</span><a href="one-safe-dial.html" target="_blank" rel="noopener">Can we open any 3-SAT lock?</a><a href="paper.html" target="_blank" rel="noopener">Can every lock open on all ones?</a><a href="https://www.claymath.org/millennium/p-vs-np/" target="_blank" rel="noopener noreferrer">Clay Mathematics Institute · P vs NP</a><a href="https://hardness.mit.edu/drafts/2023-04-08.pdf" target="_blank" rel="noopener noreferrer">MIT · Fine-grained complexity and ETH (Ch. 7)</a></div>
+</section>
+</main>
+<footer><a class="footer-brand" href="#top">BOOLEAN / LOCK LAB</a><span>Think in bits. Question the search.</span><span>Built for exploration, not a proof.</span></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

@@ -1,2 +1,86 @@
-# pnp-lab
-Boolean Lock Lab explores P vs NP through three research notes, reproducible 3-SAT experiments and a 12-dial interactive demo.
+# Boolean Lock Lab · P vs NP
+
+[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Read the papers](#research-papers) · [Run the experiments](#reproduce-the-work) · [Read the letters](#historical-letters)
+
+**Can you read a lock’s rules and choose one dial setting that keeps an opening combination possible?** If you could always do that in deterministic polynomial time, you could repeat the step to solve 3-SAT. That would prove P = NP.
+
+This project tests three ways to make progress. The most useful warning came from a lock with **26,411 valid keys**. A shortcut that settled every formula in a 1,000-case sample returned `UNKNOWN` on that lock. **P versus NP remains open.**
+
+## How the lock works
+
+A dial is a bit. A key is a complete string of bits. Each clause offers three alternatives, and at least one must be true. Every clause must pass for the lock to open. A lock can have zero, one or many keys. The rules are visible, and the same dial can appear in several rules.
+
+For example, `x₁ OR x₂ OR x₃` rules out every key beginning with `000`. On a 12-dial lock, that one clause eliminates all 512 possible endings at once.
+
+| What the live demo tells you | Combinations still possible |
+| --- | ---: |
+| Twelve binary dials start unset | 4,096 |
+| The first clause rules out the prefix `000` | 3,584 |
+| The first seven clauses together rule out seven different prefixes | 512 |
+| Only `111` survives. The nine remaining clauses each force one more dial | 1 |
+
+Checking a proposed key takes one pass through the rules. Finding a key requires making choices that work together. For this particular lock the rules reveal the choices directly. Brute force, counting up from all zeros, reaches the only key on try 4,096. The [interactive trace](https://boolean-lock-lab.helen-ristov.chatgpt.site/#smart) shows a branching solver using unit propagation and backtracking (DPLL) on that same lock.
+
+**Why do the papers show a different key?** The website opens at `111111111111`. The paper’s [lab.cnf](experiments/algebraic/results/lab.cnf) reverses the labels on the dials marked by `101001010010`, including every occurrence in the rules. Now the key reads `010110101101`. XOR undoes the change. Finding a mask that makes all ones work is equivalent to finding a key. [A test](tests/lab.test.mjs) checks all 4,096 settings in both versions.
+
+## Research papers
+
+These exploratory notes were prepared with ChatGPT for Boolean Lock Lab on December 13, 2026. The experiments test specific algorithms. The mathematical arguments in the notes can be reviewed separately from the numerical checks.
+
+| Paper | Method and finding | Implementation |
+| --- | --- | --- |
+| 01 · [Can every lock open on all ones?](papers/All-Ones-Orientation.pdf) | Combine local truth tables, XOR equations and implications. Groups of three recover all 4,096 relabelings of the demo. A different 12-dial lock with the same unique key defeats this setting. | [Local solver](experiments/algebraic/orientation.py) |
+| 02 · [Can algebra find the dial reversals?](papers/Algebraic-Lock.pdf) | Encode every clause as a Boolean polynomial. Raising the degree limit from three to four solves the second 12-dial lock. Two 31-dial examples remain undecided. | [Algebra and replication](experiments/algebraic/) |
+| 03 · [Can we open any 3-SAT lock?](papers/One-Safe-Dial.pdf) | Test small groups of settings before solving the remaining equations. A three-dial group settles both 31-dial cases. A constructed family defeats this procedure at every fixed group budget. The paper also gives an exact fallback and an encoding using binary projective lines. | [Probes, tables and encoding](experiments/safe-dial/) |
+
+See the [methods and results](experiments/README.md) for the seeds, measured counts, controls and limitations. [Paper source](papers/source/) is available for all three PDFs.
+
+## Try the shortcut
+
+From the repository root, run these commands with Python 3.12. The experiments use only the standard library.
+
+```sh
+python experiments/safe-dial/probe.py experiments/safe-dial/instances/S.cnf --panel 1 2 5 --strict
+python experiments/safe-dial/probe.py experiments/safe-dial/instances/U.cnf --panel 1 2 5 --strict
+```
+
+[Lock S](experiments/safe-dial/instances/S.cnf) and [lock U](experiments/safe-dial/instances/U.cnf) differ in one sign in clause 3. Each command tests all eight settings of **dials 1, 2 and 5**. Each row represents 268,435,456 possible completions.
+
+- **S** has one surviving row, `010`. It means dial 1 is 0, dial 2 is 1 and dial 5 is 0. Algebra forces the remaining 28 bits, giving `0110000011001111000010111001101`.
+- **U** has a contradiction in every row, so no key exists.
+
+Finding those three positions also took work. The strict search tried the empty set, all 31 single dials, all 465 pairs and three triples before it found this group. The [saved trace](experiments/safe-dial/results/examples.json) distinguishes that search from the automatic solver.
+
+## Reproduce the work
+
+```sh
+git clone https://github.com/helenristov/pnp-lab.git
+cd pnp-lab
+python verify.py
+python verify.py --full
+```
+
+The quick check regenerates the sample inputs, verifies their hashes, checks the saved keys and compares the recorded counts. The full run repeats the experiments in a temporary directory, including independent model counts and the slower 28-dial scan. It compares all 17 generated result files with the committed copies. Allow several minutes and leave Python assertions enabled.
+
+To run the [website source](site/) locally, start a server **from the repository root** so the PDF links resolve.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local lab](http://127.0.0.1:8000/site/). The browser runs the fixed 12-dial demo. The research solvers run in Python. To test the JavaScript logic, run `node --test` from the root with Node.js 24. No package installation is required.
+
+## What would settle the question?
+
+A **safe** setting preserves at least one solution. A **forced** setting occurs in every solution. If the only keys are `0101` and `1010`, either value for dial 1 is safe, yet neither is forced.
+
+Suppose a procedure always ran in polynomial time and made a safe choice whenever a solution existed. Simplify the clauses after each choice and repeat at most once per dial. Check the final key against the original rules. A satisfiable input keeps a solution at every step, and an impossible input can never pass the final check. Conversely, a polynomial-time SAT decision procedure could test whether setting a dial to zero preserves a solution. This is the search-to-decision reduction behind note 03.
+
+The proposed shortcuts can stall. The exact fallback can require exponential work. Faster search on selected instances establishes neither P = NP nor P ≠ NP. For example, a bound of 1.5ⁿ is still exponential. That bound alone would be consistent with the [Exponential Time Hypothesis](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf#page=1), which rules out a subexponential algorithm for 3-SAT in the number of variables.
+
+## Historical letters
+
+- **John Nash to the NSA, 1955.** Nash conjectured that for sufficiently complex encryption systems the average work of recovering a key could grow exponentially with its length. Read the [declassified NSA scans](https://www.nsa.gov/serve-from-netstorage/Portals/70/documents/news-features/press-room/press-releases/2012/nash-exhibit/nash_letters1.pdf) or Mike Rosulek’s transcription of the [January letters](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=2), [conjecture](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=4), [February letter](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=5) and [NSA replies](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=8).
+- **Kurt Gödel to John von Neumann, March 20, 1956.** Gödel asked how quickly an optimal machine could decide whether a formula has a proof of a given length. Read the [English translation at Carnegie Mellon](https://www.cs.cmu.edu/~sutner/CDM/resources/GoedelvonNeumann.pdf) or the [German text and translation at Charles University](https://www.karlin.mff.cuni.cz/~krajicek/goedel-letter.pdf).
+
+These letters anticipate related questions about computational effort. For the modern formulation and the role of NP-completeness, see [Stephen Cook’s problem description](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf) and the [Clay Mathematics Institute overview](https://www.claymath.org/millennium/p-vs-np/).

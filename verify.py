@@ -1,0 +1,115 @@
+"""Audit the saved data, or rerun each note in a clean temporary directory."""
+import argparse
+import csv
+from collections import Counter
+from hashlib import sha256
+from itertools import combinations, product
+import json
+from pathlib import Path
+from random import Random
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+EXPERIMENTS = Path(__file__).resolve().parent / "experiments"
+ALGEBRA = EXPERIMENTS / "algebraic"
+SAFE = EXPERIMENTS / "safe-dial"
+
+
+def read_rows(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def check_key(formula, n, bits):
+    assert len(bits) == n and set(bits) <= {"0", "1"}
+    for clause in formula:
+        assert any((bits[abs(lit) - 1] == "1") == (lit > 0) for lit in clause)
+
+
+def audit():
+    """Replay the two random streams and check witnesses without trusting solver code."""
+    assert (ALGEBRA / "algebraic_lock.py").read_bytes() == (SAFE / "algebraic_lock.py").read_bytes()
+    for path in (ALGEBRA / "results").glob("*.cnf"):
+        assert path.read_bytes() == (SAFE / "instances" / path.name).read_bytes(), path
+    sample = read_rows(SAFE / "results/sample.csv")
+    assert len(sample) == 1000
+    checks = 0
+    totals = Counter()
+    for name, seed, sizes in [
+        ("original", 20261213, range(4, 10)),
+        ("larger", 20261214, (10, 12, 14, 16)),
+    ]:
+        rows = read_rows(ALGEBRA / "results" / (name + ".csv"))
+        assert len(rows) == 100 * len(sizes)
+        rng = Random(seed)
+        for position, n in enumerate(sizes):
+            pool = [tuple(i * s for i, s in zip(indices, signs))
+                    for indices in combinations(range(1, n + 1), 3)
+                    for signs in product((-1, 1), repeat=3)]
+            for index in range(1, 101):
+                f = rng.sample(pool, 4 * n)
+                row = rows[100 * position + index - 1]
+                other = sample[checks]
+                assert (int(row["n"]), int(row["id"])) == (n, index)
+                assert (int(other["n"]), int(other["index"])) == (n, index)
+                assert sha256(repr(f).encode()).hexdigest() == row["sha256"], (n, index)
+                assert int(row["solutions"]) == int(other["models"])
+                sat = int(row["solutions"]) > 0
+                status = "SAT" if sat else "UNSAT"
+                assert other["probe"] == status
+                if sat:
+                    check_key(f, n, other["key"])
+                else:
+                    assert not other["key"]
+                for degree in ("degree3", "degree4"):
+                    stage, bits = row[degree], row[degree + "_key"]
+                    if stage in ("direct", "conditioned"):
+                        assert sat
+                        check_key(f, n, bits)
+                    else:
+                        assert not bits
+                        assert (stage == "inconclusive" or
+                                (stage == "derived 1 = 0" and not sat))
+                    if degree == "degree4":
+                        assert stage != "inconclusive"
+                totals[status] += 1
+                checks += 1
+    assert checks == 1000 and totals == {"SAT": 810, "UNSAT": 190}
+    print("Saved runs agree on 1,000 formulas. Verified hashes and all stored sample keys.", flush=True)
+    print("810 SAT and 190 UNSAT. Use --full to recompute the counts and refutations.", flush=True)
+
+
+def run(directory, *args):
+    print("Running", directory.name, *args, flush=True)
+    subprocess.run([sys.executable, "-B", "-X", "utf8", *args], cwd=directory, check=True)
+
+
+def reproduce():
+    with TemporaryDirectory(prefix="pnp-lab-") as folder:
+        work = Path(folder) / "experiments"
+        shutil.copytree(EXPERIMENTS, work, ignore=shutil.ignore_patterns("results", "__pycache__"))
+        a, s = work / "algebraic", work / "safe-dial"
+        run(a, "orientation.py")
+        run(a, "reproduce.py")
+        run(s, "check.py", "edge", "examples", "blocks", "sample", "scan")
+        run(s, "geometry.py")
+        expected = {p.relative_to(EXPERIMENTS) for p in EXPERIMENTS.glob("*/results/*") if p.is_file()}
+        generated = {p.relative_to(work) for p in work.glob("*/results/*") if p.is_file()}
+        assert expected == generated, expected ^ generated
+        for rel in sorted(expected):
+            # Permit platform-specific line endings. All result files are text.
+            assert (work / rel).read_text(encoding="utf-8") == (EXPERIMENTS / rel).read_text(encoding="utf-8"), rel
+        print(f"All {len(expected)} regenerated result files match.")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Enable Python assertions. Remove -O or PYTHONOPTIMIZE.")
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--full", action="store_true", help="Rerun the experiments, including the 28-dial scan.")
+    args = cli.parse_args()
+    audit()
+    if args.full:
+        reproduce()

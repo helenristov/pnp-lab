@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Can one safe dial choice lead to a complete key? Explore a 31-dial shortcut, a 28-dial counterexample and what the results mean for P versus NP.">
+<title>Can we open any 3-SAT lock? | Boolean Lock Lab</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="./"><svg width="31" height="34" viewBox="0 0 31 34" aria-hidden="true"><path d="M7 15V10a8.5 8.5 0 0117 0v5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2.5" y="14" width="26" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 23h7m-3.5-3.5v7" stroke="currentColor" stroke-width="2"/></svg><span>BOOLEAN<span class="brand-sep">/</span>LOCK <small>LAB</small></span></a><a class="button subtle" href="../papers/One-Safe-Dial.pdf" download="One-Safe-Dial.pdf">Download PDF</a></header>
+<main class="reader"><article class="safe-note" id="page-1">
+<div class="eyebrow">Research note 03 · 13 December 2026</div>
+<h1>Can we open any 3-SAT lock?</h1>
+<p class="deck">One safe dial setting would be enough to start.</p>
+<div class="paper-meta"><a href="../papers/One-Safe-Dial.pdf" target="_blank" rel="noopener">Open original PDF</a> · 6 pages</div>
+<p>Each dial is a bit. Each written rule lists three alternatives, such as “dial 1 is on, dial 2 is off, or dial 5 is on.” At least one alternative in every rule must hold. We can check a proposed key in one pass. Can we also find a key, whenever one exists, in time polynomial in the input size?</p>
+<h2>A safe choice need not be forced</h2>
+<p>Suppose the only keys are <code>0101</code> and <code>1010</code>. No dial has a fixed value across the two keys. Yet it is safe to set dial 1 to 0 because <code>0101</code> is still possible. After that choice, dial 2 must be 1. Every new choice must respect all earlier ones.</p>
+<aside><strong>The target</strong>Use the written rules to choose one unset dial and a value that preserves at least one complete key whenever a key exists. Repeat on the simplified rules. A deterministic polynomial-time way to guarantee that single step on every instance would prove P = NP <a href="#ref-1">[1]</a>, <a href="#ref-2">[2]</a>.</aside>
+<figure class="key-choice">
+<div><span>Two possible keys</span><code>0101 &nbsp; 1010</code></div>
+<div><span>Choose dial 1</span><code>0</code></div>
+<div><span>One possible key</span><code>0101</code></div>
+<figcaption>Choosing 1 instead would preserve <code>1010</code>. Either first move is safe.</figcaption>
+</figure>
+<h2>A shortcut on the 31-dial locks</h2>
+<p>The two locks in research note 02 differ by one sign in rule 3. Dials 1, 2 and 5 have eight joint settings. Each fixes three positions and leaves 2²⁸ = 268,435,456 possible endings. Algebra can sometimes settle all of those possibilities at once.</p>
+<div class="outcomes key-results" role="region" aria-label="Same test on both 31-dial locks" tabindex="0"><table><thead><tr><th scope="col">Dials 1, 2, 5</th><th scope="col">Lock S</th><th scope="col">Lock U</th></tr></thead><tbody>
+<tr><th scope="row"><code>000</code></th><td>Closed</td><td>Closed</td></tr>
+<tr><th scope="row"><code>001</code></th><td>Closed</td><td>Closed</td></tr>
+<tr><th scope="row"><code>010</code></th><td><mark>Key</mark></td><td>Closed</td></tr>
+<tr><th scope="row"><code>011</code></th><td>Closed</td><td>Closed</td></tr>
+<tr><th scope="row"><code>100</code></th><td>Closed</td><td>Closed</td></tr>
+<tr><th scope="row"><code>101</code></th><td>Closed</td><td>Closed</td></tr>
+<tr><th scope="row"><code>110</code></th><td>Closed</td><td>Closed</td></tr>
+<tr><th scope="row"><code>111</code></th><td>Closed</td><td>Closed</td></tr>
+</tbody></table></div>
+<div class="result-key">Key for S <code>0110000011001111000010111001101</code></div>
+<p>Closed means the rules imply a contradiction. The winning <code>010</code> refers to positions 1, 2 and 5. The key starts with <code>011</code> because its third dial is 1. The equations force all 28 remaining bits.</p>
+<p>We also found a 28-dial lock with 26,411 working keys that defeats the proposed shortcut. An exact fallback recovers a key, but its tables can grow exponentially. The method leaves P versus NP open. Pages 5–6 show why the particular wiring of the 31-dial examples deserves further study.</p>
+<h2 id="page-2">How to test a group of dials</h2>
+<p>A combination has no preferred pattern. If a lock opens at x, reversing every dial where x is 0 makes it display all ones. Conversely, the reversal mask immediately recovers x by flipping every bit of the mask. The two search tasks differ by one pass through the dials.</p>
+<h3>Why one safe move is equivalent to solving 3-SAT</h3>
+<p>Consider formulas with at most three literals per clause, so simplifying a rule stays in the same class. Suppose a deterministic polynomial-time procedure picks an unset bit and a value on each nonterminal input. On solvable inputs it must preserve solvability. On other inputs it can return any choice.</p>
+<p><i>Proof.</i> If a solution exists, induction preserves one after every choice. Drop satisfied clauses, remove false literals and stop after at most n choices. Fill unused bits arbitrarily. Check the final key against the original rules, rejecting any failure. No impossible input can pass this check. Conversely, a polynomial-time 3-SAT decider could test one bit at 0 and keep it if feasible, choosing 1 otherwise. This is SAT self-reducibility [2].</p>
+<h3>The polynomial-time attempt</h3>
+<ol class="steps">
+<li><strong>Try a small group.</strong> Take groups of zero to three unset dials in order of size, then lexicographically. For each group, try its possible settings and simplify the original clauses under those settings and all committed choices.</li>
+<li><strong>Derive consequences.</strong> Over the two-element field, use failure factors 1 + xᵢ for a positive literal and xᵢ for a negative one. Set their product to 0 in each clause. Eliminate by XOR, highest degree first. Multiply independent rows of degree below three by each bit, using xᵢ² = xᵢ, until the span stops growing. A row 1 = 0 closes that case.</li>
+<li><strong>Try a key.</strong> Solve the linear rows with free bits initially all 0, then all 1. Also try both preferences in a greedy pass (<a href="#page-3">page 3</a>). Verify each key against the original rules. A failed guess leaves that case open.</li>
+<li><strong>Commit only what is proved.</strong> If all cases for one group close, reject. If all surviving cases agree on a dial in the group, fix it and restart. Otherwise continue. Return unknown if no group makes progress.</li>
+</ol>
+<p>The matrix has 1 + n + C(n,2) + C(n,3) columns. Each independent row needs processing once because distinct higher pivots cannot cancel to give a lower-degree row. At most eight cases per group, a cubic number of groups, and at most n commitments keep the work polynomial. This approach is related to SAT backdoors <a href="#ref-3">[3]</a>.</p>
+<aside><strong>Finding the three positions also costs work</strong>Under the stricter test on <a href="#page-1">page 1</a>, every case must close or force all remaining bits. On each 31-dial lock, no set of size zero, one or two worked. All 465 pairs failed this test. The third triple in order, (1, 2, 5), worked on both.</aside>
+<h2 id="page-3">26,411 keys and no forced dial</h2>
+<p>Construct a lock with r main dials, called gates, and six private dials per gate. For r ≥ 3, connect each triple of gates in increasing index order with the rule gᵢ ∨ gⱼ ∨ ¬gₖ. Each gate also affects its own six-dial block.</p>
+<h3>The six-dial block</h3>
+<p>Number the private dials 1 through 6 within a block. Each parenthesis below is an OR clause. A minus sign means the corresponding dial should read 0. All clauses must hold.</p>
+<ul class="private-rules" aria-label="16 private rules for each gate"><li><code>( 2 3 -6)</code></li><li><code>(-2 -4 6)</code></li><li><code>(-1 -4 6)</code></li><li><code>(-3 -4 -6)</code></li><li><code>(-1 3 5)</code></li><li><code>( 1 -3 6)</code></li><li><code>(-1 5 -6)</code></li><li><code>( 2 -4 -5)</code></li><li><code>(-3 5 6)</code></li><li><code>( 4 -5 -6)</code></li><li><code>(-3 -4 -5)</code></li><li><code>( 2 3 4)</code></li><li><code>(-1 2 5)</code></li><li><code>(-2 -5 6)</code></li><li><code>( 2 3 5)</code></li><li><code>(-1 2 -6)</code></li></ul>
+<p>For gate g, add g ∨ ¬x₁ ∨ x₂ and ¬g ∨ ¬x₁ ∨ ¬x₄. Setting g keeps one extra rule. The table lists all local keys, verified by testing the 64 private settings for each gate value.</p>
+<div class="outcomes gate-keys" role="region" aria-label="All private keys by gate" tabindex="0"><table><thead><tr><th scope="col">Gate</th><th scope="col">All seven private keys</th><th scope="col">Rank</th><th scope="col">Linear rank</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td><code>010000 010001 001001 011001 010101 010111 110111</code></td><td>19</td><td>0</td></tr>
+<tr><th scope="row">1</th><td><code>010000 101010 010001 001001 011001 010101 010111</code></td><td>20</td><td>0</td></tr>
+</tbody></table></div>
+<p>For r = 4, exactly 11 of the 16 gate settings satisfy the four gate rules. Each block has seven options. Thus 11 × 7⁴ = 26,411 keys work. All gates at 0 with <code>010101</code> in every block and all gates at 1 with <code>101010</code> are complementary keys. Every dial takes both values across these two keys.</p>
+<h3>How greedy completion gets trapped</h3>
+<p>The relaxation gives each product of at most three bits a column value z(S) with constant value 1. To set bit i to b, impose z(S ∪ {i}) = b z(S) for all sets S of size at most two. Take dials in index order and keep the preferred bit whenever the linear equations stay consistent. Use the other bit only if necessary.</p>
+<p>For either gate value, the relaxed system admits the private prefix <code>000</code> in one pass and <code>111</code> in the other. Both attempts fail on the fourth dial. The key table shows why. No genuine key begins with either prefix. The linear system permits product values that actual bits cannot realize.</p>
+<p>The full sweep tried 3,683 groups, including the empty group, and 27,777 settings. It found no key and no forced move. An independent exact counter confirmed the solution count above.</p>
+<aside><strong>A way through this example</strong>The private setting <code>010000</code> works with either gate value. Choose it in every block, then set all gates to 0. This finds a key without needing any dial to be forced.</aside>
+<h2 id="page-4">Where the shortcut runs out</h2>
+<aside><strong>Proposition</strong>Fix a probe budget b. Use the procedure on <a href="#page-2">page 2</a> with groups of up to b dials. Whenever r &gt; b, it returns unknown on the family on <a href="#page-3">page 3</a>.</aside>
+<p><i>Proof.</i> Every group of b dials or fewer leaves a private block untouched. Consider a tested case that could yield a genuine key. Fix everything outside that block to the values in the supposed key. This maps each algebraic derivation to a valid derivation on the isolated block. Substitution can only lower the degree. Every outside clause becomes true, and the block reduces to one of the two systems on <a href="#page-3">page 3</a>.</p>
+<p>Neither local system has a nonzero row of degree at most one. Thus no global linear row in this case can involve a private bit of that block. Direct readout there defaults to six identical bits, which never opens the block.</p>
+<p>For greedy completion, suppose a pass returned a valid key. Keep its outside bits fixed. A local relaxed solution with the preferred three-bit prefix extends to the full system by replacing outside factors by their fixed values. This follows from the same substitution argument and respects earlier choices. So the preferred bit was feasible at each of the first three private dials. The pass must choose all three, contradicting the local key list. Finally the complementary global keys rule out both rejection and any forced first move.</p>
+<h3>An exact fallback for arbitrary rules</h3>
+<p>Eliminate one dial at a time <a href="#ref-4">[4]</a>. Gather every current rule mentioning that dial. For each setting of the other dials in those rules, record whether 0 or 1 works and store one successful choice. Replace the gathered rules by the table of feasible rows. A surviving row has an extension by construction. Reversing the elimination order recovers a key. An empty set of feasible rows proves impossibility.</p>
+<p>If the largest table depends on w other dials, it has 2<sup>w</sup> rows. This is polynomial for a computed order with w = O(log n). In our family every pair of gates appears together. The first gate eliminated still has at least r − 1 gate neighbors in the filled graph. The full-table implementation therefore visits at least 2<sup>r−1</sup> rows on these solvable locks, where n = 7r. This bound applies to explicit tables.</p>
+<div class="outcomes " role="region" aria-label="Exact solver results" tabindex="0"><table><thead><tr><th scope="col">Dials</th><th scope="col">Gate count</th><th scope="col">Peak width</th><th scope="col">Largest table</th><th scope="col">Total rows</th></tr></thead><tbody>
+<tr><th scope="row">28</th><td>4</td><td>5</td><td>32</td><td>351</td></tr>
+<tr><th scope="row">56</th><td>8</td><td>7</td><td>128</td><td>815</td></tr>
+<tr><th scope="row">77</th><td>11</td><td>10</td><td>1,024</td><td>2,817</td></tr>
+</tbody></table></div>
+<p>Measured with minimum current degree, breaking ties by the lowest index. Counts include projected table rows. The command-line solver can cap the table width by branching instead. That option remains exact, but may explore exponentially many branches.</p>
+<aside><strong>Cross-check</strong>On the 1,000 formulas sampled in note 02 (4–16 dials), the probe found 810 keys and proved 190 locks impossible. The tables and an independent count agreed on every verdict. These tests measured correctness alone.</aside>
+<h2 id="page-5">One wiring pattern can encode 3-SAT</h2>
+<p>The 31-dial locks used the lines of a binary projective space. Label the dials by the nonzero binary strings of a fixed length. For every pair of different labels p and q, use the triple {p, q, p ⊕ q} exactly once. The XOR acts on the labels. Each rule is an ordinary OR with three chosen signs. For example, labels 1 and 6 give label 7, and the rule on S is ¬x₁ ∨ x₆ ∨ x₇.</p>
+<aside><strong>Claim</strong>Deciding solvability remains NP-complete for this pattern as the label length grows. The following construction encodes any 3-SAT instance with three distinct variables per clause. For the variables that occur, it preserves every key and gives each a unique extension.</aside>
+<h3>Place a separate dial at every occurrence</h3>
+<p>Let m be the number of clauses and s the number of variables occurring exactly twice. Choose the smallest k ≥ 2 with 2ᵏ ≥ m + s. Labels have a marker bit, two type bits and two k-bit fields. For each clause i, numbered from zero, use three active labels with the original signs.</p>
+<div class="outcomes " role="region" aria-label="Active labels for each clause" tabindex="0"><table><thead><tr><th scope="col">Label</th><th scope="col">Marker</th><th scope="col">Type</th><th scope="col">First field</th><th scope="col">Second field</th></tr></thead><tbody>
+<tr><th scope="row">A(i)</th><td>0</td><td>01</td><td>i</td><td>0</td></tr>
+<tr><th scope="row">B(i)</th><td>0</td><td>10</td><td>0</td><td>i</td></tr>
+<tr><th scope="row">C(i)</th><td>0</td><td>11</td><td>i</td><td>i</td></tr>
+</tbody></table></div>
+<p>For each twice-occurring variable reserve one extra copy A(j) in its own unused slot. All other labels outside the selected copies are inactive. An all-active triple must have one of each type because the types XOR to zero. Since A(i) ⊕ B(j) has fields i and j, it can be active only if i = j and the third point is C(i). Thus the only all-active triples are the intended clauses.</p>
+<h3>Make the copies agree</h3>
+<p>Group copies by variable, ignoring signs. A single copy needs no action. Each remaining group has at least three copies. Put them on a directed cycle. For each consecutive pair p, q use the clause below, writing X(p) for the bit on label p.</p>
+<p class="bound">¬X(p) ∨ X(q) ∨ X(p ⊕ q)</p>
+<p>The third point is inactive. Otherwise two copies of one variable would share an intended clause. The next page forces every inactive bit to zero. Each cycle rule then reads “if p is on, q is on.” The cycle forces all copies to agree. Distinct edges have distinct active pairs, so their triples never conflict. No solution to the source puzzle is needed to specify any of these signs.</p>
+<p>Restricting 3-SAT to three distinct variables per clause preserves NP-hardness. Remove tautologies and duplicate literals. Pad a two-literal clause with a fresh bit in both signs in two clauses. Pad a unit clause using all four sign pairs on two fresh bits. An empty clause can be sent to a fixed impossible instance.</p>
+<h2 id="page-6">Force the unused dials to zero</h2>
+<p>Start with lock S on the nonzero five-bit labels. Invert the signs for every dial whose unique key bit is 1. The resulting fixed set of 155 rules has one key, all zeros. The code counts keys by propagating unit clauses and splitting on both values of an unset variable. A violated clause contributes zero. When all clauses hold, count every setting of the free dials.</p>
+<figure class="octal"><figcaption>Zero-forcing rules · One octal digit per triple</figcaption><code>35173311365243564774124735745734112646137216452644123331752121447177163155422544116577747265163517311716313243712577222673654133112477341772167241373312341</code></figure>
+<p>List triples in increasing lexicographic order with the smallest label first, then the middle, then the largest. Add 1, 2 or 4 for a negative sign in positions one, two or three, respectively. Concatenate the three lines.</p>
+<h3>Use the same 31-point pattern many times</h3>
+<p>Let L be the 16 labels with only the last four bits allowed to vary, including the zero vector for indexing. For each marker-1 label u ending in four zeros, copy the fixed pattern onto L and u ⊕ L, omitting zero. Map five-bit label 16a + t to au ⊕ t for a bit a and 0 ≤ t &lt; 16. This preserves XOR. All copies agree on their shared 15 points. These copies force every marker-1 dial and every nonzero label in L to zero. All active labels lie outside L because their type bits are nonzero.</p>
+<p>Let d have just its marker bit on. For each still inactive marker-0 dial h outside L, impose ¬X(h) ∨ X(d) ∨ X(d ⊕ h). The two marker-1 labels lie in distinct copies, so this is an unused triple. It forces h to zero. Give every remaining unused triple three negative signs. Each contains an inactive point and therefore passes.</p>
+<p><strong>Conclusion.</strong> A source key extends by copying its bits and setting every inactive bit to 0. Conversely, the forced zeros and cycles recover a source key from every output key. There are N = 8 × 4ᵏ − 1 dials and N(N − 1) / 6 rules. Since 2s ≤ 3m, this takes polynomial time and uses O(m⁴) clauses. Checking a key is polynomial. Together these facts prove the claim on <a href="#page-5">page 5</a>.</p>
+<h3>Checks and scope</h3>
+<p>The encoder was checked on five source formulas, including one with a unique key and one with none. For each, we projected all output clauses and tested every source assignment, 96 in total. The proof above covers arbitrary sizes. This exploratory construction makes no priority claim. A polynomial-time solver for all signs on this pattern would still be needed to prove P = NP.</p>
+<h2>References</h2><ol class="refs">
+<li id="ref-1"><a href="https://www.claymath.org/millennium/p-vs-np/" target="_blank" rel="noopener noreferrer">Clay Mathematics Institute. P vs NP. Problem statement and status.</a></li>
+<li id="ref-2"><a href="https://cs.yale.edu/homes/aspnes/classes/468/notes.pdf" target="_blank" rel="noopener noreferrer">J. Aspnes. Notes on Computational Complexity Theory. Yale, 2024, §5.3.1, search and decision for 3-SAT.</a></li>
+<li id="ref-3"><a href="https://www.cs.cornell.edu/gomes/papers/sat03.pdf" target="_blank" rel="noopener noreferrer">R. Williams, C. Gomes and B. Selman. On the connections between backdoors, restarts, and heavy-tailedness in combinatorial search. 2003, §2.</a></li>
+<li id="ref-4"><a href="https://ics.uci.edu/~dechter/publications/r76A.pdf" target="_blank" rel="noopener noreferrer">R. Dechter. Bucket elimination: A unifying framework for reasoning. Artificial Intelligence 113 (1999), 41–85.</a></li>
+</ol>
+<p class="related-note">Related research · <a href="paper.html">Can every lock open on all ones?</a></p>
+</article>
+<div class="paper-actions"><a class="button primary" href="./#lab">Try the 12-dial lock</a><a class="button subtle" href="../papers/One-Safe-Dial.pdf" download="One-Safe-Dial.pdf">Download PDF</a></div>
+</main></body></html>
