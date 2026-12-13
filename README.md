@@ -1,6 +1,6 @@
 # Boolean Lock Lab · P vs NP
 
-[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Read the papers](#research-papers) · [Run the experiments](#reproduce-the-work) · [Read the letters](#historical-letters)
+[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Why 3-SAT is NP-complete](#why-3-sat-is-np-complete) · [Read the papers](#research-papers) · [Run the experiments](#reproduce-the-work) · [Read the letters](#historical-letters)
 
 **Can you read a lock’s rules and choose one dial setting that keeps an opening combination possible?** If you could always do that in deterministic polynomial time, you could repeat the step to solve 3-SAT. That would prove P = NP.
 
@@ -22,6 +22,34 @@ For example, `x₁ OR x₂ OR x₃` rules out every key beginning with `000`. On
 Checking a proposed key takes one pass through the rules. Finding a key requires making choices that work together. For this particular lock the rules reveal the choices directly. Brute force, counting up from all zeros, reaches the only key on try 4,096. The [interactive trace](https://boolean-lock-lab.helen-ristov.chatgpt.site/#smart) shows a branching solver using unit propagation and backtracking (DPLL) on that same lock.
 
 **Why do the papers show a different key?** The website opens at `111111111111`. The paper’s [lab.cnf](experiments/algebraic/results/lab.cnf) reverses the labels on the dials marked by `101001010010`, including every occurrence in the rules. Now the key reads `010110101101`. XOR undoes the change. Finding a mask that makes all ones work is equivalent to finding a key. [A test](tests/lab.test.mjs) checks all 4,096 settings in both versions.
+
+## Why 3-SAT is NP-complete
+
+**Does any key open this lock?** That is the 3-SAT decision problem when every rule has three alternatives. Each alternative is a *literal*, such as `a` (dial on) or `NOT a` (dial off).
+
+**1. 3-SAT is in NP.** The key itself is a short, checkable certificate for a “yes” answer. Given one bit per dial, we can check all `m` clauses with at most `3m` literal checks. That takes polynomial time in the input size.
+
+**2. 3-SAT is NP-hard.** We can translate any instance of any decision problem in NP into a 3-SAT lock in polynomial time, preserving the yes-or-no answer. This is called a *reduction*. The Cook–Levin theorem first gives us a SAT lock with clauses of varying lengths. Its dials encode a proposed certificate and the steps of checking it. Its rules all pass exactly when those steps describe a valid check that accepts the certificate.
+
+**Why do three literals suffice?** Suppose one rule has four alternatives, `a OR b OR c OR d`. Add a new dial `h` used only here and require both rules below to pass.
+
+- `a OR b OR h`
+- `NOT h OR c OR d`
+
+| Original dials `abcd` | Which settings of `h` work? | Why |
+| --- | --- | --- |
+| `0000` | Neither | The first rule demands 1 and the second demands 0. |
+| `0001` | 1 | Dial `d` satisfies the second rule. |
+| `1000` | 0 | Dial `a` satisfies the first rule. |
+| `1001` | Either | Each rule already has a true literal. |
+
+If `a` or `b` is on, set `h` to 0. If `c` or `d` is on, set `h` to 1. Only `0000` leaves no choice of `h` that works.
+
+Repeat the split for longer clauses. For a shorter clause, require two copies with opposite settings of a fresh dial as the extra alternatives. For example, `a OR b` becomes `(a OR b OR h) AND (a OR b OR NOT h)`. Repeat as needed. The total size grows only linearly in the length of the original clause list.
+
+Those two properties make 3-SAT **NP-complete**. If a deterministic algorithm could decide every 3-SAT lock in polynomial time, we could translate and solve every problem in NP in polynomial time. That would prove **P = NP**. The guarantee must cover locks of every size, including those with no key.
+
+[Read the reduction in Luca Trevisan’s complexity notes, §2.4](https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf#page=14).
 
 ## Research papers
 
