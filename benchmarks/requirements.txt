@@ -1,0 +1,3 @@
+python-sat==1.9.dev27
+pycryptosat==5.18.1
+six==1.17.0

@@ -1,6 +1,25 @@
 # Boolean Lock Lab · P vs NP
 
-[Try the interactive lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#reproduce-the-work) · [12 research notes](#research-papers) · [Proof depth](#how-deep-must-a-proof-go) · [Results](#experimental-results) · [Open questions](#what-remains-open) · [README archive](archive/) · [References](#research-references) · [Historical letters](#historical-letters)
+[Try the interactive lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Solver benchmark](benchmarks/) · [Run the code](#reproduce-the-work) · [12 research notes](#research-papers) · [Proof depth](#how-deep-must-a-proof-go) · [Results](#experimental-results) · [Open questions](#what-remains-open) · [README archive](archive/) · [References](#research-references) · [Historical letters](#historical-letters)
+
+## LockLab: Parity + Direct
+
+**2,160/2,160 locks solved in every round (100%).** LockLab found keys for 1,095 locks and correctly identified 1,065 with no solution. Across five rounds and 10,800 calls it returned no wrong answers, timeouts or `UNKNOWN` results. All five external solvers also solved every lock.
+
+LockLab **ranked third of nine configurations** by mean PAR-2 at **1.148 ms**, behind Glucose (0.514 ms) and MiniSat (0.716 ms). We ran four lab configurations and five external solvers on the same CPU core. PAR-2 averages elapsed time and charges two seconds for each unresolved attempt under the one-second limit. Lower is better.
+
+| Test set | Locks | Parity + Direct median | Fastest external median |
+| --- | ---: | ---: | ---: |
+| Impossible parity locks | 40 | **0.277 ms** | Kissat · 3.053 ms |
+| Solvable parity locks | 40 | 0.347 ms | Kissat · 0.122 ms |
+| Parity mixed with ordinary clauses | 80 | 1.047 ms | MiniSat · 0.214 ms |
+| [SATLIB](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html) random 50-dial locks | 2,000 | 1.089 ms | MiniSat · 0.250 ms |
+
+**Where parity helped most.** On each of the 40 impossible parity locks we constructed, LockLab’s median time was lower than every external solver’s. On the ten with 60 dials, CaDiCaL had the best external median at 19.955 ms, about **49×** LockLab’s 0.407 ms. Each dial appears twice in the parity equations. Adding them modulo two cancels every dial and leaves the contradiction $0=1$. Direct search alone timed out at least once on 20 of the 40 impossible parity locks.
+
+**Where parity cost time.** [Note 12’s parity step](experiments/depth/parity_proof.py) settled all 80 pure parity locks. The other 2,080 required [Note 07’s direct search](experiments/proof-gaps/solve.py). On SATLIB, checking for parity raised the median from 0.583 to 1.089 ms. The advantage depends on the structure of these small inputs. This experiment gives no polynomial worst-case bound for 3-SAT.
+
+[Run the benchmark](benchmarks/#run-the-benchmark) · [Benchmark code](benchmarks/bench.py) · [All nine results](benchmarks/#overall-results) · [Download the offline scorecard](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/results/Lock-Lab-Scorecard.html) · [Verify the results](benchmarks/#verify-the-results)
 
 ## Summary
 
@@ -12,7 +31,7 @@ The Boolean Lock Lab studies how to discover these relationships from the rules 
 - **A short rule can be hard to discover.** Storing a working key gives a compact repair. A polynomial-time procedure that finds a fixed-target repair from the clauses alone on every solvable lock would establish P = NP. [See the reduction](experiments/compact-repairs/supplement.md).
 - **The proof rules matter.** On one 50-dial lock, a better split reduced a proof from 131,071 nodes to 63. Combining parity equations proved the same turn without branching. Other locks require deep branching proofs even with the best split choices. [Read Note 12](papers/Safe-Turn-Depth.pdf).
 
-**[Latest test](#the-five-remaining-misses-and-a-new-test).** Of 100 new locks, 89 had a genuine one-dial repair. The revised method certified a turn for all 89, up from 86, with 6.79 times as many search node visits. These are first moves. A complete solver still has to find a key or prove that none exists.
+**[Safe-turn test](#the-five-remaining-misses-and-a-new-test).** Of 100 new locks, 89 had a genuine one-dial repair. The revised method certified a turn for all 89, up from 86, with 6.79 times as many search node visits. These are first moves. A complete solver still has to find a key or prove that none exists.
 
 **[P versus NP remains open](#what-would-settle-the-question).** These exploratory studies establish limits for specific methods and report experiments on finite samples. They have not been peer reviewed.
 
@@ -199,7 +218,7 @@ Three obstacles remain.
 
 **To establish P ≠ NP**, a lower bound would have to rule out every deterministic polynomial-time algorithm for an NP problem. The tree lower bound here leaves stronger algorithms available. Even a faster exponential search would still leave the polynomial-time question open.
 
-**Next experiment.** Test whether partial parity patterns and small separators can be recognized cheaply enough to reduce total work on formulas without planted structure. Compare the cost of recognition plus search against direct search on the same fresh inputs, and measure how often the shortcut arrives before the first key.
+**Next experiment.** On the 80 mixed locks, the parity equations alone were consistent. None of the first candidate keys passed all the clauses. Test whether retaining the equations during direct search reduces the number of branches enough to pay for extracting them. Measure total time on fresh inputs, including failures and preprocessing.
 
 ## Reproduce the work
 
@@ -216,6 +235,12 @@ The demo compares all three proofs on the same chain. Run `python demo.py` for a
 
 ```sh
 python experiments/depth/check.py --rerun --workers 4
+```
+
+To verify the solver comparison separately, run the following command from the repository root. It checks the recorded answers and rebuilds the tables and scorecard in a temporary directory. [Rerunning the nine configurations](benchmarks/#run-the-benchmark) also requires Linux, a C++17 compiler and the pinned solver packages.
+
+```sh
+python -B benchmarks/verify.py
 ```
 
 [Full run guide](RUNNING.md) · [Methods, data and checks](experiments/) · [Note 12 standalone ZIP](downloads/Depth-Experiments.zip) · [Research synopsis](SYNOPSIS.md) · [Earlier README editions](archive/)

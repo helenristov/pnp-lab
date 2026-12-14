@@ -1,10 +1,10 @@
 # Running Boolean Lock Lab
 
-[Research report](README.md) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
+[Research report](README.md) · [Solver benchmark](benchmarks/) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
 
 ## Setup
 
-Install Python 3.12 and open a terminal. All examples in this guide run from the repository root. There is no Python package installation for the experiments. If you already have the repository open, skip cloning.
+Install Python 3.12 and open a terminal. All examples in this guide run from the repository root. The twelve research notes and the saved benchmark checks use the Python standard library. Running the five external solvers requires the [benchmark dependencies](benchmarks/requirements.txt). If you already have the repository open, skip cloning.
 
 ```sh
 git clone https://github.com/helenristov/pnp-lab.git
@@ -14,6 +14,10 @@ python demo.py
 ```
 
 Use `python3.12` on systems where `python` selects a different version, or `py -3.12` on Windows. Keep Python assertions enabled. On the command line, do not use `-O`. If you see `ModuleNotFoundError`, run the named script by its path as shown below. Several studies have modules with the same filename.
+
+## Solver benchmark
+
+Run `python -B benchmarks/verify.py` to check all 97,200 recorded calls and regenerate the tables and scorecard in a temporary directory. [LockLab: Parity + Direct](benchmarks/) appears as `xor-direct` in the CSV files. The [benchmark instructions](benchmarks/#run-the-benchmark) cover both a ten-problem test and the full comparison on Linux.
 
 ## Three ways to run the work
 
