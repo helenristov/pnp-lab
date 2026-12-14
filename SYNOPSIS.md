@@ -1,10 +1,10 @@
-# From hidden links to safe choices
+# What the Boolean Lock Lab found
 
 **Boolean Lock Lab · Research synopsis · 13 December 2026**
 
-[Finding Safe Choices in 3-SAT](papers/Branch-Repair.pdf) · [Latest experiments](experiments/branch-repair/) · [Full text of Hidden Links](papers/Hidden-Links.md) · [PDF](papers/Hidden-Links.pdf) · [Code and data](experiments/hidden-links/) · [All six studies](README.md#research-papers)
+[All seven studies](README.md#research-papers) · [Latest paper](papers/Examining-41-Locks.pdf) · [Data and code](experiments/proof-gaps/) · [Run the examples](RUNNING.md)
 
-Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The last two studies ask different questions. Hidden Links looks for relationships that must hold in every key. Finding Safe Choices asks whether we can choose a setting even when valid keys exist on both sides. In the latest comparison, that distinction helped us decide 146 previously unresolved problems. It also revealed a three-dial puzzle where the method runs out of moves.
+Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. The latest study also shows the cost of seeking that guarantee. On 41 selected locks, searching directly for a key used far fewer inference calls.
 
 ## How the question changed
 
@@ -16,6 +16,7 @@ The lock is a model of 3-SAT. Each dial is a Boolean variable. Each visible rule
 4. **[Safe groups](papers/Safe-Groups.pdf).** We looked for settings that satisfy every rule touching a small group. That lets us put the group aside. On the 28-dial lock, setting dials 5–9 to `01000` settled all 18 rules they touched. Six moves finished the lock. The same five-dial limit stalled on a simple six-dial ring.
 5. **[Hidden links](papers/Hidden-Links.md).** The ring has just two keys, `000000` and `111111`. Neither value is forced on any one dial, yet every pair must agree. The new program recognized all 15 equalities in one sweep. A single choice now determines the whole ring.
 6. **[Finding safe choices](papers/Branch-Repair.pdf).** Propose the settings forced by a trial. Check whether applying them to any key on the opposite branch would leave every rule satisfied. A successful check lets us keep the trial and its consequences.
+7. **[Where the 41 locks stalled](papers/Examining-41-Locks.pdf).** Allow a bounded proof by cases. If no other move follows, try two dials together and keep their consequences only when they finish the lock.
 
 ## How Hidden Links works
 
@@ -48,14 +49,22 @@ In general a group can leave some touched rules unfinished. For each such rule, 
 
 Of the 250 cases left open by Hidden Links, an [earlier repair method](experiments/branch-repair/screen.py) resolved 30. We reran the remaining 220 original inputs. Stronger probing alone resolved 69. Adding one-dial repairs raised that to 141. Allowing the full inferred group raised it to 146, including 128 verified keys and 18 proofs of impossibility. This required about 4.56 times as many unit-propagation calls as stronger probing alone. On 100 fresh 64-dial inputs, the full procedure returned 42 keys, proved 12 impossible and left 46 unresolved. [Compare the seven configurations](experiments/branch-repair/results/summary.txt).
 
+## What happened to the 120 unresolved cases?
+
+The 74 earlier and 46 later cases came from two different samples. We resumed them from the [recorded stopping points](experiments/proof-gaps/inputs/stalls.jsonl). The combined procedure and direct search each produced 116 verified keys and four proofs of impossibility. We designed the pair step after seeing these cases, so this comparison cannot predict performance on unseen inputs.
+
+In 41 of the 74 earlier cases, the old procedure had proposed a valid repair but lacked a proof. Two extra levels of case analysis justified a first move in every one. Repairs alone finished 22. Pair trials alone finished 30. Both finished the same 15. Repairs followed by pairs finished all 41. Across those 41, the combined method made 74,150 calls to the shared reasoning routine. Direct search made 433. These are operation counts, and individual calls vary in cost.
+
+A [five-dial counterexample](experiments/proof-gaps/examples/five.cnf) needs a mixture of zeros and ones in both triples `(a,b,c)` and `(c,d,e)`. The combined method stalls after 40 pair trials. Yet `01001` works, and so do 17 other keys. Keeping a partial setting that settles all the clauses it touches can solve [this entire family](experiments/proof-gaps/family.py).
+
 ## What a proof would still need
 
-A **forced** setting occurs in every key. A **safe** setting leaves at least one key possible. A solver only needs the second guarantee. In the six-dial ring, choosing either value is safe. In a lock with no keys, neither choice can succeed.
+A **forced** setting occurs in every key. A **safe** setting leaves at least one key possible. To commit a setting while looking for one key, the second guarantee suffices. In the six-dial ring, choosing either value is safe. In a lock with no keys, neither choice can succeed.
 
 A proof of P = NP could give a deterministic procedure that always runs in polynomial time and always preserves at least one key whenever a key exists. Repeat on the simplified puzzle at most once per dial, then check the final string. If a solution existed, the procedure preserved one throughout. If none existed, the final check must fail. This would decide 3-SAT, an [NP-complete problem](README.md#why-3-sat-is-np-complete).
 
 **The missing step is guaranteed progress at bounded cost.** Fixed-depth tests can stop with no conclusion. Allowing an unrestricted sequence of two-way splits can produce an exponential search tree. Detecting every equality is itself a demanding target. For any puzzle F, make a new lock that opens when two fresh dials agree **or** F opens. The new lock always opens. The two dials must agree in every key exactly when F has no key. A complete polynomial-time equality detector would therefore already decide 3-SAT. [The three-literal construction](papers/Hidden-Links.md#what-would-a-perfect-detector-imply) makes this precise.
 
-The [three-dial counterexample](experiments/branch-repair/examples/three.cnf) rejects only `000` and `111`. Changing one dial can turn a working key into one of those failures. No dial forces a second setting. Choosing two different values together would solve the puzzle, yet our trial rule cannot propose that pair. Finding useful joint choices efficiently is an open direction for the lab. The experiments establish neither P = NP nor P ≠ NP.
+The [three-dial counterexample](experiments/branch-repair/examples/three.cnf) rejects only `000` and `111`. Changing one dial can turn a working key into one of those failures. No dial forces a second setting. Choosing two different values together would solve the puzzle, yet our trial rule cannot propose that pair. The follow-up tries that pair successfully. Its remaining challenge is to keep useful partial results cheaply. An exact audit found 164 valid partial pair trials across 14 of the 19 stalls left after stronger repairs. These may include additional implied settings. The experiments establish neither P = NP nor P ≠ NP.
 
 [Reproduce the work](README.md#reproduce-the-work) · [Research references](README.md#research-references) · [Historical letters](README.md#historical-letters)

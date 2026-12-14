@@ -1,10 +1,10 @@
 # Methods and results
 
-[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md)
+[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Run guide](../RUNNING.md)
 
 **SAT** means the solver produced a complete key that passes every original clause. **UNSAT** means it established that no key exists. **UNKNOWN** means the particular procedure stopped without deciding. In particular, a failed greedy choice can only rule out that attempt.
 
-## Six questions about the same rules
+## Seven questions about the same rules
 
 ### 1. Can local clues determine which labels to flip?
 
@@ -26,7 +26,7 @@ A **direct** candidate solves the linear rows with free flips set to zero. **Con
 
 [probe.py](safe-dial/probe.py) tries groups of zero through three unset dials in size order, then lexicographic order. For each setting it simplifies the original clauses, derives degree-three consequences and tries both bit preferences for candidate recovery. A contradiction closes only that branch. A verified key ends the search. If all branches for a group contradict, the formula is impossible. If every surviving branch agrees on a group member, that setting is forced and the search restarts. Otherwise the procedure can return `UNKNOWN`.
 
-The three limits measure different things. `k` counts variables in a local truth table. `d` limits the degree of a product. The probe budget counts the variables assigned before algebra runs. The strict panel test in the [main example](../README.md#try-the-shortcut) requires each branch to contradict or force every remaining bit. The automatic probe can also accept a verified candidate or commit a single forced bit.
+The three limits measure different things. `k` counts variables in a local truth table. `d` limits the degree of a product. The probe budget counts the variables assigned before algebra runs. The strict panel test in the [main example](../RUNNING.md#try-the-shortcut) requires each branch to contradict or force every remaining bit. The automatic probe can also accept a verified candidate or commit a single forced bit.
 
 ### 4. Can a group settle its own rules?
 
@@ -45,6 +45,12 @@ In a pure 3-CNF with each pair of variables occurring at most once, each initial
 ### 6. Can we certify a choice that some keys violate?
 
 [Finding Safe Choices in 3-SAT](../papers/Branch-Repair.pdf) tries each literal and gathers its consequences under unit propagation or failed-literal elimination. If none of the trials proves a setting impossible or satisfies the formula, the [solver](branch-repair/solver.py) considers overwriting each inferred group in turn. A shortened clause must survive on every old key with the opposite trial setting. The solver checks this by looking for a contradiction when all the remaining alternatives are false. An accepted block preserves satisfiability but may discard keys. See the [algorithm and proof](branch-repair/README.md#algorithm-in-standard-notation).
+
+### 7. Can a stronger proof or a second trial resolve the remaining cases?
+
+[Where the 41 Locks Stalled](../papers/Examining-41-Locks.pdf) resumes exactly the commitments saved when Note 06 stopped. For each clause that a proposed repair shortens, try to refute a potential failure. If propagation stalls, split on the most frequent remaining dial and require both branches to contradict. Limit this extra recursion separately for every clause. At a new stall, try all settings of each pair of remaining dials, stopping as soon as propagation covers all clauses. This last step searches for a complete key. A partial result is discarded.
+
+The [algorithm and controls](proof-gaps/README.md#exact-definitions) explain how the proof and search budgets differ. The [direct comparison](proof-gaps/controls.py) instead branches to find any working key and stops at the first one. A separate [exact audit](proof-gaps/exact.py) classifies proposals and counts keys after the solver runs.
 
 ## Sampling and independent checks
 
@@ -98,8 +104,28 @@ The [paired results](branch-repair/results/summary.txt) give decision counts of 
 
 [Recorded traces](branch-repair/results/runs.jsonl) contain the commitments. The [exact audit](branch-repair/audit.py) checks them against disjoint sets of solutions, including all changes to old keys. The [per-run table](branch-repair/results/audit.csv) distinguishes proposed block size, bits actually changed and moves with valid keys on both branches. [Reproduce Note 06](branch-repair/README.md#reproduce-the-comparisons).
 
+### Which repairs could the proof rule certify?
+
+Of the 74 earlier stalls, 41 contained at least one valid proposed overwrite. Among these 41, 39 had a forced active dial, 37 had at least one valid proposal whose trial value was optional, and 35 had both. The 33 other stalls had no valid proposal of this form. There were 46 additional stalls in the second sample, of which 27 had a valid proposal, 15 were satisfiable with no valid proposal, and four had no key. [All 120 cases](proof-gaps/results/ledger.csv) are included.
+
+On the 41 cases, varying the number of extra split levels per proof produced the following [results](proof-gaps/results/summary.txt). The third column counts separately tested initial proposals. The last column follows the first accepted proposal at each step.
+
+| Extra levels per proof | Cases with a first move | Initial proposals certified out of 665 | Locks finished by repairs |
+| ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 |
+| 1 | 40 | 144 | 22 |
+| 2 | 41 | 397 | 22 |
+| 3 | 41 | 609 | 22 |
+| 4 | 41 | 641 | 22 |
+| 6 | 41 | 665 | 22 |
+
+At depth two, restricting the extra proofs to forced values finished 20. With the full repair test, 19 remained unresolved. For 18 of them, every next candidate could spoil a working key. The [pair audit](proof-gaps/pairs.py) recorded 2,186 examples of invalid overwrites across the 19. It also tested all 124,760 signed pair settings, including trials after a first successful key. Of these, 372 covered every clause and 164 more had a valid overwrite without finishing. These are trial counts. Several trials can yield the same settings after propagation.
+
+The [main comparison](../README.md#why-focus-on-41-locks) stops at the first finished key. It counts top-level P2 calls starting at the old stalls. At depth two, repairs followed by pairs cost 74,150 calls for 41 keys. Direct search from the same stalls took 433 calls, and starting from the original formulas took 446. Neither the old work nor the retrospective audit is part of the 74,150 or 433. A call can contain many individual propagation steps. These units differ from the unit calls in Note 06.
+
 ## Stress tests outside the sample
 
+- **A connected limit for pair trials.** Require each triple of a shared bit and a private pair to contain both values. The [five-dial example](proof-gaps/examples/five.cnf) has 18 keys. P2 cannot cover every clause after just two assumptions. The [family test](proof-gaps/family.py) enumerates cases with two to five pairs and verifies a different partial-move strategy on 63 dials.
 - **Hidden groups.** The detector recovered [24 groups in 11,520 clauses](hidden-links/results/shuffled1152.json). On a [second constructed input](hidden-links/results/mixed1120.json), it exposed the 28-dial problem inside 1,120 dials. Passing the remainder to the group search and reconstructing the full key satisfied all 11,276 clauses.
 
 - **One sign changes the answer.** [S](safe-dial/instances/S.cnf) and [U](safe-dial/instances/U.cnf) each have 31 dials and 155 clauses. Clause 3 changes from `-1 6 7` to `1 6 7`. The unbranched degree-four method gives `UNKNOWN` on both. The [algebra results](algebraic/results/examples.json) include a prefix search. The [probe results](safe-dial/results/examples.json) show a separate search over groups and the eight strict rows for dials 1, 2 and 5.
@@ -111,6 +137,6 @@ The [paired results](branch-repair/results/summary.txt) give decision counts of 
 
 ## Reproducibility
 
-Run `python verify.py --full` from the repository root with Python 3.12 and assertions enabled. This runs the scripts in temporary copies with empty result directories, then compares the regenerated CSV, JSON, JSON Lines, DIMACS and summary files with the saved versions, allowing platform line endings. Running the scripts directly inside their own directories regenerates their local results.
+See the [run guide](../RUNNING.md). Use `python verify.py --full` from the repository root with Python 3.12 and assertions enabled. On Linux or WSL, use `python verify.py --full --native` to compile both accelerators temporarily with C++17. This runs the scripts in temporary copies with empty result directories, then compares the regenerated CSV, JSON, JSON Lines, DIMACS and summary files with the saved versions, allowing platform line endings. Running the scripts directly inside their own directories regenerates their local results.
 
-The first three experiment directories share the same algebra module and eight CNF inputs. The safe-dial and safe-groups studies also share the probe and the 28-dial lock. The hidden-links study shares the fixed-group search, ten input files and all 1,500 reference rows with safe-groups. For the optional accelerator, see the [build instructions](hidden-links/README.md#reproduce-a-deduction). [verify.py](../verify.py) checks that these copies agree. The paper layouts are maintained separately in [papers/source](../papers/source/).
+The first three experiment directories share the same algebra module and eight CNF inputs. The safe-dial and safe-groups studies also share the probe and the 28-dial lock. The hidden-links study shares the fixed-group search, ten input files and all 1,500 reference rows with safe-groups. For the optional accelerator, see the [build instructions](hidden-links/README.md#reproduce-a-deduction). [verify.py](../verify.py) checks that these copies agree. Note 07 reconstructs its inputs from the regenerated Note 06 traces before rerunning its nine result files. The paper layouts are maintained separately in [papers/source](../papers/source/).

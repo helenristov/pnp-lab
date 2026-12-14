@@ -1,8 +1,8 @@
-# Typesetting the six notes
+# Typesetting the seven notes
 
-The [PDFs](../) are ready to read. Use this directory only to edit or render the notes. The Python renderers for Notes 01–05 specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
+The [PDFs](../) are ready to read. [Notes 01–05](#notes-01-to-05) and [Note 07](#note-07) use ReportLab. [Note 06](#note-06) uses LaTeX. Use this directory only to edit or render the notes. The Python renderers for Notes 01–05 specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
 
-## Notes 01–05
+## Notes 01 to 05
 
 Use Python 3.12 and ReportLab 4.4.9. Install the following **static TrueType** fonts under `papers/fonts/`, or point the `PNP_FONTS` environment variable to their parent directory. The loader also searches `/usr/share/fonts/truetype`. The fonts are external dependencies and are unnecessary for the SAT experiments.
 
@@ -41,3 +41,14 @@ python papers/source/branch-repair/finish.py papers/build/plain.pdf papers/build
 ```
 
 These tools are optional. The [experiment](../../experiments/branch-repair/) runs with the Python standard library alone.
+
+## Note 07
+
+[Where the 41 Locks Stalled](../Examining-41-Locks.pdf) uses [proof_gaps.py](proof_gaps.py) and the [41-key table](../../experiments/proof-gaps/results/41-Lock-Keys.csv). The script checks the 22 repair completions, the two call totals and the final pair in the worked example. It reads the printed key from the table. The other figures and narrative are part of the manuscript.
+
+Use Python 3.12 and ReportLab 4.4.9. Supply static Lato Regular and Bold, Lora Regular and Bold, DejaVu Sans Regular and DejaVu Sans Mono Regular in the font locations described above. These commands write `papers/build/Examining-41-Locks.pdf` without modifying the published copy.
+
+```sh
+python -m pip install reportlab==4.4.9
+python papers/source/proof_gaps.py
+```

@@ -1,6 +1,6 @@
 # Finding safe choices in 3-SAT
 
-[Back to the research overview](../../README.md) · [Reference list](../../README.md#research-references) · [Saved results](results/summary.txt)
+[Back to the research overview](../../README.md) · [Reference list](../../README.md#research-references) · [Saved results](results/summary.txt) · [What happened to the 120 unresolved cases?](../proof-gaps/)
 
 The [six-page note](../../papers/Branch-Repair.pdf) contains the formal algorithm on pages 2 and 3. The source is [Branch-Repair.tex](../../papers/source/branch-repair/Branch-Repair.tex). This directory contains an offline Python implementation, the exact sample selection, the raw traces, the audit, two worked examples and one counterexample.
 

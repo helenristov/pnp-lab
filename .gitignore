@@ -6,3 +6,4 @@ __pycache__/
 /papers/fonts/
 /experiments/hidden-links/sweep
 /experiments/hidden-links/build/
+/experiments/proof-gaps/fast.so

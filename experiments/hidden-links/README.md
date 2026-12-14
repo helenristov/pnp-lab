@@ -1,6 +1,6 @@
 # Hidden links between Boolean dials
 
-[Five-study synopsis](../../SYNOPSIS.md) · [Read Note 05](../../papers/Hidden-Links.md) · [PDF](../../papers/Hidden-Links.pdf) · [Trial data](results/trials.csv)
+[Research synopsis](../../SYNOPSIS.md) · [Read Note 05](../../papers/Hidden-Links.md) · [PDF](../../papers/Hidden-Links.pdf) · [Trial data](results/trials.csv)
 
 **Can two dials that never share a clause still have to disagree?** In [this 1,152-dial formula](instances/shuffled1152.cnf), dials 1 and 1,098 do. The detector recovered all 24 planted groups of 48 dials from the clauses. On the 100 unplanted 64-dial inputs, even its one-split variant decided just one and missed every nonconstant equal-or-opposite pair.
 

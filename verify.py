@@ -18,6 +18,7 @@ SAFE = EXPERIMENTS / "safe-dial"
 GROUPS = EXPERIMENTS / "safe-groups"
 LINKS = EXPERIMENTS / "hidden-links"
 REPAIR = EXPERIMENTS / "branch-repair"
+GAPS = EXPERIMENTS / "proof-gaps"
 
 
 def read_rows(path):
@@ -148,10 +149,32 @@ def audit_repairs():
     assert repair_summary(REPAIR) == (REPAIR / "results/summary.txt").read_text(encoding="utf-8")
 
 
-def reproduce():
+def audit_followup():
+    """Check that Note 07 resumes exactly the 120 undecided Note 06 runs."""
+    audit = {r["sha256"]: int(r["solutions"]) for r in read_rows(REPAIR / "results/audit.csv")
+             if r["mode"] == "repair2" and r["status"] == "UNKNOWN"}
+    with (REPAIR / "results/runs.jsonl").open(encoding="utf-8") as stream:
+        previous = [v for v in map(json.loads, stream) if v["repair2"]["status"] == "UNKNOWN"]
+    with (GAPS / "inputs/stalls.jsonl").open(encoding="utf-8") as stream:
+        for old, current in zip(previous, map(json.loads, stream), strict=True):
+            assert all(old[k] == current[k] for k in ("group", "n", "id", "sha256"))
+            assert current["prefix"] == [t["values"] for t in old["repair2"]["trace"]]
+    ledger = read_rows(GAPS / "results/ledger.csv")
+    assert len(previous) == len(audit) == len(ledger) == 120
+    assert audit == {r["sha256"]: int(r["original_keys"]) for r in ledger}
+    run(GAPS, "verify_keys.py")
+    print("Note 07 matches all 120 stopping points from Note 06.", flush=True)
+
+
+def reproduce(native=False):
     with TemporaryDirectory(prefix="pnp-lab-") as folder:
         work = Path(folder) / "experiments"
-        shutil.copytree(EXPERIMENTS, work, ignore=shutil.ignore_patterns("results", "__pycache__"))
+        shutil.copytree(EXPERIMENTS, work, ignore=shutil.ignore_patterns("results", "__pycache__", "fast.so"))
+        if native:
+            # Compile only in the temporary workspace. Never replace a user's binary.
+            hidden = work / "hidden-links"
+            subprocess.run(["c++", "-std=c++17", "-O3", "sweep.cpp", "-o", "sweep"],
+                           cwd=hidden, check=True)
         a, s = work / "algebraic", work / "safe-dial"
         run(a, "orientation.py")
         run(a, "reproduce.py")
@@ -167,13 +190,20 @@ def reproduce():
         run(repair, "audit.py")
         run(repair, "check.py")
         (repair / "results/summary.txt").write_text(repair_summary(repair), encoding="utf-8")
-        expected = {p.relative_to(EXPERIMENTS) for p in EXPERIMENTS.glob("*/results/*") if p.is_file()}
+        # Reconstruct the follow-up inputs from the newly generated traces.
+        run(work / GAPS.name, "prepare.py", str(work.parent))
+        expected = {p.relative_to(EXPERIMENTS) for p in EXPERIMENTS.glob("*/results/*")
+                    if p.is_file() and p.parent.parent != GAPS}
         generated = {p.relative_to(work) for p in work.glob("*/results/*") if p.is_file()}
         assert expected == generated, expected ^ generated
         for rel in sorted(expected):
             # Permit platform-specific line endings. All result files are text.
             assert (work / rel).read_text(encoding="utf-8") == (EXPERIMENTS / rel).read_text(encoding="utf-8"), rel
-        print(f"All {len(expected)} regenerated result files match.")
+        print(f"Notes 01-06 matched {len(expected)} regenerated result files.", flush=True)
+    # Note 07 has its own isolated runner and can also be reproduced independently.
+    run(GAPS, "reproduce.py", "--workers", "4", *(["--native"] if native else []))
+    more = sum(p.is_file() for p in (GAPS / "results").iterdir())
+    print(f"All {len(expected) + more} regenerated result files match.")
 
 
 if __name__ == "__main__":
@@ -181,10 +211,18 @@ if __name__ == "__main__":
         raise SystemExit("Enable Python assertions. Remove -O or PYTHONOPTIMIZE.")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--full", action="store_true", help="Rerun the experiments, including the 28-dial scan.")
+    cli.add_argument("--native", action="store_true",
+                     help="With --full, compile both temporary C++17 accelerators on Linux.")
     args = cli.parse_args()
+    if args.native and not args.full:
+        cli.error("--native requires --full")
+    if args.native and (not sys.platform.startswith("linux") or not shutil.which("c++")):
+        cli.error("--native needs Linux and c++ with C++17 support. Omit it for pure Python.")
     audit()
     audit_groups()
     audit_links()
     audit_repairs()
+    audit_followup()
+    print("Saved results checked for all seven studies.", flush=True)
     if args.full:
-        reproduce()
+        reproduce(args.native)
