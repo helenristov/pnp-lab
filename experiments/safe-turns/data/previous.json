@@ -1,0 +1,122 @@
+[
+  {
+    "fixed_lower_checks": [
+      36
+    ],
+    "fixed_min": 1,
+    "keys": 92,
+    "name": "challenge",
+    "tests": [
+      {
+        "depth": 0,
+        "feasible": false
+      },
+      {
+        "depth": 1,
+        "feasible": true
+      }
+    ],
+    "witness": {
+      "reads": 36,
+      "target": -17,
+      "tree": {
+        "one": {
+          "flip": [
+            10,
+            12,
+            13,
+            14,
+            17,
+            18
+          ]
+        },
+        "read": 11,
+        "zero": {
+          "flip": [
+            14,
+            15,
+            17,
+            18
+          ]
+        }
+      }
+    }
+  },
+  {
+    "fixed_lower_checks": [
+      54,
+      1404,
+      17550
+    ],
+    "fixed_min": 3,
+    "keys": 1221,
+    "name": "barrier",
+    "tests": [
+      {
+        "depth": 0,
+        "feasible": false
+      },
+      {
+        "depth": 1,
+        "feasible": false
+      },
+      {
+        "depth": 2,
+        "feasible": true
+      }
+    ],
+    "witness": {
+      "reads": 714,
+      "target": 18,
+      "tree": {
+        "one": {
+          "one": {
+            "flip": [
+              14,
+              15,
+              17,
+              18
+            ]
+          },
+          "read": 27,
+          "zero": {
+            "flip": [
+              14,
+              15,
+              17,
+              18,
+              22,
+              23,
+              25,
+              26
+            ]
+          }
+        },
+        "read": 1,
+        "zero": {
+          "one": {
+            "flip": [
+              11,
+              12,
+              17,
+              18,
+              19,
+              20,
+              22,
+              23
+            ]
+          },
+          "read": 21,
+          "zero": {
+            "flip": [
+              11,
+              12,
+              17,
+              18
+            ]
+          }
+        }
+      }
+    }
+  }
+]

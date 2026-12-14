@@ -20,6 +20,7 @@ LINKS = EXPERIMENTS / "hidden-links"
 REPAIR = EXPERIMENTS / "branch-repair"
 GAPS = EXPERIMENTS / "proof-gaps"
 CONDITIONAL = EXPERIMENTS / "conditional-repairs"
+BOUNDS = EXPERIMENTS / "safe-turns"
 
 
 def read_rows(path):
@@ -167,6 +168,13 @@ def audit_followup():
     print("Note 07 matches all 120 stopping points from Note 06.", flush=True)
 
 
+def audit_bounds():
+    """Check Note 09 on the same inputs as Note 08, then replay both trees."""
+    for name in ("challenge.cnf", "barrier.cnf", "new-inputs.jsonl"):
+        assert (BOUNDS / "inputs" / name).read_bytes() == (CONDITIONAL / "final" / name).read_bytes(), name
+    run(BOUNDS, "demo.py")
+
+
 def reproduce(native=False):
     with TemporaryDirectory(prefix="pnp-lab-") as folder:
         work = Path(folder) / "experiments"
@@ -206,7 +214,10 @@ def reproduce(native=False):
     more = sum(p.is_file() for p in (GAPS / "results").iterdir())
     run(CONDITIONAL, "reproduce.py", "--workers", "4", *(["--native"] if native else []))
     count = len(list((CONDITIONAL / "final").glob("*"))) - (0 if native else 2)
-    print(f"All {len(expected) + more + count} regenerated result files match.")
+    run(BOUNDS, "check.py")
+    # Two discovered trees, previous.json, replay.json, results.json and six generated CNFs.
+    bounds = len(list((BOUNDS / "data").glob("*.cnf"))) + 5
+    print(f"All {len(expected) + more + count + bounds} regenerated result files match.")
 
 
 if __name__ == "__main__":
@@ -227,6 +238,7 @@ if __name__ == "__main__":
     audit_repairs()
     audit_followup()
     run(CONDITIONAL, "check.py")
-    print("Saved results checked for all eight studies.", flush=True)
+    audit_bounds()
+    print("Saved results checked for all nine studies.", flush=True)
     if args.full:
         reproduce(args.native)

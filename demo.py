@@ -90,11 +90,16 @@ def conditional():
     print("  " + run("conditional-repairs", "verify27.py").replace("\n", "\n  "))
 
 
+def adaptive():
+    """Choosing the second question from the first answer"""
+    print("  " + run("safe-turns", "demo.py").replace("\n", "\n  "))
+
+
 if __name__ == "__main__":
-    demos = (orientation, algebra, probes, groups, links, repair, followup, conditional)
+    demos = (orientation, algebra, probes, groups, links, repair, followup, conditional, adaptive)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("note", type=int, choices=range(1, len(demos)+1), nargs="?",
-                     help="Optional study number. Omit to run all eight.")
+                     help="Optional study number. Omit to run all studies.")
     args = cli.parse_args()
     if not __debug__:
         cli.error("Run without -O to keep all checks enabled.")

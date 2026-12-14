@@ -1,12 +1,12 @@
 # Boolean Lock Lab · P vs NP
 
-[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#reproduce-the-work) · [Eight papers](#research-papers) · [Archived full README](README-archive-48ae1fc.md) · [References](#research-references) · [Historical letters](#historical-letters)
+[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#reproduce-the-work) · [Nine papers](#research-papers) · [Archived full README](README-archive-48ae1fc.md) · [References](#research-references) · [Historical letters](#historical-letters)
 
 ## Summary
 
-**Can we prove a dial is safe to turn before we know a working combination?** Sometimes. On an 18-dial lock, the solver proved it could turn dial 1 on and still leave 60 working keys. On a 27-dial lock, we could verify a similar rule quickly once an exhaustive search had found it.
+**Can we prove a dial is safe to turn before we know a working combination?** Sometimes. On an 18-dial lock, the solver proved it could turn dial 1 on and still leave 60 working keys. On a 27-dial lock, [Note 09](papers/Safe-Turn-Bounds.pdf) found a way to turn dial 18 on by letting the first reading choose the second. That reduced the worst case from three readings to two.
 
-Across the two latest samples, the solver found **208 working keys and proved 12 locks impossible**. It resolved all 220 cases. Direct search used fewer calls to the same reasoning routine. **P versus NP remains open.** The missing step is a guarantee that covers every possible input at a polynomial cost.
+Across two samples in [Note 08](papers/One-Safe-Turn.pdf), the solver found **208 working keys and proved 12 locks impossible**. It resolved all 220 cases. Direct search used fewer calls to the same reasoning routine. **P versus NP remains open.** The missing step is a guarantee that covers every possible input at a polynomial cost.
 
 ## The solver and its mathematical rules
 
@@ -33,16 +33,19 @@ The repair can depend on other dials. We prove each possible case, then commit o
 
 ![Two checked repairs. With dial 4 off, 000000000 becomes 101011110. With dial 4 on, 011110101 becomes 101110011. Both retain the suffix 110110000.](experiments/conditional-repairs/turn.svg)
 
-| Constructed lock | Fewest other dials read | Safe turn | Working keys before → after |
+| Constructed lock | Minimum readings per repair | Safe turn | Working keys before → after |
 | --- | --- | --- | ---: |
-| [18 dials](experiments/conditional-repairs/final/challenge.cnf) | One, dial 4 | Dial 1 on | 92 → 60 |
-| [27 dials](experiments/conditional-repairs/final/barrier.cnf) | Three, dials 1, 21 and 24 | Dial 18 on | 1,221 → 864 |
+| [18 dials](experiments/conditional-repairs/final/challenge.cnf) · fixed | One, dial 4 | Dial 1 on | 92 → 60 |
+| [27 dials](experiments/conditional-repairs/final/barrier.cnf) · fixed | Three, dials 1, 21 and 24 | Dial 18 on | 1,221 → 864 |
+| [Same 27 dials](experiments/safe-turns/#the-two-reading-rule) · adaptive | Two, dial 1 then either 21 or 27 | Dial 18 on | 1,221 → 864 |
 
-These minimums apply only to rules that leave the dials read unchanged and use one fixed flip pattern per reading. The 27-dial lock even accepts the all-zero key. The difficult part was [discovering the repair rule](experiments/conditional-repairs/#full-finite-audit-of-the-number-of-guards). A [separate verifier](experiments/conditional-repairs/verify27.py) checked all eight readings from the clauses alone.
+The [fixed rule](experiments/conditional-repairs/#full-finite-audit-of-the-number-of-guards) chooses all its questions in advance. The **adaptive rule** reads dial 1 first. A 0 selects dial 21 and a 1 selects dial 27. Each path leaves the dials it reads unchanged and selects one set of bits to flip. A one-question tree would itself be fixed, so two is optimal here.
+
+The readings describe how to repair a hypothetical key. The [program](experiments/safe-turns/discover.py) found the rule from the 81 clauses using 990 distinct propagation tests. A separate check covered all 1,221 keys. Even the all-zero key works on this lock.
 
 ## Experimental results
 
-The latest solver keeps verified keys as soon as they appear. The first sample resumes 120 earlier stopping points. The second starts from scratch on 100 new 64-dial formulas. Earlier studies reuse some inputs, so the totals below cover only these two distinct samples.
+The Note 08 solver keeps verified keys as soon as they appear. The first sample resumes 120 earlier stopping points. The second starts from scratch on 100 new 64-dial formulas. Earlier studies reuse some inputs, so the totals below cover only these two distinct samples.
 
 | Sample | SAT | UNSAT | UNKNOWN | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,6 +67,12 @@ On the earlier sample, proof attempts had already found working keys in all 87 c
 
 In this [subset of the earlier sample](papers/Examining-41-Locks.pdf), stronger proofs justified a first move on all 41 locks. Repairs alone finished 22. Trying pairs found the remaining 19 keys. **One safe turn does not guarantee a path to the last dial.**
 
+### How much information does a safe turn need?
+
+For a [constructed family](papers/Safe-Turn-Bounds.pdf#page=4) with $n=5k+1$ dials, any repair of the kind above needs at least $2k$ readings in the worst case, and that many suffice. At 101 dials, 40 readings feed 20 XOR comparisons. These generate 1,048,576 possible flip patterns without storing a table. A [four-dial counterexample](experiments/safe-turns/data/core.cnf) has six keys and admits no such repair.
+
+The [adaptive search](experiments/safe-turns/discover.py) succeeded on all 40 relabelings of the two earlier locks. The [switch detector](experiments/safe-turns/safe_turn.py) succeeded on all 400 relabelings of the new family. Neither found a first move on the same 100 unmodified 64-dial formulas used in Note 08. Those tests measure the reach of particular shortcuts. They add no new cases to the 220 above.
+
 ## What would settle the question?
 
 ### Why 3-SAT is NP-complete
@@ -75,7 +84,7 @@ In this [subset of the earlier sample](papers/Examining-41-Locks.pdf), stronger 
 - **To prove P = NP**, give a deterministic algorithm that correctly decides every 3-SAT formula in polynomial time. For our approach, prove that the solver can always find a safe next setting on every solvable remainder and finishes within the same polynomial bound on impossible inputs. At most $n$ such turns would produce a key if one exists.
 - **To prove P ≠ NP**, show that no deterministic polynomial-time algorithm can decide 3-SAT, or establish such a lower bound for another problem in NP. A [counterexample to one shortcut](README-archive-48ae1fc.md#where-the-shortcut-breaks) only rules out that shortcut.
 
-**Open research question.** Can we discover a useful repair efficiently whenever one is needed? A table reading $k$ dials may have $2^k$ rows. The experiments give no general bound on the size of the table or the work needed to find it.
+**Open research question.** Can we efficiently discover a safe choice on every solvable remainder? A short repair rule can replace a large table on some inputs. We still need a more general method and a worst-case bound on the work required to find it.
 
 ## Reproduce the work
 
@@ -84,11 +93,11 @@ Use Python 3.12 with assertions enabled. The demo and saved-result checks use on
 ```sh
 git clone https://github.com/helenristov/pnp-lab.git
 cd pnp-lab
-python demo.py 8
+python demo.py 9
 python verify.py
 ```
 
-Run `python demo.py` for all eight studies. The [run guide](RUNNING.md) covers full regeneration, including the two independent C++ audits. The [archived README](README-archive-48ae1fc.md) preserves the full report and [detailed comparisons](README-archive-48ae1fc.md#experimental-results).
+Run `python demo.py` for all nine studies or `python experiments/safe-turns/check.py` to reproduce [Note 09](experiments/safe-turns/) alone. The [run guide](RUNNING.md) covers full regeneration, including the two independent C++ audits. The [archived README](README-archive-48ae1fc.md) preserves the full report and [detailed comparisons](README-archive-48ae1fc.md#experimental-results).
 
 ## Research papers
 
@@ -102,12 +111,13 @@ Run `python demo.py` for all eight studies. The [run guide](RUNNING.md) covers f
 | 06 · [Finding Safe Choices in 3-SAT](papers/Branch-Repair.pdf) | Repairing existing keys justified settings that were optional. |
 | 07 · [Where the 41 Locks Stalled](papers/Examining-41-Locks.pdf) | Proving a first move and finishing a lock required different tests. |
 | 08 · [One Safe Turn](papers/One-Safe-Turn.pdf) | Conditional flips preserved solutions. Retaining verified keys reduced solver work. |
+| 09 · [The Information Cost of a Safe Turn](papers/Safe-Turn-Bounds.pdf) | Adapting the second question saved one reading on 27 dials. A growing family required linearly many readings. |
 
-[Experiment code and data](experiments/) · [Paper source](papers/source/) · [Full research archive](README-archive-48ae1fc.md)
+[Download Note 09 with code and results](downloads/Safe-Turn-Experiments.zip) · [Experiment code and data](experiments/) · [Paper source](papers/source/) · [Full research archive](README-archive-48ae1fc.md)
 
 ## Research references
 
-The [eight studies](#research-papers) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
+The [nine studies](#research-papers) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
 
 ### Safe choices and repairs
 
@@ -121,6 +131,12 @@ The first five entries follow the bibliography in [Note 06](papers/Branch-Repair
 6. Bordeaux, Cadoli and Mancini, [A Unifying Framework for Structural Properties of CSPs: Definitions, Complexity, Tractability](https://www.microsoft.com/en-us/research/publication/a-unifying-framework-for-structural-properties-of-csps-definitions-complexity-tractability/) (2008). The definition of *fixability* explains the single-dial case where all other bits can stay unchanged.
 7. Kullmann and Marques-Silva, [Computing maximal autarkies with few and simple oracle queries](https://arxiv.org/abs/1505.02371) (2015). Background for the partial assignments that satisfy every clause they touch in Notes 04 and 07.
 8. Heule, Kiesl and Biere, [Short Proofs Without New Variables](https://www.cs.cmu.edu/~mheule/publications/spr.pdf). How a witness can justify an extra constraint while preserving satisfiability. Note 08 tests a particular family of conditional changes.
+
+### Decision trees and information
+
+- Buhrman and de Wolf, [Complexity Measures and Decision Tree Complexity](https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf). How to count adaptive queries independently of the computation between them.
+- Stanford EE276, [Entropy, Relative Entropy, and Mutual Information](https://web.stanford.edu/class/ee276/files/previous_notes/lecture_2.pdf). Background for the average information content of a flip pattern.
+- Akshay et al., [What’s hard about Boolean Functional Synthesis](https://arxiv.org/abs/1804.05507). How to construct Boolean outputs that satisfy a relation on inputs.
 
 ### Probing, groups and hidden links
 
@@ -142,6 +158,7 @@ The first five entries follow the bibliography in [Note 06](papers/Branch-Repair
 
 ### Complexity, search and decision
 
+- Har-Peled, [NP Completeness I, Theorem 1.3.2](https://courses.grainger.illinois.edu/cs573/fa2013/lec/lec/01_npc.pdf). The 3-SAT result used in the [specified-turn reduction](experiments/safe-turns/supplement.md).
 - Cook, [The P versus NP Problem](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf), and the [Clay Mathematics Institute overview](https://www.claymath.org/millennium/p-vs-np/). The formal problem statement and the role of NP-completeness.
 - Trevisan, [Computational Complexity, §2.4](https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf#page=14), and Aspnes, [Notes on Computational Complexity Theory, §5.3.1](https://cs.yale.edu/homes/aspnes/classes/468/notes.pdf#page=52). How to reduce SAT to 3-SAT and recover a key from a decision procedure.
 - Impagliazzo and Paturi, [On the Complexity of k-SAT](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturi_2001_jcss.pdf) (2001), and [ETH for problems beyond 3-SAT](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf). The Exponential Time Hypothesis and what a faster exponential algorithm would establish.

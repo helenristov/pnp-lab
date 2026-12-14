@@ -1,10 +1,10 @@
 # What the Boolean Lock Lab found
 
-**Boolean Lock Lab · Research synopsis · 13 December 2026**
+**Boolean Lock Lab · Research synopsis · 14 December 2026**
 
-[All eight studies](README.md#research-papers) · [Latest paper](papers/One-Safe-Turn.pdf) · [Newest data and code](experiments/conditional-repairs/) · [Run the examples](RUNNING.md)
+[All nine studies](README.md#research-papers) · [Latest paper](papers/Safe-Turn-Bounds.pdf) · [Newest data and code](experiments/safe-turns/) · [Run the examples](RUNNING.md)
 
-Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. In the eighth study we found exact limits on one way of making a safe choice. We also caught the solver discarding working keys during proof attempts. Recovering those keys saved work, although direct search still used the fewest inference calls.
+Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. In the eighth study we found exact limits on one way of making a safe choice. We also caught the solver discarding working keys during proof attempts. Recovering those keys saved work, although direct search still used the fewest inference calls. In the ninth study, choosing the next question based on the previous answer shortened the proof on a 27-dial example.
 
 ## How the question changed
 
@@ -18,6 +18,7 @@ The lock is a model of 3-SAT. Each dial is a Boolean variable. Each visible rule
 6. **[Finding safe choices](papers/Branch-Repair.pdf).** Propose the settings forced by a trial. Check whether applying them to any key on the opposite branch would leave every rule satisfied. A successful check lets us keep the trial and its consequences.
 7. **[Where the 41 locks stalled](papers/Examining-41-Locks.pdf).** Allow a bounded proof by cases. If no other move follows, try two dials together and keep their consequences only when they finish the lock.
 8. **[One Safe Turn](papers/One-Safe-Turn.pdf).** Allow the repair to depend on a few other dials. Certify every case, then commit just the target. Test the cost of discovering a rule separately from the cost of verifying it.
+9. **[The Information Cost of a Safe Turn](papers/Safe-Turn-Bounds.pdf).** Let each answer determine which dial to read next. Measure how many questions a repair needs separately from the effort spent discovering the repair.
 
 ## How Hidden Links works
 
@@ -70,6 +71,18 @@ Consider a fixed set of dials to read. For each possible reading, pick one set o
 | [27 dials](experiments/conditional-repairs/final/barrier.cnf) | 3 | 1,221 to 864 | Exhaustive analysis found eight patterns indexed by dials 1, 21 and 24. |
 
 The [27-dial verifier](experiments/conditional-repairs/verify27.py) checked every pattern using only the clauses and the table. It also rejected an intentionally damaged copy. The [two independent counts](experiments/conditional-repairs/#full-finite-audit-of-the-number-of-guards) established that no pattern table of this kind using fewer than three readings works for any target on this lock. Even the all-zero key opens it. The lower bound concerns certifying the turn under this specific rule.
+
+### What changes when the next question depends on the answer?
+
+The [new search](experiments/safe-turns/discover.py) turns dial 18 on in the same 27-dial lock. For a key with dial 18 off, read dial 1. Read dial 21 if the answer was 0, or dial 27 if it was 1. The [four paths](experiments/safe-turns/#the-two-reading-rule) cover the 357 keys that need a repair. All 864 other keys already have dial 18 on. Two readings suffice on any path. One would be a fixed rule and is already ruled out.
+
+[Note 09](papers/Safe-Turn-Bounds.pdf) separates three costs.
+
+- **Using the rule.** On a family of $5k+1$ dials, even an adaptive repair needs $2k$ readings in the worst case. With a uniform choice among source keys, the best adaptive rule reads $1.5k$ on average.
+- **Representing its output.** On that family, $2^k$ different masks are necessary. Just $k$ XOR comparisons and a switch flip can generate them. This is a compact way to describe the repairs.
+- **Accessing the input.** For a different construction with $4n$ clauses, a deterministic solver given only indexed access to clauses can be forced to inspect at least $2n$ of them before naming any safe setting. The bound allows unlimited computation between inspections.
+
+A [four-dial lock](experiments/safe-turns/data/core.cnf) with six keys admits no conditional XOR repair that preserves each dial read on a path. One can still see a working key immediately. The experiment also found no first turn with either new detector on the 100 earlier 64-dial formulas. See the [controls](experiments/safe-turns/data/replay.json) and [the limits of checking a specified move](experiments/safe-turns/supplement.md).
 
 ## What improved the solver?
 

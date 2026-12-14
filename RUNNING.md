@@ -1,6 +1,6 @@
 # Running Boolean Lock Lab
 
-[Research report](README.md) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
+[Research report](README.md) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
 
 ## Setup
 
@@ -17,15 +17,16 @@ Use `python3.12` on systems where `python` selects a different version, or `py -
 
 ## Three ways to run the work
 
-**1. Run the examples.** Call `python demo.py` for all eight or pass a single study number. These commands use the actual solvers on example inputs.
+**1. Run the examples.** Call `python demo.py` for all nine or pass a single study number. These commands use the actual solvers on example inputs.
 
 ```sh
 python demo.py 4
 python demo.py 7
 python demo.py 8
+python demo.py 9
 ```
 
-The first demonstrates why a group of five succeeds where four fail. The second contrasts a 64-dial success with a five-dial stall. The third finds an 18-dial move and verifies the 27-dial rule. `SAT` means a verified key, `UNSAT` means no key exists, and `UNKNOWN` means the method could not decide.
+The first demonstrates why a group of five succeeds where four fail. The second contrasts a 64-dial success with a five-dial stall. The third finds an 18-dial move and verifies the fixed 27-dial rule. The fourth discovers an adaptive 27-dial rule and recognizes a 101-dial construction. `SAT` means a verified key, `UNSAT` means no key exists, and `UNKNOWN` means the method could not decide.
 
 **2. Check the records.** This checks the saved data without rerunning the expensive searches. It also exercises small formulas with known answers, replays proofs, matches the original inputs across studies, and verifies the keys.
 
@@ -33,9 +34,9 @@ The first demonstrates why a group of five succeeds where four fail. The second 
 python verify.py
 ```
 
-Expected final line is `Saved results checked for all eight studies.`
+Expected final line is `Saved results checked for all nine studies.`
 
-**3. Regenerate the results.** Pick one of the next two commands. Both use temporary directories. They compare 35 files from Notes 01–06, nine from Note 07 and either 26 or 28 from Note 08 and its supplement with the published data. They allow for platform line endings. This includes exact searches that can take exponential time.
+**3. Regenerate the results.** Pick one of the next two commands. Both use temporary directories. They compare 35 files from Notes 01–06, nine from Note 07, either 26 or 28 from Note 08 and its supplement, and 11 from Note 09 with the published data. They allow for platform line endings. This includes exact searches that can take exponential time.
 
 On Linux or WSL with `c++` supporting C++17, use the accelerated option. It also compiles and checks both exhaustive C++ audits of the 27-dial example.
 
@@ -49,7 +50,7 @@ For a portable run with no compiler, use the Python option. This can be substant
 python verify.py --full
 ```
 
-Python alone ends with `All 70 regenerated result files match.` The native run ends with `All 72 regenerated result files match.` To regenerate only the newest study, see [Note 08](#run-one-safe-turn). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
+Python alone ends with `All 81 regenerated result files match.` The native run ends with `All 83 regenerated result files match.` To regenerate only the newest study, see [Note 09](#run-the-adaptive-repair). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
 
 ## Try the shortcut
 
@@ -226,6 +227,19 @@ These commands run from the repository root. Keep assertions enabled. [Read the 
 The two reproduction commands use a temporary directory and default to four workers. Use `--workers 1` for one worker. A pure Python replay can take considerably longer. For individual programs and the two C++ implementations, follow the [Note 08 instructions](experiments/conditional-repairs/README.md).
 
 The key-retention experiment reuses Note 07 from its recorded starting points. It also generates a separate sample of 100 formulas using seed 321947. Note 07’s original solver remains available to reproduce the earlier behavior. The [15 web tests](tests/) check the interactive lab’s JavaScript separately from these Python experiments.
+
+## Run the adaptive repair
+
+**Note 09.** The first two commands take the same 27-dial lock as Note 08. The adaptive search uses a different second question depending on the first answer.
+
+| Goal | Run from the repository root | Expected result |
+| --- | --- | --- |
+| Show the rule and audit both grids | `python demo.py 9` | Read dial 1, then 21 or 27. Dial 18 on keeps 864 of 1,221 keys. |
+| Inspect the four sets of flips | `python experiments/safe-turns/discover.py` | A tree with 113 affected clause checks |
+| Recognize a 101-dial construction | `python experiments/safe-turns/safe_turn.py --blocks 20` | 40 inputs and 20 output equations |
+| Regenerate all Note 09 results | `python experiments/safe-turns/check.py` | Five JSON records and six CNF files match |
+
+The full Note 09 check uses only Python. [Study guide](experiments/safe-turns/) · [Paper](papers/Safe-Turn-Bounds.pdf) · [Self-contained ZIP](downloads/Safe-Turn-Experiments.zip)
 
 ## Try your own lock
 

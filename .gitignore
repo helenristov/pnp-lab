@@ -10,3 +10,5 @@ __pycache__/
 /experiments/conditional-repairs/rerun/
 /experiments/conditional-repairs/all_guards
 /experiments/conditional-repairs/quotient
+
+/experiments/safe-turns/rerun/
