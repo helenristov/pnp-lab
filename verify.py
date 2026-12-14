@@ -21,6 +21,8 @@ REPAIR = EXPERIMENTS / "branch-repair"
 GAPS = EXPERIMENTS / "proof-gaps"
 CONDITIONAL = EXPERIMENTS / "conditional-repairs"
 BOUNDS = EXPERIMENTS / "safe-turns"
+COMPACT = EXPERIMENTS / "compact-repairs"
+ONE_DIAL = EXPERIMENTS / "one-dial"
 
 
 def read_rows(path):
@@ -175,6 +177,34 @@ def audit_bounds():
     run(BOUNDS, "demo.py")
 
 
+def audit_latest():
+    """Check the overlapping batches, replay the certificates and verify the totals."""
+    for name in ("challenge.cnf", "barrier.cnf", "new-inputs.jsonl"):
+        assert (BOUNDS / "inputs" / name).read_bytes() == (COMPACT / "inputs" / name).read_bytes(), name
+    assert (BOUNDS / "data/core.cnf").read_bytes() == (COMPACT / "inputs/core.cnf").read_bytes()
+    assert (COMPACT / "inputs/new-inputs.jsonl").read_bytes() == (ONE_DIAL / "inputs/prior.jsonl").read_bytes()
+    assert (COMPACT / "data/proofs.jsonl").read_bytes() == (ONE_DIAL / "inputs/note10.jsonl").read_bytes()
+    for line in (ONE_DIAL / "frozen.sha256").read_text().splitlines():
+        digest, filename = line.split()
+        assert sha256((ONE_DIAL / filename).read_bytes()).hexdigest() == digest, filename
+    run(COMPACT, "check.py")
+    run(COMPACT, "stretch.py")
+    run(ONE_DIAL, "check.py")
+    run(ONE_DIAL, "controls.py")
+    report = json.loads((ONE_DIAL / "data/summary.json").read_text(encoding="utf-8"))
+    counts = [(b["total"], b["sat"], b["eligible"], b["local8"]["covered"],
+               b["global8"]["covered"], b["global9"]["covered"])
+              for b in (report[group] for group in ("original", "holdout", "larger"))]
+    assert counts == [(300, 269, 266, 136, 262, 266), (100, 88, 88, 44, 87, 87),
+                      (100, 92, 89, 31, 72, 85)]
+    misses = report["original_misses"]
+    assert misses["total"] == misses["global9"]["covered"] == 130
+    assert misses["structure"] == {"forced_support": 79, "pair_needed": 51}
+    assert misses["global9"]["few"]["before_any_key"] == {"two_sided": 32, "forced": 60}
+    assert misses["global9"]["id"]["before_any_key"]["two_sided"] == 9
+    print("Notes 10 and 11 agree on 300 inputs. Checked 130 prior misses and 200 fresh cases.", flush=True)
+
+
 def reproduce(native=False):
     with TemporaryDirectory(prefix="pnp-lab-") as folder:
         work = Path(folder) / "experiments"
@@ -217,7 +247,11 @@ def reproduce(native=False):
     run(BOUNDS, "check.py")
     # Two discovered trees, previous.json, replay.json, results.json and six generated CNFs.
     bounds = len(list((BOUNDS / "data").glob("*.cnf"))) + 5
-    print(f"All {len(expected) + more + count + bounds} regenerated result files match.")
+    run(COMPACT, "check.py", "--full")
+    run(ONE_DIAL, "check.py", "--full")
+    latest = sum(p.is_file() for study in (COMPACT, ONE_DIAL) for p in (study / "data").iterdir())
+    assert latest == 23
+    print(f"All {len(expected) + more + count + bounds + latest} regenerated result files match.")
 
 
 if __name__ == "__main__":
@@ -239,6 +273,7 @@ if __name__ == "__main__":
     audit_followup()
     run(CONDITIONAL, "check.py")
     audit_bounds()
-    print("Saved results checked for all nine studies.", flush=True)
+    audit_latest()
+    print("Saved results checked for all eleven studies.", flush=True)
     if args.full:
         reproduce(args.native)

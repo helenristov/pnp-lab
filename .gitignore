@@ -12,3 +12,5 @@ __pycache__/
 /experiments/conditional-repairs/quotient
 
 /experiments/safe-turns/rerun/
+/experiments/compact-repairs/rerun/
+/experiments/one-dial/rerun/

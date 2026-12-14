@@ -2,9 +2,11 @@
 
 **Boolean Lock Lab · Research synopsis · 14 December 2026**
 
-[All nine studies](README.md#research-papers) · [Latest paper](papers/Safe-Turn-Bounds.pdf) · [Newest data and code](experiments/safe-turns/) · [Run the examples](RUNNING.md)
+[All eleven studies](README.md#research-papers) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Newest data and code](experiments/one-dial/) · [Run the examples](RUNNING.md)
 
 Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. In the eighth study we found exact limits on one way of making a safe choice. We also caught the solver discarding working keys during proof attempts. Recovering those keys saved work, although direct search still used the fewest inference calls. In the ninth study, choosing the next question based on the previous answer shortened the proof on a 27-dial example.
+
+The two latest studies ask whether a short repair rule can be discovered efficiently. The revised search proved a genuine turn on all 130 locks missed in Note 10. It missed five eligible examples on fresh inputs. The original 300 locks helped shape the method, so the new 200 are reported separately.
 
 ## How the question changed
 
@@ -19,6 +21,8 @@ The lock is a model of 3-SAT. Each dial is a Boolean variable. Each visible rule
 7. **[Where the 41 locks stalled](papers/Examining-41-Locks.pdf).** Allow a bounded proof by cases. If no other move follows, try two dials together and keep their consequences only when they finish the lock.
 8. **[One Safe Turn](papers/One-Safe-Turn.pdf).** Allow the repair to depend on a few other dials. Certify every case, then commit just the target. Test the cost of discovering a rule separately from the cost of verifying it.
 9. **[The Information Cost of a Safe Turn](papers/Safe-Turn-Bounds.pdf).** Let each answer determine which dial to read next. Measure how many questions a repair needs separately from the effort spent discovering the repair.
+10. **[Can we discover a compact repair?](papers/Compact-Repairs.pdf)** A stored key gives a short rule. Finding a rule with one fixed safe target for every solvable formula in polynomial time would already decide 3-SAT.
+11. **[The 130 Missed Repairs](papers/The-130-Missed-Repairs.pdf).** We changed how the proof search chooses its next variable, compared depth limits and tested the method on two new samples.
 
 ## How Hidden Links works
 
@@ -84,6 +88,20 @@ The [new search](experiments/safe-turns/discover.py) turns dial 18 on in the sam
 
 A [four-dial lock](experiments/safe-turns/data/core.cnf) with six keys admits no conditional XOR repair that preserves each dial read on a path. One can still see a working key immediately. The experiment also found no first turn with either new detector on the 100 earlier 64-dial formulas. See the [controls](experiments/safe-turns/data/replay.json) and [the limits of checking a specified move](experiments/safe-turns/supplement.md).
 
+## What did the compact repair study establish?
+
+[Note 10](experiments/compact-repairs/) allows the repair to change inspected dials. This solves the four-dial obstruction with at most two changes. In general, storing one working key gives a linear-size circuit for a fixed turn. It returns the input if it already has the requested value, and the stored key otherwise.
+
+Preserving most of a key is a stricter task. The [construction on pages 7–9](papers/Compact-Repairs.pdf#page=7) always admits the all-zero key. When a hidden formula is solvable, any rule changing at most one fifth of the dials on every key reveals a solution to the hidden formula. Longer groups of equal dials extend the argument to any fixed approximation factor for worst-case movement. These statements concern specific constructions.
+
+## Why did the proof search miss 130 turns?
+
+Among 269 solvable 64-dial inputs, 266 allowed a turn that changed one dial and preserved every key, with both values available beforehand. The other three required two, two and three changes respectively. The bounded search certified a one-dial move on 136. Its first certificate was genuine and preceded any working key in 17 cases.
+
+[Note 11](experiments/one-dial/) examined all 130 misses. For 79, the always-true literals protected every threatened clause of at least one genuine turn. For the other 51, even the simplest repair needed a pair of alternatives that could vary separately but could never both be false. Scoring all unset dials at each split recovered 126 cases at depth eight and all 130 at depth nine.
+
+The timing of a discovery matters. On these 130 cases, trying turns that threaten the fewest clauses first raised early genuine first certificates from 9 to 32 at depth nine. Another 60 early certificates in the second ordering involved forced targets. The full depth-nine scans scored approximately 47 times as many candidates as the earlier depth-eight scans. The [fresh results](experiments/one-dial/data/summary.json) were 87 of 88 eligible 64-dial locks and 85 of 89 eligible 80-dial locks. The separate audit can take exponential time.
+
 ## What improved the solver?
 
 When a proof attempt found a complete key, the earlier routine reported only that it could not prove a contradiction. The revised routine restores earlier choices, verifies the candidate against the original clauses and stops on success. This recovered every one of the 87 keys missed by repairs alone on the same 120 stopping points. Two other conditional repair tests deliberately ignored such incidental keys. They completed 55 and 18 of those 87 cases, respectively.
@@ -103,6 +121,6 @@ A proof of P = NP could give a deterministic procedure that always runs in polyn
 
 **The missing step is guaranteed progress at bounded cost.** Fixed-depth tests can stop with no conclusion. Allowing an unrestricted sequence of two-way splits can produce an exponential search tree. Detecting every equality is itself a demanding target. For any puzzle F, make a new lock that opens when two fresh dials agree **or** F opens. The new lock always opens. The two dials must agree in every key exactly when F has no key. A complete polynomial-time equality detector would therefore already decide 3-SAT. [The three-literal construction](papers/Hidden-Links.md#what-would-a-perfect-detector-imply) makes this precise.
 
-The [three-dial counterexample](experiments/branch-repair/examples/three.cnf) rejects only `000` and `111`. Changing one dial can turn a working key into one of those failures. No dial forces a second setting. Choosing two different values together would solve the puzzle, yet our trial rule cannot propose that pair. The follow-up tries that pair successfully. The next study investigated how cheaply useful partial results could be retained. An exact audit found 164 valid partial pair trials across 14 of the 19 stalls left after stronger repairs. These may include additional implied settings. The experiments establish neither P = NP nor P ≠ NP.
+The [three-dial counterexample](experiments/branch-repair/examples/three.cnf) rejects only `000` and `111`. Changing one dial can turn a working key into one of those failures. No dial forces a second setting. Choosing two different values together would solve the puzzle, yet our trial rule cannot propose that pair. The follow-up tries that pair successfully. Note 08 investigated how cheaply useful partial results could be retained. An exact audit found 164 valid partial pair trials across 14 of the 19 stalls left after stronger repairs. These may include additional implied settings. The experiments establish neither P = NP nor P ≠ NP.
 
 [Reproduce the work](README.md#reproduce-the-work) · [Research references](README.md#research-references) · [Historical letters](README.md#historical-letters)

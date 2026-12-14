@@ -1,10 +1,10 @@
 # Methods and results
 
-[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Run guide](../RUNNING.md)
+[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Compact repairs](compact-repairs/) · [One-dial repairs](one-dial/) · [Run guide](../RUNNING.md)
 
 **SAT** means the solver produced a complete key that passes every original clause. **UNSAT** means it established that no key exists. **UNKNOWN** means the particular procedure stopped without deciding. In particular, a failed greedy choice can only rule out that attempt.
 
-## Nine questions about the same rules
+## Eleven questions about the same rules
 
 ### 1. Can local clues determine which labels to flip?
 
@@ -61,6 +61,24 @@ The [algorithm and controls](proof-gaps/README.md#exact-definitions) explain how
 [The Information Cost of a Safe Turn](../papers/Safe-Turn-Bounds.pdf) considers adaptive trees. Each branch selects a mask that leaves all dials on that path unchanged. The [search](safe-turns/discover.py) recognizes exact parity groups, proposes small parity-preserving flips and combinations of two such flips, then checks for contradictions by unit propagation. A separate [exhaustive audit](safe-turns/previous.py) works with keys. On 27 dials, the optimum drops from three fixed readings to two adaptive readings. It stays at one on 18 dials.
 
 The [switch detector](safe-turns/safe_turn.py) handles a second family with one shared bit and blocks of five dials. The worst-case number of readings grows linearly even though a short rule can generate all the flips. See the [four-dial obstruction](safe-turns/data/core.cnf) and [supplement](safe-turns/supplement.md) for limits of these transformations.
+
+### 10. Can a short repair rule be discovered efficiently?
+
+[Compact repairs](compact-repairs/) lets two different working keys map to the same result. The four-dial example can then be repaired with at most two changes. Given a key, a proposed target and a movement budget $r$, the [local evaluator](compact-repairs/local.py) tries at most $2^r-1$ nodes. A violated clause has at most two as-yet unchanged dials. This bounds the work to repair one key for a given target. Finding and guaranteeing the target for all keys is a separate question.
+
+The [mathematical supplement](compact-repairs/supplement.md) distinguishes fixed-radius existence from constructing a circuit with a growing movement budget. The first test is coNP-complete at each fixed positive radius. The second construction hides an arbitrary SAT instance in a solvable formula with a known zero key. See the [fixed-radius code](compact-repairs/fixed.py) and [growing-radius code](compact-repairs/gate.py).
+
+### 11. What lets one dial change without disturbing the others?
+
+[One-dial repairs](one-dial/) tests each signed target $t$. For every threatened clause $(\neg t \lor a \lor b)$ it refutes the simultaneous failure of $a$ and $b$ by propagation and bounded splitting. This proves $F \models (a \lor b)$. All of these implications together are necessary and sufficient for setting $t$ alone to preserve every solution. An audit checks whether the target actually changes a working key.
+
+At each split, let $B_i^+, B_i^-$ count the two signs of dial $i$ in unsatisfied clauses with two open literals. Define $T_i^+, T_i^-$ analogously for three. Both searches maximize
+
+$$
+(1 + 4B_i^+ + T_i^+)(1 + 4B_i^- + T_i^-).
+$$
+
+The local version chooses within the first shortest open clause. The global version scores all unset dials. The separate target order compares numeric order with the fewest threatened clauses first. The [protocol](one-dial/protocol.md) defines the held-out batches.
 
 ## Sampling and independent checks
 
@@ -149,6 +167,19 @@ For a separate sample, Python 3.12's `Random(321947)` supplied 100 draws of 256 
 
 [Construction tests](safe-turns/audit.py) use seed 9132026. The switch detector recognized 50 recodings at each of eight sizes, from 6 to 5,001 dials. The audit checked 6,600 repairs after discovery. It also examined all 24,032 fixed choices across five small inputs, optimized the adaptive trees, and checked 355 pairs of formulas for the clause-query argument. [Results](safe-turns/data/results.json) · [Reproduction guide](safe-turns/)
 
+### Notes 10 and 11 controls
+
+The first 100 inputs reuse the unfiltered Note 08 batch. Two independent 64-dial streams added 100 each with seeds 14012613 and 78300641. The [Note 10 records](compact-repairs/data/proofs.jsonl) are the exact [Note 11 baseline](one-dial/inputs/note10.jsonl). The 130 misses form a subset of the original 300, so they add no new observations. Note 11 used fresh seeds 411260713 for 64 dials and 510620863 for 80. Each formula has $4n$ distinct signed triples on $n$ variables. No satisfiability filter was applied.
+
+| Set | Formulas | Genuine repair available | Local 8 | Local 9 | Global 8 | Global 9 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 300 | 266 | 136 | 175 | 262 | 266 |
+| Earlier misses within original | 130 | 130 | 0 | 39 | 126 | 130 |
+| Fresh 64 dials | 100 | 88 | 44 | 60 | 87 | 87 |
+| Fresh 80 dials | 100 | 89 | 31 | 33 | 72 | 85 |
+
+The [independent proof checker](one-dial/verify.py) replayed 17,914 contradiction trees and validated 8,864 witness records across 500 formulas. [All rows](one-dial/data/cases.csv) · [Earlier misses](one-dial/data/missed-130.csv) · [Data definitions](one-dial/#files-and-definitions)
+
 ## Stress tests outside the sample
 
 - **A connected limit for pair trials.** Require each triple of a shared bit and a private pair to contain both values. The [five-dial example](proof-gaps/examples/five.cnf) has 18 keys. P2 cannot cover every clause after just two assumptions. The [family test](proof-gaps/family.py) enumerates cases with two to five pairs and verifies a different partial-move strategy on 63 dials.
@@ -165,4 +196,4 @@ For a separate sample, Python 3.12's `Random(321947)` supplied 100 draws of 256 
 
 See the [run guide](../RUNNING.md). Use `python verify.py --full` from the repository root with Python 3.12 and assertions enabled. On Linux or WSL, use `python verify.py --full --native` to compile the accelerators and both guard audits temporarily with C++17. This runs the scripts in temporary copies with empty result directories, then compares the regenerated CSV, JSON, JSON Lines, DIMACS and summary files with the saved versions, allowing platform line endings. Running the scripts directly inside their own directories regenerates their local results.
 
-The first three experiment directories share the same algebra module and eight CNF inputs. The safe-dial and safe-groups studies also share the probe and the 28-dial lock. The hidden-links study shares the fixed-group search, ten input files and all 1,500 reference rows with safe-groups. For the optional accelerator, see the [build instructions](hidden-links/README.md#reproduce-a-deduction). [verify.py](../verify.py) checks that these copies agree. Note 07 reconstructs its inputs from the regenerated Note 06 traces before rerunning its nine result files. Note 08 cross-checks the hashes of the reused modules and inputs, regenerates 26 Python outputs including the partial-repair supplement and adds two full guard audits in native mode. Note 09 reuses the two grid inputs and the 100 control formulas from Note 08. Its [reproduction script](safe-turns/check.py) compares five JSON records and six generated CNF files. The paper layouts are maintained separately in [papers/source](../papers/source/).
+The first three experiment directories share the same algebra module and eight CNF inputs. The safe-dial and safe-groups studies also share the probe and the 28-dial lock. The hidden-links study shares the fixed-group search, ten input files and all 1,500 reference rows with safe-groups. For the optional accelerator, see the [build instructions](hidden-links/README.md#reproduce-a-deduction). [verify.py](../verify.py) checks that these copies agree. Note 07 reconstructs its inputs from the regenerated Note 06 traces before rerunning its nine result files. Note 08 cross-checks the hashes of the reused modules and inputs, regenerates 26 Python outputs including the partial-repair supplement and adds two full guard audits in native mode. Note 09 reuses the two grid inputs and the 100 control formulas from Note 08. Its [reproduction script](safe-turns/check.py) compares five JSON records and six generated CNF files. Notes 10 and 11 regenerate 11 and 12 data files respectively. The paper layouts are maintained separately in [papers/source](../papers/source/).

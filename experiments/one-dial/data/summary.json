@@ -1,0 +1,1256 @@
+{
+  "holdout": {
+    "depth_hist": {
+      "0": 11,
+      "11": 1,
+      "3": 8,
+      "4": 9,
+      "5": 20,
+      "6": 20,
+      "7": 13,
+      "8": 6
+    },
+    "eligible": 88,
+    "failures": [
+      "holdout-090"
+    ],
+    "global8": {
+      "complete_events": 3158,
+      "covered": 87,
+      "few": {
+        "before_any_key": {
+          "forced": 38,
+          "two_sided": 37,
+          "vacuous": 12
+        },
+        "first": {
+          "forced": 43,
+          "two_sided": 45,
+          "vacuous": 12
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 19,
+          "two_sided": 6,
+          "vacuous": 12
+        },
+        "first": {
+          "forced": 58,
+          "two_sided": 30,
+          "vacuous": 12
+        }
+      },
+      "nodes": 850307,
+      "scores": 21753675
+    },
+    "global9": {
+      "complete_events": 4628,
+      "covered": 87,
+      "few": {
+        "before_any_key": {
+          "forced": 37,
+          "two_sided": 37,
+          "vacuous": 12
+        },
+        "first": {
+          "forced": 43,
+          "two_sided": 45,
+          "vacuous": 12
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 16,
+          "two_sided": 5,
+          "vacuous": 12
+        },
+        "first": {
+          "forced": 63,
+          "two_sided": 25,
+          "vacuous": 12
+        }
+      },
+      "nodes": 1002941,
+      "scores": 25183560
+    },
+    "local8": {
+      "complete_events": 566,
+      "covered": 44,
+      "few": {
+        "before_any_key": {
+          "forced": 31,
+          "two_sided": 32,
+          "vacuous": 12
+        },
+        "first": {
+          "forced": 38,
+          "two_sided": 33,
+          "unknown": 17,
+          "vacuous": 12
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 15,
+          "two_sided": 10,
+          "vacuous": 12
+        },
+        "first": {
+          "forced": 43,
+          "two_sided": 28,
+          "unknown": 17,
+          "vacuous": 12
+        }
+      },
+      "nodes": 413225,
+      "scores": 480735
+    },
+    "local9": {
+      "complete_events": 1220,
+      "covered": 60,
+      "few": {
+        "before_any_key": {
+          "forced": 33,
+          "two_sided": 34,
+          "vacuous": 12
+        },
+        "first": {
+          "forced": 42,
+          "two_sided": 41,
+          "unknown": 5,
+          "vacuous": 12
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 17,
+          "two_sided": 7,
+          "vacuous": 12
+        },
+        "first": {
+          "forced": 49,
+          "two_sided": 34,
+          "unknown": 5,
+          "vacuous": 12
+        }
+      },
+      "nodes": 696785,
+      "scores": 766999
+    },
+    "num_paired": {
+      "0": 68,
+      "1": 14,
+      "2": 6
+    },
+    "sat": 88,
+    "structure": {
+      "forced_support": 57,
+      "pair_needed": 20,
+      "pure": 11,
+      "unsolvable": 12
+    },
+    "total": 100
+  },
+  "holdout_misses": {
+    "depth_hist": {
+      "11": 1,
+      "4": 1,
+      "5": 13,
+      "6": 12,
+      "7": 11,
+      "8": 6
+    },
+    "eligible": 44,
+    "failures": [
+      "holdout-090"
+    ],
+    "global8": {
+      "complete_events": 1613,
+      "covered": 43,
+      "few": {
+        "before_any_key": {
+          "forced": 26,
+          "two_sided": 9
+        },
+        "first": {
+          "forced": 31,
+          "two_sided": 13
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 14
+        },
+        "first": {
+          "forced": 35,
+          "two_sided": 9
+        }
+      },
+      "nodes": 345686,
+      "scores": 8885724
+    },
+    "global9": {
+      "complete_events": 2369,
+      "covered": 43,
+      "few": {
+        "before_any_key": {
+          "forced": 25,
+          "two_sided": 9
+        },
+        "first": {
+          "forced": 31,
+          "two_sided": 13
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 10
+        },
+        "first": {
+          "forced": 37,
+          "two_sided": 7
+        }
+      },
+      "nodes": 405277,
+      "scores": 10216919
+    },
+    "local8": {
+      "complete_events": 292,
+      "covered": 0,
+      "few": {
+        "before_any_key": {
+          "forced": 21
+        },
+        "first": {
+          "forced": 27,
+          "unknown": 17
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 8
+        },
+        "first": {
+          "forced": 27,
+          "unknown": 17
+        }
+      },
+      "nodes": 171616,
+      "scores": 201809
+    },
+    "local9": {
+      "complete_events": 621,
+      "covered": 16,
+      "few": {
+        "before_any_key": {
+          "forced": 23,
+          "two_sided": 3
+        },
+        "first": {
+          "forced": 32,
+          "two_sided": 7,
+          "unknown": 5
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 10,
+          "two_sided": 2
+        },
+        "first": {
+          "forced": 31,
+          "two_sided": 8,
+          "unknown": 5
+        }
+      },
+      "nodes": 286628,
+      "scores": 318437
+    },
+    "num_paired": {
+      "0": 34,
+      "1": 6,
+      "2": 4
+    },
+    "sat": 44,
+    "structure": {
+      "forced_support": 34,
+      "pair_needed": 10
+    },
+    "total": 44
+  },
+  "holdout_successes": {
+    "depth_hist": {
+      "0": 11,
+      "3": 8,
+      "4": 8,
+      "5": 7,
+      "6": 8,
+      "7": 2
+    },
+    "eligible": 44,
+    "failures": [],
+    "global8": {
+      "complete_events": 1545,
+      "covered": 44,
+      "few": {
+        "before_any_key": {
+          "forced": 12,
+          "two_sided": 28
+        },
+        "first": {
+          "forced": 12,
+          "two_sided": 32
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 5,
+          "two_sided": 6
+        },
+        "first": {
+          "forced": 23,
+          "two_sided": 21
+        }
+      },
+      "nodes": 289078,
+      "scores": 7503327
+    },
+    "global9": {
+      "complete_events": 2259,
+      "covered": 44,
+      "few": {
+        "before_any_key": {
+          "forced": 12,
+          "two_sided": 28
+        },
+        "first": {
+          "forced": 12,
+          "two_sided": 32
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 6,
+          "two_sided": 5
+        },
+        "first": {
+          "forced": 26,
+          "two_sided": 18
+        }
+      },
+      "nodes": 329746,
+      "scores": 8387662
+    },
+    "local8": {
+      "complete_events": 274,
+      "covered": 44,
+      "few": {
+        "before_any_key": {
+          "forced": 10,
+          "two_sided": 32
+        },
+        "first": {
+          "forced": 11,
+          "two_sided": 33
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 7,
+          "two_sided": 10
+        },
+        "first": {
+          "forced": 16,
+          "two_sided": 28
+        }
+      },
+      "nodes": 163791,
+      "scores": 194140
+    },
+    "local9": {
+      "complete_events": 599,
+      "covered": 44,
+      "few": {
+        "before_any_key": {
+          "forced": 10,
+          "two_sided": 31
+        },
+        "first": {
+          "forced": 10,
+          "two_sided": 34
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 7,
+          "two_sided": 5
+        },
+        "first": {
+          "forced": 18,
+          "two_sided": 26
+        }
+      },
+      "nodes": 262775,
+      "scores": 294856
+    },
+    "num_paired": {
+      "0": 34,
+      "1": 8,
+      "2": 2
+    },
+    "sat": 44,
+    "structure": {
+      "forced_support": 23,
+      "pair_needed": 10,
+      "pure": 11
+    },
+    "total": 44
+  },
+  "larger": {
+    "depth_hist": {
+      "0": 29,
+      "1": 1,
+      "10": 3,
+      "11": 1,
+      "4": 2,
+      "5": 1,
+      "6": 9,
+      "7": 14,
+      "8": 16,
+      "9": 13
+    },
+    "eligible": 89,
+    "failures": [
+      "larger-025",
+      "larger-041",
+      "larger-042",
+      "larger-065"
+    ],
+    "global8": {
+      "complete_events": 1067,
+      "covered": 72,
+      "few": {
+        "before_any_key": {
+          "forced": 30,
+          "two_sided": 51,
+          "vacuous": 8
+        },
+        "first": {
+          "forced": 34,
+          "two_sided": 53,
+          "unknown": 5,
+          "vacuous": 8
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 24,
+          "two_sided": 11,
+          "vacuous": 8
+        },
+        "first": {
+          "forced": 49,
+          "two_sided": 38,
+          "unknown": 5,
+          "vacuous": 8
+        }
+      },
+      "nodes": 722369,
+      "scores": 25476232
+    },
+    "global9": {
+      "complete_events": 2201,
+      "covered": 85,
+      "few": {
+        "before_any_key": {
+          "forced": 27,
+          "two_sided": 53,
+          "vacuous": 8
+        },
+        "first": {
+          "forced": 34,
+          "two_sided": 56,
+          "unknown": 2,
+          "vacuous": 8
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 23,
+          "two_sided": 9,
+          "vacuous": 8
+        },
+        "first": {
+          "forced": 51,
+          "two_sided": 39,
+          "unknown": 2,
+          "vacuous": 8
+        }
+      },
+      "nodes": 1156958,
+      "scores": 38548561
+    },
+    "local8": {
+      "complete_events": 105,
+      "covered": 31,
+      "few": {
+        "before_any_key": {
+          "forced": 14,
+          "two_sided": 30,
+          "vacuous": 1
+        },
+        "first": {
+          "forced": 14,
+          "two_sided": 30,
+          "unknown": 55,
+          "vacuous": 1
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 9,
+          "two_sided": 22,
+          "vacuous": 1
+        },
+        "first": {
+          "forced": 15,
+          "two_sided": 29,
+          "unknown": 55,
+          "vacuous": 1
+        }
+      },
+      "nodes": 239889,
+      "scores": 339622
+    },
+    "local9": {
+      "complete_events": 230,
+      "covered": 33,
+      "few": {
+        "before_any_key": {
+          "forced": 16,
+          "two_sided": 32,
+          "vacuous": 2
+        },
+        "first": {
+          "forced": 16,
+          "two_sided": 32,
+          "unknown": 50,
+          "vacuous": 2
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 8,
+          "two_sided": 16,
+          "vacuous": 2
+        },
+        "first": {
+          "forced": 17,
+          "two_sided": 31,
+          "unknown": 50,
+          "vacuous": 2
+        }
+      },
+      "nodes": 365525,
+      "scores": 475615
+    },
+    "num_paired": {
+      "0": 67,
+      "1": 19,
+      "2": 2,
+      "3": 1
+    },
+    "sat": 92,
+    "structure": {
+      "forced_support": 38,
+      "none": 3,
+      "pair_needed": 22,
+      "pure": 29,
+      "unsolvable": 8
+    },
+    "total": 100
+  },
+  "larger_misses": {
+    "depth_hist": {
+      "10": 3,
+      "11": 1,
+      "4": 1,
+      "5": 1,
+      "6": 9,
+      "7": 14,
+      "8": 16,
+      "9": 13
+    },
+    "eligible": 58,
+    "failures": [
+      "larger-025",
+      "larger-041",
+      "larger-042",
+      "larger-065"
+    ],
+    "global8": {
+      "complete_events": 608,
+      "covered": 41,
+      "few": {
+        "before_any_key": {
+          "forced": 29,
+          "two_sided": 21
+        },
+        "first": {
+          "forced": 33,
+          "two_sided": 23,
+          "unknown": 2
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 22,
+          "two_sided": 5
+        },
+        "first": {
+          "forced": 41,
+          "two_sided": 15,
+          "unknown": 2
+        }
+      },
+      "nodes": 425053,
+      "scores": 14957580
+    },
+    "global9": {
+      "complete_events": 1341,
+      "covered": 54,
+      "few": {
+        "before_any_key": {
+          "forced": 26,
+          "two_sided": 23
+        },
+        "first": {
+          "forced": 32,
+          "two_sided": 26
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 19,
+          "two_sided": 4
+        },
+        "first": {
+          "forced": 40,
+          "two_sided": 18
+        }
+      },
+      "nodes": 667728,
+      "scores": 22231809
+    },
+    "local8": {
+      "complete_events": 46,
+      "covered": 0,
+      "few": {
+        "before_any_key": {
+          "forced": 13
+        },
+        "first": {
+          "forced": 13,
+          "unknown": 45
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 9
+        },
+        "first": {
+          "forced": 13,
+          "unknown": 45
+        }
+      },
+      "nodes": 141117,
+      "scores": 198941
+    },
+    "local9": {
+      "complete_events": 122,
+      "covered": 2,
+      "few": {
+        "before_any_key": {
+          "forced": 15,
+          "two_sided": 2
+        },
+        "first": {
+          "forced": 15,
+          "two_sided": 2,
+          "unknown": 41
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 8
+        },
+        "first": {
+          "forced": 15,
+          "two_sided": 2,
+          "unknown": 41
+        }
+      },
+      "nodes": 216986,
+      "scores": 280745
+    },
+    "num_paired": {
+      "0": 37,
+      "1": 18,
+      "2": 2,
+      "3": 1
+    },
+    "sat": 58,
+    "structure": {
+      "forced_support": 37,
+      "pair_needed": 21
+    },
+    "total": 58
+  },
+  "larger_successes": {
+    "depth_hist": {
+      "0": 29,
+      "1": 1,
+      "4": 1
+    },
+    "eligible": 31,
+    "failures": [],
+    "global8": {
+      "complete_events": 423,
+      "covered": 31,
+      "few": {
+        "before_any_key": {
+          "forced": 1,
+          "two_sided": 30
+        },
+        "first": {
+          "forced": 1,
+          "two_sided": 30
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 2,
+          "two_sided": 6
+        },
+        "first": {
+          "forced": 8,
+          "two_sided": 23
+        }
+      },
+      "nodes": 155989,
+      "scores": 5770767
+    },
+    "global9": {
+      "complete_events": 799,
+      "covered": 31,
+      "few": {
+        "before_any_key": {
+          "forced": 1,
+          "two_sided": 30
+        },
+        "first": {
+          "forced": 1,
+          "two_sided": 30
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 3,
+          "two_sided": 5
+        },
+        "first": {
+          "forced": 10,
+          "two_sided": 21
+        }
+      },
+      "nodes": 227781,
+      "scores": 7898106
+    },
+    "local8": {
+      "complete_events": 57,
+      "covered": 31,
+      "few": {
+        "before_any_key": {
+          "forced": 1,
+          "two_sided": 30
+        },
+        "first": {
+          "forced": 1,
+          "two_sided": 30
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "two_sided": 22
+        },
+        "first": {
+          "forced": 2,
+          "two_sided": 29
+        }
+      },
+      "nodes": 68954,
+      "scores": 100067
+    },
+    "local9": {
+      "complete_events": 102,
+      "covered": 31,
+      "few": {
+        "before_any_key": {
+          "forced": 1,
+          "two_sided": 30
+        },
+        "first": {
+          "forced": 1,
+          "two_sided": 30
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "two_sided": 16
+        },
+        "first": {
+          "forced": 2,
+          "two_sided": 29
+        }
+      },
+      "nodes": 98262,
+      "scores": 132742
+    },
+    "num_paired": {
+      "0": 30,
+      "1": 1
+    },
+    "sat": 31,
+    "structure": {
+      "forced_support": 1,
+      "pair_needed": 1,
+      "pure": 29
+    },
+    "total": 31
+  },
+  "original": {
+    "depth_hist": {
+      "0": 53,
+      "1": 1,
+      "2": 2,
+      "3": 10,
+      "4": 24,
+      "5": 55,
+      "6": 62,
+      "7": 42,
+      "8": 13,
+      "9": 4
+    },
+    "eligible": 266,
+    "failures": [],
+    "global8": {
+      "complete_events": 9086,
+      "covered": 262,
+      "few": {
+        "before_any_key": {
+          "forced": 97,
+          "two_sided": 121,
+          "vacuous": 31
+        },
+        "first": {
+          "forced": 118,
+          "two_sided": 149,
+          "unknown": 2,
+          "vacuous": 31
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 65,
+          "two_sided": 25,
+          "vacuous": 31
+        },
+        "first": {
+          "forced": 174,
+          "two_sided": 93,
+          "unknown": 2,
+          "vacuous": 31
+        }
+      },
+      "nodes": 2314187,
+      "scores": 59711534
+    },
+    "global9": {
+      "complete_events": 13270,
+      "covered": 266,
+      "few": {
+        "before_any_key": {
+          "forced": 91,
+          "two_sided": 116,
+          "vacuous": 31
+        },
+        "first": {
+          "forced": 116,
+          "two_sided": 152,
+          "unknown": 1,
+          "vacuous": 31
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 59,
+          "two_sided": 26,
+          "vacuous": 31
+        },
+        "first": {
+          "forced": 175,
+          "two_sided": 93,
+          "unknown": 1,
+          "vacuous": 31
+        }
+      },
+      "nodes": 2708255,
+      "scores": 68534503
+    },
+    "local8": {
+      "complete_events": 2137,
+      "covered": 136,
+      "few": {
+        "before_any_key": {
+          "forced": 92,
+          "two_sided": 96,
+          "vacuous": 31
+        },
+        "first": {
+          "forced": 117,
+          "two_sided": 107,
+          "unknown": 45,
+          "vacuous": 31
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 48,
+          "two_sided": 17,
+          "vacuous": 31
+        },
+        "first": {
+          "forced": 146,
+          "two_sided": 78,
+          "unknown": 45,
+          "vacuous": 31
+        }
+      },
+      "nodes": 1220784,
+      "scores": 1423399
+    },
+    "local9": {
+      "complete_events": 4169,
+      "covered": 175,
+      "few": {
+        "before_any_key": {
+          "forced": 90,
+          "two_sided": 104,
+          "vacuous": 31
+        },
+        "first": {
+          "forced": 124,
+          "two_sided": 121,
+          "unknown": 24,
+          "vacuous": 31
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 44,
+          "two_sided": 12,
+          "vacuous": 31
+        },
+        "first": {
+          "forced": 162,
+          "two_sided": 83,
+          "unknown": 24,
+          "vacuous": 31
+        }
+      },
+      "nodes": 2032219,
+      "scores": 2243218
+    },
+    "num_paired": {
+      "0": 186,
+      "1": 57,
+      "2": 18,
+      "3": 1,
+      "4": 3,
+      "6": 1
+    },
+    "sat": 269,
+    "structure": {
+      "forced_support": 134,
+      "none": 3,
+      "pair_needed": 80,
+      "pure": 52,
+      "unsolvable": 31
+    },
+    "total": 300
+  },
+  "original_misses": {
+    "depth_hist": {
+      "3": 1,
+      "4": 7,
+      "5": 28,
+      "6": 41,
+      "7": 36,
+      "8": 13,
+      "9": 4
+    },
+    "eligible": 130,
+    "failures": [],
+    "global8": {
+      "complete_events": 4277,
+      "covered": 126,
+      "few": {
+        "before_any_key": {
+          "forced": 65,
+          "two_sided": 35
+        },
+        "first": {
+          "forced": 78,
+          "two_sided": 51,
+          "unknown": 1
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 33,
+          "two_sided": 9
+        },
+        "first": {
+          "forced": 87,
+          "two_sided": 42,
+          "unknown": 1
+        }
+      },
+      "nodes": 907264,
+      "scores": 23585718
+    },
+    "global9": {
+      "complete_events": 6317,
+      "covered": 130,
+      "few": {
+        "before_any_key": {
+          "forced": 60,
+          "two_sided": 32
+        },
+        "first": {
+          "forced": 77,
+          "two_sided": 53
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 29,
+          "two_sided": 9
+        },
+        "first": {
+          "forced": 89,
+          "two_sided": 41
+        }
+      },
+      "nodes": 1057816,
+      "scores": 26921945
+    },
+    "local8": {
+      "complete_events": 862,
+      "covered": 0,
+      "few": {
+        "before_any_key": {
+          "forced": 68
+        },
+        "first": {
+          "forced": 88,
+          "unknown": 42
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 26
+        },
+        "first": {
+          "forced": 88,
+          "unknown": 42
+        }
+      },
+      "nodes": 479153,
+      "scores": 569972
+    },
+    "local9": {
+      "complete_events": 1730,
+      "covered": 39,
+      "few": {
+        "before_any_key": {
+          "forced": 65,
+          "two_sided": 11
+        },
+        "first": {
+          "forced": 94,
+          "two_sided": 15,
+          "unknown": 21
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 28,
+          "two_sided": 1
+        },
+        "first": {
+          "forced": 93,
+          "two_sided": 16,
+          "unknown": 21
+        }
+      },
+      "nodes": 781748,
+      "scores": 877855
+    },
+    "num_paired": {
+      "0": 79,
+      "1": 32,
+      "2": 14,
+      "3": 1,
+      "4": 3,
+      "6": 1
+    },
+    "sat": 130,
+    "structure": {
+      "forced_support": 79,
+      "pair_needed": 51
+    },
+    "total": 130
+  },
+  "original_successes": {
+    "depth_hist": {
+      "0": 53,
+      "1": 1,
+      "2": 2,
+      "3": 9,
+      "4": 17,
+      "5": 27,
+      "6": 21,
+      "7": 6
+    },
+    "eligible": 136,
+    "failures": [],
+    "global8": {
+      "complete_events": 4717,
+      "covered": 136,
+      "few": {
+        "before_any_key": {
+          "forced": 32,
+          "two_sided": 86
+        },
+        "first": {
+          "forced": 38,
+          "two_sided": 98
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 32,
+          "two_sided": 16
+        },
+        "first": {
+          "forced": 85,
+          "two_sided": 51
+        }
+      },
+      "nodes": 812116,
+      "scores": 21301740
+    },
+    "global9": {
+      "complete_events": 6823,
+      "covered": 136,
+      "few": {
+        "before_any_key": {
+          "forced": 31,
+          "two_sided": 84
+        },
+        "first": {
+          "forced": 37,
+          "two_sided": 99
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 30,
+          "two_sided": 17
+        },
+        "first": {
+          "forced": 84,
+          "two_sided": 52
+        }
+      },
+      "nodes": 921083,
+      "scores": 23668206
+    },
+    "local8": {
+      "complete_events": 1240,
+      "covered": 136,
+      "few": {
+        "before_any_key": {
+          "forced": 24,
+          "two_sided": 96
+        },
+        "first": {
+          "forced": 29,
+          "two_sided": 107
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 22,
+          "two_sided": 17
+        },
+        "first": {
+          "forced": 58,
+          "two_sided": 78
+        }
+      },
+      "nodes": 523123,
+      "scores": 614687
+    },
+    "local9": {
+      "complete_events": 2385,
+      "covered": 136,
+      "few": {
+        "before_any_key": {
+          "forced": 25,
+          "two_sided": 93
+        },
+        "first": {
+          "forced": 30,
+          "two_sided": 106
+        }
+      },
+      "id": {
+        "before_any_key": {
+          "forced": 16,
+          "two_sided": 11
+        },
+        "first": {
+          "forced": 69,
+          "two_sided": 67
+        }
+      },
+      "nodes": 826284,
+      "scores": 922921
+    },
+    "num_paired": {
+      "0": 107,
+      "1": 25,
+      "2": 4
+    },
+    "sat": 136,
+    "structure": {
+      "forced_support": 55,
+      "pair_needed": 29,
+      "pure": 52
+    },
+    "total": 136
+  }
+}

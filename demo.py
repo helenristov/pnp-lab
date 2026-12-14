@@ -95,8 +95,20 @@ def adaptive():
     print("  " + run("safe-turns", "demo.py").replace("\n", "\n  "))
 
 
+def compact():
+    """One repair for all six working keys of the four-dial lock"""
+    print("  " + run("compact-repairs", "example.py").replace("\n", "\n  "))
+
+
+def one_dial():
+    """Prove two one-dial repairs using only the clauses"""
+    for name in ("prior-001", "additional-027"):
+        print("  " + run("one-dial", "example.py", name).replace("\n", "\n  "))
+
+
 if __name__ == "__main__":
-    demos = (orientation, algebra, probes, groups, links, repair, followup, conditional, adaptive)
+    demos = (orientation, algebra, probes, groups, links, repair, followup, conditional, adaptive,
+             compact, one_dial)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("note", type=int, choices=range(1, len(demos)+1), nargs="?",
                      help="Optional study number. Omit to run all studies.")

@@ -1,6 +1,6 @@
 # Running Boolean Lock Lab
 
-[Research report](README.md) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
+[Research report](README.md) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
 
 ## Setup
 
@@ -17,16 +17,18 @@ Use `python3.12` on systems where `python` selects a different version, or `py -
 
 ## Three ways to run the work
 
-**1. Run the examples.** Call `python demo.py` for all nine or pass a single study number. These commands use the actual solvers on example inputs.
+**1. Run the examples.** Call `python demo.py` for all eleven or pass a single study number. These commands use the actual solvers on example inputs.
 
 ```sh
 python demo.py 4
 python demo.py 7
 python demo.py 8
 python demo.py 9
+python demo.py 10
+python demo.py 11
 ```
 
-The first demonstrates why a group of five succeeds where four fail. The second contrasts a 64-dial success with a five-dial stall. The third finds an 18-dial move and verifies the fixed 27-dial rule. The fourth discovers an adaptive 27-dial rule and recognizes a 101-dial construction. `SAT` means a verified key, `UNSAT` means no key exists, and `UNKNOWN` means the method could not decide.
+The first demonstrates why a group of five succeeds where four fail. The second contrasts a 64-dial success with a five-dial stall. The third finds an 18-dial move and verifies the fixed 27-dial rule. The fourth discovers an adaptive 27-dial rule and recognizes a 101-dial construction. The last two show how the four-dial obstruction can be repaired, then prove two turns missed by the earlier search. `SAT` means a verified key, `UNSAT` means no key exists, and `UNKNOWN` means the method could not decide.
 
 **2. Check the records.** This checks the saved data without rerunning the expensive searches. It also exercises small formulas with known answers, replays proofs, matches the original inputs across studies, and verifies the keys.
 
@@ -34,9 +36,9 @@ The first demonstrates why a group of five succeeds where four fail. The second 
 python verify.py
 ```
 
-Expected final line is `Saved results checked for all nine studies.`
+Expected final line is `Saved results checked for all eleven studies.`
 
-**3. Regenerate the results.** Pick one of the next two commands. Both use temporary directories. They compare 35 files from Notes 01–06, nine from Note 07, either 26 or 28 from Note 08 and its supplement, and 11 from Note 09 with the published data. They allow for platform line endings. This includes exact searches that can take exponential time.
+**3. Regenerate the results.** Pick one of the next two commands. Both use temporary directories. They compare 35 files from Notes 01–06, nine from Note 07, either 26 or 28 from Note 08 and its supplement, 11 from Note 09, 11 from Note 10 and 12 from Note 11 with the published data. They allow for platform line endings. This includes exact searches that can take exponential time.
 
 On Linux or WSL with `c++` supporting C++17, use the accelerated option. It also compiles and checks both exhaustive C++ audits of the 27-dial example.
 
@@ -50,7 +52,7 @@ For a portable run with no compiler, use the Python option. This can be substant
 python verify.py --full
 ```
 
-Python alone ends with `All 81 regenerated result files match.` The native run ends with `All 83 regenerated result files match.` To regenerate only the newest study, see [Note 09](#run-the-adaptive-repair). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
+Python alone ends with `All 104 regenerated result files match.` The native run ends with `All 106 regenerated result files match.` To run only the latest studies, see [Note 10](#run-compact-repairs) and [Note 11](#run-the-130-missed-repairs). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
 
 ## Try the shortcut
 
@@ -240,6 +242,46 @@ The key-retention experiment reuses Note 07 from its recorded starting points. I
 | Regenerate all Note 09 results | `python experiments/safe-turns/check.py` | Five JSON records and six CNF files match |
 
 The full Note 09 check uses only Python. [Study guide](experiments/safe-turns/) · [Paper](papers/Safe-Turn-Bounds.pdf) · [Self-contained ZIP](downloads/Safe-Turn-Experiments.zip)
+
+## Run compact repairs
+
+**Note 10.** Try the four-dial example. The two keys `1011` and `1101` both become `0001`. Key `1110` becomes `0110`. Then try the construction with a known zero key, replay the checks or regenerate the study.
+
+```sh
+python demo.py 10
+python experiments/compact-repairs/stretch.py
+python experiments/compact-repairs/check.py
+python experiments/compact-repairs/check.py --full
+```
+
+The full run compares 11 result files, including the original 300-formula survey. Two independent enumerators count 7,678,499 working keys. The search is run separately before this audit. The 130 cases missed by the depth-eight method are the starting point for Note 11.
+
+[Study guide](experiments/compact-repairs/) · [Paper](papers/Compact-Repairs.pdf) · [Mathematical supplement](experiments/compact-repairs/supplement.md) · [Standalone ZIP](downloads/Compact-Repair-Experiments.zip)
+
+## Run the 130 missed repairs
+
+**Note 11.** Compare the original and revised procedures on the first lock. Try the example with no forced dials, then examine a new case that exceeded the fixed depth limit.
+
+```sh
+python demo.py 11
+python experiments/one-dial/example.py prior-001 --mode local --cap 8
+python experiments/one-dial/example.py prior-001 --mode global --cap 8
+python experiments/one-dial/example.py additional-027 --target -57
+python experiments/one-dial/example.py holdout-090 --target 54 --cap 9
+python experiments/one-dial/example.py holdout-090 --target 54 --cap 11
+```
+
+The final two commands test the same setting. The first is inconclusive, and the second proves the turn. The target and the depth-eleven run were chosen after the audit. This case remains one of the five misses in the fresh evaluation. A positive target means set the dial to 1. A negative target means set it to 0.
+
+```sh
+python experiments/one-dial/check.py
+python experiments/one-dial/controls.py
+python experiments/one-dial/check.py --full --workers 4
+```
+
+The quick check replays proof trees, validates witness keys and rebuilds three tables. The controls check all 500 first answers in the order that tries the fewest threatened clauses first, then test three deliberately damaged records. The full run regenerates all 12 data files in a temporary folder. Allow several minutes. Use fewer workers to reduce parallelism.
+
+[Study guide](experiments/one-dial/) · [Paper](papers/The-130-Missed-Repairs.pdf) · [130-case CSV](experiments/one-dial/data/missed-130.csv) · [Evaluation plan](experiments/one-dial/protocol.md) · [Standalone ZIP](downloads/One-Dial-Experiments.zip)
 
 ## Try your own lock
 
