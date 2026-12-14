@@ -1,8 +1,8 @@
-# Typesetting the five notes
+# Typesetting the six notes
 
-The [PDFs](../) are ready to read. Use this directory only to edit or render the notes. The five Python renderers specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
+The [PDFs](../) are ready to read. Use this directory only to edit or render the notes. The Python renderers for Notes 01–05 specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
 
-## Optional build
+## Notes 01–05
 
 Use Python 3.12 and ReportLab 4.4.9. Install the following **static TrueType** fonts under `papers/fonts/`, or point the `PNP_FONTS` environment variable to their parent directory. The loader also searches `/usr/share/fonts/truetype`. The fonts are external dependencies and are unnecessary for the SAT experiments.
 
@@ -27,3 +27,17 @@ python papers/source/hidden_links.py
 ```
 
 The scripts write four, five, six, six and six pages respectively into `papers/build/`. They leave the published PDFs intact. PDF metadata, compression and file hashes can vary between builds.
+
+## Note 06
+
+[Finding Safe Choices in 3-SAT](../Branch-Repair.pdf) has a [LaTeX manuscript](branch-repair/Branch-Repair.tex) and an optional [finishing script](branch-repair/finish.py). Run these commands from the repository root with TeX Live installed. The first two LaTeX passes produce a readable PDF with bookmarks. The final command adds page headers and numbers.
+
+```sh
+python -c "from pathlib import Path; Path('papers/build').mkdir(exist_ok=True)"
+pdflatex -halt-on-error -output-directory=papers/build -jobname=plain papers/source/branch-repair/Branch-Repair.tex
+pdflatex -halt-on-error -output-directory=papers/build -jobname=plain papers/source/branch-repair/Branch-Repair.tex
+python -m pip install reportlab pymupdf
+python papers/source/branch-repair/finish.py papers/build/plain.pdf papers/build/Branch-Repair.pdf
+```
+
+These tools are optional. The [experiment](../../experiments/branch-repair/) runs with the Python standard library alone.

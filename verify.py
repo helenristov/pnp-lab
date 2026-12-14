@@ -17,6 +17,7 @@ ALGEBRA = EXPERIMENTS / "algebraic"
 SAFE = EXPERIMENTS / "safe-dial"
 GROUPS = EXPERIMENTS / "safe-groups"
 LINKS = EXPERIMENTS / "hidden-links"
+REPAIR = EXPERIMENTS / "branch-repair"
 
 
 def read_rows(path):
@@ -135,6 +136,18 @@ def audit_links():
     print("Checked Note 05 against Note 04 and replayed three large proofs.", flush=True)
 
 
+def repair_summary(directory):
+    result = subprocess.run([sys.executable, "-B", "-X", "utf8", "summary.py"],
+                            cwd=directory, check=True, stdout=subprocess.PIPE, text=True)
+    return result.stdout
+
+
+def audit_repairs():
+    run(REPAIR, "tests.py")
+    run(REPAIR, "check.py")
+    assert repair_summary(REPAIR) == (REPAIR / "results/summary.txt").read_text(encoding="utf-8")
+
+
 def reproduce():
     with TemporaryDirectory(prefix="pnp-lab-") as folder:
         work = Path(folder) / "experiments"
@@ -148,6 +161,12 @@ def reproduce():
         run(work / "safe-groups", "trials.py")
         run(work / "hidden-links", "study.py")
         run(work / "hidden-links", "trials.py")
+        repair = work / "branch-repair"
+        run(repair, "screen.py")
+        run(repair, "experiment.py", "--workers", "4")
+        run(repair, "audit.py")
+        run(repair, "check.py")
+        (repair / "results/summary.txt").write_text(repair_summary(repair), encoding="utf-8")
         expected = {p.relative_to(EXPERIMENTS) for p in EXPERIMENTS.glob("*/results/*") if p.is_file()}
         generated = {p.relative_to(work) for p in work.glob("*/results/*") if p.is_file()}
         assert expected == generated, expected ^ generated
@@ -166,5 +185,6 @@ if __name__ == "__main__":
     audit()
     audit_groups()
     audit_links()
+    audit_repairs()
     if args.full:
         reproduce()

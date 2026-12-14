@@ -1,6 +1,6 @@
 # Boolean Lock Lab · P vs NP
 
-[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Five studies](#research-papers) · [Algorithm](#how-the-hidden-links-algorithm-works) · [Results](#experimental-results) · [Reproduce the work](#reproduce-the-work) · [Historical letters](#historical-letters)
+[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Six studies](#research-papers) · [Safe choices](#how-to-certify-a-safe-choice) · [Hidden Links](#how-the-hidden-links-algorithm-works) · [Results](#experimental-results) · [Reproduce](#reproduce-the-work) · [Research references](#research-references) · [Historical letters](#historical-letters)
 
 ## Research synopsis
 
@@ -8,7 +8,11 @@
 
 Consider six on/off dials arranged in a ring. If a dial is on, the next one must be on, including the link from the last dial back to the first. Of the 64 possible combinations, only `000000` and `111111` work. Neither value is forced on the first dial. Yet **one choice determines the other five**. Our Hidden Links algorithm discovers all 15 pairwise equalities from the clauses in one sweep.
 
-Across five studies, we tested how far that idea goes. On a constructed lock, we recovered 24 independent choices hidden in 1,152 dials. On 100 random 64-dial locks, the same method, even with one extra dial tested both ways, decided just one. We can prove useful shortcuts on some inputs. **The experiments settle neither P = NP nor P ≠ NP.**
+The sixth study asks what we can do when **both settings occur in working keys**. In one 24-dial lock, we proved we could set dial 5 to zero even though 17 of its 24 keys had that dial on. The rules told us how to turn any of those 17 keys into one of the seven we kept.
+
+Using stronger logical tests and these safe choices, we decided **146 of 220 previously unresolved formulas** and **54 of 100 new 64-dial formulas**. Most of the improvement came from allowing one-dial repairs. A three-dial counterexample shows why this method can still stall. **P versus NP remains open.**
+
+[Read the latest paper](papers/Branch-Repair.pdf) · [See the algorithm in standard notation](experiments/branch-repair/README.md#algorithm-in-standard-notation) · [Try the examples](#run-the-safe-choice-experiments)
 
 [Read the standalone synopsis](SYNOPSIS.md) · [Why 3-SAT is NP-complete](#why-3-sat-is-np-complete) · [What a proof would require](#what-would-settle-the-question)
 
@@ -31,7 +35,7 @@ Checking a proposed key takes one pass through the rules. Finding a key requires
 
 ## Research papers
 
-These five exploratory studies were prepared with ChatGPT for Boolean Lock Lab on December 13, 2026. Each study tests a different way to use the same visible rules.
+These six exploratory studies were prepared with ChatGPT for Boolean Lock Lab on December 13, 2026. Each study tests a different way to use the same visible rules.
 
 | Study | What we tried and learned | Code and data |
 | --- | --- | --- |
@@ -40,8 +44,38 @@ These five exploratory studies were prepared with ChatGPT for Boolean Lock Lab o
 | 03. [One Safe Dial](papers/One-Safe-Dial.pdf) | Trying all eight settings of three selected dials before applying algebra decided both 31-dial cases. One had a unique key and the other had none. The bounded search settled 1,000 sampled formulas but stalled on a 28-dial lock with 26,411 keys. | [Probes and exact fallback](experiments/safe-dial/) |
 | 04. [Safe Groups](papers/Safe-Groups.pdf) | Five dials could satisfy every rule they touched in the 28-dial lock. Six moves completed it. That same five-dial limit stalled on the six-dial ring. A separate method removed 378 helper dials from a 406-dial version of the puzzle. | [Group search](experiments/safe-groups/) and [walkthrough](experiments/safe-groups/Five-Dials.html) |
 | 05. [Hidden Links](papers/Hidden-Links.md) ([PDF](papers/Hidden-Links.pdf)) | We looked for dials that must agree or disagree across all valid keys, even when neither dial has a forced value. The program solved the ring and recovered relationships hidden among thousands of clauses. | [Detector](experiments/hidden-links/) and [worked proof](papers/Hidden-Links.md#one-arrow-in-the-real-input) |
+| 06. [Finding Safe Choices in 3-SAT](papers/Branch-Repair.pdf) | A trial setting can force a whole group of dials. We check if changing that group preserves a working key whenever one exists. The method found 128 keys and proved 18 formulas impossible on the 220 previous misses. | [Algorithm and tests](experiments/branch-repair/) and [paired results](experiments/branch-repair/results/summary.txt) |
 
-The [methods and results](experiments/README.md) include the sampling procedure, seeds, controls and limitations. [Paper source](papers/source/) is available for all five PDFs.
+The [methods and results](experiments/README.md) include the sampling procedure, seeds, controls and limitations. [Paper source](papers/source/) is available for all six PDFs. The [research references](#research-references) connect these experiments to the published literature.
+
+## How to certify a safe choice
+
+A **forced** setting appears in every working key. A **safe** setting leaves at least one key whenever the original lock has one. A *repair* is a proposed list of bits to overwrite in an existing key. We can prove that a repair works without being given any keys.
+
+1. **Try a setting.** Suppose we try `x₅ = 0`. When a rule has only one remaining way to pass, take it. This is *unit propagation*. We also test each unset dial in turn. If one value leads to a contradiction by unit propagation, take its opposite and repeat. This is *failed-literal elimination*.
+2. **Collect the consequences.** Keep the trial and every setting derived from it as a proposed block. A contradiction rules the trial out. A block that satisfies all clauses gives a key directly.
+3. **Check the opposite branch.** If all trials remain inconclusive, consider each block in turn. An unchanged rule stays true. A rule made true by the block is also safe. For each remaining rule, assume the opposite trial and make all the untouched alternatives false. A contradiction proves that no old key could lose that rule. Require a contradiction for **each** such rule.
+4. **Commit and simplify.** Apply the first block that passes. Repeat with the remaining rules. If no block passes, return `UNKNOWN`.
+
+In mathematical terms, let $G$ be the remaining clauses, $\ell$ the proposed setting and $T_W$ the operation that writes block $W$ and leaves the other bits alone. The check establishes
+
+$$
+\forall a,\qquad a \models G \quad\Longrightarrow\quad T_W(a) \models G \land \ell .
+$$
+
+Any key already taking the trial branch agrees with the derived settings. Every key on the other branch can be repaired. Several old keys can become the same new key, so this technique is useful for finding a key, but it can change the number of solutions.
+
+### A 24-dial example
+
+The [96-clause input](experiments/branch-repair/examples/case24-100.cnf) makes the difference between forced and safe visible.
+
+| Step | What the rules establish |
+| --- | --- |
+| Force dial 20 off | Turning it on leads to a contradiction. There are 87 rules left. |
+| Choose dial 5 off | This trial determines 20 settings including dial 5. They directly satisfy all 86 rules they touch. Only `x₆ OR NOT x₇ OR x₁₁` remains. |
+| Finish | Set dial 6 on and the two unset dials off. The key `101001010000000110000100` passes all 96 original rules. |
+
+An independent count found seven keys with dial 5 off and seventeen with it on. The solver never saw those counts. [Page 1 of the paper](papers/Branch-Repair.pdf#page=1) shows one key changing in 17 positions. [Page 4](papers/Branch-Repair.pdf#page=4) works through a different example where a shortened rule needs the check in step 3.
 
 ## How the Hidden Links algorithm works
 
@@ -69,6 +103,32 @@ In the [11,520-clause example](experiments/hidden-links/instances/shuffled1152.c
 One bit now represents both dials. No setting of the other 1,150 dials could rescue either rejected pair. [Read the two proof paths](papers/Hidden-Links.md#two-dials-that-never-share-a-rule) or [download the interactive proof](https://raw.githubusercontent.com/helenristov/pnp-lab/main/experiments/hidden-links/Follow-the-Link.html) and open the saved HTML file in a browser. Each arrow traces back to numbered clauses.
 
 ## Experimental results
+
+### Safe choices on two samples
+
+Hidden Links left 250 of the original 1,500 formulas unresolved. An [earlier five-setting repair procedure](experiments/branch-repair/screen.py) found 23 more keys on its own and seven more with Hidden Links. We took the remaining **220 original inputs** and started each new comparison from scratch. A second sample contained **100 fresh 64-dial inputs**, with no filtering.
+
+| Method | Decided out of 220 prior misses | Decided out of 100 fresh inputs |
+| --- | ---: | ---: |
+| Unit propagation inside probes, with or without repairs | 0 | 0 |
+| Stronger probing alone | 69 | 2 |
+| Stronger probing plus blocks that directly satisfy every touched rule | 80 | 5 |
+| Stronger probing with repairs of at most one dial | 141 | 52 |
+| Stronger probing with repairs of at most five dials | 141 | 53 |
+| Stronger probing with the full inferred block eligible | **146** | **54** |
+
+On the 220 inputs, **one-dial repairs added 72 decisions** over stronger probing alone. Removing the size limit added five more. Among the 69 additional keys found by the full method, 50 runs used a safe move while both settings of the chosen dial were still possible. The full method made 13,921,852 calls to unit propagation versus 3,054,965 for stronger probing alone, about 4.56 times as many. We did not benchmark elapsed time against complete solvers.
+
+| Full method | Verified key | Proved impossible | Unresolved |
+| --- | ---: | ---: | ---: |
+| 220 prior misses | 128 | 18 | 74 |
+| 100 fresh inputs | 42 | 12 | 46 |
+
+The [independent audit](experiments/branch-repair/audit.py) checks the keys, impossibility claims and accepted repairs by exact search. It found that all 74 unresolved older cases had a solution. The 46 fresh misses included 42 solvable cases and four impossible ones. Both samples use four clauses per variable. The older sample was selected for earlier failures, so these rates should be interpreted separately.
+
+[Seven configurations](experiments/branch-repair/results/summary.txt) · [Individual outcomes](experiments/branch-repair/results/audit.csv) · [Search traces](experiments/branch-repair/results/runs.jsonl) · [Input selection](experiments/branch-repair/cohort.csv)
+
+### Hidden Links on the original sample
 
 We built the first three locks with known structure to test whether the program could recover it from the clauses alone. We also tested random formulas with no planted groups. A separate exact search checked the random results.
 
@@ -99,11 +159,13 @@ A **forced** setting occurs in every solution. A **safe** setting preserves at l
 
 **The missing guarantee is one safe move on every solvable remainder, at a polynomial cost.** Suppose a deterministic procedure always runs in polynomial time and chooses a safe setting whenever a key exists. Simplify after each choice, repeat at most once per dial and check the final string. On a solvable input, at least one key survives every step. On an impossible input, no string can pass the final check. This would decide [3-SAT](#why-3-sat-is-np-complete) in polynomial time and prove P = NP. Conversely, a polynomial-time SAT solver could test whether choosing 0 preserves a solution, then choose 1 if necessary.
 
-Our current procedure can return `UNKNOWN`. Each sweep makes at most `2n²` short tests. With a fixed split depth, the detector runs in polynomial time, but it can miss every useful relationship. In particular, [the initial tests learn nothing](papers/Hidden-Links.md#when-every-pair-test-misses) when every clause has three distinct dials and no pair occurs together twice. Unrestricted splitting can produce an exponential search tree.
+The **Hidden Links** procedure can return `UNKNOWN`. Each sweep makes at most `2n²` short tests. With a fixed split depth, the detector runs in polynomial time, but it can miss every useful relationship. In particular, [the initial tests learn nothing](papers/Hidden-Links.md#when-every-pair-test-misses) when every clause has three distinct dials and no pair occurs together twice. Unrestricted splitting can produce an exponential search tree.
 
 **Why is finding every hidden equality hard?** Take any formula F and make a new lock that opens if two fresh dials agree **or** F has a solution. The new lock always has at least one key. The two dials must agree in every key exactly when F has no solution. A perfect polynomial-time equality detector would therefore already decide arbitrary 3-SAT. [Note 05 gives the three-literal construction](papers/Hidden-Links.md#what-would-a-perfect-detector-imply).
 
-The next question is whether we can certify **one safe move** on the unresolved inputs and keep doing so after each simplification. Faster search on selected inputs cannot settle P versus NP. Even a bound of 1.5ⁿ is exponential and would be consistent with the [Exponential Time Hypothesis](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf#page=1).
+**Where the new procedure stops.** The [three-dial lock](experiments/branch-repair/examples/three.cnf) has just two rules, `a OR b OR c` and `NOT a OR NOT b OR NOT c`. All strings except `000` and `111` work. No trial determines a second bit. Setting `a = 0` breaks the key `100` and setting `a = 1` breaks `011`. The same holds for each dial. The method returns `UNKNOWN` even though choosing `a = 0` and `b = 1` together would satisfy both rules.
+
+The question now is how to discover useful joint choices when neither one follows from the other. The fixed-level procedure is polynomial in the input size but cannot guarantee a decision. Faster search on selected inputs cannot settle P versus NP. Even a bound of 1.5ⁿ is exponential and would be consistent with the [Exponential Time Hypothesis](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf#page=1).
 
 ## Why 3-SAT is NP-complete
 
@@ -140,7 +202,7 @@ Those two properties make 3-SAT **NP-complete**. If a deterministic algorithm co
 
 ## Reproduce the work
 
-[Full rerun](#regenerate-all-five-studies) · [Notes 01–03](#try-the-shortcut) · [Safe Groups](#where-the-shortcut-breaks) · [Hidden Links and sample counts](#run-hidden-links) · [Local website](#run-the-interactive-lab-locally)
+[Full rerun](#regenerate-all-six-studies) · [Safe choices](#run-the-safe-choice-experiments) · [Notes 01–03](#try-the-shortcut) · [Safe Groups](#where-the-shortcut-breaks) · [Hidden Links and sample counts](#run-hidden-links) · [Local website](#run-the-interactive-lab-locally)
 
 Use Python 3.12 with assertions enabled. The research scripts use the standard library. If you already have the repository open, skip the first two commands. Run the remaining examples from the repository root.
 
@@ -150,9 +212,9 @@ cd pnp-lab
 python verify.py
 ```
 
-The quick check verifies saved keys and input hashes for the original 1,000 sampled formulas, cross-checks the 1,500 inputs shared by Notes 04 and 05, tests the six-dial ring and replays the three large proofs. The 1,500 inputs include the original 1,000.
+The quick check verifies saved keys and input hashes for the original 1,000 sampled formulas, cross-checks the 1,500 inputs shared by Notes 04 and 05, tests the six-dial ring and replays the three large proofs. The 1,500 inputs include the original 1,000. For Note 06, the quick check also verifies all stored keys and 2,240 outcomes across 320 inputs and seven methods. The full check repeats the exact search.
 
-### Regenerate all five studies
+### Regenerate all six studies
 
 The optional C++17 accelerator speeds up the Hidden Links trial loop. On Linux, macOS or WSL, compile it before the full run. Omit the compiler command for a slower Python-only run.
 
@@ -161,13 +223,36 @@ c++ -std=c++17 -O3 experiments/hidden-links/sweep.cpp -o experiments/hidden-link
 python verify.py --full
 ```
 
-The [verification script](verify.py) regenerates the experiments in a temporary directory and compares them with the committed data, including independent counts and the 28-dial scan. Allow several minutes. A successful run ends with `All 32 regenerated result files match.`
+The [verification script](verify.py) regenerates the experiments in a temporary directory and compares them with the committed data, including independent counts and the 28-dial scan. Allow several minutes. A successful run ends with `All 35 regenerated result files match.`
 
 To rerun only the [Hidden Links experiments](experiments/hidden-links/) and compare all ten result files, use the following command.
 
 ```sh
 python experiments/hidden-links/check.py --full
 ```
+
+### Run the safe choice experiments
+
+**Note 06.** Run these commands from the repository root. The first two try the same eight-dial lock without and with the repair step.
+
+```sh
+python experiments/branch-repair/solver.py experiments/branch-repair/examples/ring6.cnf --mode control
+python experiments/branch-repair/solver.py experiments/branch-repair/examples/ring6.cnf
+python experiments/branch-repair/solver.py experiments/branch-repair/examples/case24-100.cnf
+python experiments/branch-repair/solver.py experiments/branch-repair/examples/three.cnf
+```
+
+The control stalls. The next two runs return `00000001` and `101001010000000110000100`. The last run returns `UNKNOWN` on the three-dial counterexample. To reproduce the sample selection, seven comparisons and exact audit, run
+
+```sh
+python experiments/branch-repair/tests.py
+python experiments/branch-repair/screen.py
+python experiments/branch-repair/experiment.py --workers 4
+python experiments/branch-repair/audit.py
+python experiments/branch-repair/summary.py
+```
+
+These commands regenerate the local traces and audit table. Use `python verify.py --full` for an isolated rerun. The exact audit may take exponential time. The [solver](experiments/branch-repair/solver.py) uses only the clauses and its selected settings.
 
 ### Try the shortcut
 
@@ -290,6 +375,45 @@ Open the [12-dial demo](http://127.0.0.1:8000/site/), the [five-dial walkthrough
 node --test
 python experiments/safe-groups/check_walkthrough.py
 ```
+
+## Research references
+
+The [six Lock Lab studies](#research-papers) report our experiments. The works below explain the mathematical tools and their limits. The counts in the [results table](#safe-choices-on-two-samples) come from this repository.
+
+### Safe choices and repairs
+
+The first five entries follow the bibliography in [Note 06](papers/Branch-Repair.pdf#page=6). A useful starting point is the distinction between **what must hold** in every solution and **what can safely be imposed** while preserving a solution.
+
+1. Gwynne and Kullmann, [Generalising unit-refutation completeness and SLUR via nested input resolution](https://arxiv.org/abs/1204.6529) (2013 preprint revision). Definition 4.3 gives the hierarchy behind unit propagation and failed-literal elimination, the two levels tested here.
+2. Buss and Thapen, [DRAT and Propagation Redundancy Proofs Without New Variables](https://lmcs.episciences.org/7400) (2021). Definitions 1.12 and 1.13 formalize how a witness can justify adding a constraint without changing whether a solution exists.
+3. Heule, Kiesl and Biere, [Encoding Redundancy for Satisfaction-Driven Clause Learning](https://fmv.jku.at/papers/HeuleKieslBiere-TACAS19.pdf) (2019). Explains how to search for evidence that a branch can be discarded and how to check a residual clause by assuming its negation.
+4. Anders, Codel and Heule, [Simplify, Order, Break, Repeat](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2026.4) (2026). Section 2.1 interprets a substitution as a repair for assignments violating a new constraint. Our level-2 test allows stronger contradiction checks than ordinary unit propagation.
+5. Bonacina, Bonet, Kolokolova and Lauria, [Conditional Autarkies: Hard Formulas Made Easy](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2026.8) (2026). Section 2.1 distinguishes ordinary and conditional autarkies. The direct-satisfaction comparison in Note 06 uses ordinary autarkies.
+6. Bordeaux, Cadoli and Mancini, [A Unifying Framework for Structural Properties of CSPs: Definitions, Complexity, Tractability](https://www.microsoft.com/en-us/research/publication/a-unifying-framework-for-structural-properties-of-csps-definitions-complexity-tractability/) (2008). The definition of *fixability* explains the single-dial case where all other bits can stay unchanged.
+
+### Probing, groups and hidden links
+
+- Aspvall, Plass and Tarjan, [A Linear-Time Algorithm for Testing the Truth of Certain Quantified Boolean Formulas](https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2007WS/2SAT.pdf) (1979). The implication graph behind the short-clause test in Notes 01, 04 and 05.
+- Williams, Gomes and Selman, [On the connections between backdoors, restarts, and heavy-tailedness in combinatorial search](https://www.cs.cornell.edu/gomes/papers/sat03.pdf) (2003). Why assigning a few variables can expose a much easier remainder.
+- Dechter, [Bucket elimination: A unifying framework for reasoning](https://ics.uci.edu/~dechter/publications/r76A.pdf) (1999). Background for the exact table elimination in Note 03 and its dependence on width.
+- Heule and van Maaren, [Effective Incorporation of Double Look-Ahead Procedures](https://www.cs.cmu.edu/~mheule/publications/doublelook.pdf) (2007) and [Look-Ahead Based SAT Solvers](https://www.cs.cmu.edu/~mheule/publications/p01c05_lah.pdf#page=22) (2009). Additional trial assignments and the use of autarkies in SAT search.
+- Biere, Järvisalo and Kiesl, [Preprocessing in SAT Solving](https://fmv.jku.at/papers/BiereJarvisaloKiesl-SAT-Handbook-2021-Preprocessing-Chapter-Manuscript.pdf) (2021). Probing and substitution of equivalent literals, as used in Note 05.
+- Soos and Bryant, [Proof Generation for CDCL Solvers Using Gauss-Jordan Elimination](https://arxiv.org/abs/2304.04292) (2023). Reasoning about XOR constraints in SAT solvers.
+- Easley and Kleinberg, [Positive and Negative Relationships](https://courses.cit.cornell.edu/info204_2007sp/balance.pdf). Structural balance in signed graphs, useful for understanding the agreement and disagreement patterns in Note 04.
+
+### Algebra and proof complexity
+
+- Henshall, Schachte, Søndergaard and Whiting, [An Algorithm for Affine Approximation of Binary Decision Diagrams](https://cjtcs.cs.uchicago.edu/articles/CATS2009/8/contents.html) (2010). Extracting linear consequences of a Boolean function.
+- Hall, [On Representatives of Subsets](https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/jlms/s1-10.37.26) (1935). The matching criterion behind the construction in Note 01.
+- Ben-Sasson and Wigderson, [Short Proofs Are Narrow—Resolution Made Simple](https://people.inf.ethz.ch/emo/SatSem05/Papers/BensassonWidgerson01.pdf) (2001). How the width of clauses constrains resolution proofs.
+- Clegg, Edmonds and Impagliazzo, [Using the Groebner Basis Algorithm to Find Proofs of Unsatisfiability](https://www.cse.yorku.ca/~jeff/research/proof_systems/grobner.pdf) (1996). Polynomial reasoning about unsatisfiable formulas, the background for Note 02.
+- Alekhnovich and Razborov, [Lower Bounds for Polynomial Calculus: Nonbinomial Case](https://www.mathnet.ru/eng/tm403) (2003), and Razborov, [Propositional proof complexity](https://ems.press/books/standalone/262/5184) (2023). Why bounds on specific proof systems leave the general P versus NP question open.
+
+### Complexity, search and decision
+
+- Cook, [The P versus NP Problem](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf), and the [Clay Mathematics Institute overview](https://www.claymath.org/millennium/p-vs-np/). The formal problem statement and the role of NP-completeness.
+- Trevisan, [Computational Complexity, §2.4](https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf#page=14), and Aspnes, [Notes on Computational Complexity Theory, §5.3.1](https://cs.yale.edu/homes/aspnes/classes/468/notes.pdf#page=52). How to reduce SAT to 3-SAT and recover a key from a decision procedure.
+- Impagliazzo and Paturi, [On the Complexity of k-SAT](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturi_2001_jcss.pdf) (2001), and [ETH for problems beyond 3-SAT](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf). The Exponential Time Hypothesis and what a faster exponential algorithm would establish.
 
 ## Historical letters
 

@@ -1,0 +1,45 @@
+
+SELECTED
+mode        SAT    UNSAT   UNKNOWN   decided    unit calls
+control1      0       0       220         0        22,900
+repair1       0       0       220         0        54,311
+control2     59      10       151        69     3,054,965
+direct2      70      10       140        80     3,631,095
+cap1        123      18        79       141    13,462,933
+cap5        123      18        79       141    13,876,441
+repair2     128      18        74       146    13,921,852
+Exact unsatisfiable count 18
+New SAT decisions with a two-sided move 50
+Paired comparison against control2 gained 77 lost 0
+Paired comparison against direct2 gained 67 lost 1
+Paired comparison against cap1 gained 5 lost 0
+Paired comparison against cap5 gained 5 lost 0
+Decisions beyond cap 5, with size, ID, largest block and most bits changed
+24 100 20 17
+32 78 13 13
+48 38 25 19
+64 52 38 31
+64 75 43 26
+
+FRESH
+mode        SAT    UNSAT   UNKNOWN   decided    unit calls
+control1      0       0       100         0        12,900
+repair1       0       0       100         0        29,310
+control2      1       1        98         2     1,707,944
+direct2       4       1        95         5     2,031,869
+cap1         40      12        48        52    10,414,349
+cap5         41      12        47        53    10,701,827
+repair2      42      12        46        54    10,862,656
+Exact unsatisfiable count 16
+New SAT decisions with a two-sided move 32
+Paired comparison against control2 gained 52 lost 0
+Paired comparison against direct2 gained 49 lost 0
+Paired comparison against cap1 gained 2 lost 0
+Paired comparison against cap5 gained 1 lost 0
+Decisions beyond cap 5, with size, ID, largest block and most bits changed
+64 29 11 11
+
+Verified the 24-dial example, key counts and 17-bit transformation.
+87efe9026d3c3d34961ed4d5519e41c2d76cdffe119746bb2f7e743a878520af runs.jsonl
+210d3c79442ccd46bfb0ea4eac3125d3111fdf47097a2378837a1d366ad38646 audit.csv
+26d85e5b53a3d00424ffe5dc0e445ac44162799f3207f136ae8165b940bed124 cohort.csv
