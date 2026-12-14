@@ -1,10 +1,12 @@
 # Boolean Lock Lab · P vs NP
 
-[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Why 3-SAT is NP-complete](#why-3-sat-is-np-complete) · [Read the papers](#research-papers) · [Where the shortcut breaks](#where-the-shortcut-breaks) · [Run the experiments](#reproduce-the-work) · [Read the letters](#historical-letters)
+[Research synopsis](SYNOPSIS.md) · [Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Why 3-SAT is NP-complete](#why-3-sat-is-np-complete) · [Read the papers](#research-papers) · [Where the shortcut breaks](#where-the-shortcut-breaks) · [Run the experiments](#reproduce-the-work) · [Read the letters](#historical-letters)
 
 **Can you read a lock’s rules and choose one dial setting that keeps an opening combination possible?** If you could always do that in deterministic polynomial time, you could repeat the step to solve 3-SAT. That would prove P = NP.
 
-A search that settled all 1,000 sampled formulas stalled on a lock with **26,411 valid keys**. [Note 04](papers/Safe-Groups.pdf) shows how to open it in six moves by finding groups of dials that satisfy every rule they touch. The same method stalls on a six-dial ring with only two keys. **P versus NP remains open.**
+A search that settled all 1,000 sampled formulas stalled on a lock with **26,411 valid keys**. [Note 04](papers/Safe-Groups.pdf) shows how to open it in six moves by finding groups of dials that satisfy every rule they touch. That method stalls at its five-dial limit on a six-dial ring with only two keys.
+
+[Hidden Links](papers/Hidden-Links.md) solves the ring by recognizing that all six dials must agree. The same approach recovered 24 groups of 48 dials from 11,520 shuffled rules on a constructed lock. With one extra split it decided just one of 100 random 64-dial formulas. **P versus NP remains open.**
 
 ## How the lock works
 
@@ -61,8 +63,9 @@ These exploratory notes were prepared with ChatGPT for Boolean Lock Lab on Decem
 | 02 · [Can algebra find the dial reversals?](papers/Algebraic-Lock.pdf) | Encode every clause as a Boolean polynomial. Raising the degree limit from three to four solves the second 12-dial lock. Two 31-dial examples remain undecided. | [Algebra and replication](experiments/algebraic/) |
 | 03 · [Can we open any 3-SAT lock?](papers/One-Safe-Dial.pdf) | Test small groups of settings before solving the remaining equations. A three-dial group settles both 31-dial cases. A constructed family defeats this procedure at every fixed group budget. The paper also gives an exact fallback and an encoding using binary projective lines. | [Probes, tables and encoding](experiments/safe-dial/) |
 | 04 · [How many dials can we set safely?](papers/Safe-Groups.pdf) | Five is the minimum size of a first group that settles every rule it touches in the 28-dial lock. A second method recovers 378 helper dials in a 406-dial encoding of the same puzzle. On 900 sampled locks with 10–64 dials, the combined methods removed no more clauses than a simple one-dial test. | [Code and data](experiments/safe-groups/) · [Walkthrough](experiments/safe-groups/Five-Dials.html) |
+| 05 · [Can we uncover hidden links between dials?](papers/Hidden-Links.md) · [PDF](papers/Hidden-Links.pdf) | Prove implications, merge equal or opposite dials and try one extra split. The one-split method decided 1,250 of 1,500 sampled formulas. The initial tests learn nothing when each clause uses three distinct dials and no pair appears twice. | [Code and data](experiments/hidden-links/) · [Proof paths](papers/Hidden-Links.md#one-arrow-in-the-real-input) |
 
-See the [methods and results](experiments/README.md) for the seeds, measured counts, controls and limitations. [Paper source](papers/source/) is available for all four PDFs.
+See the [methods and results](experiments/README.md) for the seeds, measured counts, controls and limitations. [Paper source](papers/source/) is available for all five PDFs.
 
 ## Try the shortcut
 
@@ -100,16 +103,35 @@ python experiments/safe-groups/solve.py experiments/safe-groups/instances/equal6
 
 The first run returns `UNKNOWN`. The second returns `SAT` with `000000`. [The saved control](experiments/safe-groups/results/controls.json) includes both runs and both valid keys. Another algorithm can simplify each pair of clauses to an implication and solve this ring directly. The obstacle is specific to the shortcut. Allowing arbitrarily large groups loses the polynomial running-time guarantee of the bounded search.
 
+## What a hidden link buys us
+
+In [one test](experiments/hidden-links/instances/shuffled1152.cnf), dials 1 and 1,098 never share a clause. Five implications prove that if dial 1 is on, dial 1,098 must be off. Five more prove the converse. That rules out both `11` and `00` no matter how the other 1,150 dials are set. Verified keys realize both `01` and `10`. We can store one bit for the pair and recover the other by flipping it.
+
+[Read the full note in your browser](papers/Hidden-Links.md) or [download the interactive proof](https://raw.githubusercontent.com/helenristov/pnp-lab/main/experiments/hidden-links/Follow-the-Link.html) and open the saved HTML file. Each arrow traces back to numbered clauses. To see how the same program solves the six-dial ring or to check the saved evidence for all three large examples, run these commands from the repository root.
+
+```sh
+python experiments/hidden-links/links.py experiments/hidden-links/instances/equal6.cnf --proof
+python experiments/hidden-links/replay.py
+```
+
 ## Reproduce the work
 
 ```sh
 git clone https://github.com/helenristov/pnp-lab.git
 cd pnp-lab
 python verify.py
+```
+
+The quick check verifies the original 1,000 sampled formulas, cross-checks the 1,500-case comparison in Notes 04 and 05, tests the six-dial ring and replays the three large proofs. Use Python 3.12 with assertions enabled.
+
+For a complete rerun, the optional C++17 accelerator substantially reduces the time spent on Note 05. On Linux, macOS or WSL, run the following commands from the root. The Python-only version works if you omit the compiler command, but it takes much longer.
+
+```sh
+c++ -std=c++17 -O3 experiments/hidden-links/sweep.cpp -o experiments/hidden-links/sweep
 python verify.py --full
 ```
 
-The quick check regenerates the original 1,000 sample inputs, verifies the hashes and saved keys, checks the 1,500-case comparison in Note 04 and tests the six-dial ring. The full run repeats the experiments in a temporary directory, including independent model counts and the slower 28-dial scan. It compares all 22 generated result files with the committed copies. Allow several minutes and leave Python assertions enabled.
+The full run repeats the experiments in a temporary directory, including independent model counts and the slower 28-dial scan. It compares all 32 generated result files with the committed copies. Allow several minutes.
 
 To run the [website source](site/) locally, start a server **from the repository root** so the PDF links resolve.
 
@@ -117,7 +139,7 @@ To run the [website source](site/) locally, start a server **from the repository
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local lab](http://127.0.0.1:8000/site/). The browser runs the fixed 12-dial demo. The research solvers run in Python. To test the lab and the standalone walkthrough, run these commands from the root with Node.js 24 and Python 3.12. No package installation is required.
+Open [the local lab](http://127.0.0.1:8000/site/). The browser runs the fixed 12-dial demo. The research solvers run in Python. To test the lab and the five-dial walkthrough, run these commands from the root with Node.js 24 and Python 3.12. No package installation is required.
 
 ```sh
 node --test
@@ -130,7 +152,7 @@ A **safe** setting preserves at least one solution. A **forced** setting occurs 
 
 Suppose a procedure always ran in polynomial time and made a safe choice whenever a solution existed. Simplify the clauses after each choice and repeat at most once per dial. Check the final key against the original rules. A satisfiable input keeps a solution at every step, and an impossible input can never pass the final check. Conversely, a polynomial-time SAT decision procedure could test whether setting a dial to zero preserves a solution. This is the search-to-decision reduction behind note 03.
 
-The proposed shortcuts can stall. The exact fallback can require exponential work. Faster search on selected instances establishes neither P = NP nor P ≠ NP. For example, a bound of 1.5ⁿ is still exponential. That bound alone would be consistent with the [Exponential Time Hypothesis](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf#page=1), which rules out a subexponential algorithm for 3-SAT in the number of variables.
+The [last section of Hidden Links](papers/Hidden-Links.md#what-would-a-perfect-detector-imply) explains why a detector that could answer every equality question in polynomial time would already decide 3-SAT. A procedure that always finds one safe setting on each satisfiable remainder would suffice for the search. The proposed shortcuts can stall. The exact fallback can require exponential work. Faster search on selected instances establishes neither P = NP nor P ≠ NP. For example, a bound of 1.5ⁿ is still exponential. That bound alone would be consistent with the [Exponential Time Hypothesis](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf#page=1), which rules out a subexponential algorithm for 3-SAT in the number of variables.
 
 ## Historical letters
 

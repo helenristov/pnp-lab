@@ -1,10 +1,10 @@
 # Methods and results
 
-[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md)
+[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md)
 
 **SAT** means the solver produced a complete key that passes every original clause. **UNSAT** means it established that no key exists. **UNKNOWN** means the particular procedure stopped without deciding. In particular, a failed greedy choice can only rule out that attempt.
 
-## Four questions about the same rules
+## Five questions about the same rules
 
 ### 1. Can local clues determine which labels to flip?
 
@@ -35,6 +35,12 @@ An [autarky](safe-groups/safe_groups.py) sets a group of dials so that every rul
 [Note 04](../papers/Safe-Groups.pdf) also tests a different condition. A group may be left unset if every possible setting of the outside dials admits an inside response that satisfies all touched rules. The [combined solver](safe-groups/solve.py) first looks for [parity equations](safe-groups/parity.py), then [components with small boundaries](safe-groups/boundary.py), then fixed groups and individual deferred dials. A separate, optional probe can try the remaining formula. The random comparison excludes that probe.
 
 These tests answer a stronger question than whether some key survives a choice. The [six-dial ring](safe-groups/instances/equal6.cnf) illustrates the gap. An exhaustive check of all 64 strings gives two keys. Either value on any one dial preserves one key, but the combined reductions with a fixed-group limit of five leave all 12 clauses. At six the solver finds `000000`. See the [commands and recorded results](safe-groups/README.md#where-the-shortcut-breaks).
+
+### 5. Can we discover which dials must move together?
+
+[Hidden Links](../papers/Hidden-Links.md) tests individual settings and pairs. It keeps the clauses that simplify to at most two literals, looks for a contradiction in their implication graph and learns a short rule from each failed test. Mutual reachability in the graph of proved rules exposes equalities and oppositions. [The main solver](hidden-links/links.py) substitutes those relationships and repeats. [The optional split](hidden-links/condition.py) runs both settings of one more dial after a stall. A relationship must hold in every non-refuted case.
+
+In a pure 3-CNF with each pair of variables occurring at most once, each initial pair test reduces to at most two matchings and possibly a separate unit. Every such short formula is satisfiable. [The 255-dial experiment](hidden-links/results/projective255.json) exposes this failure and shows how one split recovers two complementary keys. [The replay](hidden-links/replay.py) proves uniqueness inside each branch. This is a limitation of a specific test.
 
 ## Sampling and independent checks
 
@@ -76,7 +82,13 @@ For the [1,500 matched inputs](safe-groups/results/sample.csv), compare the numb
 
 At four or five dials the group limit covers the entire problem. On 101 of the 900 inputs at 10–64 dials, both approaches deleted some clauses. On the other 799, neither did. They deleted equal numbers of clauses on every one of those 900 cases. [Totals by size](safe-groups/results/sample.json) and [the test procedure](safe-groups/trials.py) give the details.
 
+### Did the hidden links help?
+
+Using the [same 1,500 formulas](hidden-links/results/trials.csv) as Note 04, a single sweep decided 623 cases. Repeating to a fixed point decided 884. Allowing one extra split decided 1,250, including 999 complete keys and 251 refutations. Exact search independently checked the predictions. [The one-split method](hidden-links/results/trials.json) recovered 4,682 of 9,826 nonconstant pairs that agree or disagree across all solutions. At 64 dials it found zero of 2,229 pairs and decided one of 100. These counts measure coverage at one density. They do not compare running times.
+
 ## Stress tests outside the sample
+
+- **Hidden groups.** The detector recovered [24 groups in 11,520 clauses](hidden-links/results/shuffled1152.json). On a [second constructed input](hidden-links/results/mixed1120.json), it exposed the 28-dial problem inside 1,120 dials. Passing the remainder to the group search and reconstructing the full key satisfied all 11,276 clauses.
 
 - **One sign changes the answer.** [S](safe-dial/instances/S.cnf) and [U](safe-dial/instances/U.cnf) each have 31 dials and 155 clauses. Clause 3 changes from `-1 6 7` to `1 6 7`. The unbranched degree-four method gives `UNKNOWN` on both. The [algebra results](algebraic/results/examples.json) include a prefix search. The [probe results](safe-dial/results/examples.json) show a separate search over groups and the eight strict rows for dials 1, 2 and 5.
 - **Many keys, no forced move.** [blocks28.cnf](safe-dial/instances/blocks28.cnf) has four gates and four private six-bit blocks. Eleven gate patterns work, each with seven choices per block, giving 11 × 7⁴ = 26,411 keys. Two complementary keys show that every dial can take either value. The [full scan](safe-dial/results/scan.json) tried 3,683 groups including the empty group and 27,777 partial settings. None produced a key or forced a move. This family was constructed to challenge this specific procedure.
@@ -89,4 +101,4 @@ At four or five dials the group limit covers the entire problem. On 101 of the 9
 
 Run `python verify.py --full` from the repository root with Python 3.12 and assertions enabled. This runs the scripts in temporary copies with empty result directories, then compares the regenerated CSV, JSON and DIMACS files with the saved versions, allowing platform line endings. Running the scripts directly inside their own directories regenerates their local results.
 
-The three experiment directories are self-contained. All include the same algebra module and eight shared CNF inputs. The last two also share the probe and the 28-dial lock. [verify.py](../verify.py) checks that these copies agree. The paper layouts are maintained separately in [papers/source](../papers/source/).
+The first three experiment directories share the same algebra module and eight CNF inputs. The safe-dial and safe-groups studies also share the probe and the 28-dial lock. The hidden-links study shares the fixed-group search, ten input files and all 1,500 reference rows with safe-groups. For the optional accelerator, see the [build instructions](hidden-links/README.md#reproduce-a-deduction). [verify.py](../verify.py) checks that these copies agree. The paper layouts are maintained separately in [papers/source](../papers/source/).

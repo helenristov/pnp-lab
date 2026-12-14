@@ -16,6 +16,7 @@ EXPERIMENTS = Path(__file__).resolve().parent / "experiments"
 ALGEBRA = EXPERIMENTS / "algebraic"
 SAFE = EXPERIMENTS / "safe-dial"
 GROUPS = EXPERIMENTS / "safe-groups"
+LINKS = EXPERIMENTS / "hidden-links"
 
 
 def read_rows(path):
@@ -114,6 +115,26 @@ def audit_groups():
     print("Checked the safe-group sample of 1,500 formulas and the six-dial ring.", flush=True)
 
 
+def audit_links():
+    """The detector receives exactly the old locks and all 1,500 unplanted formulas."""
+    for src in [GROUPS / "safe_groups.py", *(GROUPS / "instances").glob("*.cnf")]:
+        dest = LINKS / src.relative_to(GROUPS)
+        assert src.read_bytes() == dest.read_bytes(), dest
+    old = read_rows(GROUPS / "results/sample.csv")
+    ref = read_rows(LINKS / "instances/reference.csv")
+    current = read_rows(LINKS / "results/trials.csv")
+    assert len(current) == 1500
+    for a, b, c in zip(old, ref, current, strict=True):
+        for field in ("n", "id", "sha256", "solutions"):
+            assert a[field] == b[field] == c[field], (field, c["n"], c["id"])
+    assert Counter(row["split_status"] for row in current) == {"SAT": 999, "UNSAT": 251, "UNKNOWN": 250}
+    for subset, truth, hits in [(current, 9826, 4682), ([r for r in current if r["n"] == "64"], 2229, 0)]:
+        assert sum(int(r["true_pairs"]) for r in subset) == truth
+        assert sum(int(r["split_pairs"]) for r in subset) == hits
+    run(LINKS, "check.py")
+    print("Checked Note 05 against Note 04 and replayed three large proofs.", flush=True)
+
+
 def reproduce():
     with TemporaryDirectory(prefix="pnp-lab-") as folder:
         work = Path(folder) / "experiments"
@@ -125,6 +146,8 @@ def reproduce():
         run(s, "geometry.py")
         run(work / "safe-groups", "study.py")
         run(work / "safe-groups", "trials.py")
+        run(work / "hidden-links", "study.py")
+        run(work / "hidden-links", "trials.py")
         expected = {p.relative_to(EXPERIMENTS) for p in EXPERIMENTS.glob("*/results/*") if p.is_file()}
         generated = {p.relative_to(work) for p in work.glob("*/results/*") if p.is_file()}
         assert expected == generated, expected ^ generated
@@ -142,5 +165,6 @@ if __name__ == "__main__":
     args = cli.parse_args()
     audit()
     audit_groups()
+    audit_links()
     if args.full:
         reproduce()
