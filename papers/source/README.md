@@ -1,6 +1,6 @@
-# Typesetting the seven notes
+# Typesetting the eight notes
 
-The [PDFs](../) are ready to read. [Notes 01–05](#notes-01-to-05) and [Note 07](#note-07) use ReportLab. [Note 06](#note-06) uses LaTeX. Use this directory only to edit or render the notes. The Python renderers for Notes 01–05 specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
+The [PDFs](../) are ready to read. [Notes 01–05](#notes-01-to-05), [Note 07](#note-07) and [Note 08](#note-08) use ReportLab. [Note 06](#note-06) uses LaTeX. Use this directory only to edit or render the notes. The Python renderers for Notes 01–05 specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
 
 ## Notes 01 to 05
 
@@ -52,3 +52,14 @@ Use Python 3.12 and ReportLab 4.4.9. Supply static Lato Regular and Bold, Lora R
 python -m pip install reportlab==4.4.9
 python papers/source/proof_gaps.py
 ```
+
+
+## Note 08
+
+[One Safe Turn](../One-Safe-Turn.pdf) is a six-page illustrated report. The [renderer](one_safe_turn.py) contains the diagrams, certificate, results and text. From the repository root, use the ReportLab and static fonts described under [Notes 01 to 05](#notes-01-to-05).
+
+```sh
+python papers/source/one_safe_turn.py
+```
+
+The output is `papers/build/One-Safe-Turn.pdf`. To verify the underlying data separately, run `python experiments/conditional-repairs/check.py`. See the [full audit instructions](../../experiments/conditional-repairs/) to regenerate the results.

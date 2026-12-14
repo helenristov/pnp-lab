@@ -1,0 +1,30 @@
+Keys 1221
+Covered 3623878656
+Pruned by counts 3620692644
+Failed translation 1984820
+Success 1201192
+Minimum 3 target 18 guard mask 9437185
+0 -> 199680
+8388608 -> 199680
+1048576 -> 7277568
+9437184 -> 7277568
+1 -> 56823022
+8388609 -> 211456
+1048577 -> 166400
+9437185 -> 56844288
+Size 3 wins 3
+Size 4 wins 132
+Size 5 wins 2051
+Size 6 wins 14786
+Size 7 wins 64811
+Size 8 wins 162811
+Size 9 wins 253607
+Size 10 wins 272817
+Size 11 wins 215441
+Size 12 wins 128815
+Size 13 wins 58962
+Size 14 wins 20550
+Size 15 wins 5320
+Size 16 wins 969
+Size 17 wins 111
+Size 18 wins 6

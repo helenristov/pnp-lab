@@ -1,6 +1,6 @@
 # Running Boolean Lock Lab
 
-[Research report](README.md) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
+[Research report](README.md) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
 
 ## Setup
 
@@ -17,14 +17,15 @@ Use `python3.12` on systems where `python` selects a different version, or `py -
 
 ## Three ways to run the work
 
-**1. Run the examples.** Call `python demo.py` for all seven or pass a single study number. These commands use the actual solvers on example inputs.
+**1. Run the examples.** Call `python demo.py` for all eight or pass a single study number. These commands use the actual solvers on example inputs.
 
 ```sh
 python demo.py 4
 python demo.py 7
+python demo.py 8
 ```
 
-The first demonstrates why a group of five succeeds where four fail. The second shows both a success and a failure of the new method. `SAT` means a verified key, `UNSAT` means no key exists, and `UNKNOWN` means the method could not decide.
+The first demonstrates why a group of five succeeds where four fail. The second contrasts a 64-dial success with a five-dial stall. The third finds an 18-dial move and verifies the 27-dial rule. `SAT` means a verified key, `UNSAT` means no key exists, and `UNKNOWN` means the method could not decide.
 
 **2. Check the records.** This checks the saved data without rerunning the expensive searches. It also exercises small formulas with known answers, replays proofs, matches the original inputs across studies, and verifies the keys.
 
@@ -32,11 +33,11 @@ The first demonstrates why a group of five succeeds where four fail. The second 
 python verify.py
 ```
 
-Expected final line is `Saved results checked for all seven studies.`
+Expected final line is `Saved results checked for all eight studies.`
 
-**3. Regenerate the results.** Pick one of the next two commands. Both use temporary directories. They compare 35 earlier files and nine follow-up files with the checked-in data, allowing platform line endings. This includes exact searches that can take exponential time.
+**3. Regenerate the results.** Pick one of the next two commands. Both use temporary directories. They compare 35 files from Notes 01–06, nine from Note 07 and either 26 or 28 from Note 08 and its supplement with the published data. They allow for platform line endings. This includes exact searches that can take exponential time.
 
-On Linux or WSL with `c++` supporting C++17, use the accelerated option. It builds the Hidden Links and Note 07 accelerators in temporary directories and tests them against Python.
+On Linux or WSL with `c++` supporting C++17, use the accelerated option. It also compiles and checks both exhaustive C++ audits of the 27-dial example.
 
 ```sh
 python verify.py --full --native
@@ -48,7 +49,7 @@ For a portable run with no compiler, use the Python option. This can be substant
 python verify.py --full
 ```
 
-Expected final line is `All 44 regenerated result files match.` To regenerate just the latest study, see [Note 07](#run-the-follow-up). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
+Python alone ends with `All 70 regenerated result files match.` The native run ends with `All 72 regenerated result files match.` To regenerate only the newest study, see [Note 08](#run-one-safe-turn). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
 
 ## Try the shortcut
 
@@ -207,6 +208,24 @@ python experiments/proof-gaps/reproduce.py --workers 4
 ```
 
 The [study guide](experiments/proof-gaps/) maps the fields in the JSON Lines logs to the algorithms. The [41-key table](experiments/proof-gaps/results/41-Lock-Keys.csv) is a subset of the [120-row ledger](experiments/proof-gaps/results/ledger.csv). The solver does not read either table.
+
+## Run One Safe Turn
+
+These commands run from the repository root. Keep assertions enabled. [Read the paper](papers/One-Safe-Turn.pdf) or [browse the results](experiments/conditional-repairs/final/).
+
+| Goal | Command | Expected result |
+| --- | --- | --- |
+| Discover a turn and verify a second one | `python demo.py 8` | The 18-dial key count falls from 92 to 60. All eight rows pass on 27 dials. |
+| Check only the supplied three-guard table | `python experiments/conditional-repairs/verify27.py` | 188 contradictions and rejection of a damaged row |
+| Compare saved totals and verify original keys and impossibilities | `python experiments/conditional-repairs/check.py` | 208 verified keys and 12 impossibilities across the two samples |
+| Audit the minimum on 27 dials without a compiler | `python experiments/conditional-repairs/audit_masks.py` | Zero successes for 0, 1 and 2 readings. The table above supplies a working three-reading certificate. |
+| Replay the 39-case partial repair comparison | `python experiments/conditional-repairs/partial.py --native --workers 4` | 164 and 70 certified trials across the two subsets. Omit `--native` without Linux and C++17. |
+| Regenerate Python results | `python experiments/conditional-repairs/reproduce.py` | 26 files match |
+| Include all guard-set sizes on Linux or WSL with C++17 | `python experiments/conditional-repairs/reproduce.py --native` | 28 files match |
+
+The two reproduction commands use a temporary directory and default to four workers. Use `--workers 1` for one worker. A pure Python replay can take considerably longer. For individual programs and the two C++ implementations, follow the [Note 08 instructions](experiments/conditional-repairs/README.md).
+
+The key-retention experiment reuses Note 07 from its recorded starting points. It also generates a separate sample of 100 formulas using seed 321947. Note 07’s original solver remains available to reproduce the earlier behavior. The [15 web tests](tests/) check the interactive lab’s JavaScript separately from these Python experiments.
 
 ## Try your own lock
 

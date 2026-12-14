@@ -19,6 +19,7 @@ GROUPS = EXPERIMENTS / "safe-groups"
 LINKS = EXPERIMENTS / "hidden-links"
 REPAIR = EXPERIMENTS / "branch-repair"
 GAPS = EXPERIMENTS / "proof-gaps"
+CONDITIONAL = EXPERIMENTS / "conditional-repairs"
 
 
 def read_rows(path):
@@ -203,7 +204,9 @@ def reproduce(native=False):
     # Note 07 has its own isolated runner and can also be reproduced independently.
     run(GAPS, "reproduce.py", "--workers", "4", *(["--native"] if native else []))
     more = sum(p.is_file() for p in (GAPS / "results").iterdir())
-    print(f"All {len(expected) + more} regenerated result files match.")
+    run(CONDITIONAL, "reproduce.py", "--workers", "4", *(["--native"] if native else []))
+    count = len(list((CONDITIONAL / "final").glob("*"))) - (0 if native else 2)
+    print(f"All {len(expected) + more + count} regenerated result files match.")
 
 
 if __name__ == "__main__":
@@ -212,7 +215,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--full", action="store_true", help="Rerun the experiments, including the 28-dial scan.")
     cli.add_argument("--native", action="store_true",
-                     help="With --full, compile both temporary C++17 accelerators on Linux.")
+                     help="With --full, compile the temporary C++17 accelerators and guard audits on Linux.")
     args = cli.parse_args()
     if args.native and not args.full:
         cli.error("--native requires --full")
@@ -223,6 +226,7 @@ if __name__ == "__main__":
     audit_links()
     audit_repairs()
     audit_followup()
-    print("Saved results checked for all seven studies.", flush=True)
+    run(CONDITIONAL, "check.py")
+    print("Saved results checked for all eight studies.", flush=True)
     if args.full:
         reproduce(args.native)

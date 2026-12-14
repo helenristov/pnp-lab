@@ -82,11 +82,19 @@ def followup():
     print("  " + run("proof-gaps", "demonstrate.py").replace("\n", "\n  "))
 
 
+def conditional():
+    """A safe turn on 18 dials and an eight-row certificate on 27"""
+    output = run("conditional-repairs", "demo.py").replace(
+        "python audit_masks.py", "python experiments/conditional-repairs/audit_masks.py")
+    print("  " + output.replace("\n", "\n  "))
+    print("  " + run("conditional-repairs", "verify27.py").replace("\n", "\n  "))
+
+
 if __name__ == "__main__":
-    demos = (orientation, algebra, probes, groups, links, repair, followup)
+    demos = (orientation, algebra, probes, groups, links, repair, followup, conditional)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("note", type=int, choices=range(1, len(demos)+1), nargs="?",
-                     help="Optional study number. Omit to run all seven.")
+                     help="Optional study number. Omit to run all eight.")
     args = cli.parse_args()
     if not __debug__:
         cli.error("Run without -O to keep all checks enabled.")

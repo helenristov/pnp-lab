@@ -2,9 +2,9 @@
 
 **Boolean Lock Lab · Research synopsis · 13 December 2026**
 
-[All seven studies](README.md#research-papers) · [Latest paper](papers/Examining-41-Locks.pdf) · [Data and code](experiments/proof-gaps/) · [Run the examples](RUNNING.md)
+[All eight studies](README.md#research-papers) · [Latest paper](papers/One-Safe-Turn.pdf) · [Newest data and code](experiments/conditional-repairs/) · [Run the examples](RUNNING.md)
 
-Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. The latest study also shows the cost of seeking that guarantee. On 41 selected locks, searching directly for a key used far fewer inference calls.
+Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. In the eighth study we found exact limits on one way of making a safe choice. We also caught the solver discarding working keys during proof attempts. Recovering those keys saved work, although direct search still used the fewest inference calls.
 
 ## How the question changed
 
@@ -17,6 +17,7 @@ The lock is a model of 3-SAT. Each dial is a Boolean variable. Each visible rule
 5. **[Hidden links](papers/Hidden-Links.md).** The ring has just two keys, `000000` and `111111`. Neither value is forced on any one dial, yet every pair must agree. The new program recognized all 15 equalities in one sweep. A single choice now determines the whole ring.
 6. **[Finding safe choices](papers/Branch-Repair.pdf).** Propose the settings forced by a trial. Check whether applying them to any key on the opposite branch would leave every rule satisfied. A successful check lets us keep the trial and its consequences.
 7. **[Where the 41 locks stalled](papers/Examining-41-Locks.pdf).** Allow a bounded proof by cases. If no other move follows, try two dials together and keep their consequences only when they finish the lock.
+8. **[One Safe Turn](papers/One-Safe-Turn.pdf).** Allow the repair to depend on a few other dials. Certify every case, then commit just the target. Test the cost of discovering a rule separately from the cost of verifying it.
 
 ## How Hidden Links works
 
@@ -57,6 +58,30 @@ In 41 of the 74 earlier cases, the old procedure had proposed a valid repair but
 
 A [five-dial counterexample](experiments/proof-gaps/examples/five.cnf) needs a mixture of zeros and ones in both triples `(a,b,c)` and `(c,d,e)`. The combined method stalls after 40 pair trials. Yet `01001` works, and so do 17 other keys. Keeping a partial setting that settles all the clauses it touches can solve [this entire family](experiments/proof-gaps/family.py).
 
+[Another replay](experiments/conditional-repairs/#supplementary-partial-repairs) examined 39 of the same cases where progress had stopped after at least one repair. Of 237 valid partial trials in the exact audit, a bounded check certified 234. Only three cases produced a certificate before pair search found a key. Total calls rose when the extra checks were included.
+
+## How much information did one safe turn need?
+
+Consider a fixed set of dials to read. For each possible reading, pick one set of bits to flip together on keys with the wrong target. Leave the dials read unchanged. This reasoning is hypothetical. After proving every case, we can set the target even without knowing a key.
+
+| Example | Fewest dials read under this rule | Working keys before and after | How we found the rule |
+| --- | ---: | --- | --- |
+| [18 dials](experiments/conditional-repairs/final/challenge.cnf) | 1 | 92 to 60 | The program detected parity equations and tested flips from the clauses. |
+| [27 dials](experiments/conditional-repairs/final/barrier.cnf) | 3 | 1,221 to 864 | Exhaustive analysis found eight patterns indexed by dials 1, 21 and 24. |
+
+The [27-dial verifier](experiments/conditional-repairs/verify27.py) checked every pattern using only the clauses and the table. It also rejected an intentionally damaged copy. The [two independent counts](experiments/conditional-repairs/#full-finite-audit-of-the-number-of-guards) established that no pattern table of this kind using fewer than three readings works for any target on this lock. Even the all-zero key opens it. The lower bound concerns certifying the turn under this specific rule.
+
+## What improved the solver?
+
+When a proof attempt found a complete key, the earlier routine reported only that it could not prove a contradiction. The revised routine restores earlier choices, verifies the candidate against the original clauses and stops on success. This recovered every one of the 87 keys missed by repairs alone on the same 120 stopping points. Two other conditional repair tests deliberately ignored such incidental keys. They completed 55 and 18 of those 87 cases, respectively.
+
+| Sample | SAT | UNSAT | UNKNOWN | Calls with pair trials | Calls keeping keys | Direct search calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [120 old stops](experiments/conditional-repairs/final/captured.csv) | 116 | 4 | 0 | 164,354 | 33,759 | 1,117 |
+| [100 new formulas](experiments/conditional-repairs/final/new.csv) | 92 | 8 | 0 | 173,632 | 66,665 | 1,209 |
+
+The outcome columns describe immediate key verification. Both SAT and UNSAT count as resolved. The pair procedure decided 99 of the 100 new cases. Direct search decided all of both samples. Calls to P2 count invocations of a variable-cost routine. These sample results do not establish worst-case running time.
+
 ## What a proof would still need
 
 A **forced** setting occurs in every key. A **safe** setting leaves at least one key possible. To commit a setting while looking for one key, the second guarantee suffices. In the six-dial ring, choosing either value is safe. In a lock with no keys, neither choice can succeed.
@@ -65,6 +90,6 @@ A proof of P = NP could give a deterministic procedure that always runs in polyn
 
 **The missing step is guaranteed progress at bounded cost.** Fixed-depth tests can stop with no conclusion. Allowing an unrestricted sequence of two-way splits can produce an exponential search tree. Detecting every equality is itself a demanding target. For any puzzle F, make a new lock that opens when two fresh dials agree **or** F opens. The new lock always opens. The two dials must agree in every key exactly when F has no key. A complete polynomial-time equality detector would therefore already decide 3-SAT. [The three-literal construction](papers/Hidden-Links.md#what-would-a-perfect-detector-imply) makes this precise.
 
-The [three-dial counterexample](experiments/branch-repair/examples/three.cnf) rejects only `000` and `111`. Changing one dial can turn a working key into one of those failures. No dial forces a second setting. Choosing two different values together would solve the puzzle, yet our trial rule cannot propose that pair. The follow-up tries that pair successfully. Its remaining challenge is to keep useful partial results cheaply. An exact audit found 164 valid partial pair trials across 14 of the 19 stalls left after stronger repairs. These may include additional implied settings. The experiments establish neither P = NP nor P ≠ NP.
+The [three-dial counterexample](experiments/branch-repair/examples/three.cnf) rejects only `000` and `111`. Changing one dial can turn a working key into one of those failures. No dial forces a second setting. Choosing two different values together would solve the puzzle, yet our trial rule cannot propose that pair. The follow-up tries that pair successfully. The next study investigated how cheaply useful partial results could be retained. An exact audit found 164 valid partial pair trials across 14 of the 19 stalls left after stronger repairs. These may include additional implied settings. The experiments establish neither P = NP nor P ≠ NP.
 
 [Reproduce the work](README.md#reproduce-the-work) · [Research references](README.md#research-references) · [Historical letters](README.md#historical-letters)

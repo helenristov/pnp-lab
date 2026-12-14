@@ -1,0 +1,45 @@
+{
+  "all": {
+    "calls": 33759,
+    "direct": {
+      "SAT": 116,
+      "UNSAT": 4
+    },
+    "direct_calls": 1117,
+    "n": 120,
+    "old_calls": 128553,
+    "paired": {
+      "SAT": 116,
+      "UNSAT": 4
+    },
+    "source": {
+      "end": 4,
+      "refutation": 109,
+      "regular": 7
+    },
+    "status": {
+      "SAT": 116,
+      "UNSAT": 4
+    },
+    "with_pair_calls": 164354
+  },
+  "previous_stalls": {
+    "calls": 20457,
+    "direct": {
+      "SAT": 87
+    },
+    "direct_calls": 710,
+    "n": 87,
+    "old_calls": 97252,
+    "paired": {
+      "SAT": 87
+    },
+    "source": {
+      "refutation": 87
+    },
+    "status": {
+      "SAT": 87
+    },
+    "with_pair_calls": 133053
+  }
+}

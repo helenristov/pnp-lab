@@ -1,24 +1,31 @@
 # Boolean Lock Lab · P vs NP
 
-[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#quick-start) · [Seven papers](#research-papers) · [Results](#experimental-results) · [Limits](#what-would-settle-the-question) · [References](#research-references) · [Letters](#historical-letters)
+[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#quick-start) · [Eight papers](#research-papers) · [Results](#experimental-results) · [Proof limits](#what-would-settle-the-question) · [References](#research-references) · [Letters](#historical-letters)
 
-**Can the rules of a lock tell us which dial to turn next?** We use Boolean locks to study 3-SAT. The rules are visible. The challenge is to find a combination that passes every rule, or prove that none exists.
+**Can we prove a dial is safe to turn before we know a working combination?** Sometimes. The lock is a 3-SAT formula with visible rules. A **forced** setting occurs in every working key. A **safe** setting keeps at least one working key possible whenever one existed. Finding one key only requires the second guarantee.
 
-Across seven studies, we went from reversing dial labels to discovering hidden relationships and proving when it is safe to commit several settings at once. Our most useful distinction is between a value that **every key requires** and one that **leaves at least one key possible**.
+## Summary
 
-**The follow-up resolved all 120 previously undecided locks.** 3-SAT asks whether any key opens the lock. A proof that no key exists answers that question just as conclusively as finding a working key.
+[One Safe Turn](papers/One-Safe-Turn.pdf), the eighth study, tests a repair that reads a fixed set of other dials and uses their values to choose which bits to flip. Those readings are hypothetical. We prove that every possible reading has a valid repair, then fix only the target dial.
 
-| Outcome | What the solver established | Cases | Resolved? |
-| --- | --- | ---: | --- |
-| `SAT` | A complete key passed every original clause. | 116 | Yes |
-| `UNSAT` | No key can satisfy all the clauses. | 4 | Yes |
-| `UNKNOWN` | The solver stopped without reaching either conclusion. | 0 | No |
+| Constructed lock | Working keys | Fewest other dials read | Safe setting | Keys left |
+| --- | ---: | ---: | --- | ---: |
+| [18 dials, 57 clauses](experiments/conditional-repairs/final/challenge.cnf) | 92 | 1 | Dial 1 on | 60 |
+| [27 dials, 81 clauses](experiments/conditional-repairs/final/barrier.cnf) | 1,221 | 3 | Dial 18 on | 864 |
 
-Of the [41 locks examined in depth](#why-focus-on-41-locks), stronger proofs justified a first move on all 41 and finished 22. Trying pairs of dials after the repairs found the remaining 19 keys. Direct search found all 41 with far fewer calls to the same inference routine.
+These are exact minimums for **one fixed flip pattern per reading of unchanged dials** on these examples. The program found the 18-dial move from the clauses. An exhaustive analysis found the 27-dial rule. A separate verifier checked its eight cases using the clauses alone. [See the proof and limits](#how-a-conditional-repair-works).
 
-**P versus NP remains open.** On a separate [five-dial counterexample](#where-the-shortcut-breaks), the shortcut still returns `UNKNOWN`. These unresolved cases show us where to focus next. To [prove P = NP this way](#what-would-settle-the-question), we would need to show that a deterministic algorithm correctly decides **every** 3-SAT instance in **polynomial time**, including instances with no key.
+**A separate change to the solver recovered keys it was discarding.** Some attempts to prove a choice impossible had already produced a working key. Checking that key immediately reduced calls to the inference routine by **79.5%** on 120 earlier cases. Direct search still used far fewer calls. [Compare the methods](#what-changed-when-the-solver-kept-keys).
 
-[Read the five-page follow-up](papers/Examining-41-Locks.pdf) · [Inspect the 41 keys](experiments/proof-gaps/results/41-Lock-Keys.csv) · [See all 120 follow-up cases](experiments/proof-gaps/results/ledger.csv) · [Short synopsis](SYNOPSIS.md)
+| Outcome with immediate key verification | [120 earlier cases](experiments/conditional-repairs/final/captured.csv) | [100 new cases](experiments/conditional-repairs/final/new.csv) | Resolved? |
+| --- | ---: | ---: | --- |
+| `SAT` · A complete key passed every original clause | 116 | 92 | Yes |
+| `UNSAT` · No key can satisfy all the clauses | 4 | 8 | Yes |
+| `UNKNOWN` · The procedure reached neither conclusion | 0 | 0 | No |
+
+**P versus NP remains open.** Both a verified key and a proof of impossibility answer the decision question. Only `UNKNOWN` leaves an individual case unresolved. Even for the cases we can decide, a [general proof](#what-would-settle-the-question) needs a polynomial worst-case bound covering **every** input. The [27-dial example](#how-a-conditional-repair-works) still stops the bounded search, even though the all-zero key opens it.
+
+[Short synopsis](SYNOPSIS.md) · [New paper](papers/One-Safe-Turn.pdf) · [Code and raw results](experiments/conditional-repairs/) · [Previous 41-lock study](papers/Examining-41-Locks.pdf) · [41 verified keys](experiments/proof-gaps/results/41-Lock-Keys.csv)
 
 ## Quick start
 
@@ -31,7 +38,7 @@ python demo.py
 python verify.py
 ```
 
-[demo.py](demo.py) runs one example from each study. Use `python demo.py 7` for just the latest study. [verify.py](verify.py) checks saved inputs, witnesses and comparisons. It ends with `Saved results checked for all seven studies.` [Full regeneration and individual commands](#reproduce-the-work) are below.
+[demo.py](demo.py) runs one example from each study. Use `python demo.py 8` for just the latest study. [verify.py](verify.py) checks saved inputs, witnesses and comparisons. It ends with `Saved results checked for all eight studies.` [Full regeneration and individual commands](#reproduce-the-work) are below.
 
 ## How the lock works
 
@@ -57,7 +64,7 @@ The [research input](experiments/algebraic/results/lab.cnf) reverses the labels 
 
 ## Research papers
 
-These exploratory notes were prepared with ChatGPT for Boolean Lock Lab on December 13, 2026. Each row links a paper to the code and data behind it.
+These exploratory notes were prepared with ChatGPT for Boolean Lock Lab in December 2026. Each row links a paper to the code and data behind it.
 
 | Study | Finding and limitation | Reproduce |
 | --- | --- | --- |
@@ -68,6 +75,7 @@ These exploratory notes were prepared with ChatGPT for Boolean Lock Lab on Decem
 | 05 · [Hidden Links](papers/Hidden-Links.pdf) | We proved that all 15 pairs in the ring must agree, even though either value works on each dial. The detector also recovered 24 planted groups from 11,520 clauses. It missed every varying linked pair in the random 64-dial subset. | [Detector](experiments/hidden-links/) · [Worked proof](papers/Hidden-Links.md) |
 | 06 · [Finding Safe Choices in 3-SAT](papers/Branch-Repair.pdf) | We tested whether rewriting a block of bits could turn every existing key into a valid key with our chosen setting. The method decided 146 of 220 earlier misses. Even a three-dial lock can defeat its proposal rule. | [Repair algorithm](experiments/branch-repair/) |
 | 07 · [Where the 41 Locks Stalled](papers/Examining-41-Locks.pdf) | Stronger proofs and a final pair trial resolved 120 recorded stalls, including the 41 studied in depth. A connected family of locks exposes the limit of that final trial. | [Follow-up study](experiments/proof-gaps/) · [Results](experiments/proof-gaps/results/summary.txt) |
+| 08 · [One Safe Turn](papers/One-Safe-Turn.pdf) | Conditional bit flips certify a safe turn after reading one dial on an 18-dial lock and three on a 27-dial lock. Checking the larger rule is much easier than the exhaustive search that found it. | [Algorithm and proof checks](experiments/conditional-repairs/) · [Solver results](experiments/conditional-repairs/final/) |
 
 [Methods, sampling and controls](experiments/README.md) · [Paper source and build instructions](papers/source/) · [Step-by-step commands](RUNNING.md)
 
@@ -86,7 +94,23 @@ The random experiments use **four clauses per dial**. Each clause has three dist
 | [74 earlier stalls](experiments/proof-gaps/results/ledger.csv) | Note 07, resuming prior commitments | 74 | 0 | 0 |
 | [46 later stalls](experiments/proof-gaps/results/ledger.csv) | Note 07, resuming prior commitments | 42 | 4 | 0 |
 
-The last two rows are a **retrospective** evaluation. We developed the pair test after inspecting the failures. Both the combined method and unrestricted direct search resolved these 120 cases. The four impossibilities came from the repair stage. Failure to find a successful pair by itself always returns `UNKNOWN`.
+The two Note 07 rows are a **retrospective** evaluation. We developed the pair test after inspecting the failures. Both the combined method and unrestricted direct search resolved these 120 cases. The four impossibilities came from the repair stage. Failure to find a successful pair by itself always returns `UNKNOWN`.
+
+### What changed when the solver kept keys?
+
+**P2** propagates forced values, then temporarily tests each remaining dial both ways. If unit propagation contradicts one value, P2 fixes the other and repeats. A proof attempt can reach a complete key instead of a contradiction. The old proof routine returned only whether it found a contradiction. [The revised routine](experiments/conditional-repairs/keep_keys.py) restores earlier choices, fills unused dials with zero and checks the resulting key against every original clause before returning `SAT`.
+
+| Method | Earlier 120 decided | P2 calls | New 100 decided | P2 calls |
+| --- | ---: | ---: | ---: | ---: |
+| Note 07 repairs, then pair trials | 120 | 164,354 | 99 | 173,632 |
+| Note 08 immediate key verification | 120 | 33,759 | 100 | 66,665 |
+| Unrestricted depth-first search | 120 | 1,117 | 100 | 1,209 |
+
+The [earlier sample](experiments/conditional-repairs/final/captured-summary.json) resumes the same 74 + 46 stopping points as Note 07. Repairs alone returned 29 keys and four impossibilities. All **87** remaining cases had a key inside a proof attempt. The change recovered those keys before pair trials. These cases include the [41 studied in depth](#why-focus-on-41-locks).
+
+The [new sample](experiments/conditional-repairs/final/new-summary.json) starts from scratch on [100 unfiltered formulas](experiments/conditional-repairs/final/new-inputs.jsonl), each with 64 dials and 256 clauses, seed `321947`. This is a different sample from the 100 in Note 06. The older pair method left `new-64-44` undecided. Immediate verification found its key. A [separate checker](experiments/conditional-repairs/validate.py) validated all **208 keys** and independently rechecked all **12 impossibilities** across these two sets.
+
+P2 calls vary in cost. These totals count calls. They give no wall-clock speedup estimate. The percentage reduction compares immediate verification with the earlier pair method on the same 120 cases. The direct solver is a useful control, and its unrestricted search tree can still grow exponentially.
 
 ### What changed across the methods?
 
@@ -99,7 +123,7 @@ The last two rows are a **retrospective** evaluation. We developed the pair test
 
 An [exact audit](experiments/proof-gaps/exact.py) divided the 74 earlier stalls into two groups. In **41** the program had proposed at least one valid repair but could not prove it. In the other **33** none of its proposals worked on every surviving key. The solver received the clauses and previous commitments without the audit answers. Of the 41, [39 had at least one forced dial](experiments/proof-gaps/results/summary.txt). In the other two, every active dial could still go either way.
 
-We compared four methods from the same 41 stopping points. **P2** is the shared routine that follows forced settings and tests whether either value of an unset dial immediately leads to a contradiction by unit propagation.
+We compared four methods from the same 41 stopping points. These comparisons use the same [P2 inference routine](#what-changed-when-the-solver-kept-keys).
 
 | Method | Verified keys out of 41 | Calls to P2 |
 | --- | ---: | ---: |
@@ -187,7 +211,62 @@ python experiments/proof-gaps/solve.py --cnf experiments/proof-gaps/examples/fiv
 
 The first command returns `UNKNOWN`. The second returns `SAT`. This extends to [any number of triples sharing one dial](experiments/proof-gaps/family.py). With `m` outer pairs, one batch of guesses followed by P2 needs at least `m + 1` guesses to cover all clauses. A different strategy settles each outer pair with `01` and keeps that progress. That strategy works on this family, including a 63-dial test.
 
-**Next question.** Can we recognize useful partial repairs cheaply? The audit found **164 valid but incomplete pair trials across 14 of the 19 locks**. Those trials include consequences derived from the pair. On none of the 19 could two bare dial settings alone satisfy every clause they touched. Finding a cheap test that bridges that gap is still open for this method.
+**Why try conditional repairs?** The audit found **164 valid but incomplete pair trials across 14 of the 19 locks**. Those trials include consequences derived from the pair. On none of the 19 could two bare dial settings alone satisfy every clause they touched. Note 08 examined whether a repair that depends on the other settings can make progress.
+
+### Did partial repairs save work?
+
+In a [supplementary replay](experiments/conditional-repairs/partial.py), 39 of the 87 stalls came after at least one successful repair. We tried two dials at a time and tested whether a partial result could be applied to *every* existing key. The exact audit found 237 valid partial trials. The bounded test certified 234, representing 78 distinct blocks across 27 locks. Several trials can produce the same block.
+
+Only **3 of 39** cases yielded a certified partial move before an ordinary pair trial supplied a complete key. Checking partial moves increased P2 calls from 24,426 to 30,750 under the same trial order. Both approaches found all 39 keys. [Case records](experiments/conditional-repairs/final/partial.jsonl) · [Breakdown by sample](experiments/conditional-repairs/#supplementary-partial-repairs)
+
+## How a conditional repair works
+
+Suppose someone has a working key and will not show it to us. We give them instructions that set a target dial and keep every rule satisfied. If the instructions work for every valid starting key, we can safely fix that target in our own search. We never have to ask which key they hold.
+
+On the **18-dial lock**, leave an already-on dial 1 alone. For any key with dial 1 off, the following two cases cover every possibility. A flip exchanges 0 and 1.
+
+| Value of dial 4 | Dials to flip together | Keys needing this repair |
+| --- | --- | ---: |
+| 0 | 1, 3, 5, 6, 7, 8 | 24 |
+| 1 | 1, 2, 7, 8 | 8 |
+
+![Two verified examples. With dial 4 off, 000000000 becomes 101011110. With dial 4 on, 011110101 becomes 101110011. Both keep the suffix 110110000.](experiments/conditional-repairs/turn.svg)
+
+Both cases turn dial 1 on and keep dial 4 unchanged. The remaining 60 keys already have dial 1 on. Different starting keys can lead to the same destination. The solver commits **only dial 1**.
+
+1. **Propose flips.** [Find parity rules](experiments/conditional-repairs/flips.py) by grouping clauses on the same dials. An even number of flips in each parity rule preserves it. Solve the resulting linear equations over bits, then try individual basis vectors and pairwise sums.
+2. **Check the other clauses.** Suppose a clause fails after the flips. Its flipped literals had to be true beforehand and its untouched literals false. Try to derive a contradiction from these conditions, the reading and the original rules. Require a contradiction for every affected clause in every case.
+3. **Commit and repeat.** Keep the target if every test passes. An inconclusive check leaves that proposal unproved. The first move took 460 P2 calls without exposing a full key. Six flip decisions with repairs finished in 1,302 calls. Direct search took eight. [Read the traces](experiments/conditional-repairs/final/structured.json).
+
+We developed the procedure after examining the constructed examples. On replay it found the 18-dial rule from the clauses alone. On a separate [18-dial control with 157 keys](experiments/conditional-repairs/final/control.cnf), a single flip pattern worked without reading any other dial.
+
+### Why the 27-dial example needs three readings
+
+Three 3 × 3 grids each require even parity in every row and column. Nine further clauses link the grids. The parity checks leave 16 patterns per grid and 4,096 joint candidates. The linking clauses leave 1,221 keys.
+
+To set **dial 18 on**, use dials **1, 21 and 24** to choose one of [eight flip patterns](experiments/conditional-repairs/verify27.py). For instance, when all three are off and dial 18 is off, flip dials 11, 12, 17 and 18. This changes four corners of a rectangle. All 357 keys needing a change map into the 864 keys already on the desired side. The verifier derived 188 contradictions from the clauses and rejected a deliberately damaged table.
+
+| Number of other dials read | Choices of target, desired bit and set of dials | Choices admitting a valid table |
+| ---: | ---: | ---: |
+| 0 | 54 | 0 |
+| 1 | 1,404 | 0 |
+| 2 | 17,550 | 0 |
+| 3 | 140,400 | 3 |
+
+**Scope of the minimum.** Each reading selects one fixed XOR mask, a set of bits to reverse. The dials read stay unchanged. Within a reading, reversing the same bits twice restores the original key. This means different keys needing repair must map to different destinations. If there are enough destinations, choose any one source key and try its XOR difference with each destination. Every possible successful pattern appears on that list.
+
+A [counting search](experiments/conditional-repairs/final/all-guards.txt) and an [independent search grouping equivalent readings](experiments/conditional-repairs/final/quotient.txt) covered all 54 × 2²⁶ choices. Both counted 1,201,192 successful choices and a minimum of three dials. These are finite results about this repair rule. The all-zero key already opens the lock. The cost here comes from finding and proving the rule. The 27-dial table came from exhaustive analysis, while [checking it](experiments/conditional-repairs/final/verifier.txt) uses the clauses alone.
+
+### What the repair tests added on the 87 stalls
+
+We deliberately ignored keys found inside probes to measure how far certification could go on its own. Each new move was followed by the earlier repair procedure.
+
+| Conditional rule | Cases with a first move | Moves audited | Keys completed | Still undecided |
+| --- | ---: | ---: | ---: | ---: |
+| [Choose an overwrite using one other dial](experiments/conditional-repairs/final/results.csv) | 79 | 202 | 55 | 32 |
+| [Change one helper only if a clause would break](experiments/conditional-repairs/final/triggered.csv) | 73 | 154 | 18 | 69 |
+
+Both rows start with the same 87 cases. The exact audit checked all 356 moves. Only four first moves in the first row and 13 in the second came before a complete key appeared in that rule’s own scan. The preceding repair routine had already encountered a key on all 87. [Methods and controls](experiments/conditional-repairs/)
 
 ## Practical applications
 
@@ -203,6 +282,13 @@ The missing guarantee is **progress on every input at a bounded cost**. With fix
 <summary>Why a perfect detector of hidden equalities would already solve 3-SAT</summary>
 
 Given any formula F, make a lock that accepts if two new dials agree **or** F has a solution. The lock is always solvable. The two new dials agree in every key exactly when F has no solution. A polynomial-time test for every such equality would therefore decide arbitrary 3-SAT. [Note 05 gives the three-literal construction](papers/Hidden-Links.md#what-would-a-perfect-detector-imply).
+
+</details>
+
+<details>
+<summary>Why testing a particular proposed turn can be as hard as solving 3-SAT</summary>
+
+Add a switch `s` to any 3-SAT formula H. Replace each clause `a OR b OR c` with `(NOT s OR a OR y) AND (NOT y OR b OR c)` using a fresh helper `y` for that clause. Turning the switch off and setting all helpers to zero always works. Turning it on preserves a key exactly when H is satisfiable. A perfect test of whether this particular setting is safe would therefore decide arbitrary 3-SAT. A method free to choose another dial could avoid this particular choice, but would still need to guarantee progress on every remaining formula.
 
 </details>
 
@@ -232,20 +318,23 @@ Choose the level of detail you need. All commands start at the repository root w
 
 | Goal | Command |
 | --- | --- |
-| Run all seven examples | `python demo.py` |
+| Run all eight examples | `python demo.py` |
 | Run one study, for example Note 05 | `python demo.py 5` |
 | Check the saved results | `python verify.py` |
-| Regenerate the follow-up only | `python experiments/proof-gaps/reproduce.py --workers 4` |
-| Regenerate all seven studies with Python | `python verify.py --full` |
-| Regenerate all seven with temporary C++17 accelerators on Linux or WSL | `python verify.py --full --native` |
+| Discover the 18-dial move and check the 27-dial table | `python demo.py 8` |
+| Check the 27-dial certificate alone | `python experiments/conditional-repairs/verify27.py` |
+| Reproduce Note 08 with both all-size audits on Linux or WSL | `python experiments/conditional-repairs/reproduce.py --native` |
+| Regenerate Note 07 only | `python experiments/proof-gaps/reproduce.py --workers 4` |
+| Run all eight studies with Python, excluding the two C++ audits | `python verify.py --full` |
+| Regenerate all eight including both C++ audits on Linux or WSL | `python verify.py --full --native` |
 
-The full check reconstructs the samples, reruns the solvers, independently audits the results and compares the regenerated files in temporary directories. It can take a while, especially in pure Python. Success ends with `All 44 regenerated result files match.` The optional native run needs a C++17 compiler named `c++`. No compiler is required for the demos or quick checks.
+The full check reconstructs the samples, reruns the solvers, independently audits the results and compares the regenerated files in temporary directories. It can take a while, especially in pure Python. Python alone regenerates **70** files, including the zero-, one- and two-dial checks and the three-dial certificate. The native run needs a C++17 compiler named `c++` and includes both exhaustive audits. It ends with `All 72 regenerated result files match.` No compiler is required for the demos or quick checks.
 
 For individual commands, expected output, your own DIMACS input or the local website, use the [run guide](RUNNING.md). See [methods and controls](experiments/README.md) for seeds, input hashes and exact checks.
 
 ## Research references
 
-The [seven studies](#research-papers) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
+The [eight studies](#research-papers) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
 
 ### Safe choices and repairs
 
@@ -258,6 +347,7 @@ The first five entries follow the bibliography in [Note 06](papers/Branch-Repair
 5. Bonacina, Bonet, Kolokolova and Lauria, [Conditional Autarkies: Hard Formulas Made Easy](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2026.8) (2026). Section 2.1 distinguishes ordinary and conditional autarkies. The direct-satisfaction comparison in Note 06 uses ordinary autarkies.
 6. Bordeaux, Cadoli and Mancini, [A Unifying Framework for Structural Properties of CSPs: Definitions, Complexity, Tractability](https://www.microsoft.com/en-us/research/publication/a-unifying-framework-for-structural-properties-of-csps-definitions-complexity-tractability/) (2008). The definition of *fixability* explains the single-dial case where all other bits can stay unchanged.
 7. Kullmann and Marques-Silva, [Computing maximal autarkies with few and simple oracle queries](https://arxiv.org/abs/1505.02371) (2015). Background for the partial assignments that satisfy every clause they touch in Notes 04 and 07.
+8. Heule, Kiesl and Biere, [Short Proofs Without New Variables](https://www.cs.cmu.edu/~mheule/publications/spr.pdf). How a witness can justify an extra constraint while preserving satisfiability. Note 08 tests a particular family of conditional changes.
 
 ### Probing, groups and hidden links
 

@@ -1,0 +1,2 @@
+All eight rows passed. Contradictions from bounded propagation: 188
+Negative control passed. A damaged certificate was rejected.

@@ -1,0 +1,5 @@
+New cases, SAT and UNSAT (92, 8)
+Previous cases, SAT and UNSAT (116, 4)
+certificates complete keys checked 55
+triggered complete keys checked 18
+Checked the structured examples.

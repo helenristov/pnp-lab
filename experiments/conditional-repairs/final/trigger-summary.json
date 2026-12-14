@@ -1,0 +1,16 @@
+{
+  "calls": 138957,
+  "completed": 18,
+  "first_calls": 18251,
+  "guard_before_both": 0,
+  "guard_before_hit": 4,
+  "guard_first": 79,
+  "guard_only": 6,
+  "moves": 154,
+  "old_probes_saw_key": 87,
+  "trigger_only": 0,
+  "triggered_before_both": 0,
+  "triggered_before_hit": 13,
+  "triggered_first": 73,
+  "unknown": 69
+}

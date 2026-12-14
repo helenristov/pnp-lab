@@ -1,0 +1,55 @@
+{
+  "all_stalls": {
+    "before_any_key": 4,
+    "cases": 87,
+    "certified": 79,
+    "completed": 55,
+    "conditional_calls": 2137898,
+    "direct_calls": 636,
+    "direct_keys": 87,
+    "first_calls": 653166,
+    "fixed": 4,
+    "moves": 202,
+    "old_block_fails": 76,
+    "pair_calls": 35801,
+    "pair_keys": 87,
+    "unknown": 32
+  },
+  "base": {
+    "SAT": 29,
+    "UNKNOWN": 87,
+    "UNSAT": 4
+  },
+  "previously_fresh": {
+    "before_any_key": 1,
+    "cases": 35,
+    "certified": 31,
+    "completed": 23,
+    "conditional_calls": 887292,
+    "direct_calls": 261,
+    "direct_keys": 35,
+    "first_calls": 288985,
+    "fixed": 3,
+    "moves": 90,
+    "old_block_fails": 29,
+    "pair_calls": 12325,
+    "pair_keys": 35,
+    "unknown": 12
+  },
+  "previously_selected": {
+    "before_any_key": 3,
+    "cases": 52,
+    "certified": 48,
+    "completed": 32,
+    "conditional_calls": 1250606,
+    "direct_calls": 375,
+    "direct_keys": 52,
+    "first_calls": 364181,
+    "fixed": 1,
+    "moves": 112,
+    "old_block_fails": 47,
+    "pair_calls": 23476,
+    "pair_keys": 52,
+    "unknown": 20
+  }
+}

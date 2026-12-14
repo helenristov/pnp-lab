@@ -1,10 +1,10 @@
 # Methods and results
 
-[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Run guide](../RUNNING.md)
+[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Run guide](../RUNNING.md)
 
 **SAT** means the solver produced a complete key that passes every original clause. **UNSAT** means it established that no key exists. **UNKNOWN** means the particular procedure stopped without deciding. In particular, a failed greedy choice can only rule out that attempt.
 
-## Seven questions about the same rules
+## Eight questions about the same rules
 
 ### 1. Can local clues determine which labels to flip?
 
@@ -51,6 +51,10 @@ In a pure 3-CNF with each pair of variables occurring at most once, each initial
 [Where the 41 Locks Stalled](../papers/Examining-41-Locks.pdf) resumes exactly the commitments saved when Note 06 stopped. For each clause that a proposed repair shortens, try to refute a potential failure. If propagation stalls, split on the most frequent remaining dial and require both branches to contradict. Limit this extra recursion separately for every clause. At a new stall, try all settings of each pair of remaining dials, stopping as soon as propagation covers all clauses. This last step searches for a complete key. A partial result is discarded.
 
 The [algorithm and controls](proof-gaps/README.md#exact-definitions) explain how the proof and search budgets differ. The [direct comparison](proof-gaps/controls.py) instead branches to find any working key and stops at the first one. A separate [exact audit](proof-gaps/exact.py) classifies proposals and counts keys after the solver runs.
+
+### 8. Can a repair depend on other dials?
+
+[One Safe Turn](../papers/One-Safe-Turn.pdf) tests an overwrite selected by another bit, a one-helper change triggered by a broken clause, and a choice of XOR masks indexed by unchanged dials. For the last method, the exact minimum number of dials read is one on the [18-dial challenge](conditional-repairs/final/challenge.cnf) and three on the [27-dial example](conditional-repairs/final/barrier.cnf). Both experiments were designed after inspecting examples. The first move on 18 dials was rediscovered from clauses. The 27-dial table was discovered exhaustively. See [the independent verifier](conditional-repairs/verify27.py) and [scope of the minimum](conditional-repairs/#what-the-experiment-establishes).
 
 ## Sampling and independent checks
 
@@ -123,6 +127,16 @@ At depth two, restricting the extra proofs to forced values finished 20. With th
 
 The [main comparison](../README.md#why-focus-on-41-locks) stops at the first finished key. It counts top-level P2 calls starting at the old stalls. At depth two, repairs followed by pairs cost 74,150 calls for 41 keys. Direct search from the same stalls took 433 calls, and starting from the original formulas took 446. Neither the old work nor the retrospective audit is part of the 74,150 or 433. A call can contain many individual propagation steps. These units differ from the unit calls in Note 06.
 
+### Why are there two comparisons on the same 87 cases?
+
+In Note 08 the original 120 saved inputs come from [Note 07](proof-gaps/inputs/stalls.jsonl). Two-level repair alone decided 33 of them. In one experiment we deliberately continued past incidental complete keys on the 87 remaining inputs. One-guard overwrites and clause-triggered repairs completed 55 and 18 cases respectively. The exact audit covered 202 and 154 accepted moves. The totals overlap. [Overwrite results](conditional-repairs/final/results.csv) · [Clause repair results](conditional-repairs/final/triggered.csv)
+
+The [partial-repair supplement](conditional-repairs/#supplementary-partial-repairs) selects the 39 of these 87 with a nonempty repair trace. It tests a block after two trial settings, allowing three extra proof levels for each affected clause. In the same trial order, the first certified incomplete block came before a working key in just three cases. This comparison starts at the later stalls and excludes earlier work and the exact audit.
+
+In the other experiment, the proof routine immediately returns a candidate when it covers the remaining clauses. Restore earlier settings and check the key on the original formula. This recovered keys on all 87. From the 120 original stopping points this took 33,759 P2 calls, compared with 164,354 for repairs followed by pairs and 1,117 for unrestricted direct search. Each of the 120 outcomes was independently checked. [Earlier sample](conditional-repairs/final/captured-summary.json)
+
+For a separate sample, Python 3.12's `Random(321947)` supplied 100 draws of 256 distinct signed clauses on 64 variables, starting each formula without a prefix. Keeping keys and direct search both returned 92 SAT and eight UNSAT. The pair pipeline returned 91 SAT, eight UNSAT and one UNKNOWN. No case was removed after generation. See [generator](conditional-repairs/keep_keys.py), [inputs](conditional-repairs/final/new-inputs.jsonl), [new outcomes](conditional-repairs/final/new.csv) and [independent validation](conditional-repairs/validate.py).
+
 ## Stress tests outside the sample
 
 - **A connected limit for pair trials.** Require each triple of a shared bit and a private pair to contain both values. The [five-dial example](proof-gaps/examples/five.cnf) has 18 keys. P2 cannot cover every clause after just two assumptions. The [family test](proof-gaps/family.py) enumerates cases with two to five pairs and verifies a different partial-move strategy on 63 dials.
@@ -137,6 +151,6 @@ The [main comparison](../README.md#why-focus-on-41-locks) stops at the first fin
 
 ## Reproducibility
 
-See the [run guide](../RUNNING.md). Use `python verify.py --full` from the repository root with Python 3.12 and assertions enabled. On Linux or WSL, use `python verify.py --full --native` to compile both accelerators temporarily with C++17. This runs the scripts in temporary copies with empty result directories, then compares the regenerated CSV, JSON, JSON Lines, DIMACS and summary files with the saved versions, allowing platform line endings. Running the scripts directly inside their own directories regenerates their local results.
+See the [run guide](../RUNNING.md). Use `python verify.py --full` from the repository root with Python 3.12 and assertions enabled. On Linux or WSL, use `python verify.py --full --native` to compile the accelerators and both guard audits temporarily with C++17. This runs the scripts in temporary copies with empty result directories, then compares the regenerated CSV, JSON, JSON Lines, DIMACS and summary files with the saved versions, allowing platform line endings. Running the scripts directly inside their own directories regenerates their local results.
 
-The first three experiment directories share the same algebra module and eight CNF inputs. The safe-dial and safe-groups studies also share the probe and the 28-dial lock. The hidden-links study shares the fixed-group search, ten input files and all 1,500 reference rows with safe-groups. For the optional accelerator, see the [build instructions](hidden-links/README.md#reproduce-a-deduction). [verify.py](../verify.py) checks that these copies agree. Note 07 reconstructs its inputs from the regenerated Note 06 traces before rerunning its nine result files. The paper layouts are maintained separately in [papers/source](../papers/source/).
+The first three experiment directories share the same algebra module and eight CNF inputs. The safe-dial and safe-groups studies also share the probe and the 28-dial lock. The hidden-links study shares the fixed-group search, ten input files and all 1,500 reference rows with safe-groups. For the optional accelerator, see the [build instructions](hidden-links/README.md#reproduce-a-deduction). [verify.py](../verify.py) checks that these copies agree. Note 07 reconstructs its inputs from the regenerated Note 06 traces before rerunning its nine result files. Note 08 cross-checks the hashes of the reused modules and inputs, regenerates 26 Python outputs including the partial-repair supplement and adds two full guard audits in native mode. The paper layouts are maintained separately in [papers/source](../papers/source/).
