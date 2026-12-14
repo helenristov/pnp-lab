@@ -1,0 +1,341 @@
+{
+  "plain244": {
+    "fixed": {
+      "dials": 244,
+      "clauses": 940,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 244,
+      "clauses_remaining": 940,
+      "group_nodes": 7464,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "first_single_deferral": 29,
+    "boundary": {
+      "n": 244,
+      "clauses": 940,
+      "tables": 216,
+      "table_dials": 216,
+      "table_clauses": 864,
+      "group_steps": 6,
+      "active_left": 0,
+      "clauses_left": 0,
+      "status": "SAT",
+      "key": "1100010000010000010000010000000000001111111100000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000"
+    },
+    "combined": {
+      "n": 244,
+      "clauses": 940,
+      "xor_detected": 216,
+      "xor_removed": 864,
+      "xor_private": 216,
+      "xor_rank": 216,
+      "xor_boundary": 28,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 6,
+      "group_nodes": 671,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "1100010000010000010000010000000000001111111100000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000"
+    }
+  },
+  "linked244": {
+    "fixed": {
+      "dials": 244,
+      "clauses": 1372,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 244,
+      "clauses_remaining": 1372,
+      "group_nodes": 5720,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "first_single_deferral": null,
+    "boundary": {
+      "n": 244,
+      "clauses": 1372,
+      "tables": 27,
+      "table_dials": 216,
+      "table_clauses": 1296,
+      "group_steps": 6,
+      "active_left": 0,
+      "clauses_left": 0,
+      "status": "SAT",
+      "key": "1100010000010000010000010000000000001111111100000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000"
+    },
+    "combined": {
+      "n": 244,
+      "clauses": 1372,
+      "xor_detected": 216,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 27,
+      "table_removed": 1296,
+      "groups": 6,
+      "group_nodes": 671,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "1100010000010000010000010000000000001111111100000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000000000001111111111111111000000000000000000000000"
+    },
+    "renamed_group_nodes": [
+      48,
+      44,
+      323,
+      208,
+      78
+    ]
+  },
+  "windows106": {
+    "fixed": {
+      "dials": 106,
+      "clauses": 492,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 106,
+      "clauses_remaining": 492,
+      "group_nodes": 3158,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "first_single_deferral": null,
+    "boundary": {
+      "n": 106,
+      "clauses": 492,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 106,
+      "clauses_left": 492,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "combined": {
+      "n": 106,
+      "clauses": 492,
+      "xor_detected": 104,
+      "xor_removed": 416,
+      "xor_private": 78,
+      "xor_rank": 78,
+      "xor_boundary": 28,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 6,
+      "group_nodes": 671,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "1100010000010000010000010000011101000011110101000000000011110101000000000011110101000000000011110101000000"
+    }
+  },
+  "triangles406": {
+    "fixed": {
+      "dials": 406,
+      "clauses": 14692,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 406,
+      "clauses_remaining": 14692,
+      "group_nodes": 10998,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "first_single_deferral": null,
+    "boundary": {
+      "n": 406,
+      "clauses": 14692,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 406,
+      "clauses_left": 14692,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "combined": {
+      "n": 406,
+      "clauses": 14692,
+      "xor_detected": 3654,
+      "xor_removed": 14616,
+      "xor_private": 378,
+      "xor_rank": 378,
+      "xor_boundary": 28,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 6,
+      "group_nodes": 671,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "1100010000010000010000010000011101111101111101111101111111011111011111011111011110010000010000010000010000010000010000010000010000100000100000100000100001111101111101111101111000010000010000010000000100000100000100000010000010000010000010000010000010000100000100000100001111101111101111000010000010000000100000100000010000010000010000010000100000100001111101111000010000000100000010000010000100001111000000"
+    },
+    "renamed_group_nodes": [
+      56,
+      135,
+      545,
+      43,
+      66
+    ]
+  },
+  "enumeration": [
+    {
+      "originals": 2,
+      "dials": 3,
+      "tested": {
+        "1": 3,
+        "2": 3,
+        "3": 1
+      },
+      "passed": {
+        "1": 3,
+        "2": 3,
+        "3": 1
+      },
+      "minimum": 1
+    },
+    {
+      "originals": 3,
+      "dials": 6,
+      "tested": {
+        "1": 6,
+        "2": 15,
+        "3": 20,
+        "4": 15,
+        "5": 6,
+        "6": 1
+      },
+      "passed": {
+        "3": 16,
+        "4": 15,
+        "5": 6,
+        "6": 1
+      },
+      "minimum": 3
+    },
+    {
+      "originals": 4,
+      "dials": 10,
+      "tested": {
+        "1": 10,
+        "2": 45,
+        "3": 120,
+        "4": 210,
+        "5": 252,
+        "6": 210,
+        "7": 120,
+        "8": 45,
+        "9": 10,
+        "10": 1
+      },
+      "passed": {
+        "6": 125,
+        "7": 110,
+        "8": 45,
+        "9": 10,
+        "10": 1
+      },
+      "minimum": 6
+    }
+  ],
+  "rename_seed": 58217,
+  "S496": {
+    "reduction": {
+      "n": 496,
+      "clauses": 19995,
+      "xor_detected": 4960,
+      "xor_removed": 19840,
+      "xor_private": 465,
+      "xor_rank": 465,
+      "xor_boundary": 31,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 1922,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 496,
+      "clauses": 19995,
+      "xor_detected": 4960,
+      "xor_removed": 19840,
+      "xor_private": 465,
+      "xor_rank": 465,
+      "xor_boundary": 31,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 1922,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": {
+        "budget": 2,
+        "groups": 43,
+        "cases": 84
+      },
+      "status": "SAT",
+      "key": "0110000011001111000010111001101110000011001111000010111001101011111001100001111010001100101111100110000111101000110010000011001111000010111001101000110011110000101110011010011001111000010111001101011001111000010111001101110011110000101110011010110000111101000110010110000111101000110010011110000101110011011111000010111001101000111101000110010001111010001100100111101000110010111101000110010000101110011010010111001101010111001101101110011011000110010111001101001100100110010110010011011101010101"
+    }
+  },
+  "U496": {
+    "reduction": {
+      "n": 496,
+      "clauses": 19995,
+      "xor_detected": 4960,
+      "xor_removed": 19840,
+      "xor_private": 465,
+      "xor_rank": 465,
+      "xor_boundary": 31,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 1922,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 496,
+      "clauses": 19995,
+      "xor_detected": 4960,
+      "xor_removed": 19840,
+      "xor_private": 465,
+      "xor_rank": 465,
+      "xor_boundary": 31,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 1922,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": {
+        "budget": 2,
+        "groups": 41,
+        "cases": 80
+      },
+      "status": "UNSAT",
+      "key": null
+    }
+  }
+}

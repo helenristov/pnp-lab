@@ -1,6 +1,6 @@
-# Typesetting the three notes
+# Typesetting the four notes
 
-The [PDFs](../) are ready to read. Use this directory only to edit or render the notes. The narrative, illustrations, tables and citations are specified in the three Python files. The numbers in the layouts are fixed text. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
+The [PDFs](../) are ready to read. Use this directory only to edit or render the notes. The four Python files specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
 
 ## Optional build
 
@@ -22,6 +22,7 @@ python -m pip install reportlab==4.4.9
 python papers/source/orientation.py
 python papers/source/algebra.py
 python papers/source/safe_dial.py
+python papers/source/safe_groups.py
 ```
 
-The scripts write four, five and six pages respectively into `papers/build/`. They leave the published PDFs intact. PDF metadata, compression and file hashes can vary between builds.
+The scripts write four, five, six and six pages respectively into `papers/build/`. They leave the published PDFs intact. PDF metadata, compression and file hashes can vary between builds.

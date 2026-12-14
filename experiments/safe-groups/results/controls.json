@@ -1,0 +1,2249 @@
+{
+  "A": {
+    "solutions": 1,
+    "fixed": {
+      "dials": 6,
+      "clauses": 11,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 6,
+      "clauses_remaining": 11,
+      "group_nodes": 192,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 6,
+      "clauses": 11,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 6,
+      "clauses_remaining": 11,
+      "group_nodes": 192,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 6,
+      "clauses": 11,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 6,
+      "clauses_left": 11,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 6,
+      "clauses": 11,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 192,
+      "residual_variables": 6,
+      "residual_clauses": 11,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 6,
+      "clauses": 11,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 192,
+      "residual_variables": 6,
+      "residual_clauses": 11,
+      "probe": {
+        "budget": 2,
+        "groups": 2,
+        "cases": 3
+      },
+      "status": "SAT",
+      "key": "101101"
+    }
+  },
+  "B": {
+    "solutions": 0,
+    "fixed": {
+      "dials": 6,
+      "clauses": 12,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 6,
+      "clauses_remaining": 12,
+      "group_nodes": 189,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 6,
+      "clauses": 12,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 6,
+      "clauses_remaining": 12,
+      "group_nodes": 189,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 6,
+      "clauses": 12,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 6,
+      "clauses_left": 12,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 6,
+      "clauses": 12,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 189,
+      "residual_variables": 6,
+      "residual_clauses": 12,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 6,
+      "clauses": 12,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 189,
+      "residual_variables": 6,
+      "residual_clauses": 12,
+      "probe": {
+        "budget": 2,
+        "groups": 2,
+        "cases": 3
+      },
+      "status": "UNSAT",
+      "key": null
+    }
+  },
+  "S": {
+    "solutions": 1,
+    "fixed": {
+      "dials": 31,
+      "clauses": 155,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 31,
+      "clauses_remaining": 155,
+      "group_nodes": 1922,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 31,
+      "clauses": 155,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 31,
+      "clauses_remaining": 155,
+      "group_nodes": 1922,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 31,
+      "clauses": 155,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 31,
+      "clauses_left": 155,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 31,
+      "clauses": 155,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 1922,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 31,
+      "clauses": 155,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 1922,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": {
+        "budget": 2,
+        "groups": 43,
+        "cases": 84
+      },
+      "status": "SAT",
+      "key": "0110000011001111000010111001101"
+    }
+  },
+  "U": {
+    "solutions": 0,
+    "fixed": {
+      "dials": 31,
+      "clauses": 155,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 31,
+      "clauses_remaining": 155,
+      "group_nodes": 1922,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 31,
+      "clauses": 155,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 31,
+      "clauses_remaining": 155,
+      "group_nodes": 1922,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 31,
+      "clauses": 155,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 31,
+      "clauses_left": 155,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 31,
+      "clauses": 155,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 1922,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 31,
+      "clauses": 155,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 1922,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": {
+        "budget": 2,
+        "groups": 41,
+        "cases": 80
+      },
+      "status": "UNSAT",
+      "key": null
+    }
+  },
+  "blocks28": {
+    "solutions": 26411,
+    "fixed": {
+      "dials": 28,
+      "clauses": 76,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [
+        {
+          "action": "fix",
+          "literals": [
+            -5,
+            6,
+            -7,
+            -8,
+            -9
+          ],
+          "removed": 18,
+          "remaining": 58
+        },
+        {
+          "action": "fix",
+          "literals": [
+            1
+          ],
+          "removed": 3,
+          "remaining": 55
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -11,
+            12,
+            -13,
+            -14,
+            -15
+          ],
+          "removed": 18,
+          "remaining": 37
+        },
+        {
+          "action": "fix",
+          "literals": [
+            2
+          ],
+          "removed": 1,
+          "remaining": 36
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -17,
+            18,
+            -19,
+            -20,
+            -21
+          ],
+          "removed": 18,
+          "remaining": 18
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -23,
+            24,
+            -25,
+            -26,
+            -27
+          ],
+          "removed": 18,
+          "remaining": 0
+        }
+      ],
+      "active_remaining": 0,
+      "clauses_remaining": 0,
+      "group_nodes": 671,
+      "status": "SAT",
+      "key": "1100010000010000010000010000"
+    },
+    "defer": {
+      "dials": 28,
+      "clauses": 76,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [
+        {
+          "action": "fix",
+          "literals": [
+            -5,
+            6,
+            -7,
+            -8,
+            -9
+          ],
+          "removed": 18,
+          "remaining": 58
+        },
+        {
+          "action": "fix",
+          "literals": [
+            1
+          ],
+          "removed": 3,
+          "remaining": 55
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -11,
+            12,
+            -13,
+            -14,
+            -15
+          ],
+          "removed": 18,
+          "remaining": 37
+        },
+        {
+          "action": "fix",
+          "literals": [
+            2
+          ],
+          "removed": 1,
+          "remaining": 36
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -17,
+            18,
+            -19,
+            -20,
+            -21
+          ],
+          "removed": 18,
+          "remaining": 18
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -23,
+            24,
+            -25,
+            -26,
+            -27
+          ],
+          "removed": 18,
+          "remaining": 0
+        }
+      ],
+      "active_remaining": 0,
+      "clauses_remaining": 0,
+      "group_nodes": 671,
+      "status": "SAT",
+      "key": "1100010000010000010000010000"
+    },
+    "boundary": {
+      "n": 28,
+      "clauses": 76,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 6,
+      "active_left": 0,
+      "clauses_left": 0,
+      "status": "SAT",
+      "key": "1100010000010000010000010000"
+    },
+    "full": {
+      "n": 28,
+      "clauses": 76,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 6,
+      "group_nodes": 671,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "1100010000010000010000010000"
+    },
+    "with_probe": {
+      "n": 28,
+      "clauses": 76,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 6,
+      "group_nodes": 671,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "1100010000010000010000010000"
+    }
+  },
+  "equal6": {
+    "solutions": 2,
+    "fixed": {
+      "dials": 6,
+      "clauses": 12,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 6,
+      "clauses_remaining": 12,
+      "group_nodes": 196,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 6,
+      "clauses": 12,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 6,
+      "clauses_remaining": 12,
+      "group_nodes": 196,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 6,
+      "clauses": 12,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 6,
+      "clauses_left": 12,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 6,
+      "clauses": 12,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 196,
+      "residual_variables": 6,
+      "residual_clauses": 12,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": null,
+    "verified_keys": [
+      "000000",
+      "111111"
+    ],
+    "with_cap_six": {
+      "n": 6,
+      "clauses": 12,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 1,
+      "group_nodes": 6,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "000000"
+    }
+  },
+  "lab": {
+    "solutions": 1,
+    "fixed": {
+      "dials": 12,
+      "clauses": 16,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [
+        {
+          "action": "fix",
+          "literals": [
+            4
+          ],
+          "removed": 1,
+          "remaining": 15
+        },
+        {
+          "action": "fix",
+          "literals": [
+            5
+          ],
+          "removed": 1,
+          "remaining": 14
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -6
+          ],
+          "removed": 1,
+          "remaining": 13
+        },
+        {
+          "action": "fix",
+          "literals": [
+            7
+          ],
+          "removed": 1,
+          "remaining": 12
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -8
+          ],
+          "removed": 1,
+          "remaining": 11
+        },
+        {
+          "action": "fix",
+          "literals": [
+            9
+          ],
+          "removed": 1,
+          "remaining": 10
+        },
+        {
+          "action": "fix",
+          "literals": [
+            10
+          ],
+          "removed": 1,
+          "remaining": 9
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -1,
+            2,
+            -3,
+            -11,
+            12
+          ],
+          "removed": 9,
+          "remaining": 0
+        }
+      ],
+      "active_remaining": 0,
+      "clauses_remaining": 0,
+      "group_nodes": 361,
+      "status": "SAT",
+      "key": "010110101101"
+    },
+    "defer": {
+      "dials": 12,
+      "clauses": 16,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [
+        {
+          "action": "fix",
+          "literals": [
+            4
+          ],
+          "removed": 1,
+          "remaining": 15
+        },
+        {
+          "action": "fix",
+          "literals": [
+            5
+          ],
+          "removed": 1,
+          "remaining": 14
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -6
+          ],
+          "removed": 1,
+          "remaining": 13
+        },
+        {
+          "action": "fix",
+          "literals": [
+            7
+          ],
+          "removed": 1,
+          "remaining": 12
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -8
+          ],
+          "removed": 1,
+          "remaining": 11
+        },
+        {
+          "action": "fix",
+          "literals": [
+            9
+          ],
+          "removed": 1,
+          "remaining": 10
+        },
+        {
+          "action": "fix",
+          "literals": [
+            10
+          ],
+          "removed": 1,
+          "remaining": 9
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -1,
+            2,
+            -3,
+            -11,
+            12
+          ],
+          "removed": 9,
+          "remaining": 0
+        }
+      ],
+      "active_remaining": 0,
+      "clauses_remaining": 0,
+      "group_nodes": 361,
+      "status": "SAT",
+      "key": "010110101101"
+    },
+    "boundary": {
+      "n": 12,
+      "clauses": 16,
+      "tables": 9,
+      "table_dials": 9,
+      "table_clauses": 9,
+      "group_steps": 1,
+      "active_left": 0,
+      "clauses_left": 0,
+      "status": "SAT",
+      "key": "010110101101"
+    },
+    "full": {
+      "n": 12,
+      "clauses": 16,
+      "xor_detected": 1,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 9,
+      "table_removed": 9,
+      "groups": 1,
+      "group_nodes": 3,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "010110101101"
+    },
+    "with_probe": {
+      "n": 12,
+      "clauses": 16,
+      "xor_detected": 1,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 9,
+      "table_removed": 9,
+      "groups": 1,
+      "group_nodes": 3,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "010110101101"
+    }
+  },
+  "ring": {
+    "solutions": 8,
+    "fixed": {
+      "dials": 12,
+      "clauses": 19,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 12,
+      "clauses_remaining": 19,
+      "group_nodes": 438,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 12,
+      "clauses": 19,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 12,
+      "clauses_remaining": 19,
+      "group_nodes": 438,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 12,
+      "clauses": 19,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 12,
+      "clauses_left": 19,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 12,
+      "clauses": 19,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 438,
+      "residual_variables": 12,
+      "residual_clauses": 19,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 12,
+      "clauses": 19,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 438,
+      "residual_variables": 12,
+      "residual_clauses": 19,
+      "probe": {
+        "budget": 2,
+        "groups": 1,
+        "cases": 1
+      },
+      "status": "SAT",
+      "key": "101010101010"
+    }
+  },
+  "ringB": {
+    "solutions": 0,
+    "fixed": {
+      "dials": 12,
+      "clauses": 20,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 12,
+      "clauses_remaining": 20,
+      "group_nodes": 462,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 12,
+      "clauses": 20,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 12,
+      "clauses_remaining": 20,
+      "group_nodes": 462,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 12,
+      "clauses": 20,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 12,
+      "clauses_left": 20,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 12,
+      "clauses": 20,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 462,
+      "residual_variables": 12,
+      "residual_clauses": 20,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 12,
+      "clauses": 20,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 462,
+      "residual_variables": 12,
+      "residual_clauses": 20,
+      "probe": {
+        "budget": 2,
+        "groups": 1,
+        "cases": 1
+      },
+      "status": "UNSAT",
+      "key": null
+    }
+  },
+  "twin": {
+    "solutions": 1,
+    "fixed": {
+      "dials": 12,
+      "clauses": 22,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 12,
+      "clauses_remaining": 22,
+      "group_nodes": 384,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 12,
+      "clauses": 22,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 12,
+      "clauses_remaining": 22,
+      "group_nodes": 384,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 12,
+      "clauses": 22,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 12,
+      "clauses_left": 22,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 12,
+      "clauses": 22,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 384,
+      "residual_variables": 12,
+      "residual_clauses": 22,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 12,
+      "clauses": 22,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 384,
+      "residual_variables": 12,
+      "residual_clauses": 22,
+      "probe": {
+        "budget": 2,
+        "groups": 14,
+        "cases": 21
+      },
+      "status": "SAT",
+      "key": "010110101101"
+    }
+  },
+  "S55": {
+    "solutions": 2401,
+    "fixed": {
+      "dials": 55,
+      "clauses": 227,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [
+        {
+          "action": "fix",
+          "literals": [
+            -32,
+            33,
+            -34,
+            -35,
+            -36
+          ],
+          "removed": 18,
+          "remaining": 209
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -38,
+            39,
+            -40,
+            -41,
+            -42
+          ],
+          "removed": 18,
+          "remaining": 191
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -44,
+            45,
+            -46,
+            -47,
+            -48
+          ],
+          "removed": 18,
+          "remaining": 173
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -50,
+            51,
+            -52,
+            -53,
+            -54
+          ],
+          "removed": 18,
+          "remaining": 155
+        }
+      ],
+      "active_remaining": 31,
+      "clauses_remaining": 155,
+      "group_nodes": 9630,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 55,
+      "clauses": 227,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [
+        {
+          "action": "fix",
+          "literals": [
+            -32,
+            33,
+            -34,
+            -35,
+            -36
+          ],
+          "removed": 18,
+          "remaining": 209
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -38,
+            39,
+            -40,
+            -41,
+            -42
+          ],
+          "removed": 18,
+          "remaining": 191
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -44,
+            45,
+            -46,
+            -47,
+            -48
+          ],
+          "removed": 18,
+          "remaining": 173
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -50,
+            51,
+            -52,
+            -53,
+            -54
+          ],
+          "removed": 18,
+          "remaining": 155
+        }
+      ],
+      "active_remaining": 31,
+      "clauses_remaining": 155,
+      "group_nodes": 9630,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 55,
+      "clauses": 227,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 4,
+      "active_left": 31,
+      "clauses_left": 155,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 55,
+      "clauses": 227,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 4,
+      "group_nodes": 9630,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 55,
+      "clauses": 227,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 4,
+      "group_nodes": 9630,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": {
+        "budget": 2,
+        "groups": 43,
+        "cases": 84
+      },
+      "status": "SAT",
+      "key": "0110000011001111000010111001101010000010000010000010000"
+    }
+  },
+  "U55": {
+    "solutions": 0,
+    "fixed": {
+      "dials": 55,
+      "clauses": 227,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [
+        {
+          "action": "fix",
+          "literals": [
+            -32,
+            33,
+            -34,
+            -35,
+            -36
+          ],
+          "removed": 18,
+          "remaining": 209
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -38,
+            39,
+            -40,
+            -41,
+            -42
+          ],
+          "removed": 18,
+          "remaining": 191
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -44,
+            45,
+            -46,
+            -47,
+            -48
+          ],
+          "removed": 18,
+          "remaining": 173
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -50,
+            51,
+            -52,
+            -53,
+            -54
+          ],
+          "removed": 18,
+          "remaining": 155
+        }
+      ],
+      "active_remaining": 31,
+      "clauses_remaining": 155,
+      "group_nodes": 9630,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 55,
+      "clauses": 227,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [
+        {
+          "action": "fix",
+          "literals": [
+            -32,
+            33,
+            -34,
+            -35,
+            -36
+          ],
+          "removed": 18,
+          "remaining": 209
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -38,
+            39,
+            -40,
+            -41,
+            -42
+          ],
+          "removed": 18,
+          "remaining": 191
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -44,
+            45,
+            -46,
+            -47,
+            -48
+          ],
+          "removed": 18,
+          "remaining": 173
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -50,
+            51,
+            -52,
+            -53,
+            -54
+          ],
+          "removed": 18,
+          "remaining": 155
+        }
+      ],
+      "active_remaining": 31,
+      "clauses_remaining": 155,
+      "group_nodes": 9630,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 55,
+      "clauses": 227,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 4,
+      "active_left": 31,
+      "clauses_left": 155,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 55,
+      "clauses": 227,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 4,
+      "group_nodes": 9630,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": {
+      "n": 55,
+      "clauses": 227,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 4,
+      "group_nodes": 9630,
+      "residual_variables": 31,
+      "residual_clauses": 155,
+      "probe": {
+        "budget": 2,
+        "groups": 41,
+        "cases": 80
+      },
+      "status": "UNSAT",
+      "key": null
+    }
+  },
+  "xor7": {
+    "solutions": 16,
+    "fixed": {
+      "dials": 7,
+      "clauses": 12,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 7,
+      "clauses_remaining": 12,
+      "group_nodes": 182,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 7,
+      "clauses": 12,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [
+        {
+          "action": "defer",
+          "literals": [
+            1
+          ],
+          "removed": 4,
+          "remaining": 8
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -2,
+            3,
+            4,
+            6,
+            -7
+          ],
+          "removed": 8,
+          "remaining": 0
+        }
+      ],
+      "active_remaining": 0,
+      "clauses_remaining": 0,
+      "group_nodes": 187,
+      "status": "SAT",
+      "key": "0011010"
+    },
+    "boundary": {
+      "n": 7,
+      "clauses": 12,
+      "tables": 3,
+      "table_dials": 6,
+      "table_clauses": 12,
+      "group_steps": 0,
+      "active_left": 0,
+      "clauses_left": 0,
+      "status": "SAT",
+      "key": "0000000"
+    },
+    "full": {
+      "n": 7,
+      "clauses": 12,
+      "xor_detected": 3,
+      "xor_removed": 12,
+      "xor_private": 7,
+      "xor_rank": 3,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 0,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "0000000"
+    },
+    "with_probe": null
+  },
+  "xor15": {
+    "solutions": 256,
+    "fixed": {
+      "dials": 15,
+      "clauses": 28,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 15,
+      "clauses_remaining": 28,
+      "group_nodes": 390,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 15,
+      "clauses": 28,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [
+        {
+          "action": "defer",
+          "literals": [
+            1
+          ],
+          "removed": 4,
+          "remaining": 24
+        },
+        {
+          "action": "defer",
+          "literals": [
+            2
+          ],
+          "removed": 4,
+          "remaining": 20
+        },
+        {
+          "action": "defer",
+          "literals": [
+            3
+          ],
+          "removed": 4,
+          "remaining": 16
+        },
+        {
+          "action": "defer",
+          "literals": [
+            4
+          ],
+          "removed": 4,
+          "remaining": 12
+        },
+        {
+          "action": "defer",
+          "literals": [
+            5
+          ],
+          "removed": 4,
+          "remaining": 8
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -6,
+            7,
+            8,
+            14,
+            -15
+          ],
+          "removed": 8,
+          "remaining": 0
+        }
+      ],
+      "active_remaining": 0,
+      "clauses_remaining": 0,
+      "group_nodes": 1435,
+      "status": "SAT",
+      "key": "000000110000010"
+    },
+    "boundary": {
+      "n": 15,
+      "clauses": 28,
+      "tables": 7,
+      "table_dials": 14,
+      "table_clauses": 28,
+      "group_steps": 0,
+      "active_left": 0,
+      "clauses_left": 0,
+      "status": "SAT",
+      "key": "000000000000000"
+    },
+    "full": {
+      "n": 15,
+      "clauses": 28,
+      "xor_detected": 7,
+      "xor_removed": 28,
+      "xor_private": 15,
+      "xor_rank": 7,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 0,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "000000000000000"
+    },
+    "with_probe": null
+  },
+  "xor31": {
+    "solutions": 65536,
+    "fixed": {
+      "dials": 31,
+      "clauses": 60,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 31,
+      "clauses_remaining": 60,
+      "group_nodes": 806,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 31,
+      "clauses": 60,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [
+        {
+          "action": "defer",
+          "literals": [
+            1
+          ],
+          "removed": 4,
+          "remaining": 56
+        },
+        {
+          "action": "defer",
+          "literals": [
+            2
+          ],
+          "removed": 4,
+          "remaining": 52
+        },
+        {
+          "action": "defer",
+          "literals": [
+            3
+          ],
+          "removed": 4,
+          "remaining": 48
+        },
+        {
+          "action": "defer",
+          "literals": [
+            4
+          ],
+          "removed": 4,
+          "remaining": 44
+        },
+        {
+          "action": "defer",
+          "literals": [
+            5
+          ],
+          "removed": 4,
+          "remaining": 40
+        },
+        {
+          "action": "defer",
+          "literals": [
+            6
+          ],
+          "removed": 4,
+          "remaining": 36
+        },
+        {
+          "action": "defer",
+          "literals": [
+            7
+          ],
+          "removed": 4,
+          "remaining": 32
+        },
+        {
+          "action": "defer",
+          "literals": [
+            8
+          ],
+          "removed": 4,
+          "remaining": 28
+        },
+        {
+          "action": "defer",
+          "literals": [
+            9
+          ],
+          "removed": 4,
+          "remaining": 24
+        },
+        {
+          "action": "defer",
+          "literals": [
+            10
+          ],
+          "removed": 4,
+          "remaining": 20
+        },
+        {
+          "action": "defer",
+          "literals": [
+            11
+          ],
+          "removed": 4,
+          "remaining": 16
+        },
+        {
+          "action": "defer",
+          "literals": [
+            12
+          ],
+          "removed": 4,
+          "remaining": 12
+        },
+        {
+          "action": "defer",
+          "literals": [
+            13
+          ],
+          "removed": 4,
+          "remaining": 8
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -14,
+            15,
+            16,
+            30,
+            -31
+          ],
+          "removed": 8,
+          "remaining": 0
+        }
+      ],
+      "active_remaining": 0,
+      "clauses_remaining": 0,
+      "group_nodes": 6427,
+      "status": "SAT",
+      "key": "0000000000000011000000000000010"
+    },
+    "boundary": {
+      "n": 31,
+      "clauses": 60,
+      "tables": 15,
+      "table_dials": 30,
+      "table_clauses": 60,
+      "group_steps": 0,
+      "active_left": 0,
+      "clauses_left": 0,
+      "status": "SAT",
+      "key": "0000000000000000000000000000000"
+    },
+    "full": {
+      "n": 31,
+      "clauses": 60,
+      "xor_detected": 15,
+      "xor_removed": 60,
+      "xor_private": 31,
+      "xor_rank": 15,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 0,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "0000000000000000000000000000000"
+    },
+    "with_probe": null
+  },
+  "xor63": {
+    "solutions": 4294967296,
+    "fixed": {
+      "dials": 63,
+      "clauses": 124,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 63,
+      "clauses_remaining": 124,
+      "group_nodes": 1638,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 63,
+      "clauses": 124,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [
+        {
+          "action": "defer",
+          "literals": [
+            1
+          ],
+          "removed": 4,
+          "remaining": 120
+        },
+        {
+          "action": "defer",
+          "literals": [
+            2
+          ],
+          "removed": 4,
+          "remaining": 116
+        },
+        {
+          "action": "defer",
+          "literals": [
+            3
+          ],
+          "removed": 4,
+          "remaining": 112
+        },
+        {
+          "action": "defer",
+          "literals": [
+            4
+          ],
+          "removed": 4,
+          "remaining": 108
+        },
+        {
+          "action": "defer",
+          "literals": [
+            5
+          ],
+          "removed": 4,
+          "remaining": 104
+        },
+        {
+          "action": "defer",
+          "literals": [
+            6
+          ],
+          "removed": 4,
+          "remaining": 100
+        },
+        {
+          "action": "defer",
+          "literals": [
+            7
+          ],
+          "removed": 4,
+          "remaining": 96
+        },
+        {
+          "action": "defer",
+          "literals": [
+            8
+          ],
+          "removed": 4,
+          "remaining": 92
+        },
+        {
+          "action": "defer",
+          "literals": [
+            9
+          ],
+          "removed": 4,
+          "remaining": 88
+        },
+        {
+          "action": "defer",
+          "literals": [
+            10
+          ],
+          "removed": 4,
+          "remaining": 84
+        },
+        {
+          "action": "defer",
+          "literals": [
+            11
+          ],
+          "removed": 4,
+          "remaining": 80
+        },
+        {
+          "action": "defer",
+          "literals": [
+            12
+          ],
+          "removed": 4,
+          "remaining": 76
+        },
+        {
+          "action": "defer",
+          "literals": [
+            13
+          ],
+          "removed": 4,
+          "remaining": 72
+        },
+        {
+          "action": "defer",
+          "literals": [
+            14
+          ],
+          "removed": 4,
+          "remaining": 68
+        },
+        {
+          "action": "defer",
+          "literals": [
+            15
+          ],
+          "removed": 4,
+          "remaining": 64
+        },
+        {
+          "action": "defer",
+          "literals": [
+            16
+          ],
+          "removed": 4,
+          "remaining": 60
+        },
+        {
+          "action": "defer",
+          "literals": [
+            17
+          ],
+          "removed": 4,
+          "remaining": 56
+        },
+        {
+          "action": "defer",
+          "literals": [
+            18
+          ],
+          "removed": 4,
+          "remaining": 52
+        },
+        {
+          "action": "defer",
+          "literals": [
+            19
+          ],
+          "removed": 4,
+          "remaining": 48
+        },
+        {
+          "action": "defer",
+          "literals": [
+            20
+          ],
+          "removed": 4,
+          "remaining": 44
+        },
+        {
+          "action": "defer",
+          "literals": [
+            21
+          ],
+          "removed": 4,
+          "remaining": 40
+        },
+        {
+          "action": "defer",
+          "literals": [
+            22
+          ],
+          "removed": 4,
+          "remaining": 36
+        },
+        {
+          "action": "defer",
+          "literals": [
+            23
+          ],
+          "removed": 4,
+          "remaining": 32
+        },
+        {
+          "action": "defer",
+          "literals": [
+            24
+          ],
+          "removed": 4,
+          "remaining": 28
+        },
+        {
+          "action": "defer",
+          "literals": [
+            25
+          ],
+          "removed": 4,
+          "remaining": 24
+        },
+        {
+          "action": "defer",
+          "literals": [
+            26
+          ],
+          "removed": 4,
+          "remaining": 20
+        },
+        {
+          "action": "defer",
+          "literals": [
+            27
+          ],
+          "removed": 4,
+          "remaining": 16
+        },
+        {
+          "action": "defer",
+          "literals": [
+            28
+          ],
+          "removed": 4,
+          "remaining": 12
+        },
+        {
+          "action": "defer",
+          "literals": [
+            29
+          ],
+          "removed": 4,
+          "remaining": 8
+        },
+        {
+          "action": "fix",
+          "literals": [
+            -30,
+            31,
+            32,
+            62,
+            -63
+          ],
+          "removed": 8,
+          "remaining": 0
+        }
+      ],
+      "active_remaining": 0,
+      "clauses_remaining": 0,
+      "group_nodes": 26395,
+      "status": "SAT",
+      "key": "000000000000000000000000000000110000000000000000000000000000010"
+    },
+    "boundary": {
+      "n": 63,
+      "clauses": 124,
+      "tables": 31,
+      "table_dials": 62,
+      "table_clauses": 124,
+      "group_steps": 0,
+      "active_left": 0,
+      "clauses_left": 0,
+      "status": "SAT",
+      "key": "000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "full": {
+      "n": 63,
+      "clauses": 124,
+      "xor_detected": 31,
+      "xor_removed": 124,
+      "xor_private": 63,
+      "xor_rank": 31,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 0,
+      "residual_variables": 0,
+      "residual_clauses": 0,
+      "probe": null,
+      "status": "SAT",
+      "key": "000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "with_probe": null
+  },
+  "equal12": {
+    "solutions": 2,
+    "fixed": {
+      "dials": 12,
+      "clauses": 24,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 12,
+      "clauses_remaining": 24,
+      "group_nodes": 423,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 12,
+      "clauses": 24,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 12,
+      "clauses_remaining": 24,
+      "group_nodes": 423,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 12,
+      "clauses": 24,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 12,
+      "clauses_left": 24,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 12,
+      "clauses": 24,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 423,
+      "residual_variables": 12,
+      "residual_clauses": 24,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": null
+  },
+  "equal30": {
+    "solutions": 2,
+    "fixed": {
+      "dials": 30,
+      "clauses": 60,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 30,
+      "clauses_remaining": 60,
+      "group_nodes": 1071,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 30,
+      "clauses": 60,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 30,
+      "clauses_remaining": 60,
+      "group_nodes": 1071,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 30,
+      "clauses": 60,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 30,
+      "clauses_left": 60,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 30,
+      "clauses": 60,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 1071,
+      "residual_variables": 30,
+      "residual_clauses": 60,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": null
+  },
+  "equal60": {
+    "solutions": 2,
+    "fixed": {
+      "dials": 60,
+      "clauses": 120,
+      "cap": 5,
+      "allow_deferral": false,
+      "steps": [],
+      "active_remaining": 60,
+      "clauses_remaining": 120,
+      "group_nodes": 2151,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "defer": {
+      "dials": 60,
+      "clauses": 120,
+      "cap": 5,
+      "allow_deferral": true,
+      "steps": [],
+      "active_remaining": 60,
+      "clauses_remaining": 120,
+      "group_nodes": 2151,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "boundary": {
+      "n": 60,
+      "clauses": 120,
+      "tables": 0,
+      "table_dials": 0,
+      "table_clauses": 0,
+      "group_steps": 0,
+      "active_left": 60,
+      "clauses_left": 120,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "full": {
+      "n": 60,
+      "clauses": 120,
+      "xor_detected": 0,
+      "xor_removed": 0,
+      "xor_private": 0,
+      "xor_rank": 0,
+      "xor_boundary": 0,
+      "tables": 0,
+      "table_removed": 0,
+      "groups": 0,
+      "group_nodes": 2151,
+      "residual_variables": 60,
+      "residual_clauses": 120,
+      "probe": null,
+      "status": "UNKNOWN",
+      "key": null
+    },
+    "with_probe": null
+  }
+}

@@ -1,10 +1,10 @@
 # Boolean Lock Lab · P vs NP
 
-[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Why 3-SAT is NP-complete](#why-3-sat-is-np-complete) · [Read the papers](#research-papers) · [Run the experiments](#reproduce-the-work) · [Read the letters](#historical-letters)
+[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Why 3-SAT is NP-complete](#why-3-sat-is-np-complete) · [Read the papers](#research-papers) · [Where the shortcut breaks](#where-the-shortcut-breaks) · [Run the experiments](#reproduce-the-work) · [Read the letters](#historical-letters)
 
 **Can you read a lock’s rules and choose one dial setting that keeps an opening combination possible?** If you could always do that in deterministic polynomial time, you could repeat the step to solve 3-SAT. That would prove P = NP.
 
-This project tests three ways to make progress. The most useful warning came from a lock with **26,411 valid keys**. A shortcut that settled every formula in a 1,000-case sample returned `UNKNOWN` on that lock. **P versus NP remains open.**
+A search that settled all 1,000 sampled formulas stalled on a lock with **26,411 valid keys**. [Note 04](papers/Safe-Groups.pdf) shows how to open it in six moves by finding groups of dials that satisfy every rule they touch. The same method stalls on a six-dial ring with only two keys. **P versus NP remains open.**
 
 ## How the lock works
 
@@ -60,8 +60,9 @@ These exploratory notes were prepared with ChatGPT for Boolean Lock Lab on Decem
 | 01 · [Can every lock open on all ones?](papers/All-Ones-Orientation.pdf) | Combine local truth tables, XOR equations and implications. Groups of three recover all 4,096 relabelings of the demo. A different 12-dial lock with the same unique key defeats this setting. | [Local solver](experiments/algebraic/orientation.py) |
 | 02 · [Can algebra find the dial reversals?](papers/Algebraic-Lock.pdf) | Encode every clause as a Boolean polynomial. Raising the degree limit from three to four solves the second 12-dial lock. Two 31-dial examples remain undecided. | [Algebra and replication](experiments/algebraic/) |
 | 03 · [Can we open any 3-SAT lock?](papers/One-Safe-Dial.pdf) | Test small groups of settings before solving the remaining equations. A three-dial group settles both 31-dial cases. A constructed family defeats this procedure at every fixed group budget. The paper also gives an exact fallback and an encoding using binary projective lines. | [Probes, tables and encoding](experiments/safe-dial/) |
+| 04 · [How many dials can we set safely?](papers/Safe-Groups.pdf) | Five is the minimum size of a first group that settles every rule it touches in the 28-dial lock. A second method recovers 378 helper dials in a 406-dial encoding of the same puzzle. On 900 sampled locks with 10–64 dials, the combined methods removed no more clauses than a simple one-dial test. | [Code and data](experiments/safe-groups/) · [Walkthrough](experiments/safe-groups/Five-Dials.html) |
 
-See the [methods and results](experiments/README.md) for the seeds, measured counts, controls and limitations. [Paper source](papers/source/) is available for all three PDFs.
+See the [methods and results](experiments/README.md) for the seeds, measured counts, controls and limitations. [Paper source](papers/source/) is available for all four PDFs.
 
 ## Try the shortcut
 
@@ -79,6 +80,26 @@ python experiments/safe-dial/probe.py experiments/safe-dial/instances/U.cnf --pa
 
 Finding those three positions also took work. The strict search tried the empty set, all 31 single dials, all 465 pairs and three triples before it found this group. The [saved trace](experiments/safe-dial/results/examples.json) distinguishes that search from the automatic solver.
 
+## Where the shortcut breaks
+
+**Try the 28-dial puzzle.** [Download the interactive walkthrough](https://raw.githubusercontent.com/helenristov/pnp-lab/main/experiments/safe-groups/Five-Dials.html) and open the saved HTML file in a browser. You can also open [the local walkthrough](http://127.0.0.1:8000/experiments/safe-groups/Five-Dials.html) using the server below. The search uses only the rules. Separate counts show how many complete keys survive each choice.
+
+| Dials 5–9 | First block | Valid keys left | What happens to dial 10? |
+| --- | --- | ---: | --- |
+| `01000` | 18 of 18 rules settled | 7,546 | Either value works in the block. |
+| `01010` | 17 of 18 rules settled | 3,773 | Dial 10 must be 1. |
+
+Flip dial 8 from 0 to 1. In the rule `NOT x6 OR NOT x8 OR x10`, the first two alternatives now fail. This choice still preserves thousands of keys, but the group can no longer settle that last rule by itself. In **Trace the search**, a fresh search on all 76 rules stalls with a group limit of four and succeeds with five. [View the saved counts and moves](experiments/safe-groups/results/threshold.json).
+
+**Try a ring with only two keys.** On the [six-dial ring](experiments/safe-groups/instances/equal6.cnf), each 1 requires the next dial to read 1, including the link from dial 6 back to dial 1. Only `000000` and `111111` work. A chosen 1 forces the pattern forward. A chosen 0 forces it backward. Every fixed group that settles all its own rules must reach all six dials.
+
+```sh
+python experiments/safe-groups/solve.py experiments/safe-groups/instances/equal6.cnf --cap 5
+python experiments/safe-groups/solve.py experiments/safe-groups/instances/equal6.cnf --cap 6
+```
+
+The first run returns `UNKNOWN`. The second returns `SAT` with `000000`. [The saved control](experiments/safe-groups/results/controls.json) includes both runs and both valid keys. Another algorithm can simplify each pair of clauses to an implication and solve this ring directly. The obstacle is specific to the shortcut. Allowing arbitrarily large groups loses the polynomial running-time guarantee of the bounded search.
+
 ## Reproduce the work
 
 ```sh
@@ -88,7 +109,7 @@ python verify.py
 python verify.py --full
 ```
 
-The quick check regenerates the sample inputs, verifies their hashes, checks the saved keys and compares the recorded counts. The full run repeats the experiments in a temporary directory, including independent model counts and the slower 28-dial scan. It compares all 17 generated result files with the committed copies. Allow several minutes and leave Python assertions enabled.
+The quick check regenerates the original 1,000 sample inputs, verifies the hashes and saved keys, checks the 1,500-case comparison in Note 04 and tests the six-dial ring. The full run repeats the experiments in a temporary directory, including independent model counts and the slower 28-dial scan. It compares all 22 generated result files with the committed copies. Allow several minutes and leave Python assertions enabled.
 
 To run the [website source](site/) locally, start a server **from the repository root** so the PDF links resolve.
 
@@ -96,7 +117,12 @@ To run the [website source](site/) locally, start a server **from the repository
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local lab](http://127.0.0.1:8000/site/). The browser runs the fixed 12-dial demo. The research solvers run in Python. To test the JavaScript logic, run `node --test` from the root with Node.js 24. No package installation is required.
+Open [the local lab](http://127.0.0.1:8000/site/). The browser runs the fixed 12-dial demo. The research solvers run in Python. To test the lab and the standalone walkthrough, run these commands from the root with Node.js 24 and Python 3.12. No package installation is required.
+
+```sh
+node --test
+python experiments/safe-groups/check_walkthrough.py
+```
 
 ## What would settle the question?
 

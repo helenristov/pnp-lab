@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 EXPERIMENTS = Path(__file__).resolve().parent / "experiments"
 ALGEBRA = EXPERIMENTS / "algebraic"
 SAFE = EXPERIMENTS / "safe-dial"
+GROUPS = EXPERIMENTS / "safe-groups"
 
 
 def read_rows(path):
@@ -86,6 +87,33 @@ def run(directory, *args):
     subprocess.run([sys.executable, "-B", "-X", "utf8", *args], cwd=directory, check=True)
 
 
+def audit_groups():
+    """Cross-check the fourth note against the earlier inputs and the reported counts."""
+    for src in [SAFE / "algebraic_lock.py", SAFE / "probe.py", *(SAFE / "instances").glob("*.cnf")]:
+        dest = GROUPS / src.relative_to(SAFE)
+        assert src.read_bytes() == dest.read_bytes(), dest
+    earlier = read_rows(ALGEBRA / "results/original.csv") + read_rows(ALGEBRA / "results/larger.csv")
+    reference = read_rows(GROUPS / "instances/reference.csv")
+    rows = read_rows(GROUPS / "results/sample.csv")
+    assert len(reference) == len(earlier) == 1000 and len(rows) == 1500
+    for original, expected, actual in zip(earlier, reference, rows[:1000], strict=True):
+        for field in ("n", "id", "sha256", "solutions"):
+            assert original[field] == expected[field] == actual[field], (actual["n"], actual["id"])
+    assert sum(int(row["solutions"]) > 0 for row in rows) == 1231
+    assert sum(int(row["all_removed"]) == 4 * int(row["n"]) for row in rows) == 197
+    larger = [row for row in rows if int(row["n"]) >= 10]
+    assert len(larger) == 900
+    assert all(row["all_removed"] == row["pure_removed"] for row in larger)
+    assert sum(int(row["all_removed"]) > 0 for row in larger) == 101
+    controls = json.loads((GROUPS / "results/controls.json").read_text(encoding="utf-8"))
+    ring = controls["equal6"]
+    assert ring["verified_keys"] == ["000000", "111111"]
+    assert ring["full"]["status"] == "UNKNOWN"
+    assert ring["with_cap_six"]["key"] in ring["verified_keys"]
+    run(GROUPS, "check.py")
+    print("Checked the safe-group sample of 1,500 formulas and the six-dial ring.", flush=True)
+
+
 def reproduce():
     with TemporaryDirectory(prefix="pnp-lab-") as folder:
         work = Path(folder) / "experiments"
@@ -95,6 +123,8 @@ def reproduce():
         run(a, "reproduce.py")
         run(s, "check.py", "edge", "examples", "blocks", "sample", "scan")
         run(s, "geometry.py")
+        run(work / "safe-groups", "study.py")
+        run(work / "safe-groups", "trials.py")
         expected = {p.relative_to(EXPERIMENTS) for p in EXPERIMENTS.glob("*/results/*") if p.is_file()}
         generated = {p.relative_to(work) for p in work.glob("*/results/*") if p.is_file()}
         assert expected == generated, expected ^ generated
@@ -111,5 +141,6 @@ if __name__ == "__main__":
     cli.add_argument("--full", action="store_true", help="Rerun the experiments, including the 28-dial scan.")
     args = cli.parse_args()
     audit()
+    audit_groups()
     if args.full:
         reproduce()
