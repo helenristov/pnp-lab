@@ -6,7 +6,17 @@
 
 Across seven studies, we went from reversing dial labels to discovering hidden relationships and proving when it is safe to commit several settings at once. Our most useful distinction is between a value that **every key requires** and one that **leaves at least one key possible**.
 
-**Latest result.** A stronger proof test justified a first move on all 41 selected locks but finished only 22. Trying two dials together after the repairs found the remaining 19 keys. Direct search found all 41 with far fewer calls to the same inference routine. A [five-dial counterexample](#where-the-shortcut-breaks) shows why the combined shortcut still cannot decide every lock. **P versus NP remains open.**
+**The follow-up resolved all 120 previously undecided locks.** 3-SAT asks whether any key opens the lock. A proof that no key exists answers that question just as conclusively as finding a working key.
+
+| Outcome | What the solver established | Cases | Resolved? |
+| --- | --- | ---: | --- |
+| `SAT` | A complete key passed every original clause. | 116 | Yes |
+| `UNSAT` | No key can satisfy all the clauses. | 4 | Yes |
+| `UNKNOWN` | The solver stopped without reaching either conclusion. | 0 | No |
+
+Of the [41 locks examined in depth](#why-focus-on-41-locks), stronger proofs justified a first move on all 41 and finished 22. Trying pairs of dials after the repairs found the remaining 19 keys. Direct search found all 41 with far fewer calls to the same inference routine.
+
+**P versus NP remains open.** On a separate [five-dial counterexample](#where-the-shortcut-breaks), the shortcut still returns `UNKNOWN`. These unresolved cases show us where to focus next. To [prove P = NP this way](#what-would-settle-the-question), we would need to show that a deterministic algorithm correctly decides **every** 3-SAT instance in **polynomial time**, including instances with no key.
 
 [Read the five-page follow-up](papers/Examining-41-Locks.pdf) · [Inspect the 41 keys](experiments/proof-gaps/results/41-Lock-Keys.csv) · [See all 120 follow-up cases](experiments/proof-gaps/results/ledger.csv) · [Short synopsis](SYNOPSIS.md)
 
@@ -22,12 +32,6 @@ python verify.py
 ```
 
 [demo.py](demo.py) runs one example from each study. Use `python demo.py 7` for just the latest study. [verify.py](verify.py) checks saved inputs, witnesses and comparisons. It ends with `Saved results checked for all seven studies.` [Full regeneration and individual commands](#reproduce-the-work) are below.
-
-| Output | What you can conclude |
-| --- | --- |
-| `SAT` | A complete key passed every original clause. |
-| `UNSAT` | The procedure established that no key exists. |
-| `UNKNOWN` | The method exhausted its allowed deductions. The lock may still have many keys. |
 
 ## How the lock works
 
