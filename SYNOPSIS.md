@@ -2,11 +2,13 @@
 
 **Boolean Lock Lab · Research synopsis · 14 December 2026**
 
-[All eleven studies](README.md#research-papers) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Newest data and code](experiments/one-dial/) · [Run the examples](RUNNING.md)
+[All twelve studies](README.md#research-papers) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Note 12](papers/Safe-Turn-Depth.pdf) · [Newest data and code](experiments/depth/) · [Run the examples](RUNNING.md)
 
 Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. In the eighth study we found exact limits on one way of making a safe choice. We also caught the solver discarding working keys during proof attempts. Recovering those keys saved work, although direct search still used the fewest inference calls. In the ninth study, choosing the next question based on the previous answer shortened the proof on a 27-dial example.
 
-The two latest studies ask whether a short repair rule can be discovered efficiently. The revised search proved a genuine turn on all 130 locks missed in Note 10. It missed five eligible examples on fresh inputs. The original 300 locks helped shape the method, so the new 200 are reported separately.
+Notes 10 and 11 ask whether a short repair rule can be discovered efficiently. The revised search proved a genuine turn on all 130 locks missed in Note 10. It missed five eligible examples on fresh inputs. The original 300 locks helped shape the method, so the new 200 are reported separately.
+
+Note 12 recovered those five turns with a second split choice. On another 100 locks, it proved a turn on all 89 eligible cases. The additional attempts cost more than increasing the depth limit in the original search on the same sample. The main mathematical result concerns the limits of binary splitting and unit propagation. [See the comparison and proof](#how-deep-must-a-proof-go).
 
 ## How the question changed
 
@@ -23,6 +25,7 @@ The lock is a model of 3-SAT. Each dial is a Boolean variable. Each visible rule
 9. **[The Information Cost of a Safe Turn](papers/Safe-Turn-Bounds.pdf).** Let each answer determine which dial to read next. Measure how many questions a repair needs separately from the effort spent discovering the repair.
 10. **[Can we discover a compact repair?](papers/Compact-Repairs.pdf)** A stored key gives a short rule. Finding a rule with one fixed safe target for every solvable formula in polynomial time would already decide 3-SAT.
 11. **[The 130 Missed Repairs](papers/The-130-Missed-Repairs.pdf).** We changed how the proof search chooses its next variable, compared depth limits and tested the method on two new samples.
+12. **[How Deep Is a Safe Turn?](papers/Safe-Turn-Depth.pdf)** We compared a different order of decisions with a stronger algebraic rule and bounded the worst-case depth of one-dial proofs.
 
 ## How Hidden Links works
 
@@ -112,6 +115,14 @@ When a proof attempt found a complete key, the earlier routine reported only tha
 | [100 new formulas](experiments/conditional-repairs/final/new.csv) | 92 | 8 | 0 | 173,632 | 66,665 | 1,209 |
 
 The outcome columns describe immediate key verification. Both SAT and UNSAT count as resolved. The pair procedure decided 99 of the 100 new cases. Direct search decided all of both samples. Calls to P2 count invocations of a variable-cost routine. These sample results do not establish worst-case running time.
+
+## How deep must a proof go?
+
+In [Note 12](experiments/depth/) the same 50-dial lock required 16 splits along the longest path under the Note 11 rule and only five when the proof divided the chain near the middle. The tree shrank from 131,071 nodes to 63. Adding 32 parity equations cancelled all the internal variables. The two ends must disagree, so both settings of the target work.
+
+The [depth bound](experiments/depth/proofs.md) takes the best genuine target and split choices on each eligible lock, then the worst lock of size $n$. The result is $D^\ast(n)=\Theta(n)$ for proof trees using only unit propagation and binary splits. Some such trees also need exponentially many leaves. Algebraic reasoning can bypass the construction. The parity checker recognized all 120 shuffled examples, but its required four-clause patterns did not occur in any of the 600 random formulas checked.
+
+The [new test](experiments/depth/data/comparison.csv) used 100 fresh 80-dial inputs. All 89 solvable locks had a genuine repair. The original policy reached 86 at depth nine. Retrying the second choice reached 89 at 6.79 times the node visits. A [later depth-eleven test](experiments/depth/data/extra.csv) also reached 89, using fewer nodes than retries. These experiments measured proof coverage in complete scans. They did not test a complete solver for arbitrary 3-SAT.
 
 ## What a proof would still need
 

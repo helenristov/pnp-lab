@@ -106,9 +106,14 @@ def one_dial():
         print("  " + run("one-dial", "example.py", name).replace("\n", "\n  "))
 
 
+def depth():
+    """Compare three proofs on the same 50-dial lock"""
+    print("  " + run("depth", "demo.py").replace("\n", "\n  "))
+
+
 if __name__ == "__main__":
     demos = (orientation, algebra, probes, groups, links, repair, followup, conditional, adaptive,
-             compact, one_dial)
+             compact, one_dial, depth)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("note", type=int, choices=range(1, len(demos)+1), nargs="?",
                      help="Optional study number. Omit to run all studies.")

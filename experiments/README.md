@@ -1,10 +1,10 @@
 # Methods and results
 
-[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Compact repairs](compact-repairs/) · [One-dial repairs](one-dial/) · [Run guide](../RUNNING.md)
+[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Compact repairs](compact-repairs/) · [One-dial repairs](one-dial/) · [Proof depth](depth/) · [Run guide](../RUNNING.md)
 
 **SAT** means the solver produced a complete key that passes every original clause. **UNSAT** means it established that no key exists. **UNKNOWN** means the particular procedure stopped without deciding. In particular, a failed greedy choice can only rule out that attempt.
 
-## Eleven questions about the same rules
+## Twelve questions about the same rules
 
 ### 1. Can local clues determine which labels to flip?
 
@@ -79,6 +79,12 @@ $$
 $$
 
 The local version chooses within the first shortest open clause. The global version scores all unset dials. The separate target order compares numeric order with the fewest threatened clauses first. The [protocol](one-dial/protocol.md) defines the held-out batches.
+
+### 12. How deep is the proof of a turn?
+
+[How Deep Is a Safe Turn?](../papers/Safe-Turn-Depth.pdf) measures binary choices along the longest path, counting unit propagation as free. On a structured chain, [choosing the middle connector](depth/separator.py) gives a logarithmic-depth proof. A [different graph family](depth/proofs.md#4-a-linear-barrier-independent-of-pivot-choice) makes the best possible split depth linear and forces exponentially many leaves. The [parity checker](depth/parity_proof.py) can instead certify both turns on either family by combining equations. Its extraction step needs four clauses forbidding the four triples of one parity.
+
+For the five earlier misses the [retry rule](depth/retry.py) tries the second-ranked dial if the first attempt reaches the cap. The [new evaluation](depth/protocol.md) samples 100 additional 80-dial locks with 320 clauses each using seed `12142026`. All 89 eligible cases yielded proofs at depth nine, compared with 86 under the original rule. Full scans used 6.79 times as many nodes. A [later comparison](depth/data/extra.csv) found that raising the original limit to 11 reached all 89 on fewer visits. The [case table](depth/data/comparison.csv) keeps the five development cases separate from the fresh set.
 
 ## Sampling and independent checks
 
@@ -196,4 +202,4 @@ The [independent proof checker](one-dial/verify.py) replayed 17,914 contradictio
 
 See the [run guide](../RUNNING.md). Use `python verify.py --full` from the repository root with Python 3.12 and assertions enabled. On Linux or WSL, use `python verify.py --full --native` to compile the accelerators and both guard audits temporarily with C++17. This runs the scripts in temporary copies with empty result directories, then compares the regenerated CSV, JSON, JSON Lines, DIMACS and summary files with the saved versions, allowing platform line endings. Running the scripts directly inside their own directories regenerates their local results.
 
-The first three experiment directories share the same algebra module and eight CNF inputs. The safe-dial and safe-groups studies also share the probe and the 28-dial lock. The hidden-links study shares the fixed-group search, ten input files and all 1,500 reference rows with safe-groups. For the optional accelerator, see the [build instructions](hidden-links/README.md#reproduce-a-deduction). [verify.py](../verify.py) checks that these copies agree. Note 07 reconstructs its inputs from the regenerated Note 06 traces before rerunning its nine result files. Note 08 cross-checks the hashes of the reused modules and inputs, regenerates 26 Python outputs including the partial-repair supplement and adds two full guard audits in native mode. Note 09 reuses the two grid inputs and the 100 control formulas from Note 08. Its [reproduction script](safe-turns/check.py) compares five JSON records and six generated CNF files. Notes 10 and 11 regenerate 11 and 12 data files respectively. The paper layouts are maintained separately in [papers/source](../papers/source/).
+The first three experiment directories share the same algebra module and eight CNF inputs. The safe-dial and safe-groups studies also share the probe and the 28-dial lock. The hidden-links study shares the fixed-group search, ten input files and all 1,500 reference rows with safe-groups. For the optional accelerator, see the [build instructions](hidden-links/README.md#reproduce-a-deduction). [verify.py](../verify.py) checks that these copies agree. Note 07 reconstructs its inputs from the regenerated Note 06 traces before rerunning its nine result files. Note 08 cross-checks the hashes of the reused modules and inputs, regenerates 26 Python outputs including the partial-repair supplement and adds two full guard audits in native mode. Note 09 reuses the two grid inputs and the 100 control formulas from Note 08. Its [reproduction script](safe-turns/check.py) compares five JSON records and six generated CNF files. Notes 10 and 11 regenerate 11 and 12 data files respectively. Note 12 regenerates 13 files and includes a frozen copy of the Note 11 baseline, five selected audit records, fresh proofs and the constructed controls. The paper layouts are maintained separately in [papers/source](../papers/source/).

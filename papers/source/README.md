@@ -1,6 +1,6 @@
-# Typesetting the eleven notes
+# Typesetting the twelve notes
 
-The [PDFs](../) are ready to read. [Notes 01–05](#notes-01-to-05), [Note 07](#note-07), [Note 08](#note-08), [Note 09](#note-09) and [Notes 10–11](#notes-10-and-11) use ReportLab. [Note 06](#note-06) uses LaTeX. Use this directory only to edit or render the notes. The Python renderers for Notes 01–05 specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
+The [PDFs](../) are ready to read. [Notes 01–05](#notes-01-to-05), [Note 07](#note-07), [Note 08](#note-08), [Note 09](#note-09), [Notes 10–11](#notes-10-and-11) and [Note 12](#note-12) use ReportLab. [Note 06](#note-06) uses LaTeX. Use this directory only to edit or render the notes. The Python renderers for Notes 01–05 specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
 
 ## Notes 01 to 05
 
@@ -84,3 +84,13 @@ python papers/source/missed_repairs.py
 ```
 
 The sources [compact_repairs.py](compact_repairs.py) and [missed_repairs.py](missed_repairs.py) write to `papers/build/`. Their tables are part of the manuscript. Use the [Note 10](../../RUNNING.md#run-compact-repairs) and [Note 11](../../RUNNING.md#run-the-130-missed-repairs) commands to regenerate the underlying data separately.
+
+## Note 12
+
+[How Deep Is a Safe Turn?](../Safe-Turn-Depth.pdf) has eight pages. Its [renderer](safe_turn_depth.py) uses the same fonts and ReportLab version as the other Python renderers above. Run from the repository root.
+
+```sh
+python papers/source/safe_turn_depth.py
+```
+
+The output goes to `papers/build/Safe-Turn-Depth.pdf`. The proof outline and numbers form part of the manuscript. See the [full proof](../../experiments/depth/proofs.md) and [reproduction instructions](../../RUNNING.md#run-the-depth-experiment) to check the evidence separately. The standalone ZIP has a self-contained renderer that reads fonts from `FONT_ROOT`.

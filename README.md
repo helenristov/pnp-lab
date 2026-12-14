@@ -1,217 +1,247 @@
 # Boolean Lock Lab · P vs NP
 
-[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#reproduce-the-work) · [Eleven papers](#research-papers) · [Growth bound](#how-much-information-does-a-safe-turn-need) · [References](#research-references) · [Historical letters](#historical-letters)
+[Try the interactive lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#reproduce-the-work) · [12 research notes](#research-papers) · [Proof depth](#how-deep-must-a-proof-go) · [Results](#experimental-results) · [Open questions](#what-remains-open) · [README archive](archive/) · [References](#research-references) · [Historical letters](#historical-letters)
 
 ## Summary
 
-**Can the rules tell us which dial is safe to turn before we know a working key?** Sometimes. A safe turn keeps a solvable lock solvable. A **one-dial repair** gives a stronger guarantee. Set that dial to the chosen value and every working key still opens the lock, with all other dials untouched. We count a repair as **genuine** only when working keys originally existed on both sides.
+**Can we tell which dial is safe to turn before we know a working key?** Sometimes we can. Two dials at opposite ends of a lock might always disagree, even when no single rule requires it. Proving that single fact can tell us that a third dial is safe to turn either way.
 
-[Note 10](papers/Compact-Repairs.pdf) found 130 locks where a genuine repair existed but the search missed it. [Note 11](papers/The-130-Missed-Repairs.pdf) recovered a repair for **all 130**. Of 200 fresh locks, 177 had such a repair. The revised search certified one on **172 of those 177**. These are first moves. Finding a complete key is a separate test.
+The Boolean Lock Lab studies how to discover these relationships from the rules of a 3-SAT puzzle. Three findings changed the direction of the project.
 
-**P versus NP remains open.** The broader search did more work and still missed five fresh cases. The notes are exploratory and have not been peer reviewed. [Read the research synopsis](SYNOPSIS.md) or [open the earlier full report](README-archive-48ae1fc.md).
+- **A broader search recovered 130 missed repairs.** Choosing from all dials recovered 126 at the old depth limit. Raising the limit from eight splits to nine recovered the last four. [See the cases](experiments/one-dial/data/missed-130.csv).
+- **A short rule can be hard to discover.** Storing a working key gives a compact repair. A polynomial-time procedure that finds a fixed-target repair from the clauses alone on every solvable lock would establish P = NP. [See the reduction](experiments/compact-repairs/supplement.md).
+- **The proof rules matter.** On one 50-dial lock, a better split reduced a proof from 131,071 nodes to 63. Combining parity equations proved the same turn without branching. Other locks require deep branching proofs even with the best split choices. [Read Note 12](papers/Safe-Turn-Depth.pdf).
 
-## The 130 missed repairs
+**[Latest test](#the-five-remaining-misses-and-a-new-test).** Of 100 new locks, 89 had a genuine one-dial repair. The revised method certified a turn for all 89, up from 86, with 6.79 times as many search node visits. These are first moves. A complete solver still has to find a key or prove that none exists.
 
-In the [dial 5 example](papers/The-130-Missed-Repairs.pdf#page=2), only two clauses could break if dial 5 were turned off.
+**[P versus NP remains open](#what-would-settle-the-question).** These exploratory studies establish limits for specific methods and report experiments on finite samples. They have not been peer reviewed.
 
-$$
-(x_5 \lor \neg x_{22} \lor x_{37}) \quad
-(x_5 \lor \neg x_{22} \lor \neg x_{59})
-$$
+## How the lock works
 
-The new proof shows that **dial 22 is always off**. Its negation keeps both clauses true. All 800 keys that needed a change still work, and the other 2,532 stay as they were. Run `python demo.py 11` to verify the turn and try a second example where no dial is forced.
+A dial is a Boolean variable, a key is a complete assignment, and a lock is a list of clauses. Each clause offers three alternatives. The lock opens when at least one alternative in every clause is true. Shared dials connect the rules.
 
-| What protects the turn? | Previously missed locks | Example |
-| --- | ---: | --- |
-| A forced setting in each threatened clause suffices for at least one repair | 79 | Turning off dial 5 works because dial 22 is always off. |
-| Every genuine repair requires at least one pair of alternatives that cannot both fail | 51 | Dials 27 and 35 can each be off, but never together. That makes it safe to turn off dial 57. |
-
-For a proposed setting $t$, only clauses of the form $(\neg t \lor a \lor b)$ can lose a true literal. The move works exactly when every key satisfies $a \lor b$ for each such clause. The [search](experiments/one-dial/search.py) tries to prove that setting both alternatives false leads to a contradiction. At each split it now scores every unset dial. The earlier procedure chose among dials in one short clause.
-
-| Formulas | Solvable | Genuine repair exists | Earlier search, depth 8 | All dials, depth 8 | All dials, depth 9 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 300 original, 64 dials | 269 | 266 | 136 | 262 | 266 |
-| 100 fresh, 64 dials | 88 | 88 | 44 | 87 | 87 |
-| 100 fresh, 80 dials | 92 | 89 | 31 | 72 | 85 |
-
-The earlier 300 inputs informed the choice of depth nine. We fixed the search rules before generating the two fresh batches. On the 130 misses, changing the choice of dial alone recovered **126** at depth eight. Giving the earlier search one more split recovered **39**. The new depth-nine scans scored about 47 times as many candidate dials as the old depth-eight scans. These counts measure coverage and work. We did not establish a speedup.
-
-**When did the shortcut arrive?** The table counts a repair anywhere in a scan of all settings. In numeric dial order, a genuine first certificate arrived before any search branch satisfied all clauses on 9 of the 130 locks. Trying turns that threatened the fewest clauses first raised this to **32 of 130**. On another 60, the early certificate concerned an already forced dial. The search received only clauses. A separate audit used individual witness keys and contradiction proofs to classify the turns.
-
-[130 cases](experiments/one-dial/data/missed-130.csv) · [All 500 cases](experiments/one-dial/data/cases.csv) · [Proofs and checks](experiments/one-dial/) · [Download Note 11](downloads/One-Dial-Experiments.zip)
-
-## Can we discover a compact repair?
-
-[Note 10](papers/Compact-Repairs.pdf) separates the size of a rule from the work of discovering it. Suppose `0101` opens a lock. To set the first dial to 0, keep any working key that already starts with 0 and replace the others with `0101`. For $n$ dials the circuit needs only $O(n)$ gates. It already contains a solution.
-
-A deterministic algorithm that runs in polynomial time on every input and discovers a repair with a fixed target from the clauses of every solvable lock **exists if and only if P = NP**. Repeat the safe choice on the simplified lock at most $n$ times, then check the full key. Conversely, a polynomial-time SAT solver could recover a key one bit at a time and build the short rule above. This [equivalence](papers/Compact-Repairs.pdf#page=2) leaves the existence of the algorithm open.
-
-What if we already know a key and want to change as few dials as possible? In a [constructed family](papers/Compact-Repairs.pdf#page=7), the all-zero key always works. The lock hides a 3-SAT formula $H$ with $p$ variables and $m$ clauses. Let $D=p+2m+1$, $N=5D$ and let $\rho$ be the smallest worst-case number of **changed dials** over all fixed-target repairs.
+For example, the clause
 
 $$
-H\text{ satisfiable} \Rightarrow \rho \le D
-\qquad
-H\text{ unsatisfiable} \Rightarrow \rho = 2D+1
+x_1 \lor \neg x_2 \lor x_3
 $$
 
-In this family, applying any repair with a budget of $D$ changes to the zero key reveals a solution of $H$ whenever such a repair exists. [Note 09](#how-much-information-does-a-safe-turn-need) counts **readings** under different rules. [Proof supplement](experiments/compact-repairs/supplement.md) · [Code and results](experiments/compact-repairs/) · [Download Note 10](downloads/Compact-Repair-Experiments.zip)
+fails only when the first three dials read `010`. On a 12-dial lock, the other nine can take any values. That single clause therefore rules out $2^9=512$ of the $2^{12}=4{,}096$ possible keys. Clauses can rule out overlapping sets, so we cannot simply add up their counts.
+
+Checking a proposed key takes at most $3m$ literal tests for $m$ clauses. Finding one requires a set of choices that works across all the clauses. Exhaustive search can visit all $2^n$ assignments. That count alone gives no lower bound on the work of a smarter solver.
+
+**Why not set everything to 1?** The [three-dial example](experiments/branch-repair/examples/three.cnf) rejects both `000` and `111`, yet the other six keys work. More generally, a single clause can exclude any proposed universal key by choosing its signs. Relabeling a different set of dials for each lock can make a solution read all ones. Reversing those labels gives the original key, so finding the right labels already solves the puzzle.
+
+### Three different guarantees
+
+| Guarantee | Meaning on a solvable lock |
+| --- | --- |
+| Forced setting | Every working key already has that setting. |
+| Safe setting | At least one working key remains possible after committing to that setting. |
+| Genuine one-dial repair | Both settings occur among working keys. Changing only that dial to the chosen value preserves every working key. |
+
+The [six-dial ring](experiments/safe-groups/instances/equal6.cnf) has exactly two keys, `000000` and `111111`. Either choice for the first dial is safe. Neither is forced. Changing the first bit of `000000` produces `100000`, which fails. The reverse change fails on `111111` too. The ring is solvable even though no genuine one-dial repair exists.
 
 ## The solver and its mathematical rules
 
-A lock is a **3-SAT formula**. Each of its $n$ dials is either 0 or 1, giving $2^n$ possible keys. A clause such as $(x_1 \lor \neg x_2 \lor x_3)$ passes if dial 1 is on, dial 2 is off, or dial 3 is on. Only `010` fails that clause. On a 12-dial lock, it rules out 512 keys at once because the other nine dials can have any settings.
-
-Every clause must pass. **Checking** a key takes at most $3m$ literal tests for $m$ clauses. **Finding** a key means choosing settings that work across all the clauses sharing those dials.
-
-1. **Follow forced settings.** If two alternatives in a clause are false, the third must be true. Try each unset dial both ways. If one setting leads to a contradiction, keep the other and repeat. We call this routine **P2**.
-2. **Prove a safe choice.** A forced setting occurs in every key. A safe setting leaves at least one key whenever one existed. To prove safety, show how to repair any key on the opposite side without breaking a clause.
-3. **Keep a working key immediately.** Even a test looking for a contradiction may find a key. Restore earlier choices, fill unused dials with zeros and check every original clause.
-4. **Report the outcome.** A verified key means `SAT`. A proof that no key exists means `UNSAT`. If the bounded tests run out of moves, return `UNKNOWN`. Only the last outcome leaves the case unresolved.
-
-In symbols, let $F$ be the remaining rules and $F|_{x_i=b}$ the rules after setting dial $i$ to $b$. A turn is safe when
+Let $F$ be the remaining formula. A setting $x_i=b$ is safe if
 
 $$
 \mathrm{SAT}(F) \Rightarrow \mathrm{SAT}(F|_{x_i=b}).
 $$
 
-In other words, a solvable lock must stay solvable.
+In a configuration system, this asks whether committing to an option still allows a valid configuration. A one-dial repair guarantees that every existing configuration survives the change without adjusting any other settings.
 
-### How a conditional repair works
+The studies use several solvers. The steps below describe how their main ideas fit together.
 
-The repair can depend on other dials. We prove each possible case, then commit only the target. In the example below, both starting keys work. For keys with dial 1 off, dial 4 determines which bits to flip together to turn dial 1 on. Keys with dial 1 already on stay unchanged.
+1. **Propagate.** If only one alternative remains in a clause, it must hold. A clause with no remaining alternative is a contradiction. A trial that leads to a contradiction rules out that trial.
+2. **Look for a repair.** Show how any working key on the opposite side could be changed into a working key on the chosen side. Some proofs change one dial. Others change a group or use the values of other dials to choose what to flip.
+3. **Prove the vulnerable clauses survive.** For a target literal $t$, only clauses containing $\neg t$ can lose a true literal when we make $t$ true. A one-dial repair works exactly when every such clause passes the test below.
+4. **Check the result.** Verify any complete key against the original clauses. Report `SAT` for a verified key, `UNSAT` for a proof that no key exists, and `UNKNOWN` if the search budget runs out. Only `UNKNOWN` leaves that decision unresolved.
 
-![Two checked repairs. With dial 4 off, 000000000 becomes 101011110. With dial 4 on, 011110101 becomes 101110011. Both retain the suffix 110110000.](experiments/conditional-repairs/turn.svg)
+For each threatened clause $C=(\neg t\lor a\lor b)$, the one-dial test is
 
-| Constructed lock | Minimum readings per repair | Safe turn | Working keys before → after |
-| --- | --- | --- | ---: |
-| [18 dials](experiments/conditional-repairs/final/challenge.cnf) · fixed | One, dial 4 | Dial 1 on | 92 → 60 |
-| [27 dials](experiments/conditional-repairs/final/barrier.cnf) · fixed | Three, dials 1, 21 and 24 | Dial 18 on | 1,221 → 864 |
-| [Same 27 dials](experiments/safe-turns/#the-two-reading-rule) · adaptive | Two, dial 1 then either 21 or 27 | Dial 18 on | 1,221 → 864 |
+$$
+F \models (a\lor b)
+\quad\Longleftrightarrow\quad
+F\land\neg t\land\neg a\land\neg b\ \text{is unsatisfiable}.
+$$
 
-The [fixed rule](experiments/conditional-repairs/#full-finite-audit-of-the-number-of-guards) chooses all its questions in advance. The **adaptive rule** reads dial 1 first. A 0 selects dial 21 and a 1 selects dial 27. Each path leaves the dials it reads unchanged and selects one set of bits to flip. A one-question tree would itself be fixed, so two is optimal here.
+**Example.** In [case additional-027](experiments/one-dial/data/missed-130.csv), the only clause threatened by turning dial 57 off is $(x_{27}\lor x_{35}\lor x_{57})$. Either of the first two dials can be off, but they can never both be off. Their relationship protects the clause. Run `python demo.py 11` to see the proof. A separate audit checks that both starting values actually occur.
 
-The readings describe how to repair a hypothetical key. The [program](experiments/safe-turns/discover.py) found the rule from the 81 clauses using 990 distinct propagation tests. A separate check covered all 1,221 keys. Even the all-zero key works on this lock.
+## How deep must a proof go?
+
+[Note 12](papers/Safe-Turn-Depth.pdf) counts a **split** each time a proof tries both values of an unset dial. Forced settings cost zero splits. Depth is the most splits on any path to a contradiction. Tree size counts all proof nodes. Discovery work also includes failed attempts.
+
+### One lock, three proofs
+
+In the [50-dial example](experiments/depth/data/chain50.cnf), 32 equations connect the end dials $s$ and $t$. Adding the equations modulo two cancels every internal dial because it appears twice. The remaining equation is $s\oplus t=1$, which means exactly one end is on. Now look at the only two clauses involving the target $u$.
+
+$$
+(s\lor t\lor\neg u)\land(\neg s\lor\neg t\lor u)
+$$
+
+One end is on, so the first clause passes. One end is off, so the second passes. Either value of $u$ works on every key.
+
+| Method for the same turn | Longest path | What the proof used |
+| --- | ---: | --- |
+| Note 11 clause score | 16 splits | 131,071 tree nodes |
+| Split near the middle of the chain | 5 splits | 63 tree nodes, found in 191 recursive calls |
+| Combine parity equations | 0 splits | 32 equations extracted from the clauses and added modulo two |
+
+The [parity checker](experiments/depth/parity_proof.py) found both turns on all 120 shuffled constructions, including examples with 3,074 dials. It found **no complete four-clause parity groups** in the 600 random formulas from Notes 11 and 12. That specific pattern has limited reach. Other relationships may still be present.
+
+### What grows with the number of dials?
+
+| Quantity | Bound | Scope |
+| --- | --- | --- |
+| Possible keys | $2^n$ | Every lock with $n$ Boolean dials, before applying clauses |
+| Readings to apply a conditional flip | $R(n)=2(n-1)/5$ | Exact worst-case minimum in the Note 09 family with $n=5k+1$ |
+| Splits on a chain | $D_{\mathrm{lab}}=k$ and $D_{\min}=1+\lceil\log_2 k\rceil$ | Note 11 policy and optimal proof on the Note 12 family with $n=3k+2$ |
+| Worst-case minimum proof depth | $D^\ast(n)=\Theta(n)$ | Eligible strict 3-SAT locks, using only binary splits and unit propagation |
+
+**Why the chain gets easier.** One well-chosen connector divides the chain in half. Each answer leaves one inconsistent half to refute. More generally, join two dials in a graph when they share a clause. Suppose every induced subgraph can be separated into components of at most half its size by removing at most $b$ dials. On a test with $r$ remaining variables, the resulting proof has depth at most $b\lceil\log_2(r+1)\rceil$. For fixed $b$, finding these separators and checking the components takes polynomial work. [Constructive argument](experiments/depth/proofs.md#6-a-sufficient-condition-for-finding-shallow-proofs)
+
+**Why choosing better dials has a limit.** For a given turn, use the shortest possible proof for each threatened clause and take the largest of those depths. Pick the easiest genuine turn on each lock. Then take the worst case over all eligible locks of size $n$ with three distinct dials per clause. Note 12 derives the following bound for that quantity, for $n\ge386$.
+
+$$
+\frac{n-4}{150}-1 \ \le\ D^\ast(n)\ \le\ n-3.
+$$
+
+Three distinct dials are fixed by the initial test, giving the upper bound. For the lower bound, a more densely connected parity graph forces many splits where **both** answers must still be explored. A [separate counting argument](experiments/depth/proofs.md#4-a-linear-barrier-independent-of-pivot-choice) gives exponentially many leaves for these proof trees. A single long path alone would not imply that result. The bound applies to this proof system. Algebraic deductions can bypass it.
+
+## How much information does a safe turn need?
+
+A conditional repair reads other dials on a hypothetical working key. It leaves those dials unchanged and chooses a set of bits to flip. In the [18-dial example](experiments/conditional-repairs/final/challenge.cnf), dial 4 tells us which bits must change together to turn dial 1 on. Once we prove the rule covers every working key, we can commit to dial 1 even before we have a key.
+
+![Two checked repairs for the 18-dial lock. If dial 4 is off, 000000000 becomes 101011110. If it is on, 011110101 becomes 101110011. Both keep the suffix 110110000.](experiments/conditional-repairs/turn.svg)
+
+On a [27-dial lock](experiments/conditional-repairs/final/barrier.cnf), turning dial 18 on requires three readings if we choose all questions in advance. [Note 09](papers/Safe-Turn-Bounds.pdf) brings that down to two by adapting the second question. Read dial 1 first. If it is off, read dial 21. Otherwise read dial 27.
+
+For the separate family with $k$ five-dial blocks and one shared switch, each block needs to know whether two inputs differ. Two readings per block always suffice, and on the hardest key one reading per block cannot distinguish the needed changes. The [proof](papers/Safe-Turn-Bounds.pdf#page=5) also rules out a cheaper target. With 101 dials, 40 readings and 20 XOR comparisons generate over a million possible flip patterns. This measures the cost of applying a known rule. Discovering it is a separate problem. On a [four-dial counterexample](experiments/safe-turns/data/core.cnf) with six working keys, no conditional flip rule of this kind exists.
+
+### Can we discover a compact repair?
+
+Allow the repair to change other dials, including any it inspects. If we already know a working key $w$, select one setting $t$ in that key. Keep any working input that already has $t$ and replace any other input with $w$. This gives a circuit of size $O(n)$. It contains a solution.
+
+[Note 10](papers/Compact-Repairs.pdf) also asks how few dials a repair can change. In a constructed lock with a known all-zero key, hide a formula $H$ with $p$ variables and $m$ clauses. Let $D=p+2m+1$ and use $5D$ dials. Write $\rho$ for the smallest worst-case number of changed dials over all fixed-target repairs.
+
+$$
+H\ \text{solvable}\ \Rightarrow\ \rho\le D
+\qquad
+H\ \text{impossible}\ \Rightarrow\ \rho=2D+1.
+$$
+
+On this family, applying a repair with budget $D$ to the zero key reveals a solution of $H$ whenever one exists. Even starting with a key can leave a hard discovery problem. [Proof and construction](experiments/compact-repairs/supplement.md)
 
 ## Experimental results
 
+The studies ask two different questions. Did the solver **decide the whole lock**? Could it **prove one useful turn**? Some studies reuse earlier cases, so adding their sample sizes would double-count inputs.
+
 ### Complete keys and impossibility proofs
 
-The Note 08 solver keeps verified keys as soon as they appear. The first sample resumes 120 earlier stopping points. The second starts from scratch on 100 new 64-dial formulas. Earlier studies reuse some inputs, so the totals below cover only these two distinct samples.
-
-| Sample | SAT | UNSAT | UNKNOWN | Total |
-| --- | ---: | ---: | ---: | ---: |
-| [Earlier cases](experiments/conditional-repairs/final/captured.csv) | 116 | 4 | 0 | 120 |
-| [New cases](experiments/conditional-repairs/final/new.csv) | 92 | 8 | 0 | 100 |
-| **Combined** | **208** | **12** | **0** | **220** |
-
-### What changed when the solver kept keys?
-
-On the earlier sample, proof attempts had already found working keys in all 87 cases where repairs alone stalled. Keeping those keys cut P2 calls by **79.5%** compared with trying pairs after repairs. Calls vary in cost, so the counts do not measure elapsed time.
-
-| Method | Earlier P2 calls | New P2 calls | Cases resolved |
-| --- | ---: | ---: | ---: |
-| Repairs followed by pair trials | 164,354 | 173,632 | 219 of 220 |
-| Keep and verify keys immediately | 33,759 | 66,665 | 220 of 220 |
-| Unrestricted direct search | 1,117 | 1,209 | 220 of 220 |
+[Hidden Links](papers/Hidden-Links.md) recovered 24 deliberately hidden groups in a 1,152-dial lock with 11,520 clauses. On [1,500 random formulas](experiments/hidden-links/results/trials.csv), the one-split method found 999 keys, proved 251 impossible and left 250 unresolved. It missed all 2,229 linked pairs in the 64-dial subset. The later studies explored what to do when those relationships were hard to find.
 
 ### Why focus on 41 locks?
 
-In this [subset of the earlier sample](papers/Examining-41-Locks.pdf), stronger proofs justified a first move on all 41 locks. Repairs alone finished 22. Trying pairs found the remaining 19 keys. **One safe turn does not guarantee a path to the last dial.**
+[Note 07](papers/Examining-41-Locks.pdf) certified a first move on all 41 selected locks. Repairs alone finished 22. Trying pairs then found the remaining 19 keys. That gap led to another discovery. Proof attempts sometimes encountered complete keys that the solver discarded. [Note 08](papers/One-Safe-Turn.pdf) kept and verified them immediately.
 
-### How much information does a safe turn need?
+| Note 08 sample | SAT | UNSAT | UNKNOWN | Calls keeping keys | Direct search calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [120 earlier stopping points](experiments/conditional-repairs/final/captured.csv) | 116 | 4 | 0 | 33,759 | 1,117 |
+| [100 new formulas](experiments/conditional-repairs/final/new.csv) | 92 | 8 | 0 | 66,665 | 1,209 |
+| **Combined** | **208** | **12** | **0** | **100,424** | **2,326** |
 
-**Preliminary finding.** In the [family constructed in Note 09](papers/Safe-Turn-Bounds.pdf#page=4), adding five dials multiplies the number of possible combinations by 32. The minimum number of readings needed in the worst case increases by just **two**.
+Both methods decided all 220. Keeping keys reduced calls to the shared reasoning routine by 79.5% on the earlier sample compared with trying pairs after repairs. Direct search used far fewer calls. Each call can cost a different amount of time.
 
-Each lock has one shared switch and $k$ blocks of five dials, so $n=5k+1$ for positive integers $k$. Let $R(n)$ be the smallest worst-case number of other dials a conditional flip rule must read to certify one safe turn. The rule may choose its next question based on earlier answers and must leave every dial it reads unchanged.
+### The 130 missed repairs
 
-$$
-R(n) = \frac{2(n-1)}{5} = 2k
-$$
+Notes 10 and 11 counted a success if a full scan certified at least one genuine one-dial repair. The earlier search chose a split from one short clause. The revised search scored every unset dial.
 
-The number of possible assignments $C(n)$ grows exponentially. The number of readings grows linearly within this family.
+| Sample | Solvable | Eligible | Earlier rule, depth 8 | All dials, depth 8 | All dials, depth 9 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 300 original, 64 dials | 269 | 266 | 136 | 262 | 266 |
+| 100 fresh, 64 dials | 88 | 88 | 44 | 87 | 87 |
+| 100 fresh, 80 dials | 92 | 89 | 31 | 72 | 85 |
 
-$$
-C(n) = 2^n \qquad R(n) = \Theta(n)
-$$
+[Of the 130 original misses](experiments/one-dial/data/missed-130.csv), **79** admitted a repair where a forced literal protected each threatened clause. The other **51** required at least one pair of alternatives that could vary individually yet never fail together. Scoring all dials recovered 126 cases at depth eight and all 130 at depth nine.
 
-| Dials $n$ | Possible assignments $C(n)$ | Worst-case readings $R(n)$ |
-| ---: | ---: | ---: |
-| 6 | 64 | 2 |
-| 11 | 2,048 | 4 |
-| 26 | 67,108,864 | 10 |
-| 51 | 2,251,799,813,685,248 | 20 |
-| 101 | $\approx 2.54 \times 10^{30}$ | 40 |
-| 1,001 | $\approx 2.14 \times 10^{301}$ | 400 |
+Trying targets with the fewest threatened clauses first produced an early genuine certificate before any satisfying branch on **32 of 130**. A proof found later in a scan may be too late to help find the first key. [All 500 records](experiments/one-dial/data/cases.csv) · [Search and audit](experiments/one-dial/)
 
-**Why two readings per block?** The switch tells each block’s output to copy either dial $b$ or dial $c$. When the switch changes, flip the output exactly when $b$ and $c$ differ. Reading both always suffices. Now take a key where the two inputs differ in every block. In each block, any one dial reading is also consistent with a key where the inputs agree. Even an adaptive rule needs a second reading in every block on this key. The [lower-bound proof](papers/Safe-Turn-Bounds.pdf#page=5) also rules out a cheaper choice of target.
+### The five remaining misses and a new test
 
-For 101 dials, 40 readings feed 20 XOR comparisons. They generate $2^{20}=1{,}048{,}576$ possible flip patterns without storing a table. **The 40 readings describe how to repair a hypothetical working key.** The count excludes the work of discovering the rule or finding a key from scratch. Linear growth here does not establish P = NP. The earlier 27-dial lock belongs to a different family.
+Note 11 reached **172 of 177** eligible fresh locks. On the five misses, Note 12 tried the second-ranked dial whenever the first choice exhausted the depth budget. This recovered all five at depth nine. Those examples informed the method, so the next comparison used **100 new 80-dial locks**. The independent audit found 89 solvable, all with a genuine repair, and 11 impossible.
 
-A [four-dial counterexample](experiments/safe-turns/data/core.cnf) has six working keys and admits no repair under these rules. [Note 10](papers/Compact-Repairs.pdf#page=3) allows a repair to change a dial it inspected. Two changes then suffice, and two different keys can map to the same output.
+| Policy | Eligible locks reached | Nodes visited across all 100 |
+| --- | ---: | ---: |
+| Original, depth 9 | 86 of 89 | 1,316,105 |
+| Retry, depth 9 | 89 of 89 | 8,935,331 |
+| Original, depth 10, follow-up | 88 of 89 | 1,829,705 |
+| Original, depth 11, follow-up | 89 of 89 | 2,176,036 |
 
-The [adaptive search](experiments/safe-turns/discover.py) succeeded on all 40 relabelings of the two earlier locks. The [switch detector](experiments/safe-turns/safe_turn.py) succeeded on all 400 relabelings of the new family. Neither found a first move on the same 100 unmodified 64-dial formulas used in Note 08. Those tests measure the reach of particular shortcuts. They add no new cases to the 220 above.
+The retry recovered three more cases at **6.79 times** the node visits. Raising the original cap to 11 achieved the same coverage with fewer visits in this sample. We added the higher caps after the planned comparison. Counts include failed searches and exclude the independent audit. They establish no general speedup. [Plan](experiments/depth/protocol.md) · [Per-lock results](experiments/depth/data/comparison.csv) · [Higher caps](experiments/depth/data/extra.csv) · [Proofs and raw logs](experiments/depth/data/)
 
 ## What would settle the question?
 
 ### Why 3-SAT is NP-complete
 
-**P** contains decision problems solvable deterministically in polynomial time. **NP** contains those whose yes answers can be verified in polynomial time given a short certificate. A working key is such a certificate. Every problem in NP can also be [translated into 3-SAT](README-archive-48ae1fc.md#why-3-sat-is-np-complete) with polynomial overhead. That makes 3-SAT NP-complete.
+**P** consists of decision problems solvable deterministically in polynomial time. **NP** consists of those whose yes answers have polynomial-size certificates checkable in polynomial time. A working key certifies 3-SAT. In the other direction, the Cook–Levin theorem reduces every problem in NP to SAT. Introducing helper variables lets us replace long clauses with triples while preserving satisfiability and keeping the growth polynomial. Those two facts make 3-SAT NP-complete. [Worked reduction](https://github.com/helenristov/pnp-lab/blob/48ae1fcb05aeca8dc579ecc6b17f02b893625eef/README.md#why-3-sat-is-np-complete)
 
 ### What remains open
 
-- **To prove P = NP**, give a deterministic algorithm that correctly decides every 3-SAT formula in polynomial time. For our approach, prove that the solver can always find a safe next setting on every solvable remainder and finishes within the same polynomial bound on impossible inputs. At most $n$ such turns would produce a key if one exists.
-- **To prove P ≠ NP**, show that no deterministic polynomial-time algorithm can decide 3-SAT, or establish such a lower bound for another problem in NP. A [counterexample to one shortcut](README-archive-48ae1fc.md#where-the-shortcut-breaks) only rules out that shortcut.
+**To establish P = NP by this route**, give one deterministic procedure that runs in polynomial time on every input and chooses a safe setting of an unset dial whenever the remaining formula is solvable. It must handle the shorter clauses created by earlier choices. Repeat at most $n$ times, then check the key. A solvable input keeps at least one solution at every step. An impossible input can never pass the final check. Conversely, a polynomial-time SAT decision procedure could test each proposed setting and recover a key.
 
-**How deep must a proof go?** At depth $d$ each pair test visits at most $2^{d+1}-1$ search nodes. The five fresh misses had proofs at depth ten or eleven in a later diagnostic run. Those depths depend on the search order. No bound so far guarantees a useful turn for every input, and some solvable locks lack any genuine one-dial repair.
+Three obstacles remain.
 
-That leaves three questions for this approach.
+1. **Coverage.** Some solvable locks have no genuine one-dial repair. We need a provably safe alternative whenever this happens.
+2. **Discovery cost.** Count failed trials, preprocessing and proof construction. A small final proof can still take a long time to find.
+3. **Completion.** Guarantee progress on every remainder and a correct decision in polynomial time even on impossible inputs. A cap that can return `UNKNOWN` leaves a gap.
 
-1. **Generality.** Can a broader repair method cover every solvable 3-SAT formula?
-2. **Discovery.** Can we find a safe move from the clauses in polynomial time, including the cost of failed attempts?
-3. **Completeness.** Can we guarantee progress on every remaining formula until we find a verified key or correctly conclude that none exists?
+**To establish P ≠ NP**, a lower bound would have to rule out every deterministic polynomial-time algorithm for an NP problem. The tree lower bound here leaves stronger algorithms available. Even a faster exponential search would still leave the polynomial-time question open.
+
+**Next experiment.** Test whether partial parity patterns and small separators can be recognized cheaply enough to reduce total work on formulas without planted structure. Compare the cost of recognition plus search against direct search on the same fresh inputs, and measure how often the shortcut arrives before the first key.
 
 ## Reproduce the work
 
-Use Python 3.12 with assertions enabled. The demo and saved-result checks use only the standard library.
+Use Python 3.12 with assertions enabled. The examples and saved-result checks use the standard library.
 
 ```sh
 git clone https://github.com/helenristov/pnp-lab.git
 cd pnp-lab
-python demo.py 10
-python demo.py 11
+python demo.py 12
 python verify.py
 ```
 
-Run `python demo.py` for all eleven studies. To regenerate the latest two studies separately and compare all 23 result files, run the following from the repository root.
+The demo compares all three proofs on the same chain. Run `python demo.py` for all twelve studies. To regenerate the Note 12 results from scratch and compare all 13 files, run
 
 ```sh
-python experiments/compact-repairs/check.py --full
-python experiments/one-dial/check.py --full
-python experiments/one-dial/controls.py
+python experiments/depth/check.py --rerun --workers 4
 ```
 
-The [run guide](RUNNING.md) covers full regeneration, including the two independent C++ audits. The [archived README](README-archive-48ae1fc.md) preserves the full report and [detailed comparisons](README-archive-48ae1fc.md#experimental-results).
+[Full run guide](RUNNING.md) · [Methods, data and checks](experiments/) · [Note 12 standalone ZIP](downloads/Depth-Experiments.zip) · [Research synopsis](SYNOPSIS.md) · [Earlier README editions](archive/)
 
 ## Research papers
 
-| Study | Main finding |
-| --- | --- |
-| 01 · [All-Ones Orientation](papers/All-Ones-Orientation.pdf) | Finding the right relabeling already supplies a key. |
-| 02 · [Algebraic Lock](papers/Algebraic-Lock.pdf) | Combining equations exposed dependencies that local tests missed. |
-| 03 · [One Safe Dial](papers/One-Safe-Dial.pdf) | Testing three dials resolved two algebraic stalls. A 28-dial example remained open. |
-| 04 · [Safe Groups](papers/Safe-Groups.pdf) | Assigning groups solved that example, but a fixed group limit failed on a ring. |
-| 05 · [Hidden Links](papers/Hidden-Links.pdf) | The detector recovered all 15 equalities in the ring. |
-| 06 · [Finding Safe Choices in 3-SAT](papers/Branch-Repair.pdf) | Repairing existing keys justified settings that were optional. |
-| 07 · [Where the 41 Locks Stalled](papers/Examining-41-Locks.pdf) | Proving a first move and finishing a lock required different tests. |
-| 08 · [One Safe Turn](papers/One-Safe-Turn.pdf) | Conditional flips preserved solutions. Retaining verified keys reduced solver work. |
-| 09 · [The Information Cost of a Safe Turn](papers/Safe-Turn-Bounds.pdf) | Adapting the second question saved one reading on 27 dials. A growing family required linearly many readings. |
-| 10 · [Can we discover a compact repair?](papers/Compact-Repairs.pdf) | Every solvable lock has a short rule. A universal polynomial-time finder for fixed-target repairs would decide 3-SAT. |
-| 11 · [The 130 Missed Repairs](papers/The-130-Missed-Repairs.pdf) | A broader search recovered all 130 misses and certified a turn on 172 of 177 eligible fresh locks. |
+| Study | What changed | Reproduce |
+| --- | --- | --- |
+| 01 · [All-Ones Orientation](papers/All-Ones-Orientation.pdf) | A successful relabeling gives a working key. | [Orientation](experiments/algebraic/orientation.py) |
+| 02 · [Algebraic Lock](papers/Algebraic-Lock.pdf) | Combining equations exposed relationships hidden from local tests. | [Algebra](experiments/algebraic/) |
+| 03 · [One Safe Dial](papers/One-Safe-Dial.pdf) | Three trial dials resolved two algebraic stalls. A 28-dial example remained. | [Probing](experiments/safe-dial/) |
+| 04 · [Safe Groups](papers/Safe-Groups.pdf) | Group choices solved the 28-dial example. A five-dial limit stalled on a six-dial ring. | [Groups](experiments/safe-groups/) |
+| 05 · [Hidden Links](papers/Hidden-Links.pdf) | The detector recovered every pairwise equality in the ring. | [Links](experiments/hidden-links/) |
+| 06 · [Finding Safe Choices in 3-SAT](papers/Branch-Repair.pdf) | A repair can justify a setting even when both values are possible. | [Repairs](experiments/branch-repair/) |
+| 07 · [Where the 41 Locks Stalled](papers/Examining-41-Locks.pdf) | A first certified move still left 19 of 41 cases needing another method. | [41 keys](experiments/proof-gaps/results/41-Lock-Keys.csv) |
+| 08 · [One Safe Turn](papers/One-Safe-Turn.pdf) | Conditional flips protected solutions. Checking keys found along the way reduced work. | [Experiments](experiments/conditional-repairs/) |
+| 09 · [The Information Cost of a Safe Turn](papers/Safe-Turn-Bounds.pdf) | Adaptive questions saved a reading. A separate family gave an exact linear bound. | [Code](experiments/safe-turns/) · [ZIP](downloads/Safe-Turn-Experiments.zip) |
+| 10 · [Can we discover a compact repair?](papers/Compact-Repairs.pdf) | Storing a key gives a short repair. Discovering one from scratch is the hard part. | [Code](experiments/compact-repairs/) · [ZIP](downloads/Compact-Repair-Experiments.zip) |
+| 11 · [The 130 Missed Repairs](papers/The-130-Missed-Repairs.pdf) | All 130 earlier misses were recovered. Five eligible fresh inputs remained. | [Code](experiments/one-dial/) · [ZIP](downloads/One-Dial-Experiments.zip) |
+| 12 · [How Deep Is a Safe Turn?](papers/Safe-Turn-Depth.pdf) | A second split choice recovered the five. The proof model still has a linear worst-case depth bound. | [Code](experiments/depth/) · [Proof](experiments/depth/proofs.md) · [ZIP](downloads/Depth-Experiments.zip) |
 
-[Note 11 bundle](downloads/One-Dial-Experiments.zip) · [Note 10 bundle](downloads/Compact-Repair-Experiments.zip) · [Note 09 bundle](downloads/Safe-Turn-Experiments.zip) · [Experiment code and data](experiments/) · [Paper source](papers/source/) · [Full research archive](README-archive-48ae1fc.md)
+[All papers](papers/) · [Paper source](papers/source/) · [Experiment folders](experiments/) · [Archived reports](archive/)
 
 ## Research references
 
-The [eleven studies](#research-papers) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
+The [twelve studies](#research-papers) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
 
 ### Safe choices and repairs
 
@@ -258,6 +288,11 @@ The first five entries follow the bibliography in [Note 06](papers/Branch-Repair
 - Ben-Sasson and Wigderson, [Short Proofs Are Narrow—Resolution Made Simple](https://people.inf.ethz.ch/emo/SatSem05/Papers/BensassonWidgerson01.pdf) (2001). How the width of clauses constrains resolution proofs.
 - Clegg, Edmonds and Impagliazzo, [Using the Groebner Basis Algorithm to Find Proofs of Unsatisfiability](https://www.cse.yorku.ca/~jeff/research/proof_systems/grobner.pdf) (1996). Polynomial reasoning about unsatisfiable formulas, the background for Note 02.
 - Alekhnovich and Razborov, [Lower Bounds for Polynomial Calculus: Nonbinomial Case](https://www.mathnet.ru/eng/tm403) (2003), and Razborov, [Propositional proof complexity](https://ems.press/books/standalone/262/5184) (2023). Why bounds on specific proof systems leave the general P versus NP question open.
+
+### Graph structure and proof depth
+
+- Itsykson, Riazanov and Smirnov, [Tight Bounds for Tseitin Formulas](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2022.6) (2022). How the structure of a parity graph affects proof size in specific proof systems. Note 12 gives a separate argument for the lab’s split trees.
+- Allender, Chen, Lou, Papakonstantinou and Tang, [Width-Parameterized SAT: Time-Space Tradeoffs](https://theoryofcomputing.org/articles/v010a012/v010a012.pdf) (2014). How decomposing a graph can help a SAT solver. The related [separator argument](experiments/depth/proofs.md#6-a-sufficient-condition-for-finding-shallow-proofs) bounds the depth for a restricted class of locks.
 
 ### Complexity, search and decision
 

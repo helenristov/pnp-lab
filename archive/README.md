@@ -1,0 +1,12 @@
+# Boolean Lock Lab · README archive
+
+[Current research overview](../README.md) · [Papers](../papers/) · [Run the experiments](../RUNNING.md)
+
+Choose **Read the report** to browse each edition with the code, papers, figures and relative links that were available at the time. The local Markdown files below preserve the exact original bytes. Their relative paths assume the repository root.
+
+| Edition | What it covers | Archived Markdown | Original revision |
+| --- | --- | --- | --- |
+| [Read the report through Note 11](https://github.com/helenristov/pnp-lab/blob/f68c5d5b38adae2c586f5a1a007209d237255375/README.md) | Conditional repairs, reading bounds, compact rules and the 130 recovered turns | [README-archive-f68c5d5.md](README-archive-f68c5d5.md) | [f68c5d5](https://github.com/helenristov/pnp-lab/tree/f68c5d5b38adae2c586f5a1a007209d237255375) |
+| [Read the report through Note 08](https://github.com/helenristov/pnp-lab/blob/48ae1fcb05aeca8dc579ecc6b17f02b893625eef/README.md) | The first eight studies, full solver comparisons, conditional flips and the 220 decisions | [README-archive-48ae1fc.md](README-archive-48ae1fc.md) | [48ae1fc](https://github.com/helenristov/pnp-lab/tree/48ae1fcb05aeca8dc579ecc6b17f02b893625eef) |
+
+The short identifier in each filename is the Git commit that carried that edition as the main README. The later report includes the earlier archive by its original filename. Both snapshots retain their own research references and historical correspondence.

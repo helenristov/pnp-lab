@@ -1,0 +1,13 @@
+{
+  "tiny_cases": 8,
+  "lab_sign_tests": 32,
+  "balanced_sign_tests": 136,
+  "separator_proofs": 72,
+  "scrambled_cases": 120,
+  "scrambled_certificates": 240,
+  "largest_n": 3074,
+  "prior_formulas": 500,
+  "prior_rows": 0,
+  "entropy_constant": 0.04869149,
+  "union_bound_256": 0.09091132
+}

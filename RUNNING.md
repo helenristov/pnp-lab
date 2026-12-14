@@ -1,6 +1,6 @@
 # Running Boolean Lock Lab
 
-[Research report](README.md) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
+[Research report](README.md) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
 
 ## Setup
 
@@ -17,7 +17,7 @@ Use `python3.12` on systems where `python` selects a different version, or `py -
 
 ## Three ways to run the work
 
-**1. Run the examples.** Call `python demo.py` for all eleven or pass a single study number. These commands use the actual solvers on example inputs.
+**1. Run the examples.** Call `python demo.py` for all twelve or pass a single study number. These commands use the actual solvers on example inputs.
 
 ```sh
 python demo.py 4
@@ -26,9 +26,10 @@ python demo.py 8
 python demo.py 9
 python demo.py 10
 python demo.py 11
+python demo.py 12
 ```
 
-The first demonstrates why a group of five succeeds where four fail. The second contrasts a 64-dial success with a five-dial stall. The third finds an 18-dial move and verifies the fixed 27-dial rule. The fourth discovers an adaptive 27-dial rule and recognizes a 101-dial construction. The last two show how the four-dial obstruction can be repaired, then prove two turns missed by the earlier search. `SAT` means a verified key, `UNSAT` means no key exists, and `UNKNOWN` means the method could not decide.
+The first demonstrates why a group of five succeeds where four fail. The second contrasts a 64-dial success with a five-dial stall. The third finds an 18-dial move and verifies the fixed 27-dial rule. The fourth discovers an adaptive 27-dial rule and recognizes a 101-dial construction. Notes 10 and 11 show how the four-dial obstruction can be repaired and prove two turns missed by the earlier search. Note 12 compares three proofs of the same turn on 50 dials. `SAT` means a verified key, `UNSAT` means no key exists, and `UNKNOWN` means the method could not decide.
 
 **2. Check the records.** This checks the saved data without rerunning the expensive searches. It also exercises small formulas with known answers, replays proofs, matches the original inputs across studies, and verifies the keys.
 
@@ -36,9 +37,9 @@ The first demonstrates why a group of five succeeds where four fail. The second 
 python verify.py
 ```
 
-Expected final line is `Saved results checked for all eleven studies.`
+Expected final line is `Saved results checked for all twelve studies.`
 
-**3. Regenerate the results.** Pick one of the next two commands. Both use temporary directories. They compare 35 files from Notes 01–06, nine from Note 07, either 26 or 28 from Note 08 and its supplement, 11 from Note 09, 11 from Note 10 and 12 from Note 11 with the published data. They allow for platform line endings. This includes exact searches that can take exponential time.
+**3. Regenerate the results.** Pick one of the next two commands. Both use temporary directories. They compare 35 files from Notes 01–06, nine from Note 07, either 26 or 28 from Note 08 and its supplement, 11 from Note 09, 11 from Note 10, 12 from Note 11 and 13 from Note 12 with the published data. They allow for platform line endings. This includes exact searches that can take exponential time.
 
 On Linux or WSL with `c++` supporting C++17, use the accelerated option. It also compiles and checks both exhaustive C++ audits of the 27-dial example.
 
@@ -52,7 +53,7 @@ For a portable run with no compiler, use the Python option. This can be substant
 python verify.py --full
 ```
 
-Python alone ends with `All 104 regenerated result files match.` The native run ends with `All 106 regenerated result files match.` To run only the latest studies, see [Note 10](#run-compact-repairs) and [Note 11](#run-the-130-missed-repairs). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
+Python alone ends with `All 117 regenerated result files match.` The native run ends with `All 119 regenerated result files match.` To run only the latest studies, see [Note 10](#run-compact-repairs), [Note 11](#run-the-130-missed-repairs) and [Note 12](#run-the-depth-experiment). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
 
 ## Try the shortcut
 
@@ -282,6 +283,26 @@ python experiments/one-dial/check.py --full --workers 4
 The quick check replays proof trees, validates witness keys and rebuilds three tables. The controls check all 500 first answers in the order that tries the fewest threatened clauses first, then test three deliberately damaged records. The full run regenerates all 12 data files in a temporary folder. Allow several minutes. Use fewer workers to reduce parallelism.
 
 [Study guide](experiments/one-dial/) · [Paper](papers/The-130-Missed-Repairs.pdf) · [130-case CSV](experiments/one-dial/data/missed-130.csv) · [Evaluation plan](experiments/one-dial/protocol.md) · [Standalone ZIP](downloads/One-Dial-Experiments.zip)
+
+## Run the depth experiment
+
+**Note 12.** Compare three proofs on a 50-dial lock. These commands run from the repository root using Python 3.12 and its standard library.
+
+```sh
+python demo.py 12
+python experiments/depth/separator.py experiments/depth/data/chain50.cnf --target 1 --cap 4
+python experiments/depth/separator.py experiments/depth/data/chain50.cnf --target 1 --cap 5
+python experiments/depth/parity_proof.py experiments/depth/data/shuffled50.cnf
+```
+
+The first command verifies the 131,071-node proof, the 63-node proof and a sum of 32 equations. The two capped searches return `UNKNOWN` at four splits and certify the turn at five. The last command receives no target and certifies both settings for dial 12 in the shuffled example.
+
+```sh
+python experiments/depth/check.py
+python experiments/depth/check.py --rerun --workers 4
+```
+
+The first check regenerates the constructed examples, tests damaged proofs and replays the saved evidence. The second regenerates all 13 result files in a temporary folder, including the 105 full comparisons and the fresh audit. Allow several minutes. Reduce the worker count if needed. Both end with `All checks passed.` The [experiment guide](experiments/depth/) explains the [case table](experiments/depth/data/comparison.csv), the [higher-cap comparison](experiments/depth/data/extra.csv) and the [independent verifier](experiments/depth/baseline/verify.py). The [standalone ZIP](downloads/Depth-Experiments.zip) includes the original paper and experiment scripts with separate instructions.
 
 ## Try your own lock
 

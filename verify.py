@@ -10,6 +10,7 @@ from random import Random
 import shutil
 import subprocess
 import sys
+from zipfile import ZipFile
 from tempfile import TemporaryDirectory
 
 EXPERIMENTS = Path(__file__).resolve().parent / "experiments"
@@ -23,6 +24,7 @@ CONDITIONAL = EXPERIMENTS / "conditional-repairs"
 BOUNDS = EXPERIMENTS / "safe-turns"
 COMPACT = EXPERIMENTS / "compact-repairs"
 ONE_DIAL = EXPERIMENTS / "one-dial"
+DEPTH = EXPERIMENTS / "depth"
 
 
 def read_rows(path):
@@ -205,6 +207,37 @@ def audit_latest():
     print("Notes 10 and 11 agree on 300 inputs. Checked 130 prior misses and 200 fresh cases.", flush=True)
 
 
+def audit_depth():
+    """Match Note 12 to its source cases, frozen baseline and standalone release."""
+    for name in ("locks.py", "search.py", "verify.py", "audit.py", "certify.py", "inputs/prior.jsonl"):
+        assert (DEPTH / "baseline" / name).read_bytes() == (ONE_DIAL / name).read_bytes(), name
+    summary = json.loads((ONE_DIAL / "data/summary.json").read_text(encoding="utf-8"))
+    expected = []
+    for batch in ("holdout", "larger"):
+        misses = summary[batch]["failures"]
+        lines = (ONE_DIAL / "data" / f"{batch}-evidence.jsonl").read_bytes().splitlines()
+        expected.extend(line for line in lines if json.loads(line)["name"] in misses)
+    assert len(expected) == 5
+    assert expected == (DEPTH / "baseline/inputs/five-evidence.jsonl").read_bytes().splitlines()
+    results = json.loads((DEPTH / "data/comparison.json").read_text(encoding="utf-8"))
+    for group, totals in (("diagnostic", (5, 5, 5, 0, 5)), ("fresh", (100, 89, 89, 86, 89))):
+        fields = ("count", "sat", "eligible", "old_hit", "retry_hit")
+        assert tuple(results[group][key] for key in fields) == totals
+    root = EXPERIMENTS.parent
+    with ZipFile(root / "downloads/Depth-Experiments.zip") as bundle:
+        manifest = bundle.read("depth/SHA256SUMS.txt").decode().splitlines()
+        assert len(manifest) + 1 == len(bundle.namelist())
+        for line in manifest:
+            digest, name = line.split("  ", 1)
+            contents = bundle.read("depth/" + name)
+            assert sha256(contents).hexdigest() == digest, name
+            # Web links and typesetting paths differ in the repository.
+            if name not in ("proofs.md", "README.md", "paper.py"):
+                local = root / "papers" / name if name.endswith(".pdf") else DEPTH / name
+                assert contents == local.read_bytes(), name
+    print("Depth study matches the five Note 11 cases, source files and standalone results.", flush=True)
+
+
 def reproduce(native=False):
     with TemporaryDirectory(prefix="pnp-lab-") as folder:
         work = Path(folder) / "experiments"
@@ -251,7 +284,10 @@ def reproduce(native=False):
     run(ONE_DIAL, "check.py", "--full")
     latest = sum(p.is_file() for study in (COMPACT, ONE_DIAL) for p in (study / "data").iterdir())
     assert latest == 23
-    print(f"All {len(expected) + more + count + bounds + latest} regenerated result files match.")
+    run(DEPTH, "check.py", "--rerun", "--workers", "4")
+    depth_count = sum(p.is_file() for p in (DEPTH / "data").iterdir())
+    assert depth_count == 13
+    print(f"All {len(expected) + more + count + bounds + latest + depth_count} regenerated result files match.")
 
 
 if __name__ == "__main__":
@@ -274,6 +310,9 @@ if __name__ == "__main__":
     run(CONDITIONAL, "check.py")
     audit_bounds()
     audit_latest()
-    print("Saved results checked for all eleven studies.", flush=True)
+    audit_depth()
     if args.full:
         reproduce(args.native)
+    else:
+        run(DEPTH, "check.py")
+        print("Saved results checked for all twelve studies.", flush=True)
