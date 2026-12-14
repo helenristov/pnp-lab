@@ -1,6 +1,6 @@
 # Boolean Lock Lab · P vs NP
 
-[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#reproduce-the-work) · [Nine papers](#research-papers) · [Archived full README](README-archive-48ae1fc.md) · [References](#research-references) · [Historical letters](#historical-letters)
+[Try the 12-dial lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Growth bound](#how-much-information-does-a-safe-turn-need) · [Run the code](#reproduce-the-work) · [Nine papers](#research-papers) · [Archived full README](README-archive-48ae1fc.md) · [References](#research-references) · [Historical letters](#historical-letters)
 
 ## Summary
 
@@ -69,7 +69,34 @@ In this [subset of the earlier sample](papers/Examining-41-Locks.pdf), stronger 
 
 ### How much information does a safe turn need?
 
-For a [constructed family](papers/Safe-Turn-Bounds.pdf#page=4) with $n=5k+1$ dials, any repair of the kind above needs at least $2k$ readings in the worst case, and that many suffice. At 101 dials, 40 readings feed 20 XOR comparisons. These generate 1,048,576 possible flip patterns without storing a table. A [four-dial counterexample](experiments/safe-turns/data/core.cnf) has six keys and admits no such repair.
+**Preliminary finding.** In the [family constructed in Note 09](papers/Safe-Turn-Bounds.pdf#page=4), adding five dials multiplies the number of possible combinations by 32. The minimum number of readings needed in the worst case increases by just **two**.
+
+Each lock has one shared switch and $k$ blocks of five dials, so $n=5k+1$ for positive integers $k$. Let $R(n)$ be the smallest worst-case number of other dials a conditional flip rule must read to certify one safe turn. The rule may choose its next question based on earlier answers and must leave every dial it reads unchanged.
+
+$$
+R(n) = \frac{2(n-1)}{5} = 2k
+$$
+
+The number of possible assignments $C(n)$ grows exponentially. The number of readings grows linearly within this family.
+
+$$
+C(n) = 2^n \qquad R(n) = \Theta(n)
+$$
+
+| Dials $n$ | Possible assignments $C(n)$ | Worst-case readings $R(n)$ |
+| ---: | ---: | ---: |
+| 6 | 64 | 2 |
+| 11 | 2,048 | 4 |
+| 26 | 67,108,864 | 10 |
+| 51 | 2,251,799,813,685,248 | 20 |
+| 101 | $\approx 2.54 \times 10^{30}$ | 40 |
+| 1,001 | $\approx 2.14 \times 10^{301}$ | 400 |
+
+**Why two readings per block?** The switch tells each block’s output to copy either dial $b$ or dial $c$. When the switch changes, flip the output exactly when $b$ and $c$ differ. Reading both always suffices. Now take a key where the two inputs differ in every block. In each block, any one dial reading is also consistent with a key where the inputs agree. Even an adaptive rule needs a second reading in every block on this key. The [lower-bound proof](papers/Safe-Turn-Bounds.pdf#page=5) also rules out a cheaper choice of target.
+
+For 101 dials, 40 readings feed 20 XOR comparisons. They generate $2^{20}=1{,}048{,}576$ possible flip patterns without storing a table. **The 40 readings describe how to repair a hypothetical working key.** The count excludes the work of discovering the rule or finding a key from scratch. Linear growth here does not establish P = NP. The earlier 27-dial lock belongs to a different family.
+
+A [four-dial counterexample](experiments/safe-turns/data/core.cnf) has six working keys and admits no repair under these rules.
 
 The [adaptive search](experiments/safe-turns/discover.py) succeeded on all 40 relabelings of the two earlier locks. The [switch detector](experiments/safe-turns/safe_turn.py) succeeded on all 400 relabelings of the new family. Neither found a first move on the same 100 unmodified 64-dial formulas used in Note 08. Those tests measure the reach of particular shortcuts. They add no new cases to the 220 above.
 
@@ -84,7 +111,11 @@ The [adaptive search](experiments/safe-turns/discover.py) succeeded on all 40 re
 - **To prove P = NP**, give a deterministic algorithm that correctly decides every 3-SAT formula in polynomial time. For our approach, prove that the solver can always find a safe next setting on every solvable remainder and finishes within the same polynomial bound on impossible inputs. At most $n$ such turns would produce a key if one exists.
 - **To prove P ≠ NP**, show that no deterministic polynomial-time algorithm can decide 3-SAT, or establish such a lower bound for another problem in NP. A [counterexample to one shortcut](README-archive-48ae1fc.md#where-the-shortcut-breaks) only rules out that shortcut.
 
-**Open research question.** Can we efficiently discover a safe choice on every solvable remainder? A short repair rule can replace a large table on some inputs. We still need a more general method and a worst-case bound on the work required to find it.
+The preliminary bound leaves three questions for this approach.
+
+1. **Generality.** Can a broader repair method cover every solvable 3-SAT formula?
+2. **Discovery.** Can we find a safe move from the clauses in polynomial time, including the cost of failed attempts?
+3. **Completeness.** Can we guarantee progress on every remaining formula until we find a verified key or correctly conclude that none exists?
 
 ## Reproduce the work
 
