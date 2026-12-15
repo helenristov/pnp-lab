@@ -1,0 +1,3 @@
+Pass 1250 px. All 64 dial and link settings, four keys, seven study views and 17 stress sizes.
+Pass 390 px. All 64 dial and link settings, four keys, seven study views and 17 stress sizes.
+Pass 320 px. All 64 dial and link settings, four keys, seven study views and 17 stress sizes.

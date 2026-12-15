@@ -311,8 +311,12 @@ if __name__ == "__main__":
     audit_bounds()
     audit_latest()
     audit_depth()
+    # Timings are retained as measured. Native mode also repeats the
+    # deterministic stress, history and truth-table checks for Note 13.
+    run(EXPERIMENTS.parent / "benchmarks" / "unified", "check.py",
+        *(["--replay"] if args.native else []))
     if args.full:
         reproduce(args.native)
     else:
         run(DEPTH, "check.py")
-        print("Saved results checked for all twelve studies.", flush=True)
+        print("Saved results checked for all thirteen studies.", flush=True)

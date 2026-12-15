@@ -1,4 +1,53 @@
-# LockLab: Parity + Direct
+# Solver benchmarks
+
+[Project overview](../README.md) · [Note 13](../papers/LockLab-Unified.pdf) · [Unified code](unified/) · [Ten-way results](unified/competition/) · [Earlier nine-way benchmark](#earlier-comparison) · [Run guide](../RUNNING.md#solver-benchmark)
+
+## LockLab Unified
+
+**Unified ranked first of ten by mean PAR-2 on this run.** It solved **2,160 of 2,160 locks** in each of five shuffled rounds. Every round produced 1,095 verified keys and 1,065 correct impossibility decisions. All 10,800 Unified calls finished within the one-second limit.
+
+**Why the ranking changes.** Glucose had the lower median time on **2,090 of 2,160** locks. On the 40 impossible parity locks, Unified averaged **0.201 ms** per call and Glucose averaged **10.900 ms**. Those 40 cases reverse the order of the means. Excluding them puts MiniSat first at 0.266 ms, Glucose second at 0.297 ms and Unified third at 0.476 ms.
+
+| Rank | Configuration | Solved all rounds | Unknown cases | Timeout cases | Mean PAR-2 |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| **1** | **LockLab Unified** | **2,160** | **0** | **0** | **0.471 ms** |
+| 2 | Glucose 4.2.1 | 2,160 | 0 | 0 | 0.493 ms |
+| 3 | MiniSat 2.2 | 2,160 | 0 | 0 | 0.686 ms |
+| 4 | LockLab: Parity + Direct | 2,160 | 0 | 0 | 1.114 ms |
+| 5 | Kissat 4.0.4 | 2,160 | 0 | 0 | 2.062 ms |
+| 6 | CaDiCaL 3.0.0 | 2,160 | 0 | 0 | 2.659 ms |
+| 7 | CryptoMiniSat 5.18.1 | 2,160 | 0 | 0 | 6.831 ms |
+| 8 | LockLab Parity + Repairs | 2,157 | 3 | 0 | 7.240 ms |
+| 9 | LockLab Direct | 2,140 | 0 | 20 | 19.114 ms |
+| 10 | LockLab Repairs | 2,077 | 83 | 0 | 80.853 ms |
+
+Lower is better. Each timeout or unknown costs 2,000 ms under a one-second limit. Each failure column counts distinct locks affected at least once. A case counts as solved only if the configuration gave the correct answer in all five rounds. No incorrect answer was recorded. The [full results](unified/competition/) include head-to-head comparisons, input families and the [effect of excluding the 40 parity contradictions](unified/competition/results/sensitivity.csv).
+
+All ten configurations ran one at a time on a single core. Unified combines LockLab’s own algebra, link detection, local reasoning, repairs and complete search. Other SAT solvers ran independently. The times include per-call wrapper overhead.
+
+| Experiment | Question | Data |
+| --- | --- | --- |
+| [Ten-way benchmark](unified/competition/) | How did the new solver compare with other configurations? | 108,000 calls · [Offline scorecard](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/unified/competition/results/Lock-Lab-Scorecard.html) · [CSV](unified/competition/results/summary.csv) |
+| [Six configurations](unified/#timed-comparison) | Which parts saved work within the new implementation? | 67,800 uncapped calls on the 2,160 and 100 linked controls |
+| [Historical replay](unified/#historical-replay) | Did earlier decisions agree? | 720 records from Notes 7, 11 and 12 |
+| [Stress test](unified/bound.md) | Can substitution remove repeated work? | Two layouts, 17 sizes each, separate from timing |
+
+### Reproduce the ten-way comparison
+
+From the repository root, use Python 3.12 on Linux to verify the recorded decisions and regenerate the scorecard in a temporary folder. The second command prints the sensitivity table. No solver packages are needed to verify the recorded calls.
+
+```sh
+python -B benchmarks/compare_unified.py
+python -B benchmarks/unified/competition/sensitivity.py
+```
+
+[Run a fresh benchmark](unified/competition/#reproduce-the-results) · [Runner](compare_unified.py) · [Raw calls](unified/competition/results/runs.csv.gz) · [Machine and versions](unified/competition/results/environment.json)
+
+## Earlier comparison
+
+The original nine-way run below predates Unified. Its results, inputs and runner remain available. Use the ten-way results above for comparisons with Unified.
+
+### LockLab: Parity + Direct
 
 [Project overview](../README.md) · [Run the benchmark](#run-the-benchmark) · [Verify the results](#verify-the-results) · [Source](bench.py) · [Download the scorecard](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/results/Lock-Lab-Scorecard.html)
 

@@ -111,9 +111,14 @@ def depth():
     print("  " + run("depth", "demo.py").replace("\n", "\n  "))
 
 
+def unified():
+    """Check all 32 keys and compress a 69-dial lock to its five-dial core"""
+    print("  " + run("../benchmarks/unified", "check.py", "--demo").replace("\n", "\n  "))
+
+
 if __name__ == "__main__":
     demos = (orientation, algebra, probes, groups, links, repair, followup, conditional, adaptive,
-             compact, one_dial, depth)
+             compact, one_dial, depth, unified)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("note", type=int, choices=range(1, len(demos)+1), nargs="?",
                      help="Optional study number. Omit to run all studies.")

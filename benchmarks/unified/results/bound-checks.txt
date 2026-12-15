@@ -1,0 +1,3 @@
+Constructed decisions verified 34
+Small cases checked against all assignments {'UNSAT': 212, 'SAT': 388}
+Published suite {'SAT': 1095, 'rewritten': 0, 'baseline_splits': 10137, 'new_splits': 10137, 'UNSAT': 1065}

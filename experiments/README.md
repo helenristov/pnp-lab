@@ -1,10 +1,10 @@
 # Methods and results
 
-[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Compact repairs](compact-repairs/) · [One-dial repairs](one-dial/) · [Proof depth](depth/) · [Run guide](../RUNNING.md)
+[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Compact repairs](compact-repairs/) · [One-dial repairs](one-dial/) · [Proof depth](depth/) · [Unified solver](../benchmarks/unified/) · [Run guide](../RUNNING.md)
 
 **SAT** means the solver produced a complete key that passes every original clause. **UNSAT** means it established that no key exists. **UNKNOWN** means the particular procedure stopped without deciding. In particular, a failed greedy choice can only rule out that attempt.
 
-## Twelve questions about the same rules
+## Thirteen questions about the same rules
 
 ### 1. Can local clues determine which labels to flip?
 
@@ -85,6 +85,12 @@ The local version chooses within the first shortest open clause. The global vers
 [How Deep Is a Safe Turn?](../papers/Safe-Turn-Depth.pdf) measures binary choices along the longest path, counting unit propagation as free. On a structured chain, [choosing the middle connector](depth/separator.py) gives a logarithmic-depth proof. A [different graph family](depth/proofs.md#4-a-linear-barrier-independent-of-pivot-choice) makes the best possible split depth linear and forces exponentially many leaves. The [parity checker](depth/parity_proof.py) can instead certify both turns on either family by combining equations. Its extraction step needs four clauses forbidding the four triples of one parity.
 
 For the five earlier misses the [retry rule](depth/retry.py) tries the second-ranked dial if the first attempt reaches the cap. The [new evaluation](depth/protocol.md) samples 100 additional 80-dial locks with 320 clauses each using seed `12142026`. All 89 eligible cases yielded proofs at depth nine, compared with 86 under the original rule. Full scans used 6.79 times as many nodes. A [later comparison](depth/data/extra.csv) found that raising the original limit to 11 reached all 89 on fewer visits. The [case table](depth/data/comparison.csv) keeps the five development cases separate from the fresh set.
+
+### 13. How many choices remain after combining the clues?
+
+[Unified](../benchmarks/unified/) retains parity equations during search and adds signed links, local implications, short repair proofs and a complete branching fallback. [Note 13](../papers/LockLab-Unified.pdf) distinguishes four tests. A [ten-way benchmark](../benchmarks/unified/competition/) compares independent solvers. A [six-configuration study](../benchmarks/unified/#timed-comparison) measures each group of rules. A [historical replay](../benchmarks/unified/#historical-replay) checks 720 decisions. A [separate stress test](../benchmarks/unified/bound.md) counts redundant branching.
+
+On the constructed 69-dial lock, rewriting the clauses using proven equalities reduces the main split count from 65,535 to zero. It still costs time to discover the equalities and close the remaining impossible core. The pass changed none of the 2,160 benchmark formulas. See [reproduction instructions](../RUNNING.md#locklab-unified).
 
 ## Sampling and independent checks
 

@@ -1,0 +1,3 @@
+Truth-table comparisons passed for 5 configurations.
+{'formulas': 5262, 'sat': 3386, 'unsat': 1876, 'Guarded repair': 4, 'nonvacuous_moves': 470, 'Block overwrite': 1, 'Group flip': 1, 'Single repair': 479}
+Boundary and invalid-input tests passed.
