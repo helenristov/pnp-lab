@@ -1,14 +1,16 @@
 # LockLab Unified
 
-**Unified’s standout strength is its ability to recognize and exploit mathematical structure hidden across many clauses.** In each of 40 impossible locks, a single contradiction let Unified rule out every possible key at once.
+**How many choices can a solver eliminate before it has to guess?**
 
-Unified extracted **parity equations** from the clauses. Each equation says whether a group of dials must contain an odd or even number of ones. Count the ones across all the groups. Every dial appears twice, so the total must be **even**. The equations require an **odd** total. No combination can satisfy both conditions.
+The [Boolean Lock Lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) is an interactive introduction to **P vs NP** through a 3-SAT puzzle. Each dial is a bit, each rule is a clause, and a working key satisfies every clause. The lock has **12 dials, 4,096 possible combinations and just one key** that satisfies all 16 rules.
 
-Unified averaged **0.201 ms** per lock on those 40 cases. The five external solvers took [about 47 to 129 times as long](benchmarks/unified/competition/results/sensitivity.csv) on average to reach the same conclusion. On the [other 2,120 locks](#benchmark-results), MiniSat and Glucose were faster on average.
+Flip a dial to see which rules change. Checking a proposed key takes one pass through the rules. To see how a solver finds the key, compare brute force with the step-by-step search. Watch a single rule eliminate 512 combinations at once, then explore how the search space grows with each new dial.
+
+**LockLab Unified** is an experimental 3-SAT solver that uses algebra and proofs of safe choices before it branches. The project studies two questions. How well does this solver work on measured inputs? Which mathematical rules could guarantee efficient decisions for every 3-SAT formula? **P vs NP remains open.** Unified can still require exponential search.
+
+> **Unified’s standout strength is its ability to recognize and exploit mathematical structure hidden across many clauses.** In each of [40 impossible parity locks](#benchmark-results), one contradiction let Unified rule out every possible key at once.
 
 **Unified answered all 2,160 locks correctly in each of five rounds.** LockLab Parity + Direct and all five external solvers matched that result.
-
-In the Boolean Lock Lab, a dial is a bit, a rule is a clause and a working key is an assignment that satisfies every clause. Can we find a shortcut efficiently for every 3-SAT formula? **P vs NP remains open.** Unified can still require exponential search.
 
 [Try the lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#reproduce-the-work) · [17 papers by focus](#research-papers) · [Research synopsis](SYNOPSIS.md) · [References](#research-references) · [Historical letters](#historical-letters) · [README archive](archive/)
 
