@@ -14,3 +14,9 @@ __pycache__/
 /experiments/safe-turns/rerun/
 /experiments/compact-repairs/rerun/
 /experiments/one-dial/rerun/
+
+# Local renders and replays of the follow-up studies
+/experiments/*/build/
+/experiments/*/fonts/
+/experiments/*/rerun/
+/benchmarks/reuse/rerun/

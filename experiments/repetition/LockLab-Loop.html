@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four dials around a loop · Boolean Lock Lab</title>
+<style>
+:root{--dark:#102f34;--muted:#4e6565;--teal:#07766c;--line:#cfddda;--bg:#f5f7f3;--light:#bef5df;--gold:#ffc685;--rust:#983b16;font:16px/1.48 system-ui,sans-serif;color:var(--dark);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}main{width:min(1100px,94%);margin:auto;padding:24px 0}header,.line,.buttons,.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tag{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em;color:var(--teal)}
+h1,h2,p{margin:0}h1{font:600 clamp(29px,4.4vw,49px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:24px 0 12px}p{color:var(--muted)}.intro{max-width:785px;font-size:17px}.split{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;margin-top:24px}
+section,aside{padding:24px;border-radius:18px;background:white;border:1px solid var(--line);min-width:0}section{background:var(--dark);color:white;border-color:var(--dark);display:flex;flex-direction:column}section .tag{color:var(--light)}section p{color:#c4d7d5;font-size:14px}h2{font:600 26px/1.15 Georgia,serif;margin:9px 0 12px}
+button{cursor:pointer;touch-action:manipulation;border:none;background:transparent;color:inherit;font:inherit;border-radius:9px;transition:box-shadow .1s}button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #29bca4}button:focus-visible,a:focus-visible{outline:3px solid #c2702b;outline-offset:4px}button:disabled{opacity:.48;cursor:default}
+.board{width:min(92%,375px);aspect-ratio:1.27;display:grid;position:relative;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:1fr 1fr 1fr;place-items:center;isolation:isolate;margin:20px auto}.board:before{content:"";position:absolute;inset:16.666% 15.15%;z-index:-1;border:2px solid #668986}
+.dial{width:clamp(61px,8vw,84px);aspect-ratio:1;border-radius:50%;border:1px solid #799593;background:#28474c;color:white;display:grid;place-items:center;align-content:center;gap:3px}
+.dial[aria-pressed=true]{background:var(--light);color:var(--dark);border-color:#c5f4e6}.dial strong{font:600 27px/1 monospace}.dial small{font:600 12px/1 monospace}.edge{background:var(--light);color:#12453b;padding:9px 12px;font-size:13px;font-weight:700;min-width:82px;box-shadow:0 0 0 4px var(--dark)}.edge.fail{color:#5f280e;background:var(--gold)}
+#score{text-align:center;font:500 23px/1.2 Georgia,serif}#score span{display:block;color:#c4d7d5;font:12px/1.6 system-ui,sans-serif}
+.action{padding:10px 14px;background:var(--teal);color:white;font-weight:600;font-size:14px}.alt{background:#edf4f1;color:var(--teal)}.ghost{background:#25464a;border:1px solid #557578;color:white}.bright{background:var(--light);color:var(--dark)}
+.buttons{justify-content:flex-start;margin-top:17px}section .buttons{margin-top:auto;padding-top:15px}#outcome{margin-top:18px;border-radius:12px;background:#f1f6f3;padding:15px}#outcome p{font-size:14px}#outcome b{display:block;margin-bottom:4px}#outcome.warn{background:#fff0dc}#outcome.warn b{color:var(--rust)}.rack{display:grid;gap:8px;grid-template-columns:repeat(4,1fr);margin:18px 0}.rack button{padding:10px 0;font:500 15px/1.2 monospace;background:#f0f3f2;color:var(--muted)}.rack .ok{background:var(--light);color:#174434;font-weight:700}.rack [aria-pressed=true]{outline:2px solid var(--teal);outline-offset:1px;color:var(--dark)}
+#check{font-size:14px;margin-top:14px}details{background:white;border:1px solid var(--line);border-radius:13px;padding:15px 20px;margin:20px 0 15px}summary{font-weight:600;cursor:pointer}details p{max-width:855px;margin:13px 0;font-size:15px}.foot{font-size:13px;color:var(--muted)}.foot b{color:var(--dark)}
+@media(max-width:780px){.split{grid-template-columns:1fr}.tag{font-size:11px}header{padding-bottom:10px}aside,section{padding:19px}.board{width:100%}.intro{font-size:15px}.split{margin-top:17px}h2{font-size:23px}.edge{min-width:0;padding:10px 8px}.rack button{font-size:14px}main{padding:15px 0}.dial{width:min(70px,18vw)}}
+</style></head>
+<body><main>
+<header><span class="tag">Boolean Lock Lab &nbsp; / &nbsp; 15</span><span class="tag">Interactive example &nbsp; · &nbsp; Offline</span></header>
+<h1>Why won’t the last dial cooperate?</h1>
+<p class="intro">Four groups of clauses share four dials. Each group can open on its own. Try to open all four together, then change one rule and see what happens.</p>
+<div class="split">
+<section aria-label="Loop controls">
+<div class="line"><span class="tag">The shared dials</span><b id="current"></b></div>
+<div class="board" id="board">
+<button class="dial"><small>A</small><strong></strong></button><button class="edge"></button><button class="dial"><small>B</small><strong></strong></button>
+<button class="edge"></button><div id="score"></div><button class="edge"></button>
+<button class="dial"><small>D</small><strong></strong></button><button class="edge"></button><button class="dial"><small>C</small><strong></strong></button>
+</div>
+<p>Turn a round dial to flip its bit. Select a rule to switch between <b>same</b> and <b>different</b>. A check marks a passing rule. Read A, B, C, D clockwise.</p>
+<div class="buttons"><button id="change" class="action bright">Flip the bottom rule</button><button id="reset" class="action ghost">Reset</button></div>
+</section>
+<aside>
+<div class="tag">All 16 settings</div><h2 id="title"></h2>
+<div class="rack" id="rack"></div>
+<div id="outcome" aria-live="polite"><b id="reason"></b><p id="detail"></p></div>
+<div class="buttons"><button id="apply" class="action">Use a working setting</button><button id="download" class="action alt" disabled>Save full key</button></div>
+<p id="check" aria-live="polite"></p>
+</aside></div>
+<details><summary>How did 1,076 dials become four?</summary>
+<p>Each edge hides four copies of seven-dial formulas, one for each setting of its two ends. Each copy also has 60 helper dials. With four shared selectors and sixteen copies, that gives 4 + 16 × (7 + 60) = 1,076 dials. Each original formula has 30 clauses, which become 90 guarded clauses per copy.</p>
+<p>The two seven-dial formulas use the same triples and have the same counts of positive and negative signs. One has three keys, the other none. This page checks all 128 possible settings of each formula once and reuses the answers. Only the copy selected by the two outside dials has to solve its formula. The other copies can pass through their guards.</p>
+<p>For a working setting, the page fills in all private and helper dials, then evaluates all 1,440 clauses. The key file includes the exact formula in DIMACS and a model line in a comment. The full key lists row selectors A, C and column selectors B, D first, then the private data and helpers.</p>
+<p>This teaching view uses the known layout. The Python experiment discovers the groups from scrambled clauses and verifies each renaming. The 16-setting display helps explain the four-dial example. The general solver uses a 2-SAT implication graph to combine the summaries.</p>
+</details>
+<div class="foot"><span><b>LockLab</b> · Note 15, page 2</span><span>All calculations run in this file.</span></div>
+</main>
+<script>
+"use strict";
+const sources=[[[-7, -2, 5], [-7, 1, 6], [-7, 2, 5], [-6, -5, -4], [-6, -5, 1], [-6, -1, 2], [-6, -1, 5], [-6, 2, 7], [-5, -3, -2], [-5, -1, 3], [-5, 1, 4], [-4, -3, 2], [-4, -1, 6], [-4, 1, 5], [-4, 5, 6], [-4, 6, 7], [-3, 1, 2], [-3, 5, 7], [-3, 6, 7], [-2, -1, 6], [-2, 3, 7], [-2, 4, 6], [-1, 2, 3], [-1, 2, 6], [-1, 2, 7], [-1, 3, 5], [-1, 4, 6], [1, 2, 7], [1, 3, 5], [3, 6, 7]], [[-7, -2, 5], [-7, -1, 6], [-7, 2, 5], [-6, -5, -4], [-6, -5, 1], [-6, -1, 5], [-6, 1, 2], [-6, 2, 7], [-5, -3, -2], [-5, -1, 3], [-5, 1, 4], [-4, -3, 2], [-4, -1, 6], [-4, 1, 5], [-4, 5, 6], [-4, 6, 7], [-3, 1, 2], [-3, 5, 7], [-3, 6, 7], [-2, -1, 6], [-2, 3, 7], [-2, 4, 6], [-1, 2, 3], [-1, 2, 6], [-1, 2, 7], [-1, 3, 5], [-1, 4, 6], [1, 2, 7], [1, 3, 5], [3, 6, 7]]];
+const $=id=>document.getElementById(id),bits=n=>n.toString(2).padStart(4,"0").split("").map(Number);
+const dials=[...document.querySelectorAll(".dial")],edges=[...document.querySelectorAll(".edge")];
+const cycle=[0,1,3,2], ends=[[0,1],[1,2],[2,3],[3,0]], names="ABCD";
+function val(x,w){return w[Math.abs(x)]===Number(x>0)}
+const solutions=sources.map(f=>Array.from({length:128},(_,i)=>[0,...Array.from({length:7},(_,k)=>(i>>k)&1)]).filter(w=>f.every(c=>c.some(x=>val(x,w)))));
+if(solutions[0].length!==0||solutions[1].length!==3)throw Error("Incorrect source");
+let x=[0,0,0,0], rules=[1,0,0,0], key="", hits=[];
+function pass(v,j){let [a,b]=ends[j];return Boolean(solutions[Number((v[a]^v[b])===rules[j])].length)}
+function rebuild(){
+  let w=[0,x[0],x[2],x[1],x[3]],f=[];
+  for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let a=0;a<2;a++)for(let d=0;d<2;d++){
+    let e=[0,3,1,2][2*i+j], kind=Number((a^d)===rules[e]),off=w.length-1;
+    let g=(a?-1:1)*(i+1), h=(d?-1:1)*(j+3);
+    w.push(...(solutions[kind][0]?.slice(1)||Array(7).fill(0)));
+    for(let c of sources[kind]){
+      const [p,q,r]=c.map(t=>Math.sign(t)*(Math.abs(t)+off)),u=w.length,v=u+1;
+      if(val(g,w)||val(p,w))w.push(0,0);
+      else if(val(h,w)||val(r,w))w.push(1,1);
+      else w.push(1,0);
+      f.push([g,p,u],[-u,q,v],[-v,r,h]);
+    }
+  }
+  if(w.length!==1077||f.length!==1440||!f.every(c=>c.some(t=>val(t,w))))throw Error("Key verification failed");
+  return "c model "+w.slice(1).map((b,i)=>b?i+1:-i-1).join(" ")+" 0\np cnf 1076 1440\n"+f.map(c=>c.join(" ")+" 0\n").join("");
+}
+function render(){
+  let cnt=0, odd=rules.reduce((s,i)=>s+i,0);
+  dials.forEach((b,i)=>{let k=cycle[i];b.querySelector("strong").textContent=x[k];b.setAttribute("aria-pressed",String(Boolean(x[k])));b.setAttribute("aria-label","Dial "+names[k]+", "+x[k]+", toggle")});
+  edges.forEach((b,i)=>{let j=cycle[i],ok=pass(x,j);cnt+=Number(ok);b.classList.toggle("fail",!ok);b.textContent=(ok?"✓ ":"× ")+(rules[j]?"Different":"Same");b.setAttribute("aria-label",names[j]+" and "+names[(j+1)%4]+" "+b.textContent+", change rule")});
+  $("current").textContent=x.join(" ");$("score").innerHTML=cnt+" / 4<span>rules pass</span>";
+  hits=[];
+  Array.from($("rack").children).forEach((b,i)=>{let v=bits(i),ok=ends.every((_,j)=>pass(v,j));if(ok)hits.push(v);
+    b.classList.toggle("ok",ok);b.textContent=(ok?"✓ ":"")+v.join("");b.setAttribute("aria-pressed",String(v.join("")===x.join("")));b.setAttribute("aria-label",v.join(" ")+(ok?" works":" fails"))});
+  $("title").textContent=hits.length?"Two settings open the lock":"No setting opens the lock";
+  $("outcome").classList.toggle("warn",!hits.length);
+  $("reason").textContent=odd+" rule"+(odd===1?" asks":"s ask")+" for different bits.";
+  $("detail").textContent=!hits.length?"Travel around the loop. Each “different” rule flips the bit. An odd number of flips brings you back to the opposite of your starting value.":"An even number of flips returns you to your starting value. Choose either value for A and the other three follow.";
+  $("apply").disabled=!hits.length;$("download").disabled=cnt!==4;
+  key=cnt===4?rebuild():"";
+  $("check").textContent=key?"Open. A complete 1,076-bit key passed all 1,440 clauses.":hits.length?"Select either checked setting to build and verify a full key.":"Try flipping the bottom rule. All four dials will stay where you left them.";
+}
+for(let i=0;i<16;i++){let b=document.createElement("button");b.onclick=()=>{x=bits(i);render()};$("rack").appendChild(b)}
+dials.forEach((b,i)=>b.onclick=()=>{x[cycle[i]]^=1;render()});
+edges.forEach((b,i)=>b.onclick=()=>{rules[cycle[i]]^=1;render()});
+$("change").onclick=()=>{rules[2]^=1;render()};
+$("reset").onclick=()=>{rules=[1,0,0,0];x=[0,0,0,0];render()};
+$("apply").onclick=()=>{if(hits.length)x=hits[0].slice();render()};
+$("download").onclick=()=>{if(!key)return;let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([key],{type:"text/plain"}));a.download="Loop-"+x.join("")+".cnf";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+render();
+</script></body></html>

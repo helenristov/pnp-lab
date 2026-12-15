@@ -4,7 +4,9 @@
 
 **SAT** means the solver produced a complete key that passes every original clause. **UNSAT** means it established that no key exists. **UNKNOWN** means the particular procedure stopped without deciding. In particular, a failed greedy choice can only rule out that attempt.
 
-## Thirteen questions about the same rules
+[Mathematical results](../README.md#mathematical-results) · [Solver precision and coverage](combined/) · [Head-to-head comparison](../benchmarks/reuse/) · [Latest run commands](../RUNNING.md#notes-14-to-17)
+
+## Seventeen questions about the same rules
 
 ### 1. Can local clues determine which labels to flip?
 
@@ -91,6 +93,22 @@ For the five earlier misses the [retry rule](depth/retry.py) tries the second-ra
 [Unified](../benchmarks/unified/) retains parity equations during search and adds signed links, local implications, short repair proofs and a complete branching fallback. [Note 13](../papers/LockLab-Unified.pdf) distinguishes four tests. A [ten-way benchmark](../benchmarks/unified/competition/) compares independent solvers. A [six-configuration study](../benchmarks/unified/#timed-comparison) measures each group of rules. A [historical replay](../benchmarks/unified/#historical-replay) checks 720 decisions. A [separate stress test](../benchmarks/unified/bound.md) counts redundant branching.
 
 On the constructed 69-dial lock, rewriting the clauses using proven equalities reduces the main split count from 65,535 to zero. It still costs time to discover the equalities and close the remaining impossible core. The pass changed none of the 2,160 benchmark formulas. See [reproduction instructions](../RUNNING.md#locklab-unified).
+
+### 14. How many bits must we branch on?
+
+**Mathematics.** [Logarithmic choices](choices/) extracts necessary linear equations, then selects enough independent coordinates to fix at least one dial per triple. What remains is 2-SAT. The [rank guarantee and counterexample](choices/PROOFS.md) specify where the bound works and where it fails.
+
+### 15. Can we reuse an entire subproblem?
+
+**Both.** [Repeated blocks](repetition/) checks what a connected group permits on up to two neighboring variables. A verified signed mapping permits reuse of a previous table. The [mathematical analysis](repetition/PROOFS.md) studies the size of the smallest required groups. The [comparison with Unified](../benchmarks/reuse/) measures the cost of identifying them.
+
+### 16. Can many dials move together?
+
+**Both.** [Coordinated reductions](interfaces/) checks substitutions and eliminates variables by passing truth tables across the remaining neighbors. The [proofs](interfaces/PROOFS.md) define the rules. The [case classifications](interfaces/data/classification.csv) distinguish a failed greedy order from a certified obstruction to every order under those rules.
+
+### 17. When is finding a key easier than proving a turn safe?
+
+**Both.** [A key before a safe turn](safe-moves/) replaces dials by constants or signed copies after short proofs. It also tests a stronger parity condition as a way to propose a complete key. The [restricted proof argument](safe-moves/PROOFS.md) and the [fresh random trials](safe-moves/data/sizes.csv) answer different questions. The [combined analysis](combined/) checks precision and the overlap across all four recent experiments.
 
 ## Sampling and independent checks
 

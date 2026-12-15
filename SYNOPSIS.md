@@ -2,7 +2,7 @@
 
 **Boolean Lock Lab · Research synopsis · 15 December 2026**
 
-[All thirteen studies](README.md#research-papers) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Note 12](papers/Safe-Turn-Depth.pdf) · [Note 13](papers/LockLab-Unified.pdf) · [Newest data and code](benchmarks/unified/) · [Run the examples](RUNNING.md)
+[All seventeen studies](README.md#research-papers) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Note 12](papers/Safe-Turn-Depth.pdf) · [Note 13](papers/LockLab-Unified.pdf) · [Newest data and code](benchmarks/unified/) · [Run the examples](RUNNING.md)
 
 Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. In the eighth study we found exact limits on one way of making a safe choice. We also caught the solver discarding working keys during proof attempts. Recovering those keys saved work, although direct search still used the fewest inference calls. In the ninth study, choosing the next question based on the previous answer shortened the proof on a 27-dial example.
 
@@ -11,6 +11,8 @@ Notes 10 and 11 ask whether a short repair rule can be discovered efficiently. T
 Note 12 recovered those five turns with a second split choice. On another 100 locks, it proved a turn on all 89 eligible cases. The additional attempts cost more than increasing the depth limit in the original search on the same sample. The main mathematical result concerns the limits of binary splitting and unit propagation. [See the comparison and proof](#how-deep-must-a-proof-go).
 
 [Note 13](papers/LockLab-Unified.pdf) combines parity, signed links, repairs and complete search. Unified solved all 2,160 locks in each of five rounds. Its mean PAR-2 of 0.471 ms ranked first of ten in this run. Removing 40 impossible parity locks moved it to third. [Benchmark and sensitivity check](benchmarks/unified/competition/)
+
+[Follow the solver results](#solver-improvements) · [Follow the mathematical formulation](#mathematical-formulation) · [Review the remaining cases](experiments/combined/remaining.csv)
 
 ## How the question changed
 
@@ -29,6 +31,10 @@ The lock is a model of 3-SAT. Each dial is a Boolean variable. Each visible rule
 11. **[The 130 Missed Repairs](papers/The-130-Missed-Repairs.pdf).** We changed how the proof search chooses its next variable, compared depth limits and tested the method on two new samples.
 12. **[How Deep Is a Safe Turn?](papers/Safe-Turn-Depth.pdf)** We compared a different order of decisions with a stronger algebraic rule and bounded the worst-case depth of one-dial proofs.
 13. **[How many choices remain?](papers/LockLab-Unified.pdf)** The combined solver shares algebra and proven links. A separate substitution test asks how much search can be eliminated before choosing any values.
+14. **[Logarithmic choices](papers/LockLab-Logarithmic-Choices.pdf)** asks when only a few independent bits need to be enumerated.
+15. **[Repeated subproblems](papers/LockLab-Repeated-Subproblems.pdf)** exploits repeated pieces of the grid counterexample.
+16. **[Coordinated reductions](papers/LockLab-Coordinated-Reductions.pdf)** tests simultaneous rewrites and table width on rings and archived formulas.
+17. **[A key before a safe turn](papers/LockLab-Safe-Moves.pdf)** separates the effort to find a key from the effort to prove a small substitution safe.
 
 ## How Hidden Links works
 
@@ -132,6 +138,22 @@ The [new test](experiments/depth/data/comparison.csv) used 100 fresh 80-dial inp
 On the 100 deliberately linked examples, sharing signed links with the algebra decided every case before branching. On the standard 2,160, enabling all rules saved 8.7% of main splits relative to a restart in the same engine, while median runtime increased 9.8%. [Controlled experiments](benchmarks/unified/#timed-comparison)
 
 The mathematical opportunity is to remove irrelevant choices before search. Each additional four-dial equality group doubled the number of leaves once the solver followed the full branching pattern. In a separate test, replacing linked dials with one representative removed all 65,535 main splits on a 69-dial example. It left 20 clauses on five dials. A polynomial-time procedure that always reduces a formula of length $N$ to at most $c\log_2 N$ free bits, with polynomial work to check each completion, would give a polynomial-time decision. [The conditional argument](benchmarks/unified/bound.md) also covers decomposition into independent pieces. No guarantee covers general 3-SAT.
+
+## Two ways to read the latest results
+
+### Solver improvements
+
+On every round of the published benchmark, all 1,095 Unified SAT calls returned genuine keys and all 1,065 UNSAT calls matched independently certified impossibility labels. [SAT precision and accuracy were both 100%](experiments/combined/precision.csv) on this suite. The same 2,160 formulas were reused in each round. The [comparison with repeated blocks](benchmarks/reuse/) is a separate test of a possible optimization. The block method helped on selected impossible examples and slowed some solvable variants. It has not been added to the timed Unified implementation.
+
+The [combined analysis](experiments/combined/) counts each shared formula once. At least one capped procedure gave a decision on 2,074 cases. Additional rank and elimination-order searches increased that to 2,088. The [remaining 72](experiments/combined/remaining.csv) include 63 solvable and nine impossible cases. Unified answered all 72. These results indicate where the simplified procedures still need search. They measure overlapping decisions, with no new speed ranking.
+
+### Mathematical formulation
+
+The [rank argument](experiments/choices/PROOFS.md) bounds the cost of conditioning on enough bits to leave a binary formula. A grid family requires linear rank by that route. The [block method](experiments/repetition/PROOFS.md) handles certain large grids because it only needs to remember the interaction of a small part with the rest. The [coordinated reduction](experiments/interfaces/PROOFS.md) can shrink an entire ring even when no pair of dials is forced to agree. Each result concerns a specific representation.
+
+[Note 17](experiments/safe-moves/PROOFS.md) asks whether there is always an efficient proof of a useful first move. The draft argument constructs a class on which a unique key can be recovered by linear algebra, while justifying a small substitution in the specified resolution system requires exponential length. The argument also covers a separate family of impossible formulas. This distinction leaves room for methods that construct a key directly or use different proofs.
+
+On a separate [128-dial random example](experiments/safe-moves/examples/lock128.cnf), the local proof search could not certify a first move. Subsequent complete analysis identified 50 working keys and 15,637 safe replacement maps. Only 996 of the maps actually changed a key. This finite test illustrates the difficulty of discovery. The asymptotic argument uses a different constructed family.
 
 ## What a proof would still need
 

@@ -1,11 +1,68 @@
 # LockLab Unified
 
-**How many choices can a solver eliminate before it has to guess?** LockLab Unified is an experimental 3-SAT solver built to study **P vs NP**. In the Boolean Lock Lab, each dial is a bit, each rule is a clause, and a key is an assignment that satisfies every clause. Unified uses algebra and proofs of safe choices before it branches.
+**LockLab Unified answered all 2,160 benchmark formulas correctly in each of five rounds.** The project studies two questions. How well does this solver work on measured inputs? Which mathematical rules could guarantee efficient decisions for every 3-SAT formula?
 
-- **[Benchmark result](#benchmark-results)** · Unified solved all **2,160 problems** in every round and ranked **first of ten** by mean PAR-2 at **0.471 ms**. Removing 40 parity contradictions moved it to third.
-- **[Mathematical finding](#the-potential-breakthrough)** · On a constructed 69-dial lock, rewriting the rules using proven equalities cut **65,535 main search splits to zero**. The open question is whether we can bound the work that remains on arbitrary inputs.
+In the Boolean Lock Lab, a dial is a bit, a rule is a clause and a working key is an assignment that satisfies every clause. **P vs NP remains open.** Unified can still require exponential search.
 
-[Try the interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [How Unified works](#how-unified-works) · [Run Unified](#reproduce-the-work) · [Read Note 13](papers/LockLab-Unified.pdf) · [Research papers](#research-papers) · [References](#research-references) · [Historical letters](#historical-letters) · [README archive](archive/)
+[Try the lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Run the code](#reproduce-the-work) · [17 papers by focus](#research-papers) · [Research synopsis](SYNOPSIS.md) · [References](#research-references) · [Historical letters](#historical-letters) · [README archive](archive/)
+
+## Unified precision and accuracy
+
+| Measure | Result in each round | What was checked |
+| --- | ---: | --- |
+| **SAT precision** | **100%** | All 1,095 reported keys passed every clause. Zero false positives. |
+| **Decision accuracy** | **100%** | 1,095 solvable and 1,065 impossible formulas classified correctly. |
+| **Coverage** | **100%** | 2,160 decisions, zero timeouts and zero unresolved cases. |
+| **Mean PAR-2** | **0.471 ms** across five rounds | First of ten on the full suite. Third after removing 40 impossible parity cases. |
+
+Here SAT is the positive class, so precision is $1{,}095/(1{,}095+0)$. The independent reference checks include 1,025 contradiction proofs and 40 parity contradictions. The five rounds repeat the **same 2,160 development inputs** in shuffled order. The 10,800 calls measure consistency on this suite. They do not establish a universal accuracy rate or a polynomial time bound.
+
+[Precision by round](experiments/combined/precision.csv) · [Reference certificates](benchmarks/data/certificates.jsonl.gz) · [Ten-way benchmark](#benchmark-results) · [How Unified works](#how-unified-works)
+
+## Choose a research path
+
+| Research focus | Main question | Where to start |
+| --- | --- | --- |
+| **Mathematical formulation** | Can we bound all remaining work, including discovery and proof of impossibility? | [The logarithmic target](#how-many-independent-choices-remain) · [Rank and width](#mathematical-results) · [Limits of short proofs](experiments/safe-moves/PROOFS.md) |
+| **Solver improvements** | Which ideas improve accuracy, coverage or speed on the same inputs? | [Unified](benchmarks/unified/) · [Head-to-head comparison](benchmarks/reuse/) · [Combined results](#combined-experiment-results) |
+| **Both** | Can a useful mathematical structure also be found cheaply from the clauses? | [69-dial substitution](#the-potential-breakthrough) · [Repeated blocks](experiments/repetition/) · [The 128-dial experiment](#a-key-before-a-safe-turn) |
+
+The four latest notes are experimental. Unified remains the complete reference solver within its supported input size. Its published implementation and timing results are unchanged.
+
+## Combined experiment results
+
+Notes 14–17 reuse the same benchmark. We matched each formula by ID, checked its input hash and counted each decision once. The methods can stop with `OPEN` or `OUTSIDE`. Both mean the procedure ran out of applicable rules. Neither proves impossibility.
+
+| Method | Decided out of 2,160 | Unresolved | What it measures |
+| --- | ---: | ---: | --- |
+| [14 · Rank cover](experiments/choices/) | 102 | 2,058 | First pass fixing enough dials to leave 2-SAT |
+| [15 · Repeated blocks](experiments/repetition/) | 2 | 2,158 | Blocks with at most two neighboring dials |
+| [16 · Interface tables](experiments/interfaces/) | 81 | 2,079 | One greedy elimination order |
+| [17 · Verified rewrites and tables](experiments/safe-moves/) | 2,065 | 95 | Short proofs followed by a capped table pass |
+| [17 · Separate parity key test](experiments/safe-moves/odd.py) | 40 | 2,120 | Verified keys only, with up to two parity exceptions |
+| **At least one capped pass** | **2,074** | **86** | Union of the five rows above |
+| **Including follow-up searches** | **2,088** | **72** | Also allow the Note 14 rank search and Note 16 alternative orders |
+| **[Unified](benchmarks/unified/)** | **2,160** | **0** | Complete search when simplifications stall |
+
+**What combining the results adds.** The other capped passes covered nine of the 95 cases that Note 17’s rewrite pass missed. The follow-ups added 14 more distinct decisions. The [72 remaining cases](experiments/combined/remaining.csv) include 63 solvable and nine impossible locks. Unified classified all 72 correctly. The combined rows describe overlap among saved runs. They have no measured runtime as a single solver.
+
+**What changed on new inputs.** On 280 new random formulas with 32–128 dials, Unified decided all 280. The Note 17 rewrite and table pass decided 88, including **zero of 160 at 80–128 dials**. Those 160 inputs show a limit of this configuration. They do not establish a sharp threshold at 80.
+
+[Combined study and commands](experiments/combined/) · [All 2,160 rows](experiments/combined/cases.csv) · [Family breakdown](experiments/combined/coverage.csv) · [New inputs by size](experiments/safe-moves/data/sizes.csv)
+
+### A key before a safe turn
+
+One 128-dial lock has **50 working keys**. An independent search proved that **121 dials** have the same value in every key. Setting those values satisfies 541 of the 545 original clauses. The four remaining rules leave two independent triples with five settings each and one freely adjustable dial.
+
+$$
+5\cdot 5\cdot 2=50.
+$$
+
+Each dial can take a constant or a signed copy of another dial. That gives $128(2+2\cdot127)=32{,}768$ possible first replacements. Testing each against all 50 keys identified **15,637** safe replacements. Of these, 14,641 already held in every key and 996 changed at least one key while keeping every result valid. Starting from the clauses alone, the bounded proof test certified **zero**.
+
+Try setting dial 31 to zero. All 50 starting keys still give valid outputs. Setting it to one breaks 30. This experiment used the full key set to measure what the short proof search missed. Discovering that set can itself take exponential work.
+
+[Download the 128-dial demo](https://raw.githubusercontent.com/helenristov/pnp-lab/main/experiments/safe-moves/LockLab-121.html) · [Every replacement](experiments/safe-moves/data/moves.csv) · [Original formula](experiments/safe-moves/examples/lock128.cnf) · [Proof and witnesses](experiments/safe-moves/examples/lock128.json)
 
 ## Benchmark results
 
@@ -31,7 +88,15 @@ The other 2,120 inputs included 2,000 random SATLIB formulas, 40 solvable parity
 
 [Download the offline scorecard](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/unified/competition/results/Lock-Lab-Scorecard.html) · [Raw timings](benchmarks/unified/competition/results/runs.csv.gz) · [Paired results](benchmarks/unified/competition/results/paired.csv) · [Machine and versions](benchmarks/unified/competition/results/environment.json) · [Earlier nine-way run](benchmarks/#earlier-comparison)
 
+### What did the newer solver experiments change?
+
+[Note 15’s comparison](benchmarks/reuse/) tested a pilot that tried the block method after 128 main splits. It switched on ten of 2,440 inputs. On seven presentations of one impossible 89-dial construction, the median paired speed ratio favored the pilot by **11.02×**. On the solvable variants, it won once. Across the 2,160 archived problems it never switched. This pilot used a separate timing protocol. The evidence supports keeping Unified as the default.
+
+[Download the loop demo](https://raw.githubusercontent.com/helenristov/pnp-lab/main/experiments/repetition/LockLab-Loop.html) · [Pilot timings](benchmarks/reuse/results/per_case.csv) · [Check the logs](benchmarks/reuse/#reproduce)
+
 ## The potential breakthrough
+
+The goal is a universal bound on the remaining work. This example shows the opportunity on one constructed family. The [later results](#mathematical-results) explain the limits.
 
 **Knowing that four dials agree still leaves a choice between `0000` and `1111`. Can we prove that neither choice matters?**
 
@@ -111,9 +176,24 @@ $$
 
 Ten independent pieces with ten free bits each require at most $10\cdot 2^{10}=10{,}240$ local checks. Joint enumeration would allow $2^{100}$ combinations. The [conditional argument](benchmarks/unified/bound.md#the-bound-worth-extending) explains when a small set of shared dials can also separate a problem into manageable pieces.
 
+### Mathematical results
+
+The same logarithm appears in several studies, but it limits a different quantity each time. In each row $N$ is the encoded input length.
+
+| Study | What the method bounds | Where the guarantee ends |
+| --- | --- | --- |
+| [14 · Independent choices](experiments/choices/PROOFS.md) | If $\kappa$ is the minimum rank of a set covering every triple under the extracted equations, the greedy choice satisfies $\kappa\le r\le 3\kappa$. | A grid construction forces linear rank for this form of reduction. |
+| [15 · Repeated subproblems](experiments/repetition/PROOFS.md) | With at most two external neighbors, the optimal maximum private block size $\lambda$ gives a time bound $\mathrm{poly}(N)2^\lambda$. | Some locks require large blocks or more external neighbors. |
+| [16 · Coordinated reductions](experiments/interfaces/PROOFS.md) | A table on $w$ surviving neighbors has $2^w$ entries. A verified rewrite reduced one 672-dial ring to 21 dials and width eight. | Under the specified strict rewrites and table cap, 2,068 archived inputs were excluded even after considering alternative orders. |
+| [17 · Proof limits](experiments/safe-moves/PROOFS.md) | A draft construction has a unique key found by linear algebra, while certifying any first substitution of 1 through $\lfloor n/8\rfloor$ dials requires exponentially many ordinary resolution lines under the stated rules. | A separate impossible family obstructs substitutions of any size under those rules. Other proof systems remain possible. |
+
+A second Note 17 test asks for an odd number of true literals in each clause. Over the binary field write $Ax=b\oplus e$, where $e$ records the parity exceptions. Every candidate is checked against the original clauses. The test recovered all 72 controlled keys with up to two altered rows and none of 24 with three. It found no keys on 280 new random formulas. Failure of this stronger condition leaves satisfiability undecided.
+
 ### What remains open
 
-The breakthrough would be a proof that we can always find enough structure in polynomial time to bound the remaining search. The next test is to measure the free bits left in each connected piece, count unsuccessful attempts to find structure, and look for families where both simplification and separation fail. A proof must cover every remaining subproblem, including impossible ones. **P vs NP remains open.** Unified’s fallback can still take exponential time.
+**Can the exceptions be described with few independent bits?** A solvable lock can require linearly many parity exceptions. They could still follow a short rule. Listing $k$ arbitrary exceptional positions among $m$ clauses can require $\lceil\log_2\binom{m}{k}\rceil$ bits. A logarithmic bound on the number of exceptions alone would therefore be insufficient to guarantee polynomial enumeration.
+
+A universal result would require a polynomial-time way to discover and check a small representation, recover a valid key when one exists and reject every impossible instance. Another sufficient route would safely remove even one dial per round, with polynomial work per round and all intermediate sizes bounded by a polynomial in the original input. The experiments give no such guarantee. **P vs NP remains open.**
 
 ### Why 3-SAT is NP-complete
 
@@ -186,6 +266,18 @@ cd pnp-lab
 python demo.py 13
 ```
 
+Run the four newer examples and recompute the combined evidence from the saved data. These commands need only Python. The last one checks every recorded Unified prediction across the five benchmark rounds.
+
+```sh
+python -B demo.py 14
+python -B demo.py 15
+python -B demo.py 16
+python -B demo.py 17
+python -B experiments/combined/check.py
+```
+
+For the full deterministic rerun of Notes 14–17, use `python -B experiments/combined/check.py --full` on Linux or WSL with a C++17 compiler supporting 128-bit integers. The [run guide](RUNNING.md#notes-14-to-17) includes separate commands for the individual studies and browser checks.
+
 Run Unified on Linux or WSL with a C++17 compiler supporting 128-bit integers, such as GCC on x86-64. The [input format](benchmarks/unified/#try-it) accepts normalized DIMACS formulas with 1–128 variables and at most three literals per clause. It uses no external SAT engine.
 
 ```sh
@@ -203,17 +295,29 @@ python -B benchmarks/unified/competition/sensitivity.py
 
 ## Research papers
 
-The 13 exploratory notes have not been peer reviewed. The [research synopsis](SYNOPSIS.md) traces how each experiment changed the next question. The [archived report](https://github.com/helenristov/pnp-lab/blob/d83797fffc0b501bdb9cb3c71183e40875b64e62/README.md) preserves the detailed findings through Note 13.
+The 17 notes are exploratory and have not been peer reviewed. **Mathematics** identifies a formulation, theorem or counterexample. **Solver** emphasizes implementation and measured performance. **Both** connects a specific mathematical claim to an executable test.
 
-| Question | Papers |
-| --- | --- |
-| Which choices can the solver eliminate? | [13 · How many choices remain?](papers/LockLab-Unified.pdf) |
-| How deep must a proof go? | [12 · How Deep Is a Safe Turn?](papers/Safe-Turn-Depth.pdf) |
-| Can we discover a short repair? | [10 · Compact Repairs](papers/Compact-Repairs.pdf) · [11 · The 130 Missed Repairs](papers/The-130-Missed-Repairs.pdf) |
-| How much information does one turn need? | [08 · One Safe Turn](papers/One-Safe-Turn.pdf) · [09 · Safe-Turn Bounds](papers/Safe-Turn-Bounds.pdf) |
-| When can we safely commit? | [06 · Finding Safe Choices](papers/Branch-Repair.pdf) · [07 · Where the 41 Locks Stalled](papers/Examining-41-Locks.pdf) |
-| Which dials move together? | [03 · One Safe Dial](papers/One-Safe-Dial.pdf) · [04 · Safe Groups](papers/Safe-Groups.pdf) · [05 · Hidden Links](papers/Hidden-Links.pdf) |
-| Can every key be relabeled as all ones? | [01 · All-Ones Orientation](papers/All-Ones-Orientation.pdf) · [02 · Algebraic Lock](papers/Algebraic-Lock.pdf) |
+| Note and paper | Focus | Main contribution |
+| --- | --- | --- |
+| [17 · A key before a safe turn](papers/LockLab-Safe-Moves.pdf) | Both | Short proofs, forced values, global parity keys and a restricted lower-bound argument |
+| [16 · Coordinated reductions](papers/LockLab-Coordinated-Reductions.pdf) | Both | Simultaneous substitutions, table width and certificates for excluded inputs |
+| [15 · Repeated subproblems](papers/LockLab-Repeated-Subproblems.pdf) | Both | Reusing verified blocks and measuring when recognition pays off |
+| [14 · Logarithmic choices](papers/LockLab-Logarithmic-Choices.pdf) | Mathematics | A rank guarantee and a family that defeats this route to a universal bound |
+| [13 · LockLab Unified](papers/LockLab-Unified.pdf) | Solver | Shared deductions, complete search and the ten-way comparison |
+| [12 · How deep is a safe turn?](papers/Safe-Turn-Depth.pdf) | Mathematics | Depth bounds for a specified proof system |
+| [11 · The 130 missed repairs](papers/The-130-Missed-Repairs.pdf) | Solver | Which proof heuristics recover missed turns |
+| [10 · Compact repairs](papers/Compact-Repairs.pdf) | Mathematics | When finding a short repair requires solving the embedded problem |
+| [09 · Safe-turn bounds](papers/Safe-Turn-Bounds.pdf) | Mathematics | Exact worst-case reading cost on one family |
+| [08 · One safe turn](papers/One-Safe-Turn.pdf) | Both | Conditional repairs and limits on what a move must read |
+| [07 · Where the 41 locks stalled](papers/Examining-41-Locks.pdf) | Solver | Following successful first moves to complete keys |
+| [06 · Finding safe choices](papers/Branch-Repair.pdf) | Both | Certifying when one branch suffices |
+| [05 · Hidden links](papers/Hidden-Links.pdf) | Solver | Discovering relationships by probing the clauses |
+| [04 · Safe groups](papers/Safe-Groups.pdf) | Both | Reducing groups and constructing obstructions |
+| [03 · One safe dial](papers/One-Safe-Dial.pdf) | Solver | Testing a small group of assignments before algebra |
+| [02 · Algebraic lock](papers/Algebraic-Lock.pdf) | Mathematics | Boolean polynomial systems and degree limits |
+| [01 · All-ones orientation](papers/All-Ones-Orientation.pdf) | Mathematics | What relabeling a solution requires |
+
+[Synopsis](SYNOPSIS.md) · [Reproduction guide](RUNNING.md) · [Previous README](archive/) · [Detailed report through Note 13](https://github.com/helenristov/pnp-lab/blob/d83797fffc0b501bdb9cb3c71183e40875b64e62/README.md)
 
 ### Why focus on 41 locks?
 
@@ -257,7 +361,7 @@ This lower bound applies to those proof rules. Unified also uses algebra. [Note 
 
 ## Research references
 
-The [thirteen studies](#research-papers) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
+The [seventeen studies](#research-papers) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
 
 ### Safe choices and repairs
 
@@ -316,6 +420,16 @@ The first five entries follow the bibliography in [Note 06](papers/Branch-Repair
 - Cook, [The P versus NP Problem](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf), and the [Clay Mathematics Institute overview](https://www.claymath.org/millennium/p-vs-np/). The formal problem statement and the role of NP-completeness.
 - Trevisan, [Computational Complexity, §2.4](https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf#page=14), and Aspnes, [Notes on Computational Complexity Theory, §5.3.1](https://cs.yale.edu/homes/aspnes/classes/468/notes.pdf#page=52). How to reduce SAT to 3-SAT and recover a key from a decision procedure.
 - Impagliazzo and Paturi, [On the Complexity of k-SAT](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturi_2001_jcss.pdf) (2001), and [ETH for problems beyond 3-SAT](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf). The Exponential Time Hypothesis and what a faster exponential algorithm would establish.
+
+### Rank, repeated work and proof limits
+
+The mathematical appendices for [Note 14](experiments/choices/PROOFS.md), [Note 15](experiments/repetition/PROOFS.md), [Note 16](experiments/interfaces/PROOFS.md) and [Note 17](experiments/safe-moves/PROOFS.md) give the assumptions, arguments and full study bibliographies.
+
+- Nishimura, Ragde and Szeider, [Detecting Backdoor Sets with Respect to Horn and Binary Clauses](https://ac.tuwien.ac.at/files/pub/nishimura-ragde-szeider-2004.pdf), and Meesum et al., [Rank Vertex Cover as a Natural Problem for Algebraic Compression](https://arxiv.org/abs/1705.02822). Related measures for reducing a search to a tractable residual problem.
+- Van Bremen et al., [Symmetric Component Caching for Model Counting on Combinatorial Instances](https://www.cs.toronto.edu/~meel/Papers/aaai21-bdsrm.pdf). Matching equivalent subproblems before reusing results.
+- Szeider, [Homomorphisms of Conjunctive Normal Forms](https://ac.tuwien.ac.at/files/pub/szeider-2003.pdf), and Gogate and Dechter, [A Complete Anytime Algorithm for Treewidth](https://arxiv.org/abs/1207.4109). Clause maps and bounds on elimination width.
+- Eén and Biere, [Effective Preprocessing in SAT Through Variable and Clause Elimination](https://www.cs.toronto.edu/~fbacchus/csc2512/Readings/EenBiere-SAT05.pdf), and [CadiBack](https://drops.dagstuhl.de/storage/00lipics/lipics-vol271-sat2023/LIPIcs.SAT.2023.3/LIPIcs.SAT.2023.3.pdf). Variable elimination and identifying bits fixed in every model.
+- Pudlák, Scheder and Talebanfard, [Tighter Hard Instances for PPSZ](https://drops.dagstuhl.de/storage/00lipics/lipics-vol080-icalp2017/LIPIcs.ICALP.2017.85/LIPIcs.ICALP.2017.85.pdf), and Heule, Kiesl and Biere, [Strong Extension-Free Proof Systems](https://pubmed.ncbi.nlm.nih.gov/32226181/). Related examples of limited reasoning and other ways to certify reductions.
 
 ## Historical letters
 

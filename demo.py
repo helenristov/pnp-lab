@@ -116,16 +116,46 @@ def unified():
     print("  " + run("../benchmarks/unified", "check.py", "--demo").replace("\n", "\n  "))
 
 
+
+def choices():
+    """Reduce triples to a binary problem by fixing independent bits"""
+    for item in ("rank-2-no", "rank-10-yes", "two-by-two"):
+        row = json.loads(run("choices", "choices.py", f"examples/{item}.cnf"))
+        print(f"  {row['n']:,} dials. Selected rank {row['rank']}, cap {row['cap']}."
+              f" {row['attempts']} trials. {row['status']}.")
+
+
+def repetition():
+    """Solve repeated groups with and without reuse"""
+    for switches in ((), ("--no-cache",)):
+        row = json.loads(run("repetition", "fold.py", "examples/grid-no.cnf", "--width", *switches))
+        print(f"  {row['status']} with {row['blocks']} blocks, {row['hits']} matches and"
+              f" {row['local_trials']:,} local trials.")
+
+
+def interfaces():
+    """Check a simultaneous substitution and eliminate the remaining dials"""
+    for item in ("free", "twist", "defect"):
+        row = json.loads(run("interfaces", "solver.py", f"examples/{item}.cnf"))
+        print(f"  {item}: {row['status']}. {row['n']} dials became {row['variables']}."
+              f" Table width {row['width'] if row['width'] != '' else 'undetermined'}.")
+
+
+def safe_moves():
+    """Check the 128-dial proof and measure all possible first replacements"""
+    print("  " + run("safe-moves", "example_check.py").replace("\n", "\n  "))
+
+
 if __name__ == "__main__":
     demos = (orientation, algebra, probes, groups, links, repair, followup, conditional, adaptive,
-             compact, one_dial, depth, unified)
+             compact, one_dial, depth, unified, choices, repetition, interfaces, safe_moves)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("note", type=int, choices=range(1, len(demos)+1), nargs="?",
                      help="Optional study number. Omit to run all studies.")
     args = cli.parse_args()
     if not __debug__:
         cli.error("Run without -O to keep all checks enabled.")
-    print("SAT means a verified key. UNSAT means no key. UNKNOWN means the test stalled.")
+    print("SAT means a verified key. UNSAT means no key. UNKNOWN, OUTSIDE and OPEN mean undecided.")
     for i, demo in enumerate(demos, 1):
         if args.note is None or args.note == i:
             print(f"\n{i:02}  {demo.__doc__}", flush=True)

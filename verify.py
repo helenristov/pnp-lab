@@ -315,8 +315,11 @@ if __name__ == "__main__":
     # deterministic stress, history and truth-table checks for Note 13.
     run(EXPERIMENTS.parent / "benchmarks" / "unified", "check.py",
         *(["--replay"] if args.native else []))
+    # New experiments reuse the pinned source and inputs in this checkout.
+    extra = ["--full"] if args.native else []
+    run(EXPERIMENTS / "combined", "check.py", *extra)
     if args.full:
         reproduce(args.native)
     else:
         run(DEPTH, "check.py")
-        print("Saved results checked for all thirteen studies.", flush=True)
+        print("Saved results checked for all seventeen studies.", flush=True)

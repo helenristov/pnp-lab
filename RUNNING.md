@@ -1,10 +1,10 @@
 # Running Boolean Lock Lab
 
-[Research report](README.md) · [Solver benchmark](benchmarks/) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [13](#locklab-unified) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
+[Research report](README.md) · [Solver benchmark](benchmarks/) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [13](#locklab-unified) · [14–17](#notes-14-to-17) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
 
 ## Setup
 
-Install Python 3.12 and open a terminal. All examples in this guide run from the repository root. The thirteen short demos and the saved lab checks use the Python standard library. Solving new inputs with Unified requires Linux or WSL and a C++17 compiler supporting 128-bit integers. Running the five external solvers requires the [benchmark dependencies](benchmarks/requirements.txt). If you already have the repository open, skip cloning.
+Install Python 3.12 and open a terminal. All examples in this guide run from the repository root. The seventeen short demos and the saved lab checks use the Python standard library. Solving new inputs with Unified requires Linux or WSL and a C++17 compiler supporting 128-bit integers. Running the five external solvers requires the [benchmark dependencies](benchmarks/requirements.txt). If you already have the repository open, skip cloning.
 
 ```sh
 git clone https://github.com/helenristov/pnp-lab.git
@@ -34,6 +34,55 @@ python -B benchmarks/unified/check.py --replay
 
 The first command returns the key `101101001`. The last command builds the engine in a temporary directory, runs 5,262 truth-table checks, tests substitution on 600 more small formulas and replays the history and stress logs. The [stress experiment](benchmarks/unified/bounds.py) runs separately from the timed solver.
 
+## Notes 14 to 17
+
+Four separate experiments follow the complete Unified solver. **For mathematics**, read the assumptions and counterexamples in [rank](experiments/choices/PROOFS.md), [block size](experiments/repetition/PROOFS.md), [interface width](experiments/interfaces/PROOFS.md) and [resolution proofs](experiments/safe-moves/PROOFS.md). **For solver engineering**, start with [precision and coverage](experiments/combined/), [performance of the pilot](benchmarks/reuse/) and [fresh inputs](experiments/safe-moves/data/sizes.csv).
+
+| Quick example | Check |
+| --- | --- |
+| `python -B demo.py 14` | A low-rank lock, its impossible counterpart at a smaller size and a grid outside the chosen cap |
+| `python -B demo.py 15` | An impossible 1,076-dial grid takes 128 local trials with reuse and 2,048 without |
+| `python -B demo.py 16` | Compare two verified reductions from 84 to 21 variables with a rejected rewrite |
+| `python -B demo.py 17` | Verify the tree, 50 working keys and every first replacement on the 128-dial example |
+
+To recompute Unified’s precision for each of the five rounds and count the distinct decisions across the newer methods, run the following from this checkout. The checker joins by benchmark ID, verifies input hashes and SAT keys, and compares four tables with the tracked results.
+
+```sh
+python -B experiments/combined/check.py
+```
+
+A full rerun of the new studies takes several minutes and uses Python 3.12 plus a C++17 compiler with 128-bit support on Linux or WSL. The command below also checks the 27,320 saved calls in the head-to-head comparison and tests fallback behavior. It does not repeat wall-clock measurements.
+
+```sh
+python -B experiments/combined/check.py --full --jobs 4
+```
+
+To rerun an individual study, use one of these commands. The checkout already contains the required pinned data and reference solver.
+
+```sh
+python -B experiments/choices/replay.py --repo .
+python -B experiments/repetition/replay.py --repo .
+python -B experiments/interfaces/replay.py
+python -B experiments/safe-moves/replay.py --jobs 4
+python -B benchmarks/reuse/audit.py --repo . --data benchmarks/reuse/results
+```
+
+To compare the proof-limited solver with Unified on the same 128-dial input, use
+
+```sh
+python -B experiments/safe-moves/solve.py experiments/safe-moves/examples/lock128.cnf --also-parity
+python -B benchmarks/unified/locklab.py experiments/safe-moves/examples/lock128.cnf
+```
+
+Both limited attempts report `OPEN` on this input. Unified returns `SAT` and a checked key. The diagnostic proof and key set are excluded from those solver inputs.
+
+The two offline demonstrations work without a server. Download [the loop](https://raw.githubusercontent.com/helenristov/pnp-lab/main/experiments/repetition/LockLab-Loop.html) and [the 128-dial example](https://raw.githubusercontent.com/helenristov/pnp-lab/main/experiments/safe-moves/LockLab-121.html) and open the HTML files in a browser. Optional browser tests require Python Playwright and Chromium.
+
+```sh
+python -B experiments/repetition/audit_demo.py --chromium /path/to/chromium
+CHROMIUM=/path/to/chromium python -B experiments/safe-moves/test_demo.py
+```
+
 ## Solver benchmark
 
 **Current ten-way comparison.** Use Python 3.12 on Linux. The first command verifies the original 108,000 timed calls and reproduces the tables and scorecard in a temporary directory. The second prints the ranking with and without the 40 impossible parity instances. No solver packages are required to verify the data.
@@ -51,7 +100,7 @@ Run `python -B benchmarks/verify.py` to check all 97,200 recorded calls and rege
 
 ## Three ways to run the work
 
-**1. Run the examples.** Call `python demo.py` for all thirteen or pass a single study number. Note 13 checks the small example and a reduction directly in Python.
+**1. Run the examples.** Call `python demo.py` for all seventeen or pass a single study number. The [newer examples](#notes-14-to-17) also run with the standard library.
 
 ```sh
 python demo.py 4
@@ -72,7 +121,7 @@ The first demonstrates why a group of five succeeds where four fail. The second 
 python verify.py
 ```
 
-Expected final line is `Saved results checked for all thirteen studies.`
+Expected final line is `Saved results checked for all seventeen studies.`
 
 **3. Regenerate the results.** Pick one of the next two commands. Both use temporary directories. They compare 35 files from Notes 01–06, nine from Note 07, either 26 or 28 from Note 08 and its supplement, 11 from Note 09, 11 from Note 10, 12 from Note 11 and 13 from Note 12 with the published data. They allow for platform line endings. This includes exact searches that can take exponential time.
 
@@ -88,7 +137,7 @@ For a portable run with no compiler, use the Python option. This can be substant
 python verify.py --full
 ```
 
-For Note 13 both modes verify the saved records. Native mode also repeats deterministic history and stress tests. The following file totals count Notes 01–12. Python alone ends with `All 117 regenerated result files match.` The native run ends with `All 119 regenerated result files match.` To run only the latest studies, see [Note 10](#run-compact-repairs), [Note 11](#run-the-130-missed-repairs), [Note 12](#run-the-depth-experiment) and [Note 13](#locklab-unified). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
+For Notes 14–17 both modes verify the combined CSVs. Native mode also replays those studies and the reuse pilot. For Note 13 both modes verify the saved records. Native mode also repeats deterministic history and stress tests. The following file totals count Notes 01–12. Python alone ends with `All 117 regenerated result files match.` The native run ends with `All 119 regenerated result files match.` To run only the latest studies, see [Note 10](#run-compact-repairs), [Note 11](#run-the-130-missed-repairs), [Note 12](#run-the-depth-experiment) and [Note 13](#locklab-unified). The [method notes](experiments/README.md) give sample sizes, seeds and limitations. The [PDF build](papers/source/) is separate.
 
 ## Try the shortcut
 

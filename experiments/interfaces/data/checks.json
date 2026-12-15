@@ -1,0 +1,21 @@
+{
+  "closure": {
+    "binary": 166,
+    "affine": 52,
+    "signed_meet": 242,
+    "outside_all": 12
+  },
+  "witness": {
+    "dials": 84,
+    "keys": 216,
+    "pairs": 3486,
+    "attempts": 36288,
+    "passed": 0
+  },
+  "random": {
+    "UNSAT": 864,
+    "SAT": 1136
+  },
+  "table_entries": 109225,
+  "corruptions_rejected": 9
+}

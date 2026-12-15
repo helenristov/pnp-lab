@@ -1,0 +1,10 @@
+case,family,cap,expected,dead,order,width,fixed,final_variable,log,status,key
+mix-24-01,Mixed,13,SAT,2758,,,24,0,[],proved above cap,
+mix-24-02,Mixed,13,SAT,447,,,24,0,"[[14,""0x8f0fcc0330""]]",proved above cap,
+mix-24-04,Mixed,13,SAT,5167,,,24,0,"[[8,""0xccc00fc00cc0""]]",proved above cap,
+mix-24-05,Mixed,13,SAT,2824,,,24,0,[],proved above cap,
+mix-24-09,Mixed,13,SAT,1555,,,24,0,"[[17,""0xc0330fc00ccf""]]",proved above cap,
+mix-24-10,Mixed,13,SAT,1400,,,24,0,"[[1,""0x80033ef0c00""]]",proved above cap,
+mix-24-15,Mixed,13,UNSAT,5341,,,24,0,"[[16,""0xf003ccf0cc3""]]",proved above cap,
+mix-24-16,Mixed,13,SAT,927,,,24,0,[],proved above cap,
+mix-24-19,Mixed,13,SAT,325,9 22 4 11 3 20 17 15 23 16 1 2 5 6 7 8 10 12 13 14 18 19 21 24,13,,,,SAT,000000001111100001110110

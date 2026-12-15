@@ -1,6 +1,6 @@
-# Typesetting the thirteen notes
+# Typesetting the seventeen notes
 
-The [PDFs](../) are ready to read. [Notes 01–05](#notes-01-to-05), [Note 07](#note-07), [Note 08](#note-08), [Note 09](#note-09), [Notes 10–11](#notes-10-and-11), [Note 12](#note-12) and [Note 13](#note-13) use ReportLab. [Note 06](#note-06) uses LaTeX. Use this directory only to edit or render the notes. The Python renderers for Notes 01–05 specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
+The [PDFs](../) are ready to read. [Notes 01–05](#notes-01-to-05), [Note 07](#note-07), [Note 08](#note-08), [Note 09](#note-09), [Notes 10–11](#notes-10-and-11), [Note 12](#note-12), [Note 13](#note-13) and [Notes 14–17](#notes-14-to-17) use ReportLab. [Note 06](#note-06) uses LaTeX. Use this directory only to edit or render the notes. The Python renderers for Notes 01–05 specify the narrative, illustrations, tables and citations. Notes 01–03 use fixed values in the layouts. [Note 04](safe_groups.py) also reads the six-dial block definition and the saved [threshold, transformation and sample data](../../experiments/safe-groups/results/). [Note 05](hidden_links.py) loads the [paired measurements](../../experiments/hidden-links/results/trials.json) and checks both paths against the [recorded deductions](../../experiments/hidden-links/results/shuffled1152.json). A separate [Markdown edition](../Hidden-Links.md) adds the first arrow’s six original clauses. To recompute the measurements separately, run [verify.py](../../verify.py) with `--full`.
 
 ## Notes 01 to 05
 
@@ -104,3 +104,16 @@ python -B papers/source/unified.py
 ```
 
 The output is `papers/build/LockLab-Unified.pdf`. The [mathematical supplement](../../benchmarks/unified/bound.md) gives the complete recurrence and the proposed bound.
+
+## Notes 14 to 17
+
+The four latest renderers live beside the experiments whose data they read. Use the fonts above and ReportLab. Run from the repository root.
+
+```sh
+python -B experiments/choices/paper.py
+python -B experiments/repetition/paper.py
+python -B experiments/interfaces/paper.py
+python -B experiments/safe-moves/paper.py
+```
+
+Each renderer writes to the corresponding experiment’s `build/` directory. The archived PDFs are in [papers](../). The [combined report](../../experiments/combined/) links the four mathematical appendices, raw evidence and commands for checking the underlying runs.

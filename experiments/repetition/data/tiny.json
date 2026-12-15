@@ -1,0 +1,9 @@
+{
+  "SAT": 4010,
+  "UNSAT": 1310,
+  "below_optimum": 5112,
+  "multi_step": 297,
+  "projections": 2660,
+  "width_checks": 5320,
+  "with_elimination": 395
+}

@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Note 13](../papers/LockLab-Unified.pdf) · [Unified code](unified/) · [Ten-way results](unified/competition/) · [Earlier nine-way benchmark](#earlier-comparison) · [Run guide](../RUNNING.md#solver-benchmark)
 
+[Unified precision by round](../experiments/combined/precision.csv) · [Combined coverage of Notes 14–17](../experiments/combined/) · [Head-to-head pilot with Note 15](reuse/)
+
 ## LockLab Unified
 
 **Unified ranked first of ten by mean PAR-2 on this run.** It solved **2,160 of 2,160 locks** in each of five shuffled rounds. Every round produced 1,095 verified keys and 1,065 correct impossibility decisions. All 10,800 Unified calls finished within the one-second limit.
