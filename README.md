@@ -39,6 +39,24 @@ Checking a proposed key takes at most $3m$ literal tests. Finding one requires c
 
 [Per-round precision](experiments/combined/precision.csv) · [Reference certificates](benchmarks/data/certificates.jsonl.gz) · [All measured calls](benchmarks/unified/competition/results/runs.csv.gz) · [Offline scorecard](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/unified/competition/results/Lock-Lab-Scorecard.html)
 
+### Where the test data came from
+
+Of the **2,160 distinct formulas** in the ten-solver benchmark, **2,000 (92.6%)** came from [SATLIB’s public benchmark collection at the University of British Columbia](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html). We used both complete 50-variable sets of uniform random 3-SAT problems from the phase transition region. LockLab generated the other **160 (7.4%)** to test how solvers handle parity constraints.
+
+| Source and dataset | Formulas | Variables | Clauses | SAT | UNSAT |
+| --- | ---: | --- | --- | ---: | ---: |
+| SATLIB [UF50-218](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/uf50-218.tar.gz) | 1,000 | 50 | 218 | 1,000 | 0 |
+| SATLIB [UUF50-218](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/uuf50-218.tar.gz) | 1,000 | 50 | 218 | 0 | 1,000 |
+| LockLab graph parity | 80 | 24, 36, 48, 60 | 64–160 | 40 | 40 |
+| LockLab parity and random clauses | 80 | 24, 36, 48, 60 | 106–265 | 55 | 25 |
+| **Total** | **2,160** | | | **1,095** | **1,065** |
+
+The [importer and generator](benchmarks/cases.py) checks the SHA-256 hash of each SATLIB archive. With seed `502186014`, it creates 40 pairs of graph parity problems, each with one solvable and one impossible version. For the mixed set it adds random three-literal clauses to solvable parity systems.
+
+All five rounds used the same small development inputs in shuffled order. **On SATLIB alone**, Unified ranked third by [mean PAR-2](benchmarks/unified/competition/results/summary.csv) at 0.480 ms, behind MiniSat at 0.268 ms and Glucose at 0.299 ms. The overall ranking below includes both custom sets.
+
+[Archived formulas](benchmarks/data/inputs.jsonl.gz) · [Formula IDs, sizes and hashes](benchmarks/data/manifest.csv) · [SAT and UNSAT labels](benchmarks/data/labels.csv) · [Reference certificates](benchmarks/data/certificates.jsonl.gz)
+
 ### Comparison on the same inputs
 
 Each method ran independently on one pinned CPU core with a one-second limit and a 1 GiB worker memory limit. **Lower times are better.** Mean PAR-2 counts each timeout or unresolved call as 2,000 ms. A lock counts as solved only when the method answered correctly in every round. No method returned a wrong answer.
@@ -79,13 +97,11 @@ Times are in milliseconds. The two group columns show mean PAR-2. The last colum
 - **Against LockLab Parity + Direct.** Both had full coverage. Unified had the lower median on **all 2,160 locks** and reduced mean PAR-2 by **57.7%**.
 - **Across individual locks.** Glucose had the lower per-lock median on **2,090 of 2,160** locks. MiniSat had the lowest overall median. Excluding the 40 impossible parity locks placed MiniSat first, Glucose second and Unified third by mean PAR-2.
 
-The suite contains 2,000 50-variable SATLIB formulas, 40 solvable parity locks, 40 impossible parity locks and 80 mixed locks. These are small development inputs. Five rounds repeat the same locks. These results measure performance on this suite and hardware.
-
 [Ten-way protocol and family results](benchmarks/unified/competition/) · [All metrics by family](benchmarks/unified/competition/results/summary.csv) · [Paired wins and losses](benchmarks/unified/competition/results/paired.csv) · [Sensitivity to test mix](benchmarks/unified/competition/results/sensitivity.csv) · [Machine and versions](benchmarks/unified/competition/results/environment.json) · [Earlier nine-way run](benchmarks/#earlier-comparison)
 
 ### New experimental results from Notes 18 and 19
 
-The newer search ranks a dial by tracing where its neighbors occur with the opposite sign. The original search uses weighted occurrence counts. Both propagate forced settings and have the same $n^2$ discovery-node cap per formula. The new panel contains 24 random formulas at each of 96, 128, 160, 192, 224 and 256 dials, for a total of 82 solvable and 62 impossible locks. A **decision** needs one key or a proof that none exists. A **complete cover** must account for all possible keys, including branches where later checks may reject every setting.
+The newer search ranks a dial by tracing where its neighbors occur with the opposite sign. The original search uses weighted occurrence counts. Both propagate forced settings and have the same $n^2$ discovery-node cap per formula. LockLab generated two separate random 3-SAT samples for these experiments, each with about 4.26 clauses per variable. The [328 earlier formulas](experiments/overlapping/instances.py) reproduce the Note 17 trials. The [144 new formulas](experiments/overlapping/study.py) include 24 at each of 96, 128, 160, 192, 224 and 256 dials, for a total of 82 solvable and 62 impossible locks. Neither sample enters the ten-solver ranking. A **decision** needs one key or a proof that none exists. A **complete cover** must account for all possible keys, including branches where later checks may reject every setting.
 
 | Task | Count rule | Signed rule | Additional completions | Total nodes, count → signed |
 | --- | ---: | ---: | ---: | ---: |
