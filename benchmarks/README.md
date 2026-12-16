@@ -4,6 +4,14 @@
 
 [Unified precision by round](../experiments/combined/precision.csv) · [Combined coverage of Notes 14–17](../experiments/combined/) · [Head-to-head pilot with Note 15](reuse/)
 
+## unified-256
+
+[Current solver and study](unified-256/) · [Results by size](../README.md#2-solver-benchmark-results) · [Run instructions](../RUNNING.md#unified-256) · [Median times](unified-256/results/medians.csv) · [Independent proof index](unified-256/results/proofs.csv)
+
+The 256-variable engine runs both the original policy and the new two-pass ranking with fewer trials. They were compared with MiniSat 2.2 and Glucose 4.2 on 999 random SATLIB formulas at 150, 175, 200, 225 and 250 variables. All four configurations answered correctly in all three rounds. At 250 variables, unified-256 averaged **503.45 ms** of CPU time, versus **1,458.54 ms** for the original policy, **2,202.77 ms** for MiniSat and **2,781.78 ms** for Glucose.
+
+The older comparisons below use other inputs and timeout rules. Their PAR-2 scores are kept separate from these mean CPU times.
+
 ## LockLab Unified
 
 **Unified ranked first of ten by mean PAR-2 on this run.** It solved **2,160 of 2,160 locks** in each of five shuffled rounds. Every round produced 1,095 verified keys and 1,065 correct impossibility decisions. All 10,800 Unified calls finished within the one-second limit.

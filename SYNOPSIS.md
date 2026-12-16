@@ -1,10 +1,12 @@
 # What the Boolean Lock Lab found
 
-**Boolean Lock Lab · Research synopsis · 15 December 2026**
+**Boolean Lock Lab · Research synopsis · 16 December 2026**
 
 [All 22 studies](README.md#4-research-papers-by-focus-area) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Note 12](papers/Safe-Turn-Depth.pdf) · [Note 13](papers/LockLab-Unified.pdf) · [Unified](benchmarks/unified/) · [Note 18](experiments/exception-choices/) · [Note 19](experiments/overlapping/) · [Note 20](experiments/concealed/) · [Note 21](experiments/reductions/) · [Note 22](experiments/screening/) · [Run the examples](RUNNING.md)
 
-**Unified can recognize and exploit mathematical structure by combining rules that look unrelated.** In 40 benchmark locks, each dial appeared twice in the parity equations. That made the total count of ones across all the equations even, yet the rules required an odd total. That contradiction ruled out every possible key at once. The five external solvers took [about 47 to 129 times as long](benchmarks/unified/competition/results/sensitivity.csv) on average to reach the same conclusion on these 40 locks. [See how the comparison changes on other inputs](README.md#2-solver-benchmark-results).
+**Unified can recognize and exploit mathematical structure by combining rules that look unrelated.** In 40 benchmark locks, each dial appeared twice in the parity equations. That made the total count of ones across all the equations even, yet the rules required an odd total. That contradiction ruled out every possible key at once. The five external solvers took [about 47 to 129 times as long](benchmarks/unified/competition/results/sensitivity.csv) on average to reach the same conclusion on these 40 locks. [See the original ten-solver comparison](benchmarks/unified/competition/).
+
+**[unified-256](benchmarks/unified-256/) extends the solver to four 64-bit words per dial set.** On 999 random SATLIB problems, no parity equation was extracted. Using signed scores and fewer trials saved 40.0% of CPU time at 150 variables and 65.5% at 250 relative to the original policy on the wider engine. It had the lowest median CPU time on all 200 impossible locks in the two largest groups. [See the results, data sources and limits](README.md#2-solver-benchmark-results).
 
 Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. In the eighth study we found exact limits on one way of making a safe choice. We also caught the solver discarding working keys during proof attempts. Recovering those keys saved work, although direct search still used the fewest inference calls. In the ninth study, choosing the next question based on the previous answer shortened the proof on a 27-dial example.
 

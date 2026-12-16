@@ -1,6 +1,6 @@
 # Running Boolean Lock Lab
 
-[Research report](README.md) · [Solver benchmark](benchmarks/) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [13](#locklab-unified) · [14–17](#notes-14-to-17) · [18–19](#notes-18-and-19) · [20–22](#notes-20-to-22) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
+[Research report](README.md) · [unified-256](#unified-256) · [Solver benchmarks](benchmarks/) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [13](#locklab-unified) · [14–17](#notes-14-to-17) · [18–19](#notes-18-and-19) · [20–22](#notes-20-to-22) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
 
 ## Setup
 
@@ -14,6 +14,34 @@ python demo.py
 ```
 
 Use `python3.12` on systems where `python` selects a different version, or `py -3.12` on Windows. Keep Python assertions enabled. On the command line, do not use `-O`. If you see `ModuleNotFoundError`, run the named script by its path as shown below. Several studies have modules with the same filename.
+
+## unified-256
+
+[Source, inputs and results](benchmarks/unified-256/) · [Scaling benchmark](README.md#2-solver-benchmark-results) · [Ranking equations](benchmarks/unified-256/#ranking-rule)
+
+The solver accepts DIMACS with 1–256 variables and up to 100,000 clauses of at most three distinct variable IDs. The example below connects the first and last 64-bit words through seven parity equations. A trace should report `SAT` with a 256-bit key and zero search splits. Replace the example path with your own input to solve another lock. Use `--policy baseline` to apply the old search policy to the same input.
+
+```sh
+./benchmarks/unified-256/unified-256 benchmarks/unified-256/examples/cross256.cnf --trace
+./benchmarks/unified-256/unified-256 benchmarks/unified-256/examples/impossible.cnf
+python -B benchmarks/unified-256/tests.py
+python -B benchmarks/unified-256/regression.py
+python -B benchmarks/unified-256/certify.py
+```
+
+To audit the saved runs, run a ten-formula smoke test or reproduce the full study, start in the repository root. The commands below require Linux or WSL. Use a new output directory for each timing run.
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install -r benchmarks/unified-256/requirements.txt
+.venv/bin/python -B benchmarks/unified-256/analyze.py
+.venv/bin/python -B benchmarks/unified-256/run.py --out benchmarks/unified-256/smoke --smoke --rounds 1
+.venv/bin/python -B benchmarks/unified-256/run.py --out benchmarks/unified-256/rerun --workers 9 --rounds 3
+.venv/bin/python -B benchmarks/unified-256/analyze.py --out benchmarks/unified-256/rerun
+.venv/bin/python -B benchmarks/unified-256/report.py --base benchmarks/unified-256/rerun --output benchmarks/unified-256/rerun/scorecard.html
+```
+
+The full benchmark uses the original SATLIB archives and checks their hashes. The stored build uses three rounds on each of 999 cases. The 75–125 variable inputs are only used for regression tests. See the [proof generation and verification steps](benchmarks/unified-256/#6-run-it) for an independent replay.
 
 ## LockLab Unified
 
@@ -144,7 +172,9 @@ Follow the [setup and replay commands](README.md#replay-studies-20-22) for Linux
 
 ## Solver benchmark
 
-**Current ten-way comparison.** Use Python 3.12 on Linux. The first command verifies the original 108,000 timed calls and reproduces the tables and scorecard in a temporary directory. The second prints the ranking with and without the 40 impossible parity instances. No solver packages are required to verify the data.
+For the current [unified-256 comparison](#unified-256), see the instructions above.
+
+**Earlier ten-way comparison.** Use Python 3.12 on Linux. The first command verifies the original 108,000 timed calls and reproduces the tables and scorecard in a temporary directory. The second prints the ranking with and without the 40 impossible parity instances. No solver packages are required to verify the data.
 
 ```sh
 python -B benchmarks/compare_unified.py

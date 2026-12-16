@@ -1,0 +1,12 @@
+Checker accepted the complete control and rejected eight invalid controls.
+100 trees checked
+200 trees checked
+300 trees checked
+400 trees checked
+499 verified UNSAT, 5496709 branch nodes, 5497208 conflict leaves.
+Checker accepted the complete control and rejected eight invalid controls.
+100 trees checked
+200 trees checked
+300 trees checked
+400 trees checked
+499 verified UNSAT, 5496709 branch nodes, 5497208 conflict leaves.

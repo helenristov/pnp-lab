@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run the measured Python interface with the improved policy by default.
+set -eu
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+exec "${PYTHON:-python3}" -B "$here/locklab.py" "$@"

@@ -1,6 +1,6 @@
 # LockLab
 
-[Open the interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#2-solver-benchmark-results) · [Key insights](#3-breakthroughs-and-key-insights) · [22 papers](#4-research-papers-by-focus-area) · [Run the code](#6-code-to-reproduce-the-work) · [README archive](archive/)
+[Open the interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [unified-256](benchmarks/unified-256/) · [Benchmarks](#2-solver-benchmark-results) · [Key insights](#3-breakthroughs-and-key-insights) · [22 papers](#4-research-papers-by-focus-area) · [Run the code](#6-code-to-reproduce-the-work) · [README archive](archive/)
 
 ## 1. Introduction to LockLab
 
@@ -16,9 +16,9 @@ For example, $x_1\lor\neg x_2\lor x_3$ fails only at `010` on those three dials.
 
 Checking a proposed key takes at most $3m$ literal tests. Finding one requires choices that work across all the rules at once. The lab investigates whether the structure in those rules can make the search efficient, even when the right answer is **no key exists**.
 
-> **Unified’s standout strength is recognizing and exploiting mathematical structure hidden across many clauses.** On 40 impossible parity locks, a single algebraic contradiction ruled out every key. Unified averaged **0.201 ms** on those locks. The fastest external solver on that group averaged **9.539 ms**.
+**[unified-256](benchmarks/unified-256/) is LockLab’s complete solver for up to 256 Boolean dials.** At 250 variables it averaged **503 ms** per formula, compared with **2,203 ms** for MiniSat and **2,782 ms** for Glucose. All four configurations returned the correct decision on every tested formula. [See the benchmark and its limits](#2-solver-benchmark-results).
 
-[LockLab Unified](benchmarks/unified/) is the complete solver in the benchmark. The later studies run separately. **P versus NP remains open.**
+The [original Unified solver](benchmarks/unified/) showed how recognizing mathematical structure can save work. On 40 impossible parity locks, a single algebraic contradiction ruled out every key. Unified averaged **0.201 ms** on those locks, while the fastest external solver averaged **9.539 ms**. The [earlier comparison](benchmarks/unified/competition/) measured a different set of inputs. The new random problems show a second way to save time through better choices during search. **P versus NP remains open.**
 
 **What changed in Notes 20–22?** We learned how to recover hidden groups of dials in two constructed families, then solve some of the rules between those groups. On one lock with **248,832 dials**, we found a partial key that leaves **960 groups free**. Every one of the $2^{960}$ ways to finish that key works. Finding a single key therefore takes **no guesses among those 960 groups** once the partial key is known. The hard question is how to find such a starting point, or prove that no key exists, on an arbitrary input.
 
@@ -28,121 +28,84 @@ Checking a proposed key takes at most $3m$ literal tests. Finding one requires c
 
 ## 2. Solver benchmark results
 
-### What the ten solvers answered correctly
+### unified-256 on 150–250 variables
 
-**Unified ranked first by mean PAR-2 and answered all 2,160 locks correctly in each of five shuffled rounds.** LockLab Parity + Direct and all five external solvers also answered every lock correctly. The clearest difference was how long they took on particular mathematical structures.
+**On all 200 impossible locks at 225 and 250 variables, [unified-256](benchmarks/unified-256/) recorded the fastest median CPU time of the four configurations.** At 250 variables, it used **65.5% less CPU time** than the original Unified policy on the same wider engine. MiniSat used **4.38×** as much time as unified-256 and Glucose used **5.53×**.
 
-| Unified metric | Result | How to read it |
-| --- | ---: | --- |
-| SAT precision | **100%** | All 1,095 reported keys per round passed every original clause. No false positives. |
-| SAT recall | **100%** | All 1,095 solvable locks per round yielded a key. No false negatives. |
-| Decision accuracy | **100%** | 1,095 SAT and 1,065 UNSAT answers per round agreed with checked reference results. |
-| Coverage | **100%** | 10,800 completed calls across five rounds. Zero timeouts and zero unresolved answers. |
-| Median / 90th percentile | **0.443 / 0.520 ms** | Distribution of per-lock median times. |
-| Mean PAR-2 | **0.471 ms** | First of ten overall and third on the 2,120 locks outside the impossible parity group. |
+[Solver and study](benchmarks/unified-256/) · [Download the interactive scorecard](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/unified-256/LockLab-Scaling.html) · [Run the solver](#run-unified-256) · [Raw timings and keys](benchmarks/unified-256/results/timings.csv) · [Proof index](benchmarks/unified-256/results/proofs.csv)
 
-[Per-round precision](experiments/combined/precision.csv) · [Reference certificates](benchmarks/data/certificates.jsonl.gz) · [All measured calls](benchmarks/unified/competition/results/runs.csv.gz) · [Offline scorecard](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/unified/competition/results/Lock-Lab-Scorecard.html)
+### How much time did each solver use?
+
+Each cell under a solver is **mean CPU milliseconds per formula**. For each solver, we took the median of its three runs on each formula, then averaged those medians. Lower times are better. The two speedup columns divide the other solver’s time by unified-256’s time on the same cases.
+
+| Variables | Cases | Original policy¹ | unified-256 | MiniSat 2.2 | Glucose 4.2 | vs. MiniSat | vs. Glucose |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 150 | 200 | 18.44 | **11.07** | 11.99 | 23.08 | 1.08× | 2.09× |
+| 175 | 200 | 53.09 | **28.84** | 38.09 | 85.35 | 1.32× | 2.96× |
+| 200 | 199 | 161.90 | **73.16** | 137.05 | 312.17 | 1.87× | 4.27× |
+| 225 | 200 | 459.01 | **186.99** | 555.22 | 1,016.29 | 2.97× | 5.43× |
+| 250 | 200 | 1,458.54 | **503.45** | 2,202.77 | 2,781.78 | 4.38× | 5.53× |
+
+¹ The original Unified executable supports up to 128 variables. We ran its search policy on the new 256-variable engine so both versions used the same data structures. The columns measure the effect of changing search policy with capacity held fixed.
+
+**How often did it win?** At 150 variables, unified-256 used less CPU time overall than MiniSat but won only **95 of 200** individual comparisons. At 250 it beat MiniSat on **175 of 200** and Glucose on **192 of 200**. The speed advantage grew across these sizes. The last increase against Glucose, from 225 to 250, was small enough to be consistent with a plateau.
+
+| 250-variable measure | Original policy | unified-256 | MiniSat 2.2 | Glucose 4.2 |
+| --- | ---: | ---: | ---: | ---: |
+| SAT mean, ms | 626.17 | **209.87** | 787.83 | 1,604.74 |
+| UNSAT mean, ms | 2,290.90 | **797.04** | 3,617.70 | 3,958.82 |
+| 95th percentile, ms | 3,438.82 | **1,191.18** | 6,745.25 | 5,904.72 |
+| At most 1 second | 79 / 200 | **182 / 200** | 77 / 200 | 47 / 200 |
+| Fastest of four | 20 / 200 | **155 / 200** | 20 / 200 | 5 / 200 |
+
+The one-second threshold was applied after the runs finished. No call was stopped by a timeout. The [scorecard data](benchmarks/unified-256/results/scores.csv) also cover elapsed time and other thresholds. The [paired comparisons](benchmarks/unified-256/results/comparisons.csv) and [changes by size](benchmarks/unified-256/results/trends.csv) give 95% bootstrap intervals from 10,000 paired resamples within size and SAT/UNSAT groups.
+
+### How Unified grew from 128 to 256 variables
+
+Think of the key as a row of switches. The original code could store at most 128 positions in one integer. [The new code](benchmarks/unified-256/bits.hpp) uses four 64-bit words per set of dials.
+
+| Word | Dial numbers |
+| ---: | --- |
+| 0 | 1–64 |
+| 1 | 65–128 |
+| 2 | 129–192 |
+| 3 | 193–256 |
+
+For dial $i$, the word index is $\lfloor(i-1)/64\rfloor$ and the bit index is $(i-1)\bmod 64$. Dial 129 is the first bit of word 2. Dial 256 is the last bit of word 3.
+
+The [Python interface](benchmarks/unified-256/locklab.py) packs each clause into two four-word masks. One marks which dials appear. The other records the settings that would make every literal false. The [C++ solver](benchmarks/unified-256/locklab.cpp) uses the same four-word representation for partial keys, known dials, parity equations and links between dials. A rule involving dials 1, 129 and 256 is evaluated as one clause. The lock stays connected across all four words.
+
+The [boundary tests](benchmarks/unified-256/tests.py) exercise every width from 1 to 256. Both policies also reproduced the earlier answers, keys and recorded search counts on 2,400 smaller formulas, for [4,800 matching comparisons](benchmarks/unified-256/results/regression.txt).
+
+### Why the new policy saved time
+
+Wider storage made the larger tests possible. Two changes to the search policy reduced the work.
+
+1. **Rank dials using both signs.** A two-pass score adapted from [Note 19](experiments/overlapping/) follows how the other literals in a clause appear with the opposite sign elsewhere. This helps pick a dial whose setting may force more decisions. The [ranking equations](benchmarks/unified-256/#ranking-rule) specify the rule.
+2. **Spend fewer trials before branching.** Both policies probe up to ten dials at the root. Below the root, unified-256 probes one promising dial per pass instead of up to four. It still considers both values and keeps both branches available whenever neither has been ruled out.
+
+At 250 variables, [trial assignments fell](benchmarks/unified-256/results/work.csv) from 42,249,142 to 8,593,513 (**79.7% fewer**) and main search nodes fell from 4,374,218 to 2,599,776 (**40.6% fewer**). Neither version extracted a parity equation or signed link from these 999 formulas. This study measures the two search changes together. Their individual contributions remain to be measured at these sizes.
 
 ### Where the test data came from
 
-Of the **2,160 distinct formulas** in the ten-solver benchmark, **2,000 (92.6%)** came from [SATLIB’s public benchmark collection at the University of British Columbia](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html). We used both complete 50-variable sets of uniform random 3-SAT problems from the phase transition region. LockLab generated the other **160 (7.4%)** to test how solvers handle parity constraints.
+We used every formula in ten [SATLIB archives from the University of British Columbia](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html). These are [uniform random 3-SAT problems near the phase transition](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/descr.html), with roughly 4.3 clauses per variable. UF contains locks with a key. UUF contains impossible locks.
 
-| Source and dataset | Formulas | Variables | Clauses | SAT | UNSAT |
-| --- | ---: | --- | --- | ---: | ---: |
-| SATLIB [UF50-218](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/uf50-218.tar.gz) | 1,000 | 50 | 218 | 1,000 | 0 |
-| SATLIB [UUF50-218](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/uuf50-218.tar.gz) | 1,000 | 50 | 218 | 0 | 1,000 |
-| LockLab graph parity | 80 | 24, 36, 48, 60 | 64–160 | 40 | 40 |
-| LockLab parity and random clauses | 80 | 24, 36, 48, 60 | 106–265 | 55 | 25 |
-| **Total** | **2,160** | | | **1,095** | **1,065** |
+| Variables | Clauses | UF · SAT | UUF · UNSAT |
+| ---: | ---: | ---: | ---: |
+| 150 | 645 | 100 | 100 |
+| 175 | 753 | 100 | 100 |
+| 200 | 860 | 100 | 99 |
+| 225 | 960 | 100 | 100 |
+| 250 | 1,065 | 100 | 100 |
+| **Total** | | **500** | **499** |
 
-The [importer and generator](benchmarks/cases.py) checks the SHA-256 hash of each SATLIB archive. With seed `502186014`, it creates 40 pairs of graph parity problems, each with one solvable and one impossible version. For the mixed set it adds random three-literal clauses to solvable parity systems.
+The catalog lists 100 UUF200 formulas. The [downloaded archive](benchmarks/unified-256/archives/uuf200-860.tar.gz) contains only indices 01–99. We used all **999 distinct formulas** and preserved their clause and literal order. The [manifest](benchmarks/unified-256/results/manifest.csv) identifies each input and its hashes.
 
-All five rounds used the same small development inputs in shuffled order. **On SATLIB alone**, Unified ranked third by [mean PAR-2](benchmarks/unified/competition/results/summary.csv) at 0.480 ms, behind MiniSat at 0.268 ms and Glucose at 0.299 ms. The overall ranking below includes both custom sets.
+**Correctness.** All four configurations answered all 999 formulas correctly in each of three rounds, giving **11,988 completed calls**. We checked all 6,000 returned keys against the original clauses. In a separate untimed run, we generated a branching proof for each of the 499 UNSAT formulas. An [independent checker](benchmarks/unified-256/proof_check.cpp) replayed both choices at every split and verified all 5,497,208 conflict leaves. [Proof files](benchmarks/unified-256/results/unsat.zip) · [Verification log](benchmarks/unified-256/results/proofs.txt)
 
-[Archived formulas](benchmarks/data/inputs.jsonl.gz) · [Formula IDs, sizes and hashes](benchmarks/data/manifest.csv) · [SAT and UNSAT labels](benchmarks/data/labels.csv) · [Reference certificates](benchmarks/data/certificates.jsonl.gz)
+**Scope.** The four solvers ran in randomized order on the same pinned CPU core for each formula and round. Nine such groups could run in parallel on [one host](benchmarks/unified-256/results/system.json). Timings include input conversion, initialization, search and key extraction. They exclude file loading, compilation and independent verification. The solver’s own mean time grew **45.5×** from 150 to 250 variables. These results show a relative advantage on this family. They establish no polynomial worst-case bound for general 3-SAT.
 
-### Comparison on the same inputs
-
-Each method ran independently on one pinned CPU core with a one-second limit and a 1 GiB worker memory limit. **Lower times are better.** Mean PAR-2 counts each timeout or unresolved call as 2,000 ms. A lock counts as solved only when the method answered correctly in every round. No method returned a wrong answer.
-
-| Rank | Solver | Solved | SAT | UNSAT | Unresolved | Timeouts | PAR-2 (ms) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **1** | **LockLab Unified** | **2,160** | **1,095** | **1,065** | **0** | **0** | **0.471** |
-| 2 | Glucose 4.2.1 | 2,160 | 1,095 | 1,065 | 0 | 0 | 0.493 |
-| 3 | MiniSat 2.2 | 2,160 | 1,095 | 1,065 | 0 | 0 | 0.686 |
-| 4 | LockLab Parity + Direct | 2,160 | 1,095 | 1,065 | 0 | 0 | 1.114 |
-| 5 | Kissat 4.0.4 | 2,160 | 1,095 | 1,065 | 0 | 0 | 2.062 |
-| 6 | CaDiCaL 3.0.0 | 2,160 | 1,095 | 1,065 | 0 | 0 | 2.659 |
-| 7 | CryptoMiniSat 5.18.1 | 2,160 | 1,095 | 1,065 | 0 | 0 | 6.831 |
-| 8 | LockLab Parity + Repairs | 2,157 | 1,093 | 1,064 | 3 | 0 | 7.240 |
-| 9 | LockLab Direct | 2,140 | 1,095 | 1,045 | 0 | 20 | 19.114 |
-| 10 | LockLab Repairs | 2,077 | 1,053 | 1,024 | 83 | 0 | 80.853 |
-
-Median and P90 use each fully solved lock’s median across five calls. The failure columns count distinct affected locks. Across all 108,000 calls, 430 returned no decision and 96 timed out. Timings include input conversion, preprocessing, solving and key extraction. Independent grading ran separately.
-
-### Where Unified gained time
-
-Times are in milliseconds. The two group columns show mean PAR-2. The last column counts per-lock median wins for Unified among locks both methods solved in every round.
-
-| Solver | Median | P90 | 40 parity UNSAT | Other 2,120 | Unified faster |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **LockLab Unified** | **0.443** | **0.520** | **0.201** | **0.476** | **—** |
-| Glucose 4.2.1 | 0.278 | 0.367 | 10.900 | 0.297 | 70 / 2,160 |
-| MiniSat 2.2 | 0.248 | 0.320 | 22.923 | 0.266 | 45 / 2,160 |
-| LockLab Parity + Direct | 1.047 | 1.250 | 0.286 | 1.130 | 2,160 / 2,160 |
-| Kissat 4.0.4 | 1.726 | 3.160 | 9.539 | 1.921 | 1,968 / 2,160 |
-| CaDiCaL 3.0.0 | 2.351 | 3.964 | 11.592 | 2.490 | 1,985 / 2,160 |
-| CryptoMiniSat 5.18.1 | 9.636 | 12.184 | 25.881 | 6.472 | 1,725 / 2,160 |
-| LockLab Parity + Repairs | 3.040 | 6.312 | 0.287 | 7.371 | 2,157 / 2,157 |
-| LockLab Direct | 0.573 | 0.774 | 998.659 | 0.632 | 2,085 / 2,140 |
-| LockLab Repairs | 2.645 | 5.969 | 2000.000 | 44.642 | 2,077 / 2,077 |
-
-- **Parity contradictions.** When the equations are added modulo two, every dial cancels because it appears twice. The right-hand sides add to one, leaving $0=1$. On these 40 locks, the five external solvers took about **47–129 times as long** on average as Unified. The overall mean depends heavily on how often such inputs appear.
-- **Against LockLab Parity + Direct.** Both had full coverage. Unified had the lower median on **all 2,160 locks** and reduced mean PAR-2 by **57.7%**.
-- **Across individual locks.** Glucose had the lower per-lock median on **2,090 of 2,160** locks. MiniSat had the lowest overall median. Excluding the 40 impossible parity locks placed MiniSat first, Glucose second and Unified third by mean PAR-2.
-
-[Ten-way protocol and family results](benchmarks/unified/competition/) · [All metrics by family](benchmarks/unified/competition/results/summary.csv) · [Paired wins and losses](benchmarks/unified/competition/results/paired.csv) · [Sensitivity to test mix](benchmarks/unified/competition/results/sensitivity.csv) · [Machine and versions](benchmarks/unified/competition/results/environment.json) · [Earlier nine-way run](benchmarks/#earlier-comparison)
-
-<a name="new-experimental-results-from-notes-18-and-19"></a>
-
-### Signed branching in Notes 18 and 19
-
-The signed search ranks a dial by tracing where its neighbors occur with the opposite sign. The original search uses weighted occurrence counts. Both propagate forced settings and have the same $n^2$ discovery-node cap per formula. LockLab generated two separate random 3-SAT samples for these experiments, each with about 4.26 clauses per variable. The [328 earlier formulas](experiments/overlapping/instances.py) reproduce the Note 17 trials. The [144 new formulas](experiments/overlapping/study.py) include 24 at each of 96, 128, 160, 192, 224 and 256 dials, for a total of 82 solvable and 62 impossible locks. Neither sample enters the ten-solver ranking. A **decision** needs one key or a proof that none exists. A **complete cover** must account for all possible keys, including branches where later checks may reject every setting.
-
-| Task | Count rule | Signed rule | Additional completions | Total nodes, count → signed |
-| --- | ---: | ---: | ---: | ---: |
-| Complete cover, 328 earlier locks | 300 | **321** | +21 | 2,024,262 → 1,192,803 |
-| Complete cover, 144 new locks | 84 | **128** | +44 | 3,760,396 → 2,244,800 |
-| Decision, same 144 new locks | 110 | **141** | +31 | 2,635,641 → 1,236,467 |
-
-On the new locks the signed decision search finished **97.9%** within budget, returning 81 keys and 60 checked refutations. A larger follow-up found one more key and proved two locks impossible. Those three stay outside the original score. The signed method retained every completion of the count rule on these panels and used **53.1% fewer decision nodes** on the new set.
-
-A separate [larger diagnostic search](experiments/exception-choices/results/census.csv) classified all 328 earlier cases, including nine previously open locks that proved impossible.
-
-**What helped?** Averaging away the neighbors’ signs while keeping the same three scoring passes completed 94 covers. Keeping the signs completed 128. On the 84 locks both the original and signed rules covered, median paired discovery speedups were 1.61× and 1.66× in two runs. Those times exclude proof replay and checking the remaining settings. The signed rule has **no head-to-head ranking against Unified or the external solvers**.
-
-[Full counts](experiments/overlapping/results/summary.csv) · [By size](experiments/overlapping/results/by-size.csv) · [Matched control](experiments/overlapping/results/controls.csv) · [Timing protocol](experiments/overlapping/timing.py) · [Timing results](experiments/overlapping/results/paired-times.csv) · [Follow-up](experiments/overlapping/results/followup.csv)
-
-<a name="checked-keys-in-notes-2022"></a>
-
-### How often did the new methods find a key?
-
-Notes 20–22 use **separate, synthetic tests**. Note 20 hides groups in signed 3-SAT formulas. Notes 21 and 22 also test the smaller problems that remain after grouping. Each rule on these groups requires **at least one 0 and at least one 1** among three values. This is the *not-all-equal* (NAE) condition.
-
-On **120 fresh altered problems**, Note 22 found **120 checked keys**, up from **92** with Note 21. The median size of the largest system passed to local algebra fell from **288 groups to 12**. In the same test, a random walk also found all 120 keys.
-
-| Group problems in the [Note 22 comparison](experiments/screening/results/audit.txt) | Inputs | Note 21 | Note 22 | [Random walk](experiments/screening/results/walk.csv) |
-| --- | ---: | ---: | ---: | ---: |
-| [Earlier cases used in development](experiments/screening/results/prior.csv) | 120 | 89 | 120 | 120 |
-| [Fresh seeds, same construction](experiments/screening/results/new.csv) | 120 | 92 | 120 | 120 |
-| [Increasing fractions of changed rules](experiments/screening/results/density.csv) | 120 | 19 | 90 | 120 |
-| [Earlier small random controls](experiments/screening/results/small.csv) | 144 | 0 | 17 | 144 |
-| [Large random controls](experiments/screening/results/large.csv) | 30 | 0 | 0 | 30 |
-| **Checked keys across these panels** | **534** | **200** | **347** | **534** |
-
-[LockLab generated the panels](experiments/screening/panels.py). The fresh cases use 768 or 3,072 groups with six levels of changes. The density experiment swaps equal-valued occurrences, preserving a known solution that the search never sees. **All 534 problems are solvable.** The table measures how often each method returned a valid key. It cannot assess rejection of impossible locks or rank running times. None of these cases contributes to Unified’s benchmark score.
-
-**Where the improvement stopped.** At change rates of $1/32$, $1/16$ and $1/8$, Note 22 found all 30 keys at each rate. At $1/4$ it found **0 of 30**. Each of the six attempted reductions per input left too many disjoint triples for the configured search budget. [Disjoint triples certify this for all 180 attempts](experiments/screening/results/packing.csv). A better choice within the same cover budget cannot finish those reductions.
+[Earlier ten-solver comparison on 2,160 locks](benchmarks/unified/competition/) · [Previous benchmark report](https://github.com/helenristov/pnp-lab/blob/9b9df7edc9ac8ef5dff26697c79ca6541a21b6eb/README.md#2-solver-benchmark-results) · [Separate results from Notes 18–22](#new-experimental-results-from-notes-18-and-19)
 
 ## 3. Breakthroughs and key insights
 
@@ -218,6 +181,7 @@ The distinction matters. The 648 count on the ring is exact. Here we know how to
 
 | Finding | What worked | Where it fell short |
 | --- | --- | --- |
+| [Extend Unified to 256 variables](benchmarks/unified-256/) | The new policy cut CPU time by 40.0% at 150 variables and 65.5% at 250 on random SATLIB inputs. | Mean time still grew 45.5× across those sizes. The two search changes were tested together. |
 | [Retain algebra across trials](benchmarks/unified/#timed-comparison) | On 100 constructed linked locks, Unified decided all 100 before the first trial. Restarting after a failed candidate cost 93,463 main splits. | On the 2,160 development locks, 8.7% fewer main splits came with 8,848 internal repair splits. Median time rose 9.8% in this separate feature study. |
 | [Replace equivalent dials](benchmarks/unified/bound.md) | On a 69-dial construction, substitution reduced 228 clauses to 20 and 65,535 main splits to zero. | It still took 14 trials and six repair checks. This pass changed none of the 2,160 benchmark inputs. |
 | [Reuse repeated subproblems](benchmarks/reuse/) | A pilot achieved an 11.02× median paired speed ratio on seven presentations of one impossible 89-dial construction. | It never switched on the 2,160 benchmark inputs and won only once on the solvable variants. |
@@ -226,6 +190,47 @@ The distinction matters. The 648 count on the ring is exact. Here we know how to
 | [Recover signed groups](experiments/concealed/) | Two constructed families yielded groups even after individual occurrence counts stopped distinguishing dials. | All 144 random controls fell outside the detector’s filters. |
 | [Solve the rules between groups](experiments/reductions/results/lifts.csv) | Across 12 full signed examples, the study checked nine keys and established three impossibilities. | A failed attempt to combine a restricted list of options can miss a valid key. |
 | [Choose local equations first](experiments/screening/results/ablation.csv) | With the same later steps, the previous selection rule yielded 60 keys on the fresh 120 cases. The new rule yielded 120. | Randomly shuffling the scores yielded zero. These comparisons reuse the same cases and add no new test inputs. |
+
+<a name="new-experimental-results-from-notes-18-and-19"></a>
+
+#### Signed branching in Notes 18 and 19
+
+The signed search ranks a dial by tracing where its neighbors occur with the opposite sign. The original search uses weighted occurrence counts. Both propagate forced settings and have the same $n^2$ discovery-node cap per formula. LockLab generated two separate random 3-SAT samples for these experiments, each with about 4.26 clauses per variable. The [328 earlier formulas](experiments/overlapping/instances.py) reproduce the Note 17 trials. The [144 new formulas](experiments/overlapping/study.py) include 24 at each of 96, 128, 160, 192, 224 and 256 dials, for a total of 82 solvable and 62 impossible locks. Neither sample enters the ten-solver ranking. A **decision** needs one key or a proof that none exists. A **complete cover** must account for all possible keys, including branches where later checks may reject every setting.
+
+| Task | Count rule | Signed rule | Additional completions | Total nodes, count → signed |
+| --- | ---: | ---: | ---: | ---: |
+| Complete cover, 328 earlier locks | 300 | **321** | +21 | 2,024,262 → 1,192,803 |
+| Complete cover, 144 new locks | 84 | **128** | +44 | 3,760,396 → 2,244,800 |
+| Decision, same 144 new locks | 110 | **141** | +31 | 2,635,641 → 1,236,467 |
+
+On the new locks the signed decision search finished **97.9%** within budget, returning 81 keys and 60 checked refutations. A larger follow-up found one more key and proved two locks impossible. Those three stay outside the original score. The signed method retained every completion of the count rule on these panels and used **53.1% fewer decision nodes** on the new set.
+
+A separate [larger diagnostic search](experiments/exception-choices/results/census.csv) classified all 328 earlier cases, including nine previously open locks that proved impossible.
+
+**What helped?** Averaging away the neighbors’ signs while keeping the same three scoring passes completed 94 covers. Keeping the signs completed 128. On the 84 locks both the original and signed rules covered, median paired discovery speedups were 1.61× and 1.66× in two runs. Those times exclude proof replay and checking the remaining settings. The signed rule has **no head-to-head ranking against Unified or the external solvers**.
+
+[Full counts](experiments/overlapping/results/summary.csv) · [By size](experiments/overlapping/results/by-size.csv) · [Matched control](experiments/overlapping/results/controls.csv) · [Timing protocol](experiments/overlapping/timing.py) · [Timing results](experiments/overlapping/results/paired-times.csv) · [Follow-up](experiments/overlapping/results/followup.csv)
+
+<a name="checked-keys-in-notes-2022"></a>
+
+#### How often did the new methods find a key?
+
+Notes 20–22 use **separate, synthetic tests**. Note 20 hides groups in signed 3-SAT formulas. Notes 21 and 22 also test the smaller problems that remain after grouping. Each rule on these groups requires **at least one 0 and at least one 1** among three values. This is the *not-all-equal* (NAE) condition.
+
+On **120 fresh altered problems**, Note 22 found **120 checked keys**, up from **92** with Note 21. The median size of the largest system passed to local algebra fell from **288 groups to 12**. In the same test, a random walk also found all 120 keys.
+
+| Group problems in the [Note 22 comparison](experiments/screening/results/audit.txt) | Inputs | Note 21 | Note 22 | [Random walk](experiments/screening/results/walk.csv) |
+| --- | ---: | ---: | ---: | ---: |
+| [Earlier cases used in development](experiments/screening/results/prior.csv) | 120 | 89 | 120 | 120 |
+| [Fresh seeds, same construction](experiments/screening/results/new.csv) | 120 | 92 | 120 | 120 |
+| [Increasing fractions of changed rules](experiments/screening/results/density.csv) | 120 | 19 | 90 | 120 |
+| [Earlier small random controls](experiments/screening/results/small.csv) | 144 | 0 | 17 | 144 |
+| [Large random controls](experiments/screening/results/large.csv) | 30 | 0 | 0 | 30 |
+| **Checked keys across these panels** | **534** | **200** | **347** | **534** |
+
+[LockLab generated the panels](experiments/screening/panels.py). The fresh cases use 768 or 3,072 groups with six levels of changes. The density experiment swaps equal-valued occurrences, preserving a known solution that the search never sees. **All 534 problems are solvable.** The table measures how often each method returned a valid key. It cannot assess rejection of impossible locks or rank running times. These cases are separate from both timed Unified comparisons.
+
+**Where the improvement stopped.** At change rates of $1/32$, $1/16$ and $1/8$, Note 22 found all 30 keys at each rate. At $1/4$ it found **0 of 30**. Each of the six attempted reductions per input left too many disjoint triples for the configured search budget. [Disjoint triples certify this for all 180 attempts](experiments/screening/results/packing.csv). A better choice within the same cover budget cannot finish those reductions.
 
 <a name="why-focus-on-41-locks"></a>
 
@@ -350,11 +355,11 @@ Each folder below contains the paper, source, inputs or generators, keys, proof 
 
 ## 5. How LockLab’s frontier solver works
 
-**Unified is the complete reference solver.** It uses LockLab’s own [C++ engine](benchmarks/unified/locklab.cpp) and [Python interface](benchmarks/unified/locklab.py). The supported input has 1–128 variables and clauses of width at most three. Glucose and the other external solvers run independently as benchmarks.
+**[unified-256](benchmarks/unified-256/) runs LockLab’s own [C++ search engine](benchmarks/unified-256/locklab.cpp) through a [Python interface](benchmarks/unified-256/locklab.py).** It accepts 1–256 Boolean variables and up to 100,000 clauses, each with at most three distinct variable IDs. MiniSat and Glucose run independently for comparison. The [original 128-variable version](benchmarks/unified/) remains available for earlier studies.
 
 1. **Read the rules together.** Four clauses can jointly forbid all four assignments of one parity, proving an XOR equation. Two clauses differing only in the sign of a padding literal can imply a shorter clause. Short clauses can then prove two dials agree or disagree.
 2. **Feed deductions back into the search.** Gaussian elimination and unit propagation share assignments. A row $0=1$ ends the branch. A row with only one unknown fixes a dial, which can force more clauses.
-3. **Try both values of a promising dial.** If a trial fails, its opposite is forced. A consequence shared by both branches holds before the split. The solver keeps any verified key found during a trial.
+3. **Choose a dial and try both values.** The [signed ranking rule](benchmarks/unified-256/#ranking-rule) changes the order of exploration. At the root the solver probes up to ten dials per pass. Below the root it probes one. If a trial fails, its opposite is forced. A consequence shared by both branches holds before the split. The solver keeps any verified key found during a trial.
 4. **Prove safe commitments.** A target $t$ is safe if $\mathrm{SAT}(F)\Rightarrow\mathrm{SAT}(F\land t)$. A repair gives a way to transform a solution on the discarded side into one on the retained side. Unified caps speculative repair checks at 32 per problem.
 5. **Finish the decision.** When a proposed repair cannot be justified, both branches remain available. Search continues until a key passes every original clause or every alternative has been ruled out. This fallback can take exponential time.
 
@@ -375,7 +380,7 @@ Note 19 assigns a literal a starting weight of $1+8c_2+c_3$, where $c_2$ and $c_
 
 **Two uses of parity matter here.** Unified extracts equations logically implied by sets of clauses. The experimental shortcut asks whether all clauses can simultaneously have an odd number of true literals. A valid key can violate that stronger condition. Failure of that shortcut alone must leave the input open.
 
-[Unified decision rules](benchmarks/unified/#decision-rules) · [Signed score equations](experiments/overlapping/THEORY.md) · [Independent tree checker](experiments/overlapping/check.cpp)
+[unified-256 ranking rule](benchmarks/unified-256/#ranking-rule) · [Original Unified decision rules](benchmarks/unified/#decision-rules) · [Signed score equations](experiments/overlapping/THEORY.md) · [Independent tree checker](experiments/overlapping/check.cpp)
 
 #### From signed clauses to a checked key in Notes 20–22
 
@@ -415,7 +420,32 @@ Note 18 checks all 128 settings of the seven unfixed dials and finds 50 keys. No
 
 Expect 4, 2, 2 and 0 keys for the four completed templates in Note 20, 648 on the ring, and then `SAT` and `OPEN` on the final two problems. To test the interactive proof page with Node.js, run `(cd experiments/screening && node test-demo.cjs)`.
 
-**Check the benchmark and its ranking from saved calls.** These commands verify the answers, reproduce the tables and print the ranking with and without the 40 impossible parity locks.
+<a name="run-unified-256"></a>
+
+### Run unified-256
+
+From the repository root on Linux or WSL, use Python 3.12 and a C++17 compiler with unsigned 128-bit arithmetic. The first command runs a 256-dial example that crosses all four words. The second replays the 499 saved UNSAT proofs. Both run independently of external SAT packages.
+
+```sh
+./benchmarks/unified-256/unified-256 benchmarks/unified-256/examples/cross256.cnf --trace
+python -B benchmarks/unified-256/certify.py
+```
+
+**Check the saved results or time a fresh comparison.** The first three commands install the pinned dependencies in a virtual environment and verify the 11,988 saved calls. The final two run and summarize a fresh three-round comparison. Use a new output folder for each run.
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install -r benchmarks/unified-256/requirements.txt
+.venv/bin/python -B benchmarks/unified-256/analyze.py
+.venv/bin/python -B benchmarks/unified-256/run.py --out benchmarks/unified-256/rerun
+.venv/bin/python -B benchmarks/unified-256/analyze.py --out benchmarks/unified-256/rerun
+```
+
+[Full protocol](benchmarks/unified-256/#6-run-it) · [Ten-formula smoke test and custom inputs](RUNNING.md#unified-256) · [Recorded environment](benchmarks/unified-256/results/system.json)
+
+### Reproduce the earlier solver comparisons
+
+**Check the original ten-solver benchmark and its ranking from saved calls.** These commands verify the answers, reproduce the tables and print the ranking with and without the 40 impossible parity locks.
 
 ```sh
 python -B benchmarks/compare_unified.py
@@ -423,7 +453,7 @@ python -B benchmarks/unified/competition/sensitivity.py
 python -B experiments/combined/check.py
 ```
 
-**Run Unified and regenerate Notes 18 and 19.** Use Linux or WSL with a C++17 compiler supporting unsigned 128-bit integers. The trace should return `101101001`. The replay rebuilds the trees and compares 19 outputs for Note 18 and 27 for Note 19. One summary uses the two original timing inputs.
+**Run the original Unified and regenerate Notes 18 and 19.** Use Linux or WSL with a C++17 compiler supporting unsigned 128-bit integers. The trace should return `101101001`. The replay rebuilds the trees and compares 19 outputs for Note 18 and 27 for Note 19. One summary uses the two original timing inputs.
 
 ```sh
 python -B benchmarks/unified/locklab.py benchmarks/unified/examples/mixed.cnf --trace
@@ -459,7 +489,7 @@ Expect **77, 63 and 26 matching outputs** respectively. Note 20 deliberately cor
 
 The [ZIP checksums](downloads/LockLab-20-22.sha256) cover the reconstructed Note 20 file and the intact Note 21 and 22 downloads.
 
-**Measure all ten solvers on your machine.** Install the pinned packages in an isolated environment and choose fresh output directories. The first run checks the adapters on ten inputs. The second runs the full comparison. Timing varies by hardware.
+**Repeat the earlier ten-solver comparison on your machine.** Install the pinned packages in an isolated environment and choose fresh output directories. The first run checks the adapters on ten inputs. The second runs the full comparison. Timing varies by hardware.
 
 ```sh
 python -m venv .venv
@@ -468,7 +498,7 @@ python -m venv .venv
 .venv/bin/python -B benchmarks/compare_unified.py --run benchmarks/unified/competition/rerun
 ```
 
-[Complete run guide](RUNNING.md) · [Rebuild Notes 18 and 19 separately](RUNNING.md#notes-18-and-19) · [Methods and datasets](experiments/) · [Benchmark protocol](benchmarks/unified/competition/#reproduce-the-results) · [Run the website locally](RUNNING.md#run-the-interactive-lab-locally)
+[Complete run guide](RUNNING.md) · [Rebuild Notes 18 and 19 separately](RUNNING.md#notes-18-and-19) · [Methods and datasets](experiments/) · [unified-256 protocol](benchmarks/unified-256/) · [Ten-solver protocol](benchmarks/unified/competition/#reproduce-the-results) · [Run the website locally](RUNNING.md#run-the-interactive-lab-locally)
 
 <a name="research-references"></a>
 

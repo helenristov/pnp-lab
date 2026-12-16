@@ -1,0 +1,37 @@
+{
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "architecture": "x86_64",
+  "pysat": "1.9.dev27",
+  "seed": 440732,
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "rounds": 3,
+  "smoke": false,
+  "methods": [
+    "baseline",
+    "improved",
+    "m22",
+    "g42"
+  ],
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "time_limit_s": null,
+  "source_sha256": {
+    "locklab.py": "237e4d2f491c6e9ba2b808359a92a27998d3356e3894ce4f8db47716a1158861",
+    "locklab.cpp": "ff9b3f60cbe86560585db3106ab73d7d9c1a2f68381db75e3d23cfa4ec607325",
+    "bits.hpp": "f0dc15ad4a78d5c57185ee50a3471b099f0f8fe0b3bd1d9030fcd3901f4d191b",
+    "satlib.py": "46a835e999714fdc2e6414d0507ba8d9c69c48fd20b50812b3fe6603515d2a4b",
+    "sources.sha256": "7c382c75d8c897c68907a923b80020aff3988765777283ad652f0530ffea0e34",
+    "run.py": "7b1c12bc0f92b6fbfc6b158be1d5154ab80d965a5be305baf8e8121e8057262f"
+  }
+}
