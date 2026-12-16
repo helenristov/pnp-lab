@@ -1,0 +1,2965 @@
+{
+ "seed": 17012809,
+ "n": 128,
+ "m": 545,
+ "digest": "a4f64c04e45b3147ee5b3973c226ee3527ca0b3711bb937f2bedc493613a0b72",
+ "nodes": 1939,
+ "q": 15,
+ "partial": [
+  "111001111000100110001010100*11*0001011*101011111*1001011**1000*01*000101001*11*1101001000*100011**10101**01100001100001000101111",
+  "11001111000110111000*0*000*0*01011110*010*101111110*10110010***0010001101100000010000111001001*1101011100*11*110100000*000111*00",
+  "01**01*11001*10*100010000011111111110*10011*0111010**101*1100100100*1111100*01110*0001111*10110111101010001011100000*10011100000",
+  "000*00101*10*011010*001010**0111*1101110*01*11010011*1011011011111010001110101*10*01100010100101*0101110*00011*10101000111100111"
+ ],
+ "propagated": "111001111000100110001010100011*0001011*101011111*1001011111000*01*000101001*111110100100011000111*101011001100001100001000101111",
+ "free": [
+  31,
+  39,
+  49,
+  63,
+  66,
+  76,
+  98
+ ],
+ "readouts": {
+  "31": [
+   2,
+   0
+  ],
+  "39": [
+   45,
+   0
+  ],
+  "63": [
+   47,
+   0
+  ],
+  "98": [
+   62,
+   0
+  ],
+  "66": [
+   76,
+   1
+  ],
+  "76": [
+   102,
+   0
+  ],
+  "49": [
+   118,
+   1
+  ]
+ },
+ "residual": [
+  [
+   -39,
+   -66
+  ],
+  [
+   -66,
+   -49
+  ],
+  [
+   -31,
+   76
+  ],
+  [
+   -31,
+   98
+  ]
+ ],
+ "exception_map": [
+  {
+   "row": 1,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 2,
+   "offset": 0,
+   "dials": [
+    31
+   ]
+  },
+  {
+   "row": 3,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 4,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 5,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 6,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 7,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 8,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 9,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 10,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 11,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 12,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 13,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 14,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 15,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 16,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 17,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 18,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 19,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 20,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 21,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 22,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 23,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 24,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 25,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 26,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 27,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 28,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 29,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 30,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 31,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 32,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 33,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 34,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 35,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 36,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 37,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 38,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 39,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 40,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 41,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 42,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 43,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 44,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 45,
+   "offset": 0,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 46,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 47,
+   "offset": 0,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 48,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 49,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 50,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 51,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 52,
+   "offset": 1,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 53,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 54,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 55,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 56,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 57,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 58,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 59,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 60,
+   "offset": 1,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 61,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 62,
+   "offset": 0,
+   "dials": [
+    98
+   ]
+  },
+  {
+   "row": 63,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 64,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 65,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 66,
+   "offset": 1,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 67,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 68,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 69,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 70,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 71,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 72,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 73,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 74,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 75,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 76,
+   "offset": 1,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 77,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 78,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 79,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 80,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 81,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 82,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 83,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 84,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 85,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 86,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 87,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 88,
+   "offset": 0,
+   "dials": [
+    98
+   ]
+  },
+  {
+   "row": 89,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 90,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 91,
+   "offset": 0,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 92,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 93,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 94,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 95,
+   "offset": 1,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 96,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 97,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 98,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 99,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 100,
+   "offset": 0,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 101,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 102,
+   "offset": 0,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 103,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 104,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 105,
+   "offset": 1,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 106,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 107,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 108,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 109,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 110,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 111,
+   "offset": 1,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 112,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 113,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 114,
+   "offset": 1,
+   "dials": [
+    98
+   ]
+  },
+  {
+   "row": 115,
+   "offset": 1,
+   "dials": [
+    31
+   ]
+  },
+  {
+   "row": 116,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 117,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 118,
+   "offset": 1,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 119,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 120,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 121,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 122,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 123,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 124,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 125,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 126,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 127,
+   "offset": 1,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 128,
+   "offset": 0,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 129,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 130,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 131,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 132,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 133,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 134,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 135,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 136,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 137,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 138,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 139,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 140,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 141,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 142,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 143,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 144,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 145,
+   "offset": 0,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 146,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 147,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 148,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 149,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 150,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 151,
+   "offset": 1,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 152,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 153,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 154,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 155,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 156,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 157,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 158,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 159,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 160,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 161,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 162,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 163,
+   "offset": 0,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 164,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 165,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 166,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 167,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 168,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 169,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 170,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 171,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 172,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 173,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 174,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 175,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 176,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 177,
+   "offset": 1,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 178,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 179,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 180,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 181,
+   "offset": 1,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 182,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 183,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 184,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 185,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 186,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 187,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 188,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 189,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 190,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 191,
+   "offset": 0,
+   "dials": [
+    31
+   ]
+  },
+  {
+   "row": 192,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 193,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 194,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 195,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 196,
+   "offset": 1,
+   "dials": [
+    39,
+    66
+   ]
+  },
+  {
+   "row": 197,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 198,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 199,
+   "offset": 1,
+   "dials": [
+    49,
+    66
+   ]
+  },
+  {
+   "row": 200,
+   "offset": 1,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 201,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 202,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 203,
+   "offset": 1,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 204,
+   "offset": 1,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 205,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 206,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 207,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 208,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 209,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 210,
+   "offset": 0,
+   "dials": [
+    31
+   ]
+  },
+  {
+   "row": 211,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 212,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 213,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 214,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 215,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 216,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 217,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 218,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 219,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 220,
+   "offset": 0,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 221,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 222,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 223,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 224,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 225,
+   "offset": 0,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 226,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 227,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 228,
+   "offset": 1,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 229,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 230,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 231,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 232,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 233,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 234,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 235,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 236,
+   "offset": 1,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 237,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 238,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 239,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 240,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 241,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 242,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 243,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 244,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 245,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 246,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 247,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 248,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 249,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 250,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 251,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 252,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 253,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 254,
+   "offset": 1,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 255,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 256,
+   "offset": 1,
+   "dials": [
+    98
+   ]
+  },
+  {
+   "row": 257,
+   "offset": 0,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 258,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 259,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 260,
+   "offset": 1,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 261,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 262,
+   "offset": 0,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 263,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 264,
+   "offset": 0,
+   "dials": [
+    31,
+    76
+   ]
+  },
+  {
+   "row": 265,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 266,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 267,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 268,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 269,
+   "offset": 0,
+   "dials": [
+    98
+   ]
+  },
+  {
+   "row": 270,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 271,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 272,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 273,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 274,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 275,
+   "offset": 1,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 276,
+   "offset": 0,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 277,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 278,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 279,
+   "offset": 0,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 280,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 281,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 282,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 283,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 284,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 285,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 286,
+   "offset": 1,
+   "dials": [
+    98
+   ]
+  },
+  {
+   "row": 287,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 288,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 289,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 290,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 291,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 292,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 293,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 294,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 295,
+   "offset": 0,
+   "dials": [
+    98
+   ]
+  },
+  {
+   "row": 296,
+   "offset": 1,
+   "dials": [
+    98
+   ]
+  },
+  {
+   "row": 297,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 298,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 299,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 300,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 301,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 302,
+   "offset": 1,
+   "dials": [
+    31
+   ]
+  },
+  {
+   "row": 303,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 304,
+   "offset": 0,
+   "dials": [
+    31
+   ]
+  },
+  {
+   "row": 305,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 306,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 307,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 308,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 309,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 310,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 311,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 312,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 313,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 314,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 315,
+   "offset": 1,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 316,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 317,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 318,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 319,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 320,
+   "offset": 0,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 321,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 322,
+   "offset": 0,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 323,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 324,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 325,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 326,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 327,
+   "offset": 1,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 328,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 329,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 330,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 331,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 332,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 333,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 334,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 335,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 336,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 337,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 338,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 339,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 340,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 341,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 342,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 343,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 344,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 345,
+   "offset": 0,
+   "dials": [
+    31
+   ]
+  },
+  {
+   "row": 346,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 347,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 348,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 349,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 350,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 351,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 352,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 353,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 354,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 355,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 356,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 357,
+   "offset": 0,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 358,
+   "offset": 1,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 359,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 360,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 361,
+   "offset": 1,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 362,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 363,
+   "offset": 0,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 364,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 365,
+   "offset": 0,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 366,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 367,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 368,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 369,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 370,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 371,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 372,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 373,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 374,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 375,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 376,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 377,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 378,
+   "offset": 0,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 379,
+   "offset": 0,
+   "dials": [
+    31
+   ]
+  },
+  {
+   "row": 380,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 381,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 382,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 383,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 384,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 385,
+   "offset": 1,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 386,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 387,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 388,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 389,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 390,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 391,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 392,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 393,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 394,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 395,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 396,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 397,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 398,
+   "offset": 1,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 399,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 400,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 401,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 402,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 403,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 404,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 405,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 406,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 407,
+   "offset": 1,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 408,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 409,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 410,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 411,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 412,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 413,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 414,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 415,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 416,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 417,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 418,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 419,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 420,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 421,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 422,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 423,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 424,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 425,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 426,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 427,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 428,
+   "offset": 0,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 429,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 430,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 431,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 432,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 433,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 434,
+   "offset": 0,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 435,
+   "offset": 0,
+   "dials": [
+    76
+   ]
+  },
+  {
+   "row": 436,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 437,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 438,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 439,
+   "offset": 1,
+   "dials": [
+    49
+   ]
+  },
+  {
+   "row": 440,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 441,
+   "offset": 0,
+   "dials": [
+    31,
+    98
+   ]
+  },
+  {
+   "row": 442,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 443,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 444,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 445,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 446,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 447,
+   "offset": 1,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 448,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 449,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 450,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 451,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 452,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 453,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 454,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 455,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 456,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 457,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 458,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 459,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 460,
+   "offset": 1,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 461,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 462,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 463,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 464,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 465,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 466,
+   "offset": 1,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 467,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 468,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 469,
+   "offset": 0,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 470,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 471,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 472,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 473,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 474,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 475,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 476,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 477,
+   "offset": 0,
+   "dials": [
+    31
+   ]
+  },
+  {
+   "row": 478,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 479,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 480,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 481,
+   "offset": 0,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 482,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 483,
+   "offset": 0,
+   "dials": [
+    39
+   ]
+  },
+  {
+   "row": 484,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 485,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 486,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 487,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 488,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 489,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 490,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 491,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 492,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 493,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 494,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 495,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 496,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 497,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 498,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 499,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 500,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 501,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 502,
+   "offset": 0,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 503,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 504,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 505,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 506,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 507,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 508,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 509,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 510,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 511,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 512,
+   "offset": 0,
+   "dials": [
+    63
+   ]
+  },
+  {
+   "row": 513,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 514,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 515,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 516,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 517,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 518,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 519,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 520,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 521,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 522,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 523,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 524,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 525,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 526,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 527,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 528,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 529,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 530,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 531,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 532,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 533,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 534,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 535,
+   "offset": 1,
+   "dials": [
+    66
+   ]
+  },
+  {
+   "row": 536,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 537,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 538,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 539,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 540,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 541,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 542,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 543,
+   "offset": 1,
+   "dials": []
+  },
+  {
+   "row": 544,
+   "offset": 0,
+   "dials": []
+  },
+  {
+   "row": 545,
+   "offset": 0,
+   "dials": []
+  }
+ ]
+}

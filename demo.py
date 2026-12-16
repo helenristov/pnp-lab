@@ -146,9 +146,20 @@ def safe_moves():
     print("  " + run("safe-moves", "example_check.py").replace("\n", "\n  "))
 
 
+def exceptions():
+    """Check the seven free dials and all 128 remaining settings"""
+    print("  " + run(".", "check_frontier.py", "--example").replace("\n", "\n  "))
+
+
+def overlapping():
+    """Compare three 256-dial locks with identical parity equations"""
+    print("  " + run("overlapping", "demo.py").replace("\n", "\n  "))
+
+
 if __name__ == "__main__":
     demos = (orientation, algebra, probes, groups, links, repair, followup, conditional, adaptive,
-             compact, one_dial, depth, unified, choices, repetition, interfaces, safe_moves)
+             compact, one_dial, depth, unified, choices, repetition, interfaces, safe_moves,
+             exceptions, overlapping)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("note", type=int, choices=range(1, len(demos)+1), nargs="?",
                      help="Optional study number. Omit to run all studies.")

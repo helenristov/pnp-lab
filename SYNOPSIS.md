@@ -2,9 +2,9 @@
 
 **Boolean Lock Lab · Research synopsis · 15 December 2026**
 
-[All seventeen studies](README.md#research-papers) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Note 12](papers/Safe-Turn-Depth.pdf) · [Note 13](papers/LockLab-Unified.pdf) · [Newest data and code](benchmarks/unified/) · [Run the examples](RUNNING.md)
+[All nineteen studies](README.md#4-research-papers-by-focus-area) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Note 12](papers/Safe-Turn-Depth.pdf) · [Note 13](papers/LockLab-Unified.pdf) · [Unified](benchmarks/unified/) · [Note 18](experiments/exception-choices/) · [Note 19](experiments/overlapping/) · [Run the examples](RUNNING.md)
 
-**Unified can recognize and exploit mathematical structure by combining rules that look unrelated.** In 40 benchmark locks, each dial appeared twice in the parity equations. That made the total count of ones across all the equations even, yet the rules required an odd total. That contradiction ruled out every possible key at once. The five external solvers took [about 47 to 129 times as long](benchmarks/unified/competition/results/sensitivity.csv) on average to reach the same conclusion on these 40 locks. [See how the comparison changes on other inputs](README.md#benchmark-results).
+**Unified can recognize and exploit mathematical structure by combining rules that look unrelated.** In 40 benchmark locks, each dial appeared twice in the parity equations. That made the total count of ones across all the equations even, yet the rules required an odd total. That contradiction ruled out every possible key at once. The five external solvers took [about 47 to 129 times as long](benchmarks/unified/competition/results/sensitivity.csv) on average to reach the same conclusion on these 40 locks. [See how the comparison changes on other inputs](README.md#2-solver-benchmark-results).
 
 Can the rules of a puzzle tell us how to open it without trying every combination? We built a series of programs to find out. The rules sometimes force a bit. Sometimes a bit is optional and we can prove that choosing one side keeps a solution. In the eighth study we found exact limits on one way of making a safe choice. We also caught the solver discarding working keys during proof attempts. Recovering those keys saved work, although direct search still used the fewest inference calls. In the ninth study, choosing the next question based on the previous answer shortened the proof on a 27-dial example.
 
@@ -37,6 +37,8 @@ The lock is a model of 3-SAT. Each dial is a Boolean variable. Each visible rule
 15. **[Repeated subproblems](papers/LockLab-Repeated-Subproblems.pdf)** exploits repeated pieces of the grid counterexample.
 16. **[Coordinated reductions](papers/LockLab-Coordinated-Reductions.pdf)** tests simultaneous rewrites and table width on rings and archived formulas.
 17. **[A key before a safe turn](papers/LockLab-Safe-Moves.pdf)** separates the effort to find a key from the effort to prove a small substitution safe.
+18. **[Many exceptions, few choices?](papers/LockLab-Exception-Choices.pdf)** Seven free dials accounted for the parity of 545 rows on a lock with 50 keys. A small description can still take substantial work to find.
+19. **[What parity leaves out](papers/LockLab-Overlapping.pdf)** The same parity equations can correspond to 16, 12 or zero keys. Following signed neighbors also reduced the number of search nodes on random formulas.
 
 ## How Hidden Links works
 
@@ -149,6 +151,8 @@ On every round of the published benchmark, all 1,095 Unified SAT calls returned 
 
 The [combined analysis](experiments/combined/) counts each shared formula once. At least one capped procedure gave a decision on 2,074 cases. Additional rank and elimination-order searches increased that to 2,088. The [remaining 72](experiments/combined/remaining.csv) include 63 solvable and nine impossible cases. Unified answered all 72. These results indicate where the simplified procedures still need search. They measure overlapping decisions, with no new speed ranking.
 
+[Note 19’s search comparison](experiments/overlapping/results/summary.csv) uses a different benchmark from the Unified competition. On 144 new formulas, signed branching answered 141 decisions within the original node cap, up from 110. It finished 128 complete covers, up from 84. [The larger run](experiments/overlapping/results/followup.csv) established the remaining answers without giving the capped search credit for them.
+
 ### Mathematical formulation
 
 The [rank argument](experiments/choices/PROOFS.md) bounds the cost of conditioning on enough bits to leave a binary formula. A grid family requires linear rank by that route. The [block method](experiments/repetition/PROOFS.md) handles certain large grids because it only needs to remember the interaction of a small part with the rest. The [coordinated reduction](experiments/interfaces/PROOFS.md) can shrink an entire ring even when no pair of dials is forced to agree. Each result concerns a specific representation.
@@ -156,6 +160,10 @@ The [rank argument](experiments/choices/PROOFS.md) bounds the cost of conditioni
 [Note 17](experiments/safe-moves/PROOFS.md) asks whether there is always an efficient proof of a useful first move. The draft argument constructs a class on which a unique key can be recovered by linear algebra, while justifying a small substitution in the specified resolution system requires exponential length. The argument also covers a separate family of impossible formulas. This distinction leaves room for methods that construct a key directly or use different proofs.
 
 On a separate [128-dial random example](experiments/safe-moves/examples/lock128.cnf), the local proof search could not certify a first move. Subsequent complete analysis identified 50 working keys and 15,637 safe replacement maps. Only 996 of the maps actually changed a key. This finite test illustrates the difficulty of discovery. The asymptotic argument uses a different constructed family.
+
+[Note 18](experiments/exception-choices/THEORY.md) found that a compact pattern can leave an NP-complete task when we try to recover a key. Its bounded cover search finished 300 of 328 random inputs. A larger diagnostic traversal counted every key on all 328, including nine previously unresolved inputs that proved impossible.
+
+[Note 19](experiments/overlapping/THEORY.md) proposes an extension where the number of free cycles is logarithmic in the size of a specially constructed lock. On 256-dial controls, four choices determined 792 varying exception rows. Preserving the signs of the original clauses was essential. The algebraic shortcut assumes that the core is identifiable and uniquely forced. These finite checks do not prove the general mathematical claim.
 
 ## What a proof would still need
 
@@ -167,4 +175,4 @@ A proof of P = NP could give a deterministic procedure that always runs in polyn
 
 The [three-dial counterexample](experiments/branch-repair/examples/three.cnf) rejects only `000` and `111`. Changing one dial can turn a working key into one of those failures. No dial forces a second setting. Choosing two different values together would solve the puzzle, yet our trial rule cannot propose that pair. The follow-up tries that pair successfully. Note 08 investigated how cheaply useful partial results could be retained. An exact audit found 164 valid partial pair trials across 14 of the 19 stalls left after stronger repairs. These may include additional implied settings. The experiments establish neither P = NP nor P ≠ NP.
 
-[Reproduce the work](README.md#reproduce-the-work) · [Research references](README.md#research-references) · [Historical letters](README.md#historical-letters)
+[Reproduce the work](README.md#6-code-to-reproduce-the-work) · [Research references](README.md#7-research-references) · [Historical letters](README.md#8-historical-letters-of-interest)

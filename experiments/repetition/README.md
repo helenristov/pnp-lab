@@ -1,6 +1,6 @@
 # LockLab · Repeated subproblems
 
-**Mathematics and solver improvements** · [Combined evidence](../combined/) · [All 17 papers](../../README.md#research-papers) · [Run from the repository root](../../RUNNING.md#notes-14-to-17)
+**Mathematics and solver improvements** · [Combined evidence](../combined/) · [All 19 papers](../../README.md#4-research-papers-by-focus-area) · [Run from the repository root](../../RUNNING.md#notes-14-to-17)
 
 **Research note 15 · 15 December 2026 · Draft for review**
 

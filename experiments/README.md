@@ -1,12 +1,12 @@
 # Methods and results
 
-[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Compact repairs](compact-repairs/) · [One-dial repairs](one-dial/) · [Proof depth](depth/) · [Unified solver](../benchmarks/unified/) · [Run guide](../RUNNING.md)
+[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Compact repairs](compact-repairs/) · [One-dial repairs](one-dial/) · [Proof depth](depth/) · [Unified solver](../benchmarks/unified/) · [Exception patterns](exception-choices/) · [Signed search](overlapping/) · [Run guide](../RUNNING.md)
 
 **SAT** means the solver produced a complete key that passes every original clause. **UNSAT** means it established that no key exists. **UNKNOWN** means the particular procedure stopped without deciding. In particular, a failed greedy choice can only rule out that attempt.
 
-[Mathematical results](../README.md#mathematical-results) · [Solver precision and coverage](combined/) · [Head-to-head comparison](../benchmarks/reuse/) · [Latest run commands](../RUNNING.md#notes-14-to-17)
+[Mathematical results](../README.md#3-breakthroughs-and-key-insights) · [Solver precision and coverage](combined/) · [Head-to-head comparison](../benchmarks/reuse/) · [Notes 18–19](../RUNNING.md#notes-18-and-19)
 
-## Seventeen questions about the same rules
+## Nineteen questions about the same rules
 
 ### 1. Can local clues determine which labels to flip?
 
@@ -109,6 +109,14 @@ On the constructed 69-dial lock, rewriting the clauses using proven equalities r
 ### 17. When is finding a key easier than proving a turn safe?
 
 **Both.** [A key before a safe turn](safe-moves/) replaces dials by constants or signed copies after short proofs. It also tests a stronger parity condition as a way to propose a complete key. The [restricted proof argument](safe-moves/PROOFS.md) and the [fresh random trials](safe-moves/data/sizes.csv) answer different questions. The [combined analysis](combined/) checks precision and the overlap across all four recent experiments.
+
+### 18. Can many exceptions be controlled by a few bits?
+
+**Mathematical structure.** [Many exceptions, few choices?](exception-choices/) compares a bounded cover with a larger diagnostic traversal on 328 random inputs. A seven-bit map accounts for every key on the featured 128-dial lock. The [mathematical appendix](exception-choices/THEORY.md) explains why discovering a pattern and recovering a valid assignment are separate tasks.
+
+### 19. What is lost when a solver forgets which literals are negated?
+
+**Mathematics and solver improvements.** [What parity leaves out](overlapping/) compares the original search with signed branching on the same 328 formulas and another 144. A separate group of 144 constructed controls tests indistinguishable parity summaries. See the [proof arguments](overlapping/THEORY.md), the [raw comparisons](overlapping/results/) and the [cross-study verifier](check_frontier.py).
 
 ## Sampling and independent checks
 

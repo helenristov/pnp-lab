@@ -318,8 +318,9 @@ if __name__ == "__main__":
     # New experiments reuse the pinned source and inputs in this checkout.
     extra = ["--full"] if args.native else []
     run(EXPERIMENTS / "combined", "check.py", *extra)
+    run(EXPERIMENTS, "check_frontier.py", *extra)
     if args.full:
         reproduce(args.native)
     else:
         run(DEPTH, "check.py")
-        print("Saved results checked for all seventeen studies.", flush=True)
+        print("Saved results checked for all nineteen studies.", flush=True)

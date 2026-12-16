@@ -1,6 +1,6 @@
 # LockLab · How many bits must we branch on?
 
-**Mathematical formulation** · [Combined evidence](../combined/) · [All 17 papers](../../README.md#research-papers) · [Run from the repository root](../../RUNNING.md#notes-14-to-17)
+**Mathematical formulation** · [Combined evidence](../combined/) · [All 19 papers](../../README.md#4-research-papers-by-focus-area) · [Run from the repository root](../../RUNNING.md#notes-14-to-17)
 
 **Research note 14 · 15 December 2026 · Exploratory draft for review**
 
