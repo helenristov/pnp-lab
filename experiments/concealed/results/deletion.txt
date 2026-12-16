@@ -1,0 +1,1 @@
+Deleted support (1,40,79) from free.cnf. Detector OPEN. Independent count 4 using 49 nodes.

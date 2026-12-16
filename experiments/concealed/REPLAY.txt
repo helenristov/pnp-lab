@@ -1,0 +1,73 @@
+dense-1-20261215-shift SAT 4 2 39
+dense-1-20261215-conflict UNSAT 0 None 39
+dense-1-20261215-free SAT 4 2 43
+dense-1-20261215-equal SAT 2 1 39
+dense-1-20261216-free SAT 4 2 39
+dense-1-20261215-opposite SAT 2 1 39
+dense-1-20261216-equal SAT 2 1 37
+dense-1-20261216-opposite SAT 2 1 37
+dense-1-20261216-shift SAT 4 2 43
+dense-1-20261216-conflict UNSAT 0 None 37
+dense-1-20261217-shift SAT 4 2 41
+dense-1-20261217-free SAT 4 2 43
+dense-1-20261217-equal SAT 2 1 39
+dense-1-20261217-opposite SAT 2 1 37
+dense-1-20261217-conflict UNSAT 0 None 35
+dense-1-20261218-shift SAT 4 2 37
+dense-1-20261218-free SAT 4 2 39
+dense-1-20261218-equal SAT 2 1 35
+dense-1-20261218-opposite SAT 2 1 35
+dense-1-20261218-conflict UNSAT 0 None 35
+dense-1-20261219-free SAT 4 2 41
+dense-1-20261219-equal SAT 2 1 35
+dense-1-20261219-shift SAT 4 2 39
+dense-1-20261219-opposite SAT 2 1 37
+dense-1-20261219-conflict UNSAT 0 None 37
+dense-2-20261215-free SAT 8 3 50481
+dense-2-20261215-equal SAT 4 2 66746
+dense-2-20261215-shift SAT 8 3 597
+dense-2-20261215-opposite SAT 4 2 66744
+dense-2-20261215-conflict UNSAT 0 None 50481
+dense-2-20261216-free SAT 8 3 48286
+dense-2-20261216-shift SAT 8 3 562
+dense-2-20261216-equal SAT 4 2 70087
+dense-2-20261216-opposite SAT 4 2 70087
+dense-2-20261216-conflict UNSAT 0 None 48286
+dense-2-20261217-shift SAT 8 3 496
+dense-2-20261217-free SAT 8 3 50281
+network-2-20000002-free SAT 4 2 12552
+network-2-20000002-opposite SAT 4 2 12552
+network-2-20000002-conflict UNSAT 0 None 7874
+dense-2-20261217-equal SAT 4 2 47902
+dense-2-20261217-conflict UNSAT 0 None 50281
+dense-2-20261217-opposite SAT 4 2 47902
+network-2-20000002-wide SAT 16 4 12558
+network-4-20000004-conflict UNSAT 0 None 17966
+network-4-20000004-free SAT 8 3 25062
+network-4-20000004-opposite SAT 8 3 25062
+network-4-20000004-shift SAT 8 3 25062
+network-4-20000004-wide SAT 256 8 25084
+network-8-20000008-free SAT 16 4 50280
+network-8-20000008-conflict UNSAT 0 None 24643
+network-8-20000008-shift SAT 16 4 50284
+network-8-20000008-opposite SAT 16 4 50280
+network-8-20000008-wide SAT 65536 16 50338
+network-16-20000016-free SAT 32 5 100494
+network-16-20000016-opposite SAT 32 5 100496
+network-16-20000016-shift SAT 32 5 100492
+network-16-20000016-conflict UNSAT 0 None 65013
+network-16-20000016-wide SAT 4294967296 32 100606
+network-32-20000032-free SAT 64 6 201636
+network-32-20000032-shift SAT 64 6 201636
+network-32-20000032-opposite SAT 64 6 201634
+network-32-20000032-conflict UNSAT 0 None 174382
+network-32-20000032-wide SAT 18446744073709551616 64 201890
+Complete 64 13
+{'form': 'plane', 'source': 9, 'n': 729, 'clauses': 19440, 'each_sign': 40, 'groups': 9, 'residual_cap': 20, 'result': 'UNSAT', 'keys': 0, 'color_result': 'OPEN', 'dimension': 2, 'tested': 9, 'rainbows': 0, 'independent_count': 0, 'remaining_links': '', 'proofs': 9, 'nodes': 345, 'sha256': '91c1d315675e81fcbe40769c38b49c1b074407272dcba42b2278a52b828f40d2'}
+{'form': 'three', 'source': 12, 'n': 972, 'clauses': 25920, 'each_sign': 40, 'groups': 12, 'residual_cap': 21, 'result': 'SAT', 'keys': 90, 'color_result': 'SAT', 'dimension': 1, 'tested': 3, 'rainbows': 2, 'independent_count': 90, 'remaining_links': 0, 'proofs': 12, 'nodes': 456, 'sha256': 'a68af821295657c9478096704f6d3176cae12b373d42d3696c2bdd12f95f5c33'}
+{'form': 'three', 'source': 27, 'n': 2187, 'clauses': 58320, 'each_sign': 40, 'groups': 27, 'residual_cap': 22, 'result': 'OPEN', 'keys': None, 'color_result': 'SAT', 'dimension': 2, 'tested': 9, 'rainbows': 2, 'independent_count': 13470, 'remaining_links': 0, 'proofs': 27, 'nodes': 1013, 'sha256': 'f595e154fe01d565f4136ba3e04cc65854f5c9d4c6c54dcdcb3df8a4a825b715'}
+{'form': 'cycle', 'source': 27, 'n': 2187, 'clauses': 58320, 'each_sign': 40, 'groups': 27, 'residual_cap': 22, 'result': 'OPEN', 'keys': None, 'color_result': 'OPEN', 'dimension': 0, 'tested': 1, 'rainbows': 0, 'independent_count': 648, 'remaining_links': 0, 'proofs': 27, 'nodes': 1013, 'sha256': '6da5e3cd282d758f2f27c189dde481cb3def41c938da06b87a4b7cc313d6c7fd'}
+Rejected at 41
+Random domain checks 144 OPEN. One-row deletion OPEN, exact count 4
+Three altered certificates rejected. A checker rejection line on stderr is expected.
+Identical results (gzip after decompression) 77

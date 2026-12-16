@@ -1,0 +1,7 @@
+prior (120) {'current': 120, 'previous': 89, 'reference': 120, 'walk': 120}
+new (120) {'current': 120, 'previous': 92, 'reference': 120, 'walk': 120, 'ablation_norest': 120, 'ablation_onepass': 119, 'ablation_previous': 60, 'ablation_static': 116, 'ablation_strict': 111}
+small (144) {'current': 17, 'reference': 144, 'walk': 144}
+large (30) {'walk': 30}
+density (120) {'current': 90, 'previous': 19, 'reference': 120, 'walk': 120}
+Earlier example seed 3181607
+Checked stored witnesses, including repeated cases across methods, 2111

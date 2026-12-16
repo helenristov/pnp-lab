@@ -1,0 +1,15 @@
+280 small systems checked against direct enumeration for exact one and three colors.
+3 altered products rejected.
+Internal 12-column matrix has rank 10 modulo three.
+100000010001
+010000010001
+001000010001
+000100010001
+000010020000
+000001020000
+000000120000
+000000001002
+000000000102
+000000000012
+000000000000
+000000000000

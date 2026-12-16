@@ -1,0 +1,229 @@
+id,phase,family,n,seed,edits,baseline,final,route,screened,exact_keys,deleted,guesses,tested,option_count,sha256
+development-turn-81-2150000,development,turn,81,2150000,1,OPEN,SAT,one swap,13996,639229674,,,,,6d3f99f3f279ebe3f54457f67dc0ef00a2fafb4bf08aef16266a26b4f33769dd
+development-turn-81-2150001,development,turn,81,2150001,1,OPEN,SAT,one swap,12052,866029874,,,,,1e8fc699ea63680855c123605f9dff9ac1213923e43bc1d4fc8218a97659f058
+development-turn-81-2150002,development,turn,81,2150002,1,OPEN,SAT,one swap,3167,749134050,,,,,1a371126c187ab10080706d9f892b337597596ec9ded98d0957ca6a2449cf7ff
+development-turn-81-2150003,development,turn,81,2150003,1,OPEN,SAT,one swap,7653,581215380,,,,,d48d50ebe207d1030588af21670f05e568b454692f0f788ce8f10bca32287afc
+development-turn-81-2150004,development,turn,81,2150004,1,OPEN,SAT,one swap,11183,947707140,,,,,cfa99a49282af083ef90f355996f44e0e58dc767b1bc44c6ee52e7b92fe4a55a
+development-turn-81-2150005,development,turn,81,2150005,1,OPEN,SAT,one swap,13882,630385746,,,,,8ef7da954bd9e236db64e4b6532220baed126f7f401bf0119c5194859e97af80
+development-turn-81-2150006,development,turn,81,2150006,1,OPEN,SAT,one swap,3840,936263674,,,,,3e7fd6e76240af0e7ad3779b4bc3a88f8eca8da68737c726f703b03eaac77a81
+development-turn-81-2150007,development,turn,81,2150007,1,OPEN,SAT,one swap,2094,537689266,,,,,4385c46bfd0a0782dbb3553a48b0616d7be0918576301a97f2a4eff15bf63c4a
+development-turn-81-2150008,development,turn,81,2150008,1,OPEN,SAT,one swap,1004,607518690,,,,,85ff637d952a21d93439bfe7e7f1177009e121764cb053841dc7e15306a7fe2a
+development-turn-81-2150009,development,turn,81,2150009,1,OPEN,SAT,one swap,3312,621653738,,,,,8273953dadb76a0fbd2f7d52f27f37c5e91920aa5f7edd6b96f603c374914daa
+development-turn-81-2150010,development,turn,81,2150010,1,OPEN,SAT,one swap,274,834406054,,,,,75d061fc4f33c47c4dd2a625c139a7eec1a2284c79030b7584a00a29a46e309a
+development-turn-81-2150011,development,turn,81,2150011,1,OPEN,SAT,one swap,6398,785371488,,,,,701fa4ad795fb5f6c04081b78b28cea85bfe967031b3bdf20fbad91236c1bd70
+development-turn-81-2150012,development,turn,81,2150012,1,OPEN,SAT,one swap,6571,621653738,,,,,ede9948324c937f46f4f0c142bc5485083160ea7047353ba0514f4d02d448f7b
+development-turn-81-2150013,development,turn,81,2150013,1,OPEN,SAT,one swap,15770,807409836,,,,,a0668ddfec097abed5ad34d7128f36ccc160549f8b9db26cdc29aee45e0d924d
+development-turn-81-2150014,development,turn,81,2150014,1,OPEN,SAT,one swap,341,704559072,,,,,1f05c8435f1a1a02bb3148b106d0c5959d5121bdd3b6d03c320695dbe419b450
+development-turn-81-2150015,development,turn,81,2150015,1,OPEN,SAT,one swap,12912,868381330,,,,,91dfd0729e3d3e16177ee969ad28cc75aa6b7ac455720fb10922a914357be1d4
+development-turn-81-2150016,development,turn,81,2150016,1,OPEN,SAT,one swap,15022,749134050,,,,,eafb88cb4857a9273d0b453094d3b91ba8c610f4d97b3dce4011ee394d98d97c
+development-turn-81-2150017,development,turn,81,2150017,1,OPEN,SAT,one swap,6643,537689266,,,,,c2dfc0f0db5368a2d12bf962db31d18f868bda89f74ae519e0fc1cd25c7fcab4
+development-turn-81-2150018,development,turn,81,2150018,1,OPEN,SAT,one swap,5302,769708860,,,,,0f5a17f42a5980fac15112730118cabd1c11eb0c7abdf0fd6951ee1154db051a
+development-turn-81-2150019,development,turn,81,2150019,1,OPEN,SAT,one swap,14005,739546942,,,,,ba118b486109ac6c8454e90decb4eba78b88fdd23daca190119c39003a6b4978
+development-turn-81-2150020,development,turn,81,2150020,1,OPEN,SAT,one swap,11001,447307022,,,,,1347599023ab6f173e5e86256ce319093f3f8d8fb5f8dcee7bd219fb4614cf07
+development-turn-81-2150021,development,turn,81,2150021,1,OPEN,SAT,one swap,3535,840992916,,,,,28f73befdc553f03bcaf0d76a5052cd4bc4f350b8f9b4d199a78268fdfeea1e1
+development-turn-81-2150022,development,turn,81,2150022,1,OPEN,SAT,one swap,9068,622590022,,,,,0b336ebd496762e1a72eb9ab201e7b3cedde6338bafc390845ad5477c07dd106
+development-turn-81-2150023,development,turn,81,2150023,1,OPEN,SAT,one swap,8139,586677608,,,,,f428f29741184dfd542d786af581f5166634bb8411dc8b995148e6207660d2bd
+development-turn-81-2150024,development,turn,81,2150024,1,OPEN,SAT,one swap,7249,939600998,,,,,7974288a533c3cea2cc663efa549314258d29f3d795aba2a3fbb016b9575f7db
+development-turn-81-2150025,development,turn,81,2150025,1,OPEN,SAT,one swap,14749,667815878,,,,,65641d0ceae189b76dedddb3cf88c8ed127e779948c65c2b8793453688a5a36d
+development-turn-81-2150026,development,turn,81,2150026,1,OPEN,SAT,one swap,12101,964933098,,,,,95e2b75a5311100fbe4f8eb5b16a72e349849135d5e682236ecf77d9411e4f67
+development-turn-81-2150027,development,turn,81,2150027,1,OPEN,SAT,one swap,1296,883395622,,,,,c903e5fb3f59bf20c369add6c2d457969d6bb31043f4ded3d97cbf80ab68e0f9
+development-turn-81-2150028,development,turn,81,2150028,1,OPEN,SAT,one swap,11658,917140242,,,,,0f9deb237a33b53735644758f67482a5e1934b25e276ed3294ee937b2638b82e
+development-turn-81-2150029,development,turn,81,2150029,1,OPEN,SAT,one swap,9728,462585776,,,,,9f3cd7abf8143169c95fe8f6db9b40aaa2dc107c8da50dff6ff77b8c629a14a4
+development-turn-81-2150030,development,turn,81,2150030,1,OPEN,SAT,one swap,3484,845834402,,,,,e5fd5e4a154ad1ac5dd8a644fa5702c0fbec256ab8b4a17d13491695bf930aec
+development-turn-81-2150031,development,turn,81,2150031,1,OPEN,SAT,one swap,11006,490154424,,,,,d8847820bb486bb7c7b250460ef4aaada7e7e47e0ef1ef507d6b0bb670a5e52c
+development-turn-81-2150032,development,turn,81,2150032,1,OPEN,SAT,one swap,14823,601743074,,,,,e22bd47af408a38155247517623b74350e518e6c704b021a08d2e774dc6a4033
+development-turn-81-2150033,development,turn,81,2150033,1,OPEN,SAT,one swap,14525,568544338,,,,,7d3b67f6f62381333b4f46d9ce190e1bef85cadb2a97ef057c6077ed21a35f10
+development-turn-81-2150034,development,turn,81,2150034,1,OPEN,SAT,one swap,15301,436311696,,,,,e8afd55a830ac8f4b3b49bfafceca15bbc077d91447c441277d50f7de5bb0130
+development-turn-81-2150035,development,turn,81,2150035,1,OPEN,SAT,one swap,1513,883497210,,,,,951017b72e9cbe0f2b8a1519fba00ae3fa345d114dcd651ee7439f57a3684b89
+development-turn-81-2150036,development,turn,81,2150036,1,OPEN,SAT,one swap,15092,934552746,,,,,09fe4374a57b6c5e7eaeabc415a77a933779da580d9aa1f7503c05876930772e
+development-turn-81-2150037,development,turn,81,2150037,1,OPEN,SAT,one swap,11923,855181084,,,,,d0657dfacaa733f0628a48746bb9e7c8969550cd60a0a6d0633d8f01561947cf
+development-turn-81-2150038,development,turn,81,2150038,1,OPEN,SAT,one swap,767,666839998,,,,,006fad349eae0e819f6ad13a1e068c23fbd61e7e7a7966a68c79a80cbdcbf667
+development-turn-81-2150039,development,turn,81,2150039,1,OPEN,SAT,one swap,13504,842284436,,,,,9221919e847bef4e4e4352bf1e04368817bb82b88df6a240bcfaf79e37855e15
+development-turn-81-2150040,development,turn,81,2150040,1,OPEN,SAT,one swap,6385,825216914,,,,,b1c55ca229c6a60f8e7692302509af5fa9f7d14ad6e4bc1b810feba8ae8b77c0
+development-turn-81-2150041,development,turn,81,2150041,1,OPEN,SAT,one swap,3434,420261894,,,,,706d423559ab703b00c62dd504615ea8686f8e06ea0e299b14c747fb050414b9
+development-turn-81-2150042,development,turn,81,2150042,1,OPEN,SAT,one swap,6612,533523194,,,,,16b99b75664488d3bede9e25ce9af12393d5110fcd2697a4b369274d2b678e14
+development-turn-81-2150043,development,turn,81,2150043,1,OPEN,SAT,one swap,15270,715540732,,,,,e0a69d5f9b601fd1eb40f8f2d4f0300bb5110ddb60f6721dd8138576f1b2f8ef
+development-turn-81-2150044,development,turn,81,2150044,1,OPEN,SAT,one swap,895,895909378,,,,,b8c28a62ef4748e84cf37401b472e84788652f97ec44c5a8074e27f08ba1925f
+development-turn-81-2150045,development,turn,81,2150045,1,OPEN,SAT,one swap,9255,959488626,,,,,d07ee8f38ee32642e1d51401589613b4512f45975e72b89bf4fecad7707927b0
+development-turn-81-2150046,development,turn,81,2150046,1,OPEN,SAT,one swap,1179,879830696,,,,,e6c2ee814c79adc5e01c5b9ab5ed420a72d77c6cac25064ad78996cc70164ba3
+development-turn-81-2150047,development,turn,81,2150047,1,OPEN,SAT,one swap,11708,711583022,,,,,060b163865c2eb43dff0d67eef12b067c00128cb851c365b51812ed970bdf6ba
+development-weave-384-2150000,development,weave,384,2150000,1,OPEN,SAT,exceptions,,,4,81,81,5,43b2b2268f57505299b324cfb5947b23f5ae7a12dcd8246aea9d3e54e8d5e2c1
+development-weave-384-2150001,development,weave,384,2150001,1,OPEN,SAT,exceptions,,,4,81,81,8,685fa2d9d3d5d006541af071ac1280ba69570729370131fd341ef08a4f5562af
+development-weave-384-2150002,development,weave,384,2150002,1,SAT,SAT,product,,,,,,,e747ce944792652f150e1d0f99234d46d5b1f46d6b604b68e1912f78ececd962
+development-weave-384-2150003,development,weave,384,2150003,1,OPEN,SAT,exceptions,,,2,9,9,9,d57ce34250b4b6387e2bea97b9da2e288cfa680d20b9e742eb1e0ab580a364e0
+development-weave-384-2150004,development,weave,384,2150004,1,SAT,SAT,product,,,,,,,db9ad870fb09e313b599448fbf79e5d806cec55a1a52896098b804d2aea3ea6d
+development-weave-384-2150005,development,weave,384,2150005,1,OPEN,SAT,exceptions,,,4,81,81,9,65915691528e0d499639ea2527b4f107ae5c9d65734c9ef6d1b85997cd0b1fc1
+development-weave-384-2150006,development,weave,384,2150006,1,SAT,SAT,product,,,,,,,8f2f688abf13976a5be73886e995902d333487b23af2ec18175be1f56a1ac4c1
+development-weave-384-2150007,development,weave,384,2150007,1,OPEN,SAT,exceptions,,,2,9,9,9,4152004f3d7b79ac2122ec07b5406264ff224c45a1d71b36e596c557914627dd
+development-weave-384-2150008,development,weave,384,2150008,1,OPEN,SAT,exceptions,,,4,81,81,8,b90594cebb2c4cc114390bbf2301585a5ced54bde2e1ff3af39f26fc50db18ec
+development-weave-384-2150009,development,weave,384,2150009,1,SAT,SAT,product,,,,,,,439210dcc8ae3aeb247da754d94493344963433da380b7da44f02fcf8b6cd00f
+development-weave-384-2150010,development,weave,384,2150010,1,SAT,SAT,product,,,,,,,e9fcbc758378c5b8e00285ed9fc6813ae3caa9713af647281944ef1768446ae4
+development-weave-384-2150011,development,weave,384,2150011,1,OPEN,SAT,exceptions,,,4,81,81,9,616643b20d9f6ec8e3f18261b07eb9d394e001e287e8e2bd7890804e9886cc53
+development-weave-384-2150012,development,weave,384,2150012,1,SAT,SAT,product,,,,,,,da480ddba866637851ef4d0ea005316efcfdc526e9aec15b33ef2a2dd865cb77
+development-weave-384-2150013,development,weave,384,2150013,1,SAT,SAT,product,,,,,,,f40282a4913be190ea42f0591597ba82c8b60ffcdc06e69fdb4d2757fcdc82d9
+development-weave-384-2150014,development,weave,384,2150014,1,SAT,SAT,product,,,,,,,e9471ae04c0a1f7c9dfc4a8beae33f00d77af248ce373245bbfd5113cf776fc4
+development-weave-384-2150015,development,weave,384,2150015,1,OPEN,SAT,exceptions,,,4,81,81,8,8c6b47efa9e4bae3e73ee55ef00cb841d201bceef5360dfd7de2ecb4e9128e10
+development-weave-384-2150016,development,weave,384,2150016,1,SAT,SAT,product,,,,,,,9f8179b0b1114b811b8ae58a843bb663334a0b4a0650fa106546adbf3b372d2d
+development-weave-384-2150017,development,weave,384,2150017,1,SAT,SAT,product,,,,,,,85ffc2467d0d989c5dda8c64d5d25bb32dd5bf58c1b48a589ad7ac0cf71099b8
+development-weave-384-2150018,development,weave,384,2150018,1,OPEN,SAT,exceptions,,,4,81,81,9,bdbc2870e6172ee9a98ff8054b3bf08ba3340bd19d318f1ad2bb1370eaa96ec0
+development-weave-384-2150019,development,weave,384,2150019,1,OPEN,SAT,exceptions,,,4,81,81,8,21fa3c010b9282990903aaa405930e94b4d8aa9551d506abda2f05c0780ded94
+development-weave-384-2150020,development,weave,384,2150020,1,OPEN,SAT,exceptions,,,2,9,9,9,73c4e5e5bece4d49437ddcdebbe890feabcc13b7f33cf934159a302191d781b3
+development-weave-384-2150021,development,weave,384,2150021,1,SAT,SAT,product,,,,,,,237d95581db4656996b6eb43e2c7b5cac3ff752d1e616539b56d67e232bba586
+development-weave-384-2150022,development,weave,384,2150022,1,OPEN,SAT,exceptions,,,4,27,27,8,0161d60f00b0985d828f6db69ad401fb0f65f103f67f5181aecb4123d18263f1
+development-weave-384-2150023,development,weave,384,2150023,1,OPEN,SAT,exceptions,,,4,81,81,9,969b74dd896643e75fe49a1fe574ff8bab86cab00ff34e3cb47b7c2b20b1c5f8
+development-weave-384-2150024,development,weave,384,2150024,1,OPEN,SAT,exceptions,,,4,81,81,9,58659daad0cf8225931843915be6a6ba5fb4e283ee06686e0ab66885460d0cd2
+development-weave-384-2150025,development,weave,384,2150025,1,SAT,SAT,product,,,,,,,32a75179a517b7b197e1de5a641c76e4f27ff9da0c5a206ec2e7b3492b75df82
+development-weave-384-2150026,development,weave,384,2150026,1,SAT,SAT,product,,,,,,,c2dc3d6d4261a7834ea517ee8927a22a068d784714d0d9b5f39fb9c5fe7ff553
+development-weave-384-2150027,development,weave,384,2150027,1,SAT,SAT,product,,,,,,,3aa34e04c82e169580dbbc4fda108ef9e2068c650af35d67825a0e10b8bf1846
+development-weave-384-2150028,development,weave,384,2150028,1,SAT,SAT,product,,,,,,,d34f76d5f29fd0d6acb6fc7467823a6ccb55fa798f3ba10fd78ce0192a40f455
+development-weave-384-2150029,development,weave,384,2150029,1,OPEN,SAT,exceptions,,,2,15,15,11,a3bf99a6d90bf6618209891d5b84771f3369e8ec71ea3d63fee63adafb90dd53
+development-weave-384-2150030,development,weave,384,2150030,1,SAT,SAT,product,,,,,,,f26f340e3a50ae07a66fecf86ffc14a569ac24250e44ef4a10c4a3dc939f8b47
+development-weave-384-2150031,development,weave,384,2150031,1,OPEN,SAT,exceptions,,,2,15,15,11,ac7cd138084bdc3a4d755e0be7e1327d3e6cc14eaa5abe4ce16f22ab45c77d21
+development-weave-384-2150032,development,weave,384,2150032,1,SAT,SAT,product,,,,,,,b27f3b9323839c552eb586bb6a4d386197651dfeca50d5d6dd61014a32ed4f5d
+development-weave-384-2150033,development,weave,384,2150033,1,OPEN,SAT,exceptions,,,2,15,15,8,6463c056163c74926b3223ab5cc8276b5b35efc6c57d965146f7b3498846fc4b
+development-weave-384-2150034,development,weave,384,2150034,1,SAT,SAT,product,,,,,,,e70e34d0c2de0010a7a4a37440c582667ffb0f6ae3267022ae3b4c9b0ef000ce
+development-weave-384-2150035,development,weave,384,2150035,1,SAT,SAT,product,,,,,,,6e6404619fb3b3075c1266ede2f254831eca200b45932574673c1439656314b5
+development-weave-384-2150036,development,weave,384,2150036,1,OPEN,SAT,exceptions,,,4,81,81,9,4b692fc76637a314c98486b2764d96313697d7e0976efbea0c5f27c037787ccc
+development-weave-384-2150037,development,weave,384,2150037,1,OPEN,SAT,exceptions,,,4,81,81,9,04e07d7c72154d08428ef61067f191b666aede3187576931ef4d582a26b1cb24
+development-weave-384-2150038,development,weave,384,2150038,1,OPEN,SAT,exceptions,,,4,81,81,8,d844961fb243f745136306b9872f7a9458cd5214674984c236b3a05169ed5242
+development-weave-384-2150039,development,weave,384,2150039,1,SAT,SAT,product,,,,,,,6f6b2e1a6aba210294200b25d7245e77a77812cf80c3020cfdb70f5d971e46a5
+development-weave-384-2150040,development,weave,384,2150040,1,OPEN,SAT,exceptions,,,2,36,36,12,f887775bf28c156f046c81440aff4df154da9a27980e5385e5e514929bd9ff27
+development-weave-384-2150041,development,weave,384,2150041,1,OPEN,SAT,exceptions,,,2,15,15,9,38a305ce4e438b310876af799a52a85a8d3bd602d5dff94b49b20b1dc242fcaf
+development-weave-384-2150042,development,weave,384,2150042,1,SAT,SAT,product,,,,,,,e4c9367ec2e221a150d374be3235862b17b2a85ee96a5f435d44a5c958007822
+development-weave-384-2150043,development,weave,384,2150043,1,OPEN,SAT,exceptions,,,4,81,81,9,42fdc76ba8667e67ac430a4a2fc1cbdde645ee35a6147925647f9d06ee921f3b
+development-weave-384-2150044,development,weave,384,2150044,1,SAT,SAT,product,,,,,,,5d43ad459ec6466e57d65c1c9fd060a1cdd00f6bcb4008f780635bf013155ea4
+development-weave-384-2150045,development,weave,384,2150045,1,OPEN,SAT,exceptions,,,4,81,81,9,c2175e30f93a65ae7f14c656382260a878be466d9f6cbc77b693180078e3b786
+development-weave-384-2150046,development,weave,384,2150046,1,OPEN,SAT,exceptions,,,2,15,15,12,3927140e427d0a7562b5413c14e407ad7db23a46c508c74c05ad8b44b03841c9
+development-weave-384-2150047,development,weave,384,2150047,1,OPEN,SAT,exceptions,,,4,81,81,8,5d8275b85d9fd6e90723685ef56d665ca53637ed6889e4c4bbe65ab7c4f5bba5
+followup-turn-30-2163000,followup,turn,30,2163000,1,OPEN,SAT,one swap,761,418,,,,,5ef6bfc033fa25591fcad73d14cef320cdee15ad9ac958bc376e200dbd5048b6
+followup-turn-30-2163001,followup,turn,30,2163001,1,OPEN,SAT,one swap,978,740,,,,,2bab57d19560a0516934f2480e69311c973e40c687cb257071c3f1e5d16ff6b0
+followup-turn-30-2163002,followup,turn,30,2163002,1,OPEN,SAT,one swap,1039,236,,,,,55f0040c7fba29bce99b09b0a73ac1e4c363e31c19273c981303d4b0aaff3fb0
+followup-turn-30-2163003,followup,turn,30,2163003,1,OPEN,SAT,one swap,426,590,,,,,2759b444d005456d6949b94d63b1e2e9fa3b7f00e17e912398936b45dcaca699
+followup-turn-30-2163004,followup,turn,30,2163004,1,OPEN,SAT,one swap,755,476,,,,,32a8f6cdc7e0491c104b414c5b816506b1980335e92cb87064dda1b7529a33fe
+followup-turn-30-2163005,followup,turn,30,2163005,1,OPEN,SAT,one swap,2328,464,,,,,093d6640929147f2d1dc2956615c8c6aee02e4d56cb516d27f0e8058c3d21dc6
+followup-turn-30-2163006,followup,turn,30,2163006,1,OPEN,SAT,one swap,1098,514,,,,,142a3076e9bbc7ceaf1bcf462dbfba1962128583a216a5fea7d594ecabc938d5
+followup-turn-30-2163007,followup,turn,30,2163007,1,OPEN,SAT,one swap,114,590,,,,,bc34acf62bca13832229193f9360f6aeb4a2dbd6dbc164247ab97fb647773e2b
+followup-turn-30-2163008,followup,turn,30,2163008,1,OPEN,SAT,one swap,1813,434,,,,,c4fbf842d6fa7540b18a2224e415066437c6e74652fa4ea68750e96726b8dd54
+followup-turn-30-2163009,followup,turn,30,2163009,1,OPEN,SAT,one swap,2348,790,,,,,15ede3f0d248dda3b601ea5352fa9e0e2fb8a259c8c59f9556cbacca01c65074
+followup-turn-30-2163010,followup,turn,30,2163010,1,OPEN,SAT,one swap,99,1264,,,,,bbd589ad43b814a41e42ad7de67994743d1df027f83e9223872889b684ec4d08
+followup-turn-30-2163011,followup,turn,30,2163011,1,OPEN,SAT,one swap,2133,384,,,,,0dec786316d0adbbdfcd611077248206133fc8348cbceb1b8616935d1bc3423f
+followup-turn-51-2165100,followup,turn,51,2165100,1,OPEN,SAT,one swap,6806,495432,,,,,70be4b9db5e47c79d5b7cc32c5a92a663f1f8758ffa35accd5a4ea03ceff70d3
+followup-turn-51-2165101,followup,turn,51,2165101,1,OPEN,SAT,one swap,3841,343438,,,,,864b3b92a1b6a74149fd5a9f27d7b1d17ba2b2db7a36d58d87fff24d4b40be86
+followup-turn-51-2165102,followup,turn,51,2165102,1,OPEN,SAT,one swap,2659,391986,,,,,e53f52679069d1a3f6389409e3538ebcf2c876fbd3622d7cfb45b80d55db3e6c
+followup-turn-51-2165103,followup,turn,51,2165103,1,OPEN,SAT,one swap,2668,417882,,,,,b19bb53400775c627f2136a41efdfc2dad8db1b4fb7bc5b79744e02f848b549c
+followup-turn-51-2165104,followup,turn,51,2165104,1,OPEN,SAT,one swap,3805,498602,,,,,35f8e23faa227f192cdf41465c4a5451cf35d475082f610264343acacdba1837
+followup-turn-51-2165105,followup,turn,51,2165105,1,OPEN,SAT,one swap,5523,632328,,,,,7bbff1b0e7b9f1022ba34066e56e2e0cf826feceb17abb5e6373a97d9a149c39
+followup-turn-51-2165106,followup,turn,51,2165106,1,OPEN,SAT,one swap,3117,334194,,,,,d28d58d7ff6ce249f569a0bf1d54297e68c0b7c59c18187911611086aefea3c0
+followup-turn-51-2165107,followup,turn,51,2165107,1,OPEN,SAT,one swap,3530,584450,,,,,e2e248e9003e8faf4998379cb6a231681c22a66ffa67719d5947300bcf881f98
+followup-turn-51-2165108,followup,turn,51,2165108,1,OPEN,SAT,one swap,2614,450124,,,,,052646cc810a88e21cb20fe086fd4a5edbb623c36295e589712f876448d69b6d
+followup-turn-51-2165109,followup,turn,51,2165109,1,OPEN,SAT,one swap,7169,299134,,,,,528d929c3bfae10379a1991157ab1ec17604397e5bdbd032e2366cb42f5e6a7c
+followup-turn-51-2165110,followup,turn,51,2165110,1,OPEN,SAT,one swap,6045,656926,,,,,3b264e7585442e36ce064e97e77e737f13fc50c6c36b3aca360428b85f5112a3
+followup-turn-51-2165111,followup,turn,51,2165111,1,OPEN,SAT,one swap,7953,354548,,,,,6d5e6f423be2f6ea7bc4cfc995f653c65fc1af55bcecda998f16f9afce85cb31
+followup-turn-93-2169300,followup,turn,93,2169300,1,OPEN,SAT,one swap,13447,14490736296,,,,,0a73a0ea50e91919cd0777434721cdbfdffae297c807b25374b242b1579033a1
+followup-turn-93-2169301,followup,turn,93,2169301,1,OPEN,SAT,one swap,5635,15529376720,,,,,f0a8199e02348814f09e3ba7172a1d5687b425ebb1b18d98ae45f94e48d97100
+followup-turn-93-2169302,followup,turn,93,2169302,1,OPEN,SAT,one swap,14145,12338717460,,,,,0e3bcdf699dfc3955122a7d3e612ac1644828b87a094ba3ae5d94826a4ebd0f5
+followup-turn-93-2169303,followup,turn,93,2169303,1,OPEN,SAT,one swap,13700,14390988872,,,,,a5f8b00c8c45222540f1083fd1a83561d515d87424f6e0bb687bf26633ab3638
+followup-turn-93-2169304,followup,turn,93,2169304,1,OPEN,SAT,one swap,4510,13352808536,,,,,b5a5e29f3bc69b557c478cde12c0a345f3cbbe0bad310f1a3d55a3f3b98ca18f
+followup-turn-93-2169305,followup,turn,93,2169305,1,OPEN,SAT,one swap,20077,16052126870,,,,,1ea72bf40d9983d11a9c8f82aacb7a2e0ef3250b37b6443dd52cd4ab36449355
+followup-turn-93-2169306,followup,turn,93,2169306,1,OPEN,SAT,one swap,2685,10692135958,,,,,b091789dbccdd74cc9814da7c17ea4bab1df38866913b0721f99e289943bb7a7
+followup-turn-93-2169307,followup,turn,93,2169307,1,OPEN,SAT,one swap,2192,14706934950,,,,,f542c09944b8e0b6ad079a1e81ecd77e5e0cb26bad47629f31e780b1c329fb95
+followup-turn-93-2169308,followup,turn,93,2169308,1,OPEN,SAT,one swap,771,15884404994,,,,,264b3a14d72a50b2ed9a012c2d240572b1e540dcd5cb4a8777264489df8224b5
+followup-turn-93-2169309,followup,turn,93,2169309,1,OPEN,SAT,one swap,2535,14699928474,,,,,7fe3211bec4b6d6d64ea2a95918af4b1421d9f4076cdd6c73051b27a97a0bac5
+followup-turn-93-2169310,followup,turn,93,2169310,1,OPEN,SAT,one swap,2037,16165025356,,,,,9a9b231905b4a44333226b9d9d2b19e44dc00cdec51b7586e21135d972726623
+followup-turn-93-2169311,followup,turn,93,2169311,1,OPEN,SAT,one swap,14252,10921665978,,,,,994c8a32975dfa7c07e6b55671e92e2f66e1885ab7bf4c5c7b102c51d3870c4d
+followup-weave-768-2270100,followup,weave,768,2270100,1,SAT,SAT,product,,,,,,,8e1ca1c885f0c443ade093d4483241776ea76b93a21031709aae2741dc4e84fe
+followup-weave-768-2270101,followup,weave,768,2270101,1,SAT,SAT,product,,,,,,,492b3032dadcee6eb8999a1c6d69991f7beba9e0420b99c547b1925d1b72162c
+followup-weave-768-2270102,followup,weave,768,2270102,1,OPEN,SAT,exceptions,,,6,729,729,129,dd3f598934507cd7065559b666d7664fbf50752e15f940dfe121fea19da64dde
+followup-weave-768-2270103,followup,weave,768,2270103,1,OPEN,SAT,exceptions,,,6,729,729,129,323ec44895ee85e7d47de22d1fc48713ca1d83a541d7e94c7f4f45e284cbd94c
+followup-weave-768-2270104,followup,weave,768,2270104,1,OPEN,SAT,exceptions,,,6,729,729,128,74af1f7c9c3cd4b42f033a1e7c7a2f77e51a00f638b3b8079266370caa3f56d3
+followup-weave-768-2270105,followup,weave,768,2270105,1,SAT,SAT,product,,,,,,,0f653efc501fa2b62b064364d17347f0ef0b1742fa8376799a80d5ffde1b475f
+followup-weave-768-2270106,followup,weave,768,2270106,1,OPEN,OPEN,product,,,6,486,486,0,41a8c5f39d9fbc389df10aa45363de22ef09f83eda6d0ba0e31190bf9c7a663a
+followup-weave-768-2270107,followup,weave,768,2270107,1,SAT,SAT,product,,,,,,,15f595f802e38a624be3caf24d59248f17400bd942f38761e1ad852601136f20
+followup-weave-768-2270108,followup,weave,768,2270108,1,OPEN,SAT,exceptions,,,8,6561,6561,128,dab92669842c5dbceff918eff0ccbd20f547a480032648b0dfe11ec8528bc316
+followup-weave-768-2270109,followup,weave,768,2270109,1,SAT,SAT,product,,,,,,,cb2f88c0e26f88b2fdcfa5ebde7bc7e87a9d15ecc6569ebbdcd1d5672693b22d
+followup-weave-768-2270110,followup,weave,768,2270110,1,SAT,SAT,product,,,,,,,f6cb267e04ff753092d42b138a04611212c396389d6bb1ad0186a17f69d9d150
+followup-weave-768-2270111,followup,weave,768,2270111,1,SAT,SAT,product,,,,,,,745c2f9e662c251f6ae1c41d845e34da1cd7f3c746130758048b4b3eefb5fe95
+followup-weave-768-2270200,followup,weave,768,2270200,2,OPEN,SAT,exceptions,,,6,1215,1215,129,f435011cb17ab69569d1ddd8429f88ecdee40c9e67f61639546447c914f71566
+followup-weave-768-2270201,followup,weave,768,2270201,2,OPEN,SAT,exceptions,,,6,729,729,64,65f482afc766e77d1df4cca1425cf2c0a7714befaee586b7d1f698ef97c766b9
+followup-weave-768-2270202,followup,weave,768,2270202,2,OPEN,SAT,exceptions,,,6,243,243,64,21c941778b633cdacf0e2392c1b7e0a99dc65ef4ce69d93c11d8a0c3514a8f7b
+followup-weave-768-2270203,followup,weave,768,2270203,2,OPEN,SAT,exceptions,,,6,729,729,64,7ef39f4f4a7d418973810ea579201ce7bfa1b010a2f0c0f0de490e415c5c5573
+followup-weave-768-2270204,followup,weave,768,2270204,2,OPEN,SAT,exceptions,,,8,6561,6561,65,ff531c3a8159d1ce3268fb6eba41520d0276c063089641634338b59b1b16b132
+followup-weave-768-2270205,followup,weave,768,2270205,2,OPEN,SAT,exceptions,,,4,81,81,129,581027329e2b40fb17f5f1a5f93bca2ba78e21b3f68aed5e47806e1959ba315e
+followup-weave-768-2270206,followup,weave,768,2270206,2,SAT,SAT,product,,,,,,,ae6b2ea8e5ac5afdb0e559814d6fb98f88f7078387945e9903e82cdc4105fc9f
+followup-weave-768-2270207,followup,weave,768,2270207,2,OPEN,OPEN,product,,,6,162,162,0,e333f50f8071bfd171b1ab653d5732e11c2355aafe8021d835a45542345520ee
+followup-weave-768-2270208,followup,weave,768,2270208,2,OPEN,SAT,exceptions,,,6,1215,1215,65,1c59c0c2cf4c196b6374f75e1eaef804a7aeaca0f06545cc170f9a4a43b1c304
+followup-weave-768-2270209,followup,weave,768,2270209,2,OPEN,SAT,exceptions,,,6,243,243,64,0f0ee39f9c5dbc477e94a762d65a82356f2f310a0214f9260bc31b9ebb7e9e09
+followup-weave-768-2270210,followup,weave,768,2270210,2,OPEN,SAT,exceptions,,,4,225,225,64,eca685af9a3bba2404406c1aea7464d3e266a4320562d0c7f54369f991d8580d
+followup-weave-768-2270211,followup,weave,768,2270211,2,OPEN,SAT,exceptions,,,8,6561,6561,64,9fab73296618a27a2390ff7becd61c3c5af1443443ee226c0665ffaf1d366f32
+followup-weave-768-2270400,followup,weave,768,2270400,4,OPEN,SAT,exceptions,,,4,225,225,32,9291f3dbd2166bb6e793a74252d49d5bca80510f262ed19c7ed5d79c26b30e74
+followup-weave-768-2270401,followup,weave,768,2270401,4,OPEN,OPEN,product,,,8,6561,6561,0,4cff2a44c725feb6305ef74e21a57bdcd06a659cba26a6705a8ddabe7e432156
+followup-weave-768-2270402,followup,weave,768,2270402,4,OPEN,SAT,exceptions,,,6,405,405,32,c33f240ffe70a846d64d3e3e717dc1601893d79e634668fbeaf473aa02bc9f1f
+followup-weave-768-2270403,followup,weave,768,2270403,4,OPEN,OPEN,product,,,6,675,675,0,da1cdb41bce898cbfd972344f42836c435493fabf5966bc40de9178e24840f8c
+followup-weave-768-2270404,followup,weave,768,2270404,4,OPEN,OPEN,product,,,4,36,36,0,531c506248b37e6af8d46e39f60656657f171525a8260386af3e72f6dbd3be7d
+followup-weave-768-2270405,followup,weave,768,2270405,4,OPEN,OPEN,product,,,6,729,729,0,97bce6cf2e17d787980f0f8255dfcb7cc552f13e158ab04796f4e8e4a0a48f35
+followup-weave-768-2270406,followup,weave,768,2270406,4,OPEN,SAT,exceptions,,,4,972,972,32,a013c6c26fafdc1f3d28e7a2316aebc9bc8ce752cecaf4c9e7bcc0e840b72677
+followup-weave-768-2270407,followup,weave,768,2270407,4,OPEN,SAT,exceptions,,,6,1215,1215,16,f0d2fb400bfffde3fb501921173dbd3b86a4986d8d4cd5b29a07a545a69e5574
+followup-weave-768-2270408,followup,weave,768,2270408,4,OPEN,SAT,exceptions,,,6,729,729,48,a2e9c1c817e892b6dbe66302d9619bf33156ebcd7200146239bfa2eb460cc473
+followup-weave-768-2270409,followup,weave,768,2270409,4,OPEN,OPEN,product,,,6,729,729,0,932bd09dca28a811fe998d3ca8c5e41464ec6881526c8d146dbe227a56e9c2ff
+followup-weave-768-2270410,followup,weave,768,2270410,4,OPEN,SAT,exceptions,,,6,2187,2187,32,f51ac04e9c7e9a32010e83e1cb701960e39b16acdf2cca8e3a82e75e86233e1a
+followup-weave-768-2270411,followup,weave,768,2270411,4,OPEN,SAT,exceptions,,,6,729,729,16,8b301b48c4dd7002950b6a3ca42a237a64ab1fb36070fef1c47425777efc2d36
+followup-weave-768-2270800,followup,weave,768,2270800,8,OPEN,SAT,exceptions,,,4,600,600,4,ff352a48f15a1ad40924b4b7fd4fc873feba75b84e53d74e8ec767d369bd7d97
+followup-weave-768-2270801,followup,weave,768,2270801,8,OPEN,SAT,exceptions,,,4,54,54,2,1a5b928f47d5d9dd1c62008bcbfc0376d4ceffa76f00b8f5dd5d43fbc5e4a55b
+followup-weave-768-2270802,followup,weave,768,2270802,8,OPEN,OPEN,product,,,2,3,3,0,b820c65e1662a1a11d1852d44b24bf328394188097b46f46fd73f4e1c6b21da7
+followup-weave-768-2270803,followup,weave,768,2270803,8,OPEN,OPEN,product,,,6,729,729,0,1427a8acbf42478ed42623ac74ce64b1f14f260119c977bc70c05857fd62e9b9
+followup-weave-768-2270804,followup,weave,768,2270804,8,OPEN,SAT,exceptions,,,4,54,54,8,18cd244e4b2d03b3e148c10890979fabff9237f1e5bfa32d4cddbe852aed8902
+followup-weave-768-2270805,followup,weave,768,2270805,8,SAT,SAT,product,,,,,,,3e79a0ab1b9fe4408be66c7b36121f3ad093fc96e1515c3ac9c1fcc973cc2139
+followup-weave-768-2270806,followup,weave,768,2270806,8,OPEN,OPEN,product,,,6,1215,1215,0,bd4eaf69a8476a4edf229239092cbbf9ea1e70169aa6a0f4bd2d945a9d91ea9d
+followup-weave-768-2270807,followup,weave,768,2270807,8,OPEN,OPEN,product,,,4,108,108,0,fb4b0c98c833d3fc8ad3726cd9a448081ba2ed0b581feb9a5db417c76f755191
+followup-weave-768-2270808,followup,weave,768,2270808,8,OPEN,SAT,exceptions,,,4,243,243,32,c84a7614eaaba7dbb3afc5db56ac805e4e2e0931a2b8213b8ee81720807678dc
+followup-weave-768-2270809,followup,weave,768,2270809,8,OPEN,SAT,exceptions,,,6,675,675,8,c00ab6f0918d0f987f804289446def5248c2888dfa2f21fdb72e855c42fd1f38
+followup-weave-768-2270810,followup,weave,768,2270810,8,OPEN,SAT,exceptions,,,6,486,486,16,f41db077451a616e55cf9b51cec1486615cb55006dd385d481395ff3739f5c59
+followup-weave-768-2270811,followup,weave,768,2270811,8,OPEN,SAT,exceptions,,,6,405,405,2,05507fe5d02512a9fea9e78874ed0a4d11b5951bf0e20a6c84f66c89822bcbb5
+followup-weave-3072-2510100,followup,weave,3072,2510100,1,SAT,SAT,product,,,,,,,64956e0b0849b15200848c42e5a6379336df5c6bf15c15a3c0a1a961aa18d57a
+followup-weave-3072-2510101,followup,weave,3072,2510101,1,OPEN,OPEN,product,,,30,137260754729766,0,,82a8659a7e1351a0f47284fc355a79a967a50b786c991bf709bbf148741a972c
+followup-weave-3072-2510102,followup,weave,3072,2510102,1,SAT,SAT,product,,,,,,,b4d1692cab5dfa909180c825e4285c4a22208d5349ddc63608064be5e90379e3
+followup-weave-3072-2510103,followup,weave,3072,2510103,1,SAT,SAT,product,,,,,,,8be4f73b6802f4b37a57f40b17383838d22124340a4916ef594c25bbd98903ba
+followup-weave-3072-2510104,followup,weave,3072,2510104,1,SAT,SAT,product,,,,,,,bc78b8cee4beeb9e9eb9bd83fb198dcb68665366b3c9633541ea33682aaf979c
+followup-weave-3072-2510105,followup,weave,3072,2510105,1,SAT,SAT,product,,,,,,,5c823b784b40d2e54419685f25c0c78a91942ee45ca6e1aaabd27cd60321d481
+followup-weave-3072-2510106,followup,weave,3072,2510106,1,SAT,SAT,product,,,,,,,6c993fbf7805704bb35189df340e12a277014f6515f15ddc5221956cfcc1196f
+followup-weave-3072-2510107,followup,weave,3072,2510107,1,SAT,SAT,product,,,,,,,22b1e71e00bb93e2864cd015d6d87e0f25330d1ac1bfa2840982b46780286a71
+followup-weave-3072-2510108,followup,weave,3072,2510108,1,SAT,SAT,product,,,,,,,042112613651d407c662f695b01b1be98432c558dcffc09826519cb61a9769bc
+followup-weave-3072-2510109,followup,weave,3072,2510109,1,SAT,SAT,product,,,,,,,083866f11b487c02d2a83c356d24ce8a2741dd2eb5f3e2298a6002783a536c07
+followup-weave-3072-2510110,followup,weave,3072,2510110,1,SAT,SAT,product,,,,,,,d8d338ebdc111c33040b573e741ddaabeaff001a3b5be775241f3357755118cb
+followup-weave-3072-2510111,followup,weave,3072,2510111,1,SAT,SAT,product,,,,,,,5b88ae275ba0885fef41ec19e115890d8152c088a0320590ef4a3e0d2edd5066
+followup-weave-3072-2510200,followup,weave,3072,2510200,2,SAT,SAT,product,,,,,,,78b334115ad95ae46b292e8cd461ad3db93893dd721df4c5e188176a3e522629
+followup-weave-3072-2510201,followup,weave,3072,2510201,2,SAT,SAT,product,,,,,,,39546431a18c2fac2e52aa1c20749ca16b76b5fece07a90e5e1f37b2afaf9b32
+followup-weave-3072-2510202,followup,weave,3072,2510202,2,SAT,SAT,product,,,,,,,e5408f0b66de51888dc4b4f0e466d2de63daa8ab9d0fe0d07f90e966ceea5db3
+followup-weave-3072-2510203,followup,weave,3072,2510203,2,SAT,SAT,product,,,,,,,3e1c064cb8ab0cca11eca292077dfd944c2d497e81dd6d1b4647acae3fad3e84
+followup-weave-3072-2510204,followup,weave,3072,2510204,2,SAT,SAT,product,,,,,,,1b7bc0d71ca779031a277c4797ca0ab04c6a872aa36f6fab51b25aa3fdf915f3
+followup-weave-3072-2510205,followup,weave,3072,2510205,2,SAT,SAT,product,,,,,,,913bdad678797f54fa06779ea27ce4bae6f6d6f04e0b96b1ca5a8eb6f627cc3d
+followup-weave-3072-2510206,followup,weave,3072,2510206,2,SAT,SAT,product,,,,,,,61020ea0853785d4d19c46c8ae9ab479f83d3e415098fe51ecba17ae81fbf141
+followup-weave-3072-2510207,followup,weave,3072,2510207,2,SAT,SAT,product,,,,,,,b96b41ee691f14382a60ed9886875157bea30fbc35d73b3fa83547eacd331ff6
+followup-weave-3072-2510208,followup,weave,3072,2510208,2,OPEN,OPEN,product,,,30,205891132094649,0,,660a6603235c7876deceb1c5b0892967bba169da07d8eba441a540a1afb826fb
+followup-weave-3072-2510209,followup,weave,3072,2510209,2,SAT,SAT,product,,,,,,,1b11a76f80a28cf09bf67c0911663cae70f8eb039f490a0f9292ac383e9fffe5
+followup-weave-3072-2510210,followup,weave,3072,2510210,2,SAT,SAT,product,,,,,,,7c4c59d88da34f13e59faf39ffa9e5f27ffd0316657dfc1b4afdd954b8417ddb
+followup-weave-3072-2510211,followup,weave,3072,2510211,2,OPEN,OPEN,product,,,28,22876792454961,0,,a23f2050ec1a1a389aaa333ea083b8ce634dc7a9f94529e7aaa460ab81007ce7
+followup-weave-3072-2510400,followup,weave,3072,2510400,4,SAT,SAT,product,,,,,,,ceec660c9796f2ab401034fc1bfb4bb00bdb300dce7115c0fe7b09677ef5ea8a
+followup-weave-3072-2510401,followup,weave,3072,2510401,4,SAT,SAT,product,,,,,,,3b8fe6a3c0490ff74e62933a3d27adc7008ed8d3d34df5ccf68d7007aa01c563
+followup-weave-3072-2510402,followup,weave,3072,2510402,4,OPEN,OPEN,product,,,28,38127987424935,0,,1c7aff5ab53ca7bf3153921a5a651b25a9729567bb2ae52fd133215b7aed7f3a
+followup-weave-3072-2510403,followup,weave,3072,2510403,4,SAT,SAT,product,,,,,,,901dbb5cccd7f7b33b7c7155a1752633e9a049ca4b4bee550ff569124ccedf70
+followup-weave-3072-2510404,followup,weave,3072,2510404,4,SAT,SAT,product,,,,,,,cfb09e391f252fbe1d706eefe7d1e712bed42a693e0db5827fa9ce9490ce2f2f
+followup-weave-3072-2510405,followup,weave,3072,2510405,4,OPEN,OPEN,product,,,26,847288609443,0,,8f412fd5ba52b8ce29f9cc3e6653a7a454ebda6d3722c65766b1da8b98fae93c
+followup-weave-3072-2510406,followup,weave,3072,2510406,4,SAT,SAT,product,,,,,,,c6d6dacf740401756acf62c45ca2e3908750cb6ee71e27431c66c4ca252fbcd0
+followup-weave-3072-2510407,followup,weave,3072,2510407,4,SAT,SAT,product,,,,,,,96fac666f629d7fe623436920871e88c5e65e16686ba3d69de507fa5b79b7b74
+followup-weave-3072-2510408,followup,weave,3072,2510408,4,OPEN,OPEN,product,,,30,68630377364883,0,,9ef486f254b8d265c73272810b94c5485a855990398adfea1da3890ff6bc527c
+followup-weave-3072-2510409,followup,weave,3072,2510409,4,OPEN,OPEN,product,,,26,7060738412025,0,,9e0b9217ad420748a30c89a2d2b83054a016e5efd22b8fd84d336951340c7163
+followup-weave-3072-2510410,followup,weave,3072,2510410,4,OPEN,OPEN,product,,,28,22876792454961,0,,1bb0b15aa3d6eb1a73de9bf81df919e4a0c87268775c783ef9178c345f2c01ce
+followup-weave-3072-2510411,followup,weave,3072,2510411,4,SAT,SAT,product,,,,,,,d14ac14ba14c88bd59629fd499fc4cb826decd50a0c4ff0867459fb5f7939240
+followup-weave-3072-2510800,followup,weave,3072,2510800,8,OPEN,OPEN,product,,,26,9414317882700,0,,0acc9809547b6bc726c1ab9839e2f566e3b6292bbc98155d0116529504ab4481
+followup-weave-3072-2510801,followup,weave,3072,2510801,8,OPEN,OPEN,product,,,28,12709329141645,0,,c81e14fdfeeab187908caa5523b77b696570281d5be90c850bc4e2ef660b5c52
+followup-weave-3072-2510802,followup,weave,3072,2510802,8,SAT,SAT,product,,,,,,,82a36bf563390b597488243045c3fdc557a8d7b56cbfa320d98ba8e81aa67e98
+followup-weave-3072-2510803,followup,weave,3072,2510803,8,OPEN,OPEN,product,,,28,254186582832900,0,,831270f3c2158be04fce8286009deeda0373906e87c39095272ede853a979ebf
+followup-weave-3072-2510804,followup,weave,3072,2510804,8,OPEN,OPEN,product,,,26,7060738412025,0,,4c6a8465657568e40f2850e876d50396467dcbde351d5e4a7669197d5fb37a59
+followup-weave-3072-2510805,followup,weave,3072,2510805,8,OPEN,OPEN,product,,,24,3138105960900,0,,6193bbdad620b910eb6ef7a1f8a8a4ff679e330184284360d8786f81e5e85026
+followup-weave-3072-2510806,followup,weave,3072,2510806,8,OPEN,OPEN,product,,,26,11297181459240,0,,40c69b352dc7f564a057cefbb02805470d3a8083eae23bb9548bb4a8a910a90b
+followup-weave-3072-2510807,followup,weave,3072,2510807,8,OPEN,OPEN,product,,,26,28242953648100,0,,58243633219ed3b1c22145669606da67528f163d98bbc5c5a776ab72b07eda66
+followup-weave-3072-2510808,followup,weave,3072,2510808,8,SAT,SAT,product,,,,,,,f8ae8a05a0686b1ef69c2e7b6e0146d88fd9dbf2f142323038e698c66e058893
+followup-weave-3072-2510809,followup,weave,3072,2510809,8,OPEN,OPEN,product,,,30,343151886824415,0,,c36dead32d19109fff2863e44c541d034d9887aea8157df12da6d55c594040bc
+followup-weave-3072-2510810,followup,weave,3072,2510810,8,OPEN,OPEN,product,,,24,1673656512480,0,,b77689963fe1df6b8cc61af0d68a324651c4e903c314d86d7cd2d918b34c8535
+followup-weave-3072-2510811,followup,weave,3072,2510811,8,OPEN,OPEN,product,,,24,2092070640600,0,,e4c2c85ea79df636c63c18e23febc0569d54d2db97e8585e82bf17b0fc59dc15

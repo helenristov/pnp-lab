@@ -1,0 +1,5 @@
+form,source,n,clauses,each_sign,groups,residual_cap,result,keys,color_result,dimension,tested,rainbows,independent_count,remaining_links,proofs,nodes,sha256
+plane,9,729,19440,40,9,20,UNSAT,0,OPEN,2,9,0,0,,9,345,91c1d315675e81fcbe40769c38b49c1b074407272dcba42b2278a52b828f40d2
+three,12,972,25920,40,12,21,SAT,90,SAT,1,3,2,90,0,12,456,a68af821295657c9478096704f6d3176cae12b373d42d3696c2bdd12f95f5c33
+three,27,2187,58320,40,27,22,OPEN,,SAT,2,9,2,13470,0,27,1013,f595e154fe01d565f4136ba3e04cc65854f5c9d4c6c54dcdcb3df8a4a825b715
+cycle,27,2187,58320,40,27,22,OPEN,,OPEN,0,1,0,648,0,27,1013,6da5e3cd282d758f2f27c189dde481cb3def41c938da06b87a4b7cc313d6c7fd

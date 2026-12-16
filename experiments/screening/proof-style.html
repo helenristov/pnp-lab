@@ -1,0 +1,38 @@
+<style>
+html {background: #edf4f4;color:#183549;font-family:system-ui,sans-serif;line-height:1.66}
+body {max-width:51rem;margin:1.2rem auto 3rem;padding:2rem clamp(.9rem,4vw,3rem);background:white;border-top:6px solid #00746d}
+header#title-block-header {display:none}
+h1,h2,h3 {line-height:1.2;letter-spacing:-.02em;break-after:avoid}
+h2 {color:#00635e;margin-top:2.1rem;padding-top:.9rem;border-top:1px solid #b3cace}
+a {color:#00645f;text-underline-offset:.16em}
+nav {padding:1rem;background:#eff9f7;font-size:.95rem}
+nav>ul {margin:0;padding-left:1rem} nav li {margin:.19rem 0}
+math[display="block"] {padding:1.25rem 0;margin:1.3rem 0;font-size:1.13em;background:#eff6f7;overflow:auto;break-inside:avoid}
+code {font-size:.93em;overflow-wrap:anywhere;background:#eef5f5}
+table {border-collapse:collapse;font-size:.92em;max-width:100%;display:block;overflow:auto;break-inside:avoid}
+th,td {padding:.4rem .75rem;text-align:left;border-bottom:1px solid #b4cacc}th {background:#153445;color:#fff}
+tr:nth-child(even) {background:#eff7f6}
+@media print {html{background:white;font-size:11pt}body{padding:0;margin:0;max-width:none} nav {display:none} math[display=block]{font-size:1em}}
+</style>
+<style>
+#proofdemo h1{font-size:clamp(1.48rem,4vw,2.05rem);margin:.65rem 0}
+#proofdemo .flag,#indexlabel{font:bold .78rem/1.6 ui-monospace,monospace;color:#006960;letter-spacing:.07em}
+#proofdemo .meter{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;background:#122f40;color:white;padding:1rem 1.2rem;margin:1.2rem 0}
+#proofdemo .meter div{flex:1 1 9.7rem}
+#proofdemo .meter span{color:#c1e5e2;font-size:.84rem}
+#proofdemo strong{display:block;font-size:1.4rem;white-space:nowrap}
+#proofdemo .actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin:1rem 0 1.35rem}
+#proofdemo button,#proofdemo select{font:600 .88rem system-ui;color:#00655e;border:1px solid #78aaa6;padding:.56rem .8rem;background:#f4fbfa;border-radius:5px;cursor:pointer}
+#proofdemo button:hover,#proofdemo #flip{background:#006a63;color:#fff}
+#proofdemo select{margin-left:.3em}
+#proofdemo .exrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:.4rem;align-items:center;margin:.4rem 0}
+#proofdemo .exrow span{font:600 clamp(.71rem,2.1vw,1rem)/1.5 ui-monospace,monospace;white-space:nowrap;padding:.48rem .1rem;text-align:center}
+#proofdemo .variable{background:#e0f6f2;color:#005c55}
+#proofdemo .constant{background:#f0f4f7}
+#proofdemo b{color:#00655e;font-size:.8rem}
+#proofdemo .foot{font-size:.88rem;color:#425e6d}
+#proofdemo #foot{margin-top:.8rem}
+#indexlabel{font-size:1rem;margin:2em 0 .4rem}
+@media (max-width:560px){body{margin:0 auto;padding:1.15rem .65rem}#proofdemo .meter div{flex:1 1 7rem}#proofdemo .meter{padding:.8rem}#proofdemo strong{font-size:1.15rem}#proofdemo .meter span{font-size:.76rem}#proofdemo .exrow{gap:.15rem}math[display="block"]{display:block;max-width:100%;overflow:auto}}
+@media print{#proofdemo .actions,#indexlabel{display:none}}
+</style>

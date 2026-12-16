@@ -1,6 +1,6 @@
 # Running Boolean Lock Lab
 
-[Research report](README.md) · [Solver benchmark](benchmarks/) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [13](#locklab-unified) · [14–17](#notes-14-to-17) · [18–19](#notes-18-and-19) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
+[Research report](README.md) · [Solver benchmark](benchmarks/) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [13](#locklab-unified) · [14–17](#notes-14-to-17) · [18–19](#notes-18-and-19) · [20–22](#notes-20-to-22) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
 
 ## Setup
 
@@ -110,6 +110,38 @@ python -B experiments/overlapping/replay.py 4
 
 Expect 19 matching output files from Note 18 and 27 from Note 19. Compressed outputs are compared after decompression. The timing summary uses the original timing logs. To collect new discovery timings separately, run `python -B experiments/overlapping/timing.py experiments/overlapping/rerun 2`. This times discovery in the research code, separately from the ten-solver benchmark.
 
+## Notes 20 to 22
+
+The root `demo.py` and `verify.py` cover Notes 1–19. The three later studies each include a separate checker and a complete replay. The [study index](README.md#full-study-packages-and-proofs) links to the papers, original packages, offline proof pages and code. The checkout already contains the extracted files.
+
+### Run small examples
+
+These use the Python 3.12 standard library. Keep assertions enabled. Run each command from the repository root.
+
+```sh
+(cd experiments/concealed && python -B mini.py)
+(cd experiments/reductions && python -B replay.py --quick)
+(cd experiments/reductions && python -B method.py results/bridge/old-cycle-27.nae)
+(cd experiments/screening && python -B replay.py --quick)
+(cd experiments/screening && python -B cube.py old/weave-32.nae)
+(cd experiments/screening && python -B solve.py results/earlier-miss.nae)
+(cd experiments/screening && python -B solve.py results/no-support.nae)
+```
+
+- [Note 20](experiments/concealed/) checks the 1,074 common clauses and four completions. The free, equal, opposite and conflicting cases have 4, 2, 2 and 0 keys.
+- [Note 21](experiments/reductions/) tests eight saved group cases. The 27-group ring has exactly 648 keys. A `.nae` file starts with the number of groups and number of triples. Each following line gives three distinct zero-based IDs. Every triple needs a 0 and a 1. Zero is a group ID, so omit DIMACS terminators.
+- [Note 22](experiments/screening/) checks 1,200 tiny substitutions and the 960 free groups. The final examples yield `SAT` and `OPEN`. The second has a key the procedure misses. To check the interactive HTML with Node.js, run `(cd experiments/screening && node test-demo.cjs)`.
+
+### Run the full studies
+
+Follow the [setup and replay commands](README.md#replay-studies-20-22) for Linux or WSL. All three ship the same NumPy pin. The large signed inputs take several minutes to regenerate and require space for millions of clauses in memory. The scripts compare decompressed gzip contents.
+
+| Study | Smaller run | Full replay checks |
+| --- | --- | --- |
+| 20 | `(cd experiments/concealed && python -B demo.py residual-cycle-27)` checks one saved example. | 77 outputs including regenerated proofs. Use `replay.py 1` to reduce peak memory. |
+| 21 | `(cd experiments/reductions && python -B replay.py --groups)` skips the full signed examples. | 63 outputs including the signed inputs’ group maps and checked keys. |
+| 22 | `(cd experiments/screening && python -B replay.py --quick)` checks saved examples and finite cases. | 26 outputs including the walk, disjoint triples, stored witnesses and expansion to the original 248,832 dials. |
+
 ## Solver benchmark
 
 **Current ten-way comparison.** Use Python 3.12 on Linux. The first command verifies the original 108,000 timed calls and reproduces the tables and scorecard in a temporary directory. The second prints the ranking with and without the 40 impossible parity instances. No solver packages are required to verify the data.
@@ -127,7 +159,7 @@ Run `python -B benchmarks/verify.py` to check all 97,200 recorded calls and rege
 
 ## Three ways to run the work
 
-**1. Run the examples.** Call `python demo.py` for all nineteen or pass a single study number. The [newer examples](#notes-14-to-17) also run with the standard library.
+**1. Run the examples.** Call `python demo.py` for Notes 1–19 or pass a single number in that range. [Notes 20–22](#notes-20-to-22) have separate checks. The [newer examples](#notes-14-to-17) also run with the standard library.
 
 ```sh
 python demo.py 4
@@ -142,7 +174,7 @@ python demo.py 13
 
 The first demonstrates why a group of five succeeds where four fail. The second contrasts a 64-dial success with a five-dial stall. The third finds an 18-dial move and verifies the fixed 27-dial rule. The fourth discovers an adaptive 27-dial rule and recognizes a 101-dial construction. Notes 10 and 11 show how the four-dial obstruction can be repaired and prove two turns missed by the earlier search. Note 12 compares three proofs of the same turn on 50 dials. `SAT` means a verified key, `UNSAT` means no key exists, and `UNKNOWN` means the method could not decide.
 
-**2. Check the records.** This checks the saved data without rerunning the expensive searches. It also exercises small formulas with known answers, replays proofs, matches the original inputs across studies, and verifies the keys.
+**2. Check the records for Notes 1–19.** This checks the saved data without rerunning the expensive searches. It also exercises small formulas with known answers, replays proofs, matches the original inputs across studies, and verifies the keys.
 
 ```sh
 python verify.py

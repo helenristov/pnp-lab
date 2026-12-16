@@ -2,7 +2,7 @@
 
 **Boolean Lock Lab · Research synopsis · 15 December 2026**
 
-[All nineteen studies](README.md#4-research-papers-by-focus-area) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Note 12](papers/Safe-Turn-Depth.pdf) · [Note 13](papers/LockLab-Unified.pdf) · [Unified](benchmarks/unified/) · [Note 18](experiments/exception-choices/) · [Note 19](experiments/overlapping/) · [Run the examples](RUNNING.md)
+[All 22 studies](README.md#4-research-papers-by-focus-area) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Note 12](papers/Safe-Turn-Depth.pdf) · [Note 13](papers/LockLab-Unified.pdf) · [Unified](benchmarks/unified/) · [Note 18](experiments/exception-choices/) · [Note 19](experiments/overlapping/) · [Note 20](experiments/concealed/) · [Note 21](experiments/reductions/) · [Note 22](experiments/screening/) · [Run the examples](RUNNING.md)
 
 **Unified can recognize and exploit mathematical structure by combining rules that look unrelated.** In 40 benchmark locks, each dial appeared twice in the parity equations. That made the total count of ones across all the equations even, yet the rules required an odd total. That contradiction ruled out every possible key at once. The five external solvers took [about 47 to 129 times as long](benchmarks/unified/competition/results/sensitivity.csv) on average to reach the same conclusion on these 40 locks. [See how the comparison changes on other inputs](README.md#2-solver-benchmark-results).
 
@@ -153,6 +153,8 @@ The [combined analysis](experiments/combined/) counts each shared formula once. 
 
 [Note 19’s search comparison](experiments/overlapping/results/summary.csv) uses a different benchmark from the Unified competition. On 144 new formulas, signed branching answered 141 decisions within the original node cap, up from 110. It finished 128 complete covers, up from 84. [The larger run](experiments/overlapping/results/followup.csv) established the remaining answers without giving the capped search credit for them.
 
+[Note 22’s screening experiment](experiments/screening/results/new.csv) tested which triples to use before solving local equations. On 120 fresh altered problems the median largest local system shrank from 288 groups to 12. The procedure produced 120 checked keys, up from 92 with Note 21. It left all 30 problems open when a quarter of the rules changed in a separate test. A [random walk](experiments/screening/results/walk.csv) found a key on all 534 solvable problems. These are experiments in finding keys on group problems. Unified’s code and timing comparison are unchanged.
+
 ### Mathematical formulation
 
 The [rank argument](experiments/choices/PROOFS.md) bounds the cost of conditioning on enough bits to leave a binary formula. A grid family requires linear rank by that route. The [block method](experiments/repetition/PROOFS.md) handles certain large grids because it only needs to remember the interaction of a small part with the rest. The [coordinated reduction](experiments/interfaces/PROOFS.md) can shrink an entire ring even when no pair of dials is forced to agree. Each result concerns a specific representation.
@@ -164,6 +166,12 @@ On a separate [128-dial random example](experiments/safe-moves/examples/lock128.
 [Note 18](experiments/exception-choices/THEORY.md) found that a compact pattern can leave an NP-complete task when we try to recover a key. Its bounded cover search finished 300 of 328 random inputs. A larger diagnostic traversal counted every key on all 328, including nine previously unresolved inputs that proved impossible.
 
 [Note 19](experiments/overlapping/THEORY.md) proposes an extension where the number of free cycles is logarithmic in the size of a specially constructed lock. On 256-dial controls, four choices determined 792 varying exception rows. Preserving the signs of the original clauses was essential. The algebraic shortcut assumes that the core is identifiable and uniquely forced. These finite checks do not prove the general mathematical claim.
+
+[Note 20](experiments/concealed/THEORY.md) removed the difference in occurrence counts. On two constructed families the signs still revealed groups of copies and complements. One example reduced 209,952 dials to six choices. A different signing with the same parity information left 64 choices. In general the surviving rules can still encode an NP-complete problem.
+
+[Note 21](experiments/reductions/THEORY.md) reconstructed the order of a ring of 27 groups and counted exactly 648 keys. A second method combined local options on a 248,832-dial construction. [Note 22](experiments/screening/THEORY.md) found a partial key for that same construction. Fixing 2,112 of the 3,072 groups leaves every possible completion of the other 960 groups valid. The $2^{960}$ completions represent freedom once a suitable partial key has been found.
+
+The [conditional bounds](README.md#mathematical-results) identify two costs. We must find a useful representation efficiently, and we must bound the remaining search. One proposed bound covers a fixed substitution after logarithmically many restricted edits. The substitution can exclude every key. A separate solvable family forces a linear cover for this screen.
 
 ## What a proof would still need
 

@@ -1,6 +1,6 @@
 # LockLab
 
-[Open the interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#2-solver-benchmark-results) · [Key insights](#3-breakthroughs-and-key-insights) · [19 papers](#4-research-papers-by-focus-area) · [Run the code](#6-code-to-reproduce-the-work) · [README archive](archive/)
+[Open the interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#2-solver-benchmark-results) · [Key insights](#3-breakthroughs-and-key-insights) · [22 papers](#4-research-papers-by-focus-area) · [Run the code](#6-code-to-reproduce-the-work) · [README archive](archive/)
 
 ## 1. Introduction to LockLab
 
@@ -18,7 +18,11 @@ Checking a proposed key takes at most $3m$ literal tests. Finding one requires c
 
 > **Unified’s standout strength is recognizing and exploiting mathematical structure hidden across many clauses.** On 40 impossible parity locks, a single algebraic contradiction ruled out every key. Unified averaged **0.201 ms** on those locks. The fastest external solver on that group averaged **9.539 ms**.
 
-[LockLab Unified](benchmarks/unified/) is the complete solver used in the comparison below. The later studies test additional ideas separately. **P versus NP remains open.**
+[LockLab Unified](benchmarks/unified/) is the complete solver in the benchmark. The later studies run separately. **P versus NP remains open.**
+
+**What changed in Notes 20–22?** We learned how to recover hidden groups of dials in two constructed families, then solve some of the rules between those groups. On one lock with **248,832 dials**, we found a partial key that leaves **960 groups free**. Every one of the $2^{960}$ ways to finish that key works. Finding a single key therefore takes **no guesses among those 960 groups** once the partial key is known. The hard question is how to find such a starting point, or prove that no key exists, on an arbitrary input.
+
+[See the worked example](#one-lock-three-reductions) · [Compare the experimental methods](#checked-keys-in-notes-2022) · [Read the limits of the bound](#mathematical-results)
 
 <a name="benchmark-results"></a>
 
@@ -99,9 +103,11 @@ Times are in milliseconds. The two group columns show mean PAR-2. The last colum
 
 [Ten-way protocol and family results](benchmarks/unified/competition/) · [All metrics by family](benchmarks/unified/competition/results/summary.csv) · [Paired wins and losses](benchmarks/unified/competition/results/paired.csv) · [Sensitivity to test mix](benchmarks/unified/competition/results/sensitivity.csv) · [Machine and versions](benchmarks/unified/competition/results/environment.json) · [Earlier nine-way run](benchmarks/#earlier-comparison)
 
-### New experimental results from Notes 18 and 19
+<a name="new-experimental-results-from-notes-18-and-19"></a>
 
-The newer search ranks a dial by tracing where its neighbors occur with the opposite sign. The original search uses weighted occurrence counts. Both propagate forced settings and have the same $n^2$ discovery-node cap per formula. LockLab generated two separate random 3-SAT samples for these experiments, each with about 4.26 clauses per variable. The [328 earlier formulas](experiments/overlapping/instances.py) reproduce the Note 17 trials. The [144 new formulas](experiments/overlapping/study.py) include 24 at each of 96, 128, 160, 192, 224 and 256 dials, for a total of 82 solvable and 62 impossible locks. Neither sample enters the ten-solver ranking. A **decision** needs one key or a proof that none exists. A **complete cover** must account for all possible keys, including branches where later checks may reject every setting.
+### Signed branching in Notes 18 and 19
+
+The signed search ranks a dial by tracing where its neighbors occur with the opposite sign. The original search uses weighted occurrence counts. Both propagate forced settings and have the same $n^2$ discovery-node cap per formula. LockLab generated two separate random 3-SAT samples for these experiments, each with about 4.26 clauses per variable. The [328 earlier formulas](experiments/overlapping/instances.py) reproduce the Note 17 trials. The [144 new formulas](experiments/overlapping/study.py) include 24 at each of 96, 128, 160, 192, 224 and 256 dials, for a total of 82 solvable and 62 impossible locks. Neither sample enters the ten-solver ranking. A **decision** needs one key or a proof that none exists. A **complete cover** must account for all possible keys, including branches where later checks may reject every setting.
 
 | Task | Count rule | Signed rule | Additional completions | Total nodes, count → signed |
 | --- | ---: | ---: | ---: | ---: |
@@ -117,11 +123,38 @@ A separate [larger diagnostic search](experiments/exception-choices/results/cens
 
 [Full counts](experiments/overlapping/results/summary.csv) · [By size](experiments/overlapping/results/by-size.csv) · [Matched control](experiments/overlapping/results/controls.csv) · [Timing protocol](experiments/overlapping/timing.py) · [Timing results](experiments/overlapping/results/paired-times.csv) · [Follow-up](experiments/overlapping/results/followup.csv)
 
+<a name="checked-keys-in-notes-2022"></a>
+
+### How often did the new methods find a key?
+
+Notes 20–22 use **separate, synthetic tests**. Note 20 hides groups in signed 3-SAT formulas. Notes 21 and 22 also test the smaller problems that remain after grouping. Each rule on these groups requires **at least one 0 and at least one 1** among three values. This is the *not-all-equal* (NAE) condition.
+
+On **120 fresh altered problems**, Note 22 found **120 checked keys**, up from **92** with Note 21. The median size of the largest system passed to local algebra fell from **288 groups to 12**. In the same test, a random walk also found all 120 keys.
+
+| Group problems in the [Note 22 comparison](experiments/screening/results/audit.txt) | Inputs | Note 21 | Note 22 | [Random walk](experiments/screening/results/walk.csv) |
+| --- | ---: | ---: | ---: | ---: |
+| [Earlier cases used in development](experiments/screening/results/prior.csv) | 120 | 89 | 120 | 120 |
+| [Fresh seeds, same construction](experiments/screening/results/new.csv) | 120 | 92 | 120 | 120 |
+| [Increasing fractions of changed rules](experiments/screening/results/density.csv) | 120 | 19 | 90 | 120 |
+| [Earlier small random controls](experiments/screening/results/small.csv) | 144 | 0 | 17 | 144 |
+| [Large random controls](experiments/screening/results/large.csv) | 30 | 0 | 0 | 30 |
+| **Checked keys across these panels** | **534** | **200** | **347** | **534** |
+
+[LockLab generated the panels](experiments/screening/panels.py). The fresh cases use 768 or 3,072 groups with six levels of changes. The density experiment swaps equal-valued occurrences, preserving a known solution that the search never sees. **All 534 problems are solvable.** The table measures how often each method returned a valid key. It cannot assess rejection of impossible locks or rank running times. None of these cases contributes to Unified’s benchmark score.
+
+**Where the improvement stopped.** At change rates of $1/32$, $1/16$ and $1/8$, Note 22 found all 30 keys at each rate. At $1/4$ it found **0 of 30**. Each of the six attempted reductions per input left too many disjoint triples for the configured search budget. [Disjoint triples certify this for all 180 attempts](experiments/screening/results/packing.csv). A better choice within the same cover budget cannot finish those reductions.
+
 ## 3. Breakthroughs and key insights
 
 ### A. Mathematical structure
 
-**Seven free dials account for all 50 keys.** In [one 128-dial lock](experiments/exception-choices/results/lock128.cnf), all 50 keys agree on 121 dials. Substituting those fixed values satisfies 541 of the 545 clauses. Four remaining rules divide the free dials into two groups of three and one independent dial.
+**From a single turn to a whole key.** [Notes 1–2](experiments/algebraic/) start with the idea of labeling each dial so that all ones opens the lock. If $m_i$ records whether to flip a label, the original key must satisfy $x_i=1\oplus m_i$. Choosing the right labels already requires finding a key. On two 12-dial examples with the same unique solution, looking at three dials at a time solved one and stalled on the other. Looking at four solved both.
+
+[Note 3](experiments/safe-dial/), [Note 4](experiments/safe-groups/) and [Note 5](experiments/hidden-links/) ask what can be learned from a trial, a group or a chain of implications. If every solution makes $x_i$ and $x_j$ opposite, replacing $x_j$ by $1\oplus x_i$ removes a choice without losing any keys. The later work asks whether we can discover enough of these relationships to solve a whole lock.
+
+**Sometimes it is easier to construct the entire key.** [Notes 14](experiments/choices/PROOFS.md), [15](experiments/repetition/PROOFS.md) and [16](experiments/interfaces/PROOFS.md) compare branching on independent bits, reusing tables and changing several groups together. A grid can force the first method to use linearly many bits while a small table still captures how a block meets its neighbors. [Note 17](experiments/safe-moves/PROOFS.md) proposes a family where linear algebra recovers the unique key in polynomial time, yet certifying even a small substitution in the specified resolution system requires exponential proof length. The restriction to that proof system is essential.
+
+**Seven unfixed dials account for all 50 keys.** In [one 128-dial lock](experiments/exception-choices/results/lock128.cnf), all 50 keys agree on 121 dials. Substituting those values satisfies 541 of the 545 clauses. Four remaining rules divide the other dials into two constrained triples and one independent dial.
 
 | Group | What the rules say | Valid settings |
 | --- | --- | ---: |
@@ -155,6 +188,32 @@ Eight sets of variants gave these same counts at 256 dials. In the broader [cons
 
 [All 128 settings](experiments/exception-choices/results/lock128.csv) · [Row-by-row map](experiments/overlapping/results/example-map.csv) · [Cycle controls](experiments/overlapping/results/paired.csv) · [Binding and impossible variants](experiments/overlapping/results/stress.csv)
 
+**Can we recover groups when counts hide them?** [Note 20](experiments/concealed/) removes the frequency clue in Note 19. A detector uses the signs of individual literals and a known 81-dial pattern to propose groups, then checks which dials must agree or disagree. In one [209,952-dial example](experiments/concealed/results/runs.csv), 5,598,720 clauses reduce to **six independent choices and 64 keys**. A different signing with the same parity summary leaves **64 independent choices**. Both results rely on constructed structure.
+
+**Do the groups solve the lock?** One [2,187-dial input](experiments/concealed/results/residual.csv) reduced to 27 groups and still returned `OPEN`. [Note 21](experiments/reductions/) recovered a ring order and counted the ways to close it using 216 states. The result was **exactly 648 keys**. On a smaller ring, changing how the ends connect gave 0, 0 and 294 keys. The connections between groups can decide whether the lock opens.
+
+<a name="one-lock-three-reductions"></a>
+
+#### One lock, three reductions
+
+Follow the same `weave-32` example from its [original signed clauses](experiments/reductions/results/lifts.csv) to a [partial key](experiments/screening/results/free-960.txt). A star means that either bit works, independently of every other star.
+
+| Step | What remains | What we know |
+| --- | --- | --- |
+| Recover signed copies | 248,832 dials → 3,072 groups of 81 | Each dial follows its group bit or its complement. The 6,635,520 clauses reduce to 4,096 distinct NAE rules. |
+| Solve between groups | 32 local systems, four settings each | Note 21 tested 128 local settings and 1,017 pairs, made 32 repairs and checked a full key. Finding the groups also took 113,232 local search nodes. A separate certificate accounts for at least $6^{32}$ keys. |
+| Leave choices open | 2,112 fixed group values and 960 stars | Note 22 exhibits a partial key for which every rule already has both a 0 and a 1. In a rule like `(*, 1, 0)` the star can never spoil it. |
+
+With the other groups held at their specified values, **every one of the $2^{960}$ completions works**. Each group’s 81 dials must move together with the indicated signs. The [check against the original lock](experiments/screening/results/lift.txt) found 3,317,760 clauses true by substitution alone and 3,317,760 more with a fixed true literal. These 2,112 chosen values need not be common to all keys.
+
+Let $h$ be the number of 96-group rings. A [larger set of compatible choices](experiments/screening/THEORY.md) gives the stronger lower bound
+
+$$
+\#\mathrm{keys}\ \ge\ 2^{29h}3^{2h}=2^{928}3^{64}\qquad(h=32).
+$$
+
+The distinction matters. The 648 count on the ring is exact. Here we know how to generate many keys and have no exact total.
+
 ### B. Solver improvements
 
 | Finding | What worked | Where it fell short |
@@ -164,19 +223,26 @@ Eight sets of variants gave these same counts at 256 dials. In the broader [cons
 | [Reuse repeated subproblems](benchmarks/reuse/) | A pilot achieved an 11.02× median paired speed ratio on seven presentations of one impossible 89-dial construction. | It never switched on the 2,160 benchmark inputs and won only once on the solvable variants. |
 | [Combine the recorded evidence](experiments/combined/) | Across Notes 14–17, capped methods together covered 2,074 distinct locks. Follow-ups increased coverage to 2,088. | These counts combine separate runs. Unified solved all [72 remaining locks](experiments/combined/remaining.csv). |
 | [Use signs when choosing branches](experiments/overlapping/) | The search for the seven-dial cover fell from 1,939 to 869 nodes. Median discovery time fell from 7.15 to 5.12 ms over 31 paired runs. | Scoring cost more per node. Finding just one key in an earlier direct search took 221 nodes. |
+| [Recover signed groups](experiments/concealed/) | Two constructed families yielded groups even after individual occurrence counts stopped distinguishing dials. | All 144 random controls fell outside the detector’s filters. |
+| [Solve the rules between groups](experiments/reductions/results/lifts.csv) | Across 12 full signed examples, the study checked nine keys and established three impossibilities. | A failed attempt to combine a restricted list of options can miss a valid key. |
+| [Choose local equations first](experiments/screening/results/ablation.csv) | With the same later steps, the previous selection rule yielded 60 keys on the fresh 120 cases. The new rule yielded 120. | Randomly shuffling the scores yielded zero. These comparisons reuse the same cases and add no new test inputs. |
 
-#### Why focus on 41 locks?
+<a name="why-focus-on-41-locks"></a>
 
-The solver proved a safe first move on all [41 selected locks](experiments/proof-gaps/results/41-Lock-Keys.csv). Repairs alone finished 22. Trying pairs of settings found the remaining 19 keys. A safe first move can leave a difficult search ahead.
+#### How far can one safe move take us?
+
+[Notes 6–8](experiments/conditional-repairs/) separate three questions. Can a solver commit to one value, can it repair any solution that used the other value, and how much search remains? On [41 selected locks](experiments/proof-gaps/results/41-Lock-Keys.csv) the solver proved a safe first move every time. Repairs alone finished 22. Trying pairs of settings found the remaining 19 keys.
+
+[Notes 9–12](experiments/one-dial/) ask how many other dials a repair must read and how to discover it. A revised search proved a turn on 130 earlier misses, then missed five eligible cases in a fresh sample. A second split choice recovered those five. [The follow-up](experiments/depth/) proved a turn on all 89 eligible cases in another 100 locks. These counts measure **one certified move**. Completing the lock can require more work.
 
 <a name="mathematical-results"></a>
 
 ### C. Establishing bounds for P = NP
 
-Let $N$ denote the encoded input length and $r$ the number of independent binary choices left by a reduction. Suppose discovery takes polynomial time $p(N)$ and testing a choice, including recovering and checking a key, takes polynomial time $q(N)$. Then
+Let $N$ denote the encoded input length and $r$ the number of binary choices a correct reduction still needs to search. Suppose discovery takes polynomial time $p(N)$ and testing a choice, including recovering and checking a key, takes polynomial time $v(N)$. Then
 
 $$
-T(N)\le p(N)+2^r q(N).
+T(N)\le p(N)+2^r v(N).
 $$
 
 A fixed constant $c$ with the following guarantee for **every input** would suffice.
@@ -186,7 +252,7 @@ r\le c\log_2N
 \quad\Longrightarrow\quad
 2^r\le N^c
 \quad\Longrightarrow\quad
-T(N)\le p(N)+N^c q(N).
+T(N)\le p(N)+N^c v(N).
 $$
 
 | Result | Exact scope |
@@ -196,8 +262,30 @@ $$
 | [Rank, Note 14](experiments/choices/PROOFS.md) | For the specified cover problem, the greedy rank is between the optimum $\kappa$ and $3\kappa$. A grid family forces linear rank. |
 | [Cost of certification, Notes 17–19](experiments/overlapping/THEORY.md) | The proposed construction separates global recovery from certifying small substitutions by ordinary resolution. In Note 19 the substitution affects 1 through $\lfloor n/16\rfloor$ variables. The proof restriction matters. |
 | [Logarithmic choices, Note 19](experiments/overlapping/THEORY.md) | On a promised family, degree counts identify a core. Linear algebra fixes it. Each implication cycle then needs one bit, leaving $k=\Theta(\log n)$ choices and a polynomial search. The degree gap and core uniqueness are assumptions about this family. |
+| [Hidden groups, Note 20](experiments/concealed/THEORY.md) | One constructed family retains logarithmically many independent choices after the frequency clue disappears. With different links, the problem between groups can still encode NP-complete NAE-3-SAT. |
+| [Independent groups, Note 22](experiments/screening/THEORY.md) | On the unedited family with $g=96h$ groups, the proposed sharp maximum number of groups we can leave independently free while fixing the rest is $D(F_h)=30h=5g/16$. Those free groups need no search. |
 
-**What remains open.** One short description of the keys is useful only if we can discover it efficiently. The procedure must preserve at least one key on every solvable input, reject every impossible input correctly and bound all intermediate work. [Note 18](experiments/exception-choices/THEORY.md) shows that even a known exception pattern can leave an NP-complete recovery problem. The next test is to hide the difference in how often core and non-core variables appear, which currently reveals the core in Note 19.
+#### What must stay small through successive reductions?
+
+**Combining lists of local choices.** In [Note 21](experiments/reductions/THEORY.md), let $a$ be the largest number of local bits enumerated, $b$ the largest list length and $\tau$ the fewest components whose removal leaves compatible binary partitions. The remaining tables either allow every pair or impose a consistent same-side or opposite-side rule. The proposed procedure identifies at most $3\tau$ components to try explicitly, giving
+
+$$
+T_{\mathrm{lists}}(N)\le \mathrm{poly}(N)\left(2^a+b^2+b^{3\tau}\right).
+$$
+
+This is polynomial when $a=O(\log N)$, $b$ is polynomial and $\tau\log_2\max(2,b)=O(\log N)$. It searches the **listed** choices. A proof that no listed choices fit may leave other keys unexamined.
+
+**Screening before elimination.** In [Note 22](experiments/screening/THEORY.md), $d$ counts the most free coordinates over the three-element field tried in a local system after fixing a common shift. A *cover* is a set of variables meeting every remaining triple in one component. Let $q$ be the largest cover used. For one fixed substitution, without the implementation’s cutoff, the proposed bound is
+
+$$
+T_{\mathrm{restricted}}(N)\le \mathrm{poly}(N)\left(3^d+2^q\right).
+$$
+
+The terms add because the method fixes a local substitution before solving the remaining rules. For $k$ swaps of occurrences in the clean construction, with no row reused and with degree four and pair uniqueness preserved, at most $20k$ row selections change. Each local system has at most $\max(12,504k)$ groups. The draft argument gives $d=O(1+k)$ and either a conflict or $q=O(k)$ for the first, unrotated substitution. Thus $k=O(\log N)$ gives polynomial work **on that restriction**. A conflict can rule out that substitution alone.
+
+**Where a universal bound breaks.** An [explicit solvable family](experiments/screening/THEORY.md#an-explicit-infinite-family-that-the-screen-misses) with $g=3L$ groups, $L\ge17$, gives every rule a score of zero. Any cover needs at least $L=g/3$ variables. The linear lower bound rules out a universal logarithmic cover for this screen. A different approach could still solve these inputs efficiently.
+
+**What remains open.** Can we find a family of substitutions in polynomial time that keeps at least one key whenever a key exists, while bounding the total work across all substitutions? For an impossible lock, we must also show that the alternatives exhaust every possibility. [Note 18](experiments/exception-choices/THEORY.md) shows why merely predicting the parity exceptions is insufficient. Even a known pattern can leave an NP-complete recovery problem.
 
 ### Why 3-SAT is NP-complete
 
@@ -207,7 +295,7 @@ A proposed assignment can be checked in polynomial time, so 3-SAT is in NP. The 
 
 ## 4. Research papers by focus area
 
-These 19 notes are exploratory research drafts. The mathematical arguments in the later notes still need independent review. Each paper appears once under its main question. The study links lead to code, data and derivations.
+These 22 notes are exploratory research drafts. The mathematical arguments in the later notes still need independent review. Each paper appears once under its main question. The study links lead to code, data and derivations.
 
 ### A. Mathematical structure
 
@@ -218,8 +306,10 @@ These 19 notes are exploratory research drafts. The mathematical arguments in th
 | [04 · Safe groups](papers/Safe-Groups.pdf) | [Can a group satisfy every rule it touches?](experiments/safe-groups/) |
 | [05 · Hidden links](papers/Hidden-Links.pdf) | [How can probes recover equalities across clauses?](experiments/hidden-links/) |
 | [16 · Coordinated reductions](papers/LockLab-Coordinated-Reductions.pdf) | [When do joint substitutions expose small tables?](experiments/interfaces/) |
-| **[18 · Many exceptions, few choices?](papers/LockLab-Exception-Choices.pdf)** | [Seven free dials, 50 keys and the cost of recovering a key from a pattern](experiments/exception-choices/) |
+| **[18 · Many exceptions, few choices?](papers/LockLab-Exception-Choices.pdf)** | [Seven unfixed dials, 50 keys and the cost of recovering a key from a pattern](experiments/exception-choices/) |
 | **[19 · What parity leaves out](papers/LockLab-Overlapping.pdf)** | [Overlapping exceptions, identical equations with different keys and signed branching](experiments/overlapping/) |
+| **[20 · Finding hidden groups of dials](papers/LockLab-Concealed.pdf)** | [How can we recover linked dials when all their occurrence counts match?](experiments/concealed/) |
+| **[21 · What survives between groups?](papers/LockLab-Reductions.pdf)** | [Can we count keys on rings or combine local choices without trying every tuple?](experiments/reductions/) |
 
 ### B. Solver improvements
 
@@ -232,6 +322,7 @@ These 19 notes are exploratory research drafts. The mathematical arguments in th
 | [11 · The 130 missed repairs](papers/The-130-Missed-Repairs.pdf) | [Which proof strategies recover missed turns?](experiments/one-dial/) |
 | **[13 · LockLab Unified](papers/LockLab-Unified.pdf)** | [How do algebra, proofs and complete search work together?](benchmarks/unified/) |
 | [15 · Repeated subproblems](papers/LockLab-Repeated-Subproblems.pdf) | [When does recognizing a repeated problem repay its cost?](experiments/repetition/) |
+| **[22 · Which equations should wait?](papers/LockLab-Screening.pdf)** | [How does selecting triples before elimination change the remaining work?](experiments/screening/) |
 
 ### C. Bounds and proof complexity
 
@@ -243,7 +334,17 @@ These 19 notes are exploratory research drafts. The mathematical arguments in th
 | [14 · Logarithmic choices](papers/LockLab-Logarithmic-Choices.pdf) | [Can rank bound the decisions needed to reduce a formula to 2-SAT?](experiments/choices/) |
 | [17 · A key before a safe turn](papers/LockLab-Safe-Moves.pdf) | [Can global recovery cost less than certifying a local change?](experiments/safe-moves/) |
 
-[Note 18 mathematical appendix](experiments/exception-choices/THEORY.md) · [Note 19 mathematical appendix](experiments/overlapping/THEORY.md) · [Full synopsis](SYNOPSIS.md) · [Archived editions](archive/)
+#### Full study packages and proofs
+
+Each folder below contains the paper, source, inputs or generators, keys, proof files, raw logs, results and a checksum manifest. Use the Markdown proofs on GitHub. To use an offline index, save the HTML and open it in a browser. The Note 22 index lets you flip all 960 free groups.
+
+| Study | Browse the files | Mathematical appendix | Offline index | Original ZIP |
+| --- | --- | --- | --- | --- |
+| 20 · Hidden groups | [Files](experiments/concealed/) | [Proofs](experiments/concealed/THEORY.md) | [HTML](experiments/concealed/Proofs.html) | [Part 1](downloads/LockLab-Concealed.zip.001) · [2](downloads/LockLab-Concealed.zip.002) · [3](downloads/LockLab-Concealed.zip.003) |
+| 21 · Rules between groups | [Files](experiments/reductions/) | [Proofs](experiments/reductions/THEORY.md) | [HTML](experiments/reductions/LockLab-Reductions-Proofs.html) | [ZIP](downloads/LockLab-Reductions.zip) |
+| 22 · Screening equations | [Files](experiments/screening/) | [Proofs](experiments/screening/THEORY.md) | [Interactive HTML](experiments/screening/LockLab-Screening-Proofs.html) | [ZIP](downloads/LockLab-Screening.zip) |
+
+[Join the three parts of Note 20](#study-packages) · [Note 18 appendix](experiments/exception-choices/THEORY.md) · [Note 19 appendix](experiments/overlapping/THEORY.md) · [Research synopsis](SYNOPSIS.md) · [Archived editions](archive/)
 
 <a name="how-unified-works"></a>
 
@@ -276,6 +377,16 @@ Note 19 assigns a literal a starting weight of $1+8c_2+c_3$, where $c_2$ and $c_
 
 [Unified decision rules](benchmarks/unified/#decision-rules) · [Signed score equations](experiments/overlapping/THEORY.md) · [Independent tree checker](experiments/overlapping/check.cpp)
 
+#### From signed clauses to a checked key in Notes 20–22
+
+1. **Find copies and complements.** [Note 20](experiments/concealed/discover.py) checks candidate groups against the signed clauses. A proved relation $x_v=z_i\oplus\sigma_v$ replaces dial $v$ with group bit $z_i$ or its complement. A pair of complementary clauses on three groups requires both values to appear.
+2. **Read the rules between groups.** [Note 21](experiments/reductions/method.py) checks for a ring it can count exactly. On other examples it assembles compatible choices from smaller systems. An exact count of zero on a verified ring proves `UNSAT`. Failing to find compatible choices in a partial list leaves the input `OPEN`.
+3. **Select equations before elimination.** [Note 22](experiments/screening/screen.py) joins two groups when they share a triple. A pair earns one point if both groups also share a neighbor besides the third member. A triple joins the first local systems if at least two of its three pairs score. Every deferred rule stays in the problem.
+4. **Keep one color flexible.** The procedure solves local equations modulo three and checks that each selected triple received three different colors. It makes two colors take opposite Boolean values, leaving the third flexible. A failed coloring sends those rows back to the remaining problem.
+5. **Check the remaining triples.** The [completion routine](experiments/screening/residual.py) uses parity, removes rows with a private variable and tries matching. For a remaining component it tries assignments to a cover. With one value fixed in every triple, the leftover conditions have at most two literals each, so a 2-SAT algorithm can finish. The [screened solver](experiments/screening/solve.py) checks a key against every input rule and returns `SAT` or `OPEN`. It cannot establish `UNSAT`.
+
+**What did the score detect?** On the fresh panel it deferred 4,925 of 5,000 changed rows (98.5%) and 65,950 unchanged rows. Only **6.95%** of deferred rows had actually changed. The score helps choose which equations to solve together. It would be a poor way to label individual equations as unreliable.
+
 <a name="reproduce-the-work"></a>
 
 ## 6. Code to reproduce the work
@@ -290,7 +401,19 @@ python -B demo.py 19
 python -B verify.py
 ```
 
-Note 18 checks all 128 settings of the seven free dials and finds 50 keys. Note 19 compares the 16-, 12- and zero-key cases. On the last one the decoder says `OPEN`. A separate checked proof establishes zero keys. Use `python -B demo.py` for all 19 examples.
+Note 18 checks all 128 settings of the seven unfixed dials and finds 50 keys. Note 19 compares the 16-, 12- and zero-key cases. On the last one the decoder says `OPEN`. A separate checked proof establishes zero keys. The root `demo.py` and `verify.py` cover Notes 1–19. Run `python -B demo.py` without a number for those 19 examples.
+
+**Try Notes 20–22 with the Python standard library.** From the repository root, these commands check the small hidden-group construction, count the ring’s keys and verify the 960 free groups. The last two compare a repaired example with a solvable case the screen misses.
+
+```sh
+(cd experiments/concealed && python -B mini.py)
+(cd experiments/reductions && python -B replay.py --quick && python -B method.py results/bridge/old-cycle-27.nae)
+(cd experiments/screening && python -B replay.py --quick)
+(cd experiments/screening && python -B solve.py results/earlier-miss.nae)
+(cd experiments/screening && python -B solve.py results/no-support.nae)
+```
+
+Expect 4, 2, 2 and 0 keys for the four completed templates in Note 20, 648 on the ring, and then `SAT` and `OPEN` on the final two problems. To test the interactive proof page with Node.js, run `(cd experiments/screening && node test-demo.cjs)`.
 
 **Check the benchmark and its ranking from saved calls.** These commands verify the answers, reproduce the tables and print the ranking with and without the 40 impossible parity locks.
 
@@ -300,12 +423,41 @@ python -B benchmarks/unified/competition/sensitivity.py
 python -B experiments/combined/check.py
 ```
 
-**Run Unified and regenerate both recent studies.** Use Linux or WSL with a C++17 compiler supporting unsigned 128-bit integers. The trace should return `101101001`. The replay rebuilds the trees and compares 19 outputs for Note 18 and 27 for Note 19. One summary uses the two original timing inputs.
+**Run Unified and regenerate Notes 18 and 19.** Use Linux or WSL with a C++17 compiler supporting unsigned 128-bit integers. The trace should return `101101001`. The replay rebuilds the trees and compares 19 outputs for Note 18 and 27 for Note 19. One summary uses the two original timing inputs.
 
 ```sh
 python -B benchmarks/unified/locklab.py benchmarks/unified/examples/mixed.cnf --trace
 python -B experiments/check_frontier.py --full --jobs 4
 ```
+
+<a name="replay-studies-20-22"></a>
+
+**Regenerate Notes 20–22.** The full experiments use Python 3.12, NumPy 2.3.5 and a C++17 compiler with unsigned 128-bit support on Linux or WSL. The largest example has over 6.6 million clauses. Each replay works in temporary storage and compares results to the published files, decompressing gzip logs before comparison.
+
+```sh
+python -m venv .venv-studies
+. .venv-studies/bin/activate
+python -m pip install -r experiments/screening/requirements.txt
+(cd experiments/concealed && sha256sum --quiet -c SHA256SUMS.txt)
+(cd experiments/reductions && sha256sum --quiet -c SHA256SUMS.txt)
+(cd experiments/screening && sha256sum --quiet -c SHA256SUMS.txt)
+(cd experiments/concealed && python -B replay.py 2)
+(cd experiments/reductions && python -B replay.py)
+(cd experiments/screening && python -B replay.py)
+deactivate
+```
+
+Expect **77, 63 and 26 matching outputs** respectively. Note 20 deliberately corrupts three certificates to check that its verifier rejects them. See [the run guide](RUNNING.md#notes-20-to-22) for smaller runs and output formats.
+
+<a name="study-packages"></a>
+
+**Optional ZIP downloads.** The repository already includes the extracted studies. The original Note 20 ZIP is stored in three parts. From the cloned repository, this command joins the parts in order and verifies all three ZIPs.
+
+```sh
+(cd downloads && cat LockLab-Concealed.zip.00[123] > LockLab-Concealed.zip && sha256sum -c LockLab-20-22.sha256)
+```
+
+The [ZIP checksums](downloads/LockLab-20-22.sha256) cover the reconstructed Note 20 file and the intact Note 21 and 22 downloads.
 
 **Measure all ten solvers on your machine.** Install the pinned packages in an isolated environment and choose fresh output directories. The first run checks the adapters on ten inputs. The second runs the full comparison. Timing varies by hardware.
 
@@ -322,7 +474,7 @@ python -m venv .venv
 
 ## 7. Research references
 
-The [19 studies](#4-research-papers-by-focus-area) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
+The [22 studies](#4-research-papers-by-focus-area) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
 
 ### Safe choices and repairs
 
@@ -400,6 +552,19 @@ The [Note 18 derivations](experiments/exception-choices/THEORY.md) address the c
 - Moore and Robson, [Hard Tiling Problems with Simple Tiles](https://arxiv.org/abs/math/0003039) (2001). The monotone one-in-three problem used in the fixed-pattern reduction.
 - Heule and van Maaren, [Look-Ahead Based SAT Solvers](https://www.cs.cmu.edu/~mheule/publications/p01c05-lah.pdf), second edition of the Handbook of Satisfiability (2021), Chapter 5. Complementary literal weights inform the signed branching experiment.
 - Feldman, Perkins and Vempala, [On the Complexity of Random Satisfiability Problems with Planted Solutions](https://arxiv.org/abs/1311.4821) (2018 revision). Background for the planted distribution. Note 19 studies a restricted observation model and accepts any valid key.
+
+### Hidden groups, NAE rules and screening
+
+The full bibliographies are in the appendices for [Note 20](experiments/concealed/THEORY.md#references), [Note 21](experiments/reductions/THEORY.md#sources-and-prior-work) and [Note 22](experiments/screening/THEORY.md#sources).
+
+- Darmann and Döcker, [On a simple hard variant of Not-All-Equal 3-Sat](https://doi.org/10.1016/j.tcs.2020.02.010), [Theorem 2 in the preprint](https://arxiv.org/abs/1908.04198). The restricted NP-complete problem used to test what can remain after grouping.
+- Lagniez, Lonca and Marquis, [Improving Model Counting by Leveraging Definability](https://ijcai.org/proceedings/2016/112). Recovering variables from a smaller set of coordinates.
+- Stanley, [Enumerative Combinatorics, volume 1](https://www.ms.uky.edu/~sohum/putnam/enu_comb_stanley.pdf), §4.7. Counting walks with transfer matrices.
+- Gaspers and Szeider, [Backdoors to Satisfaction](https://arxiv.org/abs/1110.6387), and Dreier, Ordyniak and Szeider, [SAT backdoors — Depth beats size](https://doi.org/10.1016/j.jcss.2024.103520). How fixing a set of variables can expose a tractable problem.
+- Radicchi et al., [Defining and identifying communities in networks](https://arxiv.org/abs/cond-mat/0309488). Counting triangles around edges, the idea behind the support score.
+- Aspvall, Plass and Tarjan, [A linear-time algorithm for testing the truth of certain quantified Boolean formulas](https://doi.org/10.1016/0020-0190(79)90002-4). The implication graph used for 2-SAT.
+- Kane and Watanabe, [A short implicant of CNFs with relatively many satisfying assignments](https://eccc.weizmann.ac.il/report/2013/176/). Partial assignments that guarantee a formula holds.
+- Selman, Kautz and Cohen, [Noise strategies for improving local search](https://cdn.aaai.org/AAAI/1994/AAAI94-051.pdf). Background for the random-walk comparison.
 
 <a name="historical-letters"></a>
 

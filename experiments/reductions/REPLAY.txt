@@ -1,0 +1,58 @@
+Controls Counter({'OPEN': 144}) Counter({'SAT': 144})
+old-plane-9 729 9 UNSAT -> UNSAT cut 0
+old-three-12 972 12 SAT -> SAT product None
+Swaps Counter({('turn', 'OPEN'): 48, ('weave', 'OPEN'): 26, ('weave', 'SAT'): 22})
+Product series 1
+Product series 2
+old-three-27 2187 27 OPEN -> SAT product None
+Product series 4
+old-cycle-27 2187 27 OPEN -> SAT transfer 648
+Product series 8
+Product series 16
+Product series 32
+Product series 64
+Product series 128
+Product series 256
+Product series 512
+straight-7 1701 21 UNSAT -> UNSAT transfer 0
+Transfer tests 90
+Group checks complete.
+Finite-domain tests 320
+Final controls Counter({'OPEN': 144})
+swap-7 1701 21 UNSAT -> UNSAT transfer 0
+Exchange trials 24
+Exchange trials 48
+Exchange trials 72
+turn-7 1701 21 SAT -> SAT transfer 294
+Exchange trials 96
+Exchange trials 120
+turn-81 19683 243 OPEN -> SAT transfer 79075335010916846530179378
+weave-1 7776 96 OPEN -> SAT product None
+Exchange trials 144
+Exchange trials 168
+Exchange trials 192
+weave-4 31104 384 OPEN -> SAT product None
+Exchange trials 216
+Counter({('development', 'turn', 1, 'SAT'): 48, ('development', 'weave', 1, 'SAT'): 48, ('followup', 'turn', 1, 'SAT'): 36, ('followup', 'weave', 1, 'SAT'): 22, ('followup', 'weave', 2, 'SAT'): 21, ('followup', 'weave', 4, 'SAT'): 14, ('followup', 'weave', 8, 'OPEN'): 14, ('followup', 'weave', 4, 'OPEN'): 10, ('followup', 'weave', 8, 'SAT'): 10, ('followup', 'weave', 2, 'OPEN'): 3, ('followup', 'weave', 1, 'OPEN'): 2})
+Repair panel 24
+Repair panel 48
+Repair panel 72
+Repair panel 96
+Repair panel 120
+Repair panel 144
+Repair panel 168
+Repair panel 192
+weave-16 124416 1536 OPEN -> SAT product None
+Repair panel 216
+Repair panel 240
+Repair panel 264
+Repair panel 288
+Repair panel 312
+Repair panel 336
+Repair panel 360
+prior 96 {'structural': 67, 'final': 96, 'random_start': 0, 'reference': 96}
+fresh 120 {'structural': 41, 'final': 89, 'random_start': 0, 'reference': 120}
+random 144 {'structural': 0, 'final': 0, 'random_start': 121, 'reference': 144}
+weave-32 248832 3072 OPEN -> SAT product None
+Unformed centers Counter({'nullity cap': 20, 'no Boolean point': 8, 'inconsistent': 3})
+Identical scientific outputs after decompression: 63

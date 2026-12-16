@@ -1,12 +1,12 @@
 # Methods and results
 
-[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Compact repairs](compact-repairs/) · [One-dial repairs](one-dial/) · [Proof depth](depth/) · [Unified solver](../benchmarks/unified/) · [Exception patterns](exception-choices/) · [Signed search](overlapping/) · [Run guide](../RUNNING.md)
+[Overview](../README.md) · [Papers](../papers/) · [Local and algebraic commands](algebraic/README.md) · [Probe and exact commands](safe-dial/README.md) · [Safe groups and counterexamples](safe-groups/README.md) · [Hidden links](hidden-links/README.md) · [Safe choices](branch-repair/README.md) · [Stalled locks](proof-gaps/) · [Conditional repairs](conditional-repairs/) · [Adaptive repairs](safe-turns/) · [Compact repairs](compact-repairs/) · [One-dial repairs](one-dial/) · [Proof depth](depth/) · [Unified solver](../benchmarks/unified/) · [Exception patterns](exception-choices/) · [Signed search](overlapping/) · [Concealed groups](concealed/) · [Rules between groups](reductions/) · [Screening](screening/) · [Run guide](../RUNNING.md)
 
 **SAT** means the solver produced a complete key that passes every original clause. **UNSAT** means it established that no key exists. **UNKNOWN** means the particular procedure stopped without deciding. In particular, a failed greedy choice can only rule out that attempt.
 
 [Mathematical results](../README.md#3-breakthroughs-and-key-insights) · [Solver precision and coverage](combined/) · [Head-to-head comparison](../benchmarks/reuse/) · [Notes 18–19](../RUNNING.md#notes-18-and-19)
 
-## Nineteen questions about the same rules
+## Twenty-two questions about the same rules
 
 ### 1. Can local clues determine which labels to flip?
 
@@ -117,6 +117,20 @@ On the constructed 69-dial lock, rewriting the clauses using proven equalities r
 ### 19. What is lost when a solver forgets which literals are negated?
 
 **Mathematics and solver improvements.** [What parity leaves out](overlapping/) compares the original search with signed branching on the same 328 formulas and another 144. A separate group of 144 constructed controls tests indistinguishable parity summaries. See the [proof arguments](overlapping/THEORY.md), the [raw comparisons](overlapping/results/) and the [cross-study verifier](check_frontier.py).
+
+### 20. Can we find groups without a difference in dial frequencies?
+
+**Mathematics.** [Concealed groups](concealed/) identifies 81-dial patterns using the full signed clauses. On one constructed family this recovers a logarithmic number of choices. The [proofs](concealed/THEORY.md) also show how the same occurrence restrictions can leave a hard problem between groups. [Main trials](concealed/results/runs.csv) · [Remaining rules](concealed/results/residual.csv)
+
+### 21. Which combinations of groups work together?
+
+**Mathematics and solver improvements.** [Successive reductions](reductions/) reconstructs rings, counts their keys and tries compatible options on coupled blocks. The earlier 27-group ring has 648 keys. The [12 signed examples](reductions/results/lifts.csv) include nine checked keys and three proofs of impossibility. [The bounds](reductions/THEORY.md) assume a particular representation of the available options.
+
+### 22. Which triples should enter local elimination first?
+
+**Mathematics and solver improvements.** [Screening](screening/) checks for a second common neighbor on two pairs of a triple. It defers other rows and still checks every rule. On the [fresh panel](screening/results/new.csv) this method found 120 keys compared with 92 for Note 21. A [random walk](screening/results/walk.csv) found keys on all 534 solvable test cases, including the [dense edits](screening/results/packing.csv) that defeated the screen. A separate [certificate](screening/results/lift.txt) leaves 960 groups free on a clean example.
+
+The panels in Notes 20–22 use synthetic inputs and include deliberately reused cases. The [study comparison](../README.md#checked-keys-in-notes-2022) reports coverage separately from Unified’s timed benchmark. [Reproduce Notes 20–22](../RUNNING.md#notes-20-to-22)
 
 ## Sampling and independent checks
 

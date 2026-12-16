@@ -1,0 +1,57 @@
+<aside id="proofdemo" aria-label="Interactive example">
+  <div class="flag">BOOLEAN LOCK LAB &nbsp; / &nbsp; NOTE 22 &nbsp; / &nbsp; LIVE CERTIFICATE</div>
+  <h1>Try a key with 960 free groups</h1>
+  <p>Pick any free group and flip it. Each of its four rules already has a fixed zero and a fixed one. You can also change all 960 free groups at once.</p>
+  <div class="meter"><div><span>Groups fixed</span><strong>2,112</strong></div><div><span>Free groups set to 1</span><strong id="ones">—</strong></div><div><span>Group rules passing</span><strong id="good">—</strong></div></div>
+  <div class="actions">
+    <label>Free group <select id="chosen"></select></label>
+    <button id="flip">Flip this group</button><button id="off">All free to 0</button><button id="on">All free to 1</button><button id="mix">Shuffle</button>
+  </div>
+  <div class="flag" id="example">FOUR RULES FOR THE SAME GROUP</div>
+  <div id="rows"></div>
+  <div class="foot" id="foot" aria-live="polite"></div>
+  <p class="foot">Group IDs start at zero. Colors show which entry can change. The live check runs on all 4,096 recovered triples. Section 5 explains the separate check of the original signed clauses.</p>
+  <noscript>Enable JavaScript for the live check. All mathematical sections below are readable offline without scripts.</noscript>
+</aside>
+<p id="indexlabel">Proof index</p>
+<script>
+(function(){
+ const snapshot="__TEMPLATE__";
+ const triples=__ROWS__;
+ const $=name=>document.getElementById(name);
+ const free=Array.from(snapshot, (v,i)=>v==='*'?i:-1).filter(v=>v>=0);
+ const key=Array.from(snapshot,v=>v==='*'?0:+v);
+ const proof=triples.every(row=>row.some(i=>snapshot[i]==='0')&&row.some(i=>snapshot[i]==='1'));
+ if(!proof||free.length!==960||triples.length!==4096)throw Error("Unexpected certificate");
+ for(let i of free){$('chosen').add(new Option('G'+i,i));}
+ function paint(){
+   const id=+$('chosen').value;
+   let count=0;
+   $('rows').replaceChildren();
+   for (const t of triples) {
+     const s=key[t[0]]+key[t[1]]+key[t[2]], ok=s===1||s===2;
+     count+=ok?1:0;
+     if(!t.includes(id))continue;
+     let line=document.createElement('div');
+     line.className='exrow';
+     for(const i of [id,...t.filter(i=>i!==id)]){
+        let a=document.createElement('span');
+        a.className=i===id?'variable':'constant';
+        a.textContent='G'+i+' = '+key[i]; line.append(a);
+     }
+     let check=document.createElement('b'); check.textContent=ok?'Pass':'Fail';
+     line.append(check);$('rows').append(line);
+   }
+   $('good').textContent=count.toLocaleString('en-US')+' / 4,096';
+   $('ones').textContent=free.reduce((a,i)=>a+key[i],0)+' / 960';
+   $('example').textContent='FOUR RULES THAT USE G'+id;
+   $('foot').textContent='G'+id+' is '+key[id]+'. Every row has both values. The fixed pair guarantees this for every setting of the free groups.';
+ }
+ $('chosen').addEventListener('change',paint);
+ $('flip').onclick=()=>{key[+$('chosen').value]^=1;paint();};
+ for(let [name,f] of [['off',()=>0],['on',()=>1],['mix',()=>Math.floor(Math.random()*2)]]){
+     $(name).onclick=()=>{for(let i of free) key[i]=f();paint();};
+ }
+ paint();
+})();
+</script>
