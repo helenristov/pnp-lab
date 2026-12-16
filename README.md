@@ -85,7 +85,7 @@ The suite contains 2,000 50-variable SATLIB formulas, 40 solvable parity locks, 
 
 ### New experimental results from Notes 18 and 19
 
-The newer search ranks a dial by tracing where its neighbors occur with the opposite sign. The original search uses weighted occurrence counts. Both propagate forced settings and have the same $n^2$ discovery-node cap per formula. The new panel contains 24 random formulas at each of 96, 128, 160, 192, 224 and 256 dials. A **decision** needs one key or a proof that none exists. A **complete cover** must account for all possible keys, including branches where later checks may reject every setting.
+The newer search ranks a dial by tracing where its neighbors occur with the opposite sign. The original search uses weighted occurrence counts. Both propagate forced settings and have the same $n^2$ discovery-node cap per formula. The new panel contains 24 random formulas at each of 96, 128, 160, 192, 224 and 256 dials, for a total of 82 solvable and 62 impossible locks. A **decision** needs one key or a proof that none exists. A **complete cover** must account for all possible keys, including branches where later checks may reject every setting.
 
 | Task | Count rule | Signed rule | Additional completions | Total nodes, count → signed |
 | --- | ---: | ---: | ---: | ---: |
@@ -93,7 +93,9 @@ The newer search ranks a dial by tracing where its neighbors occur with the oppo
 | Complete cover, 144 new locks | 84 | **128** | +44 | 3,760,396 → 2,244,800 |
 | Decision, same 144 new locks | 110 | **141** | +31 | 2,635,641 → 1,236,467 |
 
-On the new locks the signed decision search finished **97.9%** within budget, returning 81 keys and 60 checked refutations. A larger follow-up found one more key and proved two locks impossible. Those three stay outside the original score. The signed method retained every completion of the count rule on these panels. A separate [larger diagnostic search](experiments/exception-choices/results/census.csv) classified all 328 earlier cases, including nine previously open locks that proved impossible.
+On the new locks the signed decision search finished **97.9%** within budget, returning 81 keys and 60 checked refutations. A larger follow-up found one more key and proved two locks impossible. Those three stay outside the original score. The signed method retained every completion of the count rule on these panels and used **53.1% fewer decision nodes** on the new set.
+
+A separate [larger diagnostic search](experiments/exception-choices/results/census.csv) classified all 328 earlier cases, including nine previously open locks that proved impossible.
 
 **What helped?** Averaging away the neighbors’ signs while keeping the same three scoring passes completed 94 covers. Keeping the signs completed 128. On the 84 locks both the original and signed rules covered, median paired discovery speedups were 1.61× and 1.66× in two runs. Those times exclude proof replay and checking the remaining settings. The signed rule has **no head-to-head ranking against Unified or the external solvers**.
 
@@ -103,7 +105,7 @@ On the new locks the signed decision search finished **97.9%** within budget, re
 
 ### A. Mathematical structure
 
-**Hundreds of exceptions can depend on seven dials.** In [one 128-dial lock](experiments/exception-choices/results/lock128.cnf), all 50 keys agree on 121 dials. The seven remaining dials determine the parity of all 545 clauses. Four residual rules split those dials into two groups of three and one independent dial.
+**Seven free dials account for all 50 keys.** In [one 128-dial lock](experiments/exception-choices/results/lock128.cnf), all 50 keys agree on 121 dials. Substituting those fixed values satisfies 541 of the 545 clauses. Four remaining rules divide the free dials into two groups of three and one independent dial.
 
 | Group | What the rules say | Valid settings |
 | --- | --- | ---: |
@@ -115,7 +117,9 @@ $$
 (4+1)(4+1)\cdot2=50\quad\text{working keys}.
 $$
 
-Each key has **210–222 parity exceptions**. An exception means an even number of true literals. A clause with two true literals passes, while a clause with zero fails. For row 196, once dial 11 is zero, `00` on dials 39 and 66 passes and `11` fails. Both produce the same exception bit.
+Each key has **210–222 parity exceptions**. The [clause counts](experiments/overlapping/results/example.json) separate 176 rows that are always exceptional from 81 whose parity varies with the seven dials. Of those 81, 77 depend on one dial and four depend on two.
+
+An exception means an even number of true literals. A clause with two true literals passes, while a clause with zero fails. For row 196, once dial 11 is zero, `00` on dials 39 and 66 passes and `11` fails. Both produce the same exception bit.
 
 **What parity loses.** Let $A$ record which variables occur in each clause, and let $b_j$ be one XOR the parity of its negations. Over the binary field the exception vector is
 
@@ -177,7 +181,7 @@ $$
 | [Cost of certification, Notes 17–19](experiments/overlapping/THEORY.md) | The proposed construction separates global recovery from certifying small substitutions by ordinary resolution. In Note 19 the substitution affects 1 through $\lfloor n/16\rfloor$ variables. The proof restriction matters. |
 | [Logarithmic choices, Note 19](experiments/overlapping/THEORY.md) | On a promised family, degree counts identify a core. Linear algebra fixes it. Each implication cycle then needs one bit, leaving $k=\Theta(\log n)$ choices and a polynomial search. The degree gap and core uniqueness are assumptions about this family. |
 
-**What remains open.** One short description of the keys is useful only if we can discover it efficiently. The procedure must preserve at least one key on every solvable input, reject every impossible input correctly and bound all intermediate work. [Note 18](experiments/exception-choices/THEORY.md) shows that even a known exception pattern can leave an NP-complete recovery problem. The next test is to hide the degree gap that reveals the core in Note 19.
+**What remains open.** One short description of the keys is useful only if we can discover it efficiently. The procedure must preserve at least one key on every solvable input, reject every impossible input correctly and bound all intermediate work. [Note 18](experiments/exception-choices/THEORY.md) shows that even a known exception pattern can leave an NP-complete recovery problem. The next test is to hide the difference in how often core and non-core variables appear, which currently reveals the core in Note 19.
 
 ### Why 3-SAT is NP-complete
 
