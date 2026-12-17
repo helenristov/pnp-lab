@@ -1,6 +1,6 @@
 # LockLab Unified benchmark
 
-[Overview](../../../README.md) · [Note 13](../../../papers/LockLab-Unified.pdf) · [Download scorecard](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/unified/competition/results/Lock-Lab-Scorecard.html) · [Raw calls](results/runs.csv.gz) · [Run code](../../compare_unified.py) · [Six-configuration study](../README.md#timed-comparison)
+[Overview](../../../README.md) · [Note 13](../../../papers/LockLab-Note-13.pdf) · [Download scorecard](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/unified/competition/results/Lock-Lab-Scorecard.html) · [Raw calls](results/runs.csv.gz) · [Run code](../../compare_unified.py) · [Six-configuration study](../README.md#timed-comparison)
 
 **Unified ranked first of ten by mean PAR-2 on this run.** It solved **2,160 of 2,160 locks** in each of five shuffled rounds. Every round produced 1,095 verified keys and 1,065 correct impossibility decisions. All 10,800 Unified calls finished within the one-second limit.
 

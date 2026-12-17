@@ -4,7 +4,7 @@
 
 **Research note 15 · 15 December 2026 · Draft for review**
 
-[Read the illustrated paper](../../papers/LockLab-Repeated-Subproblems.pdf) · [Try the offline loop](LockLab-Loop.html) · [Read the formal proofs and references](PROOFS.md)
+[Read the illustrated paper](../../papers/LockLab-Note-15.pdf) · [Try the offline loop](LockLab-Loop.html) · [Read the formal proofs and references](PROOFS.md)
 
 This experiment asks whether a solver seeing only a scrambled formula can recognize the repeated work in Note 14's counterexample. On the tested 68,640-dial grid, it solved one seven-dial problem and checked 1,023 renamings. Matching cost more than it saved on the timed seven-dial examples. It helped on the larger twelve-dial source. The experiment identifies a tractable class and leaves P versus NP open.
 

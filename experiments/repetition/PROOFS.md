@@ -2,7 +2,7 @@
 
 **Boolean Lock Lab · Research note 15 · 15 December 2026**
 
-[Illustrated paper](../../papers/LockLab-Repeated-Subproblems.pdf) · [Experiment guide](README.md)
+[Illustrated paper](../../papers/LockLab-Note-15.pdf) · [Experiment guide](README.md)
 
 The question in Note 14 was whether repeated work can be recognized even on formulas with no useful affine or quadratic equation that holds on every solution. This note gives a positive answer for one class, an exact test of membership for a related structural parameter, and a limitation for arbitrary 3-SAT. This is a research draft prepared with ChatGPT for independent review. No priority claim is made.
 

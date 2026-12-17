@@ -1,6 +1,6 @@
 # One safe turn
 
-[Note 08 PDF](../../papers/One-Safe-Turn.pdf) · [Research report](../../README.md) · [Previous study](../proof-gaps/) · [Saved results](final/)
+[Note 08 PDF](../../papers/LockLab-Note-08.pdf) · [Research report](../../README.md) · [Previous study](../proof-gaps/) · [Saved results](final/)
 
 This study asks whether the settings of a few other dials can tell us which bits to flip to keep a solution. We establish exact minimums for one restricted repair rule on two constructed locks. We also test a separate improvement to the solver. P versus NP remains open.
 

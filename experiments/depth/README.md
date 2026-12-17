@@ -1,6 +1,6 @@
 # Boolean Lock Lab · Note 12 · How deep is a safe turn?
 
-[Read the eight-page note](../../papers/Safe-Turn-Depth.pdf) · [Detailed proof](proofs.md) · [Five earlier cases and 100 fresh cases](data/comparison.csv) · [Chain results](data/chains.csv) · [Standalone ZIP](../../downloads/Depth-Experiments.zip) · [Run from the repository root](../../RUNNING.md#run-the-depth-experiment)
+[Read the eight-page note](../../papers/LockLab-Note-12.pdf) · [Detailed proof](proofs.md) · [Five earlier cases and 100 fresh cases](data/comparison.csv) · [Chain results](data/chains.csv) · [Standalone ZIP](../../downloads/Depth-Experiments.zip) · [Run from the repository root](../../RUNNING.md#run-the-depth-experiment)
 
 **The answer depends on the proof rules.** A single turn can be safe because of a relationship among many dials. In Note 11, a solver establishes that relationship by following forced moves and trying both settings of a dial when needed. The worst-case minimum split depth grows linearly with the number of dials, even when the best possible target and branching choices are allowed. This says nothing about an algorithm allowed to combine parity equations directly. See [the proof model](proofs.md#1-the-quantity-being-bounded).
 

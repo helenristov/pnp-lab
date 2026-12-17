@@ -1,61 +1,66 @@
-# LockLab
+# LockLab — Structural recognition in Boolean satisfiability
 
-[Try the lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [Notes 01–30](#research-papers) · [Roadmap](#roadmap) · [Run the solver](#reproduce-the-work) · [Previous README](archive/README-before-notes-26-27-ee37922.md)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [Notes 01–30](#research-papers) · [Collected PDF](papers/LockLab-Full-Studies.pdf) · [Roadmap](#roadmap) · [Run the solver](#reproduce-the-work) · [Previous README](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/README.md)
 
 ## 1. Introduction to LockLab
 
-LockLab studies how the way we express a Boolean satisfiability (SAT) problem affects a solver’s ability to recognize structure and avoid unnecessary search.
+**How much does the encoding of a Boolean formula affect the cost of solving it?** LockLab studies how SAT solvers recognize logical dependencies and parity constraints, and how those relationships affect search and proof complexity.
 
-**A note on terminology.** I started with a lock analogy to make the difference between checking a solution and finding one easier to see. I’ll rewrite the research notes to use more conventional SAT terminology. In the meantime, here’s how to read the language used in the [interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) and earlier papers.
+I started LockLab with a combination lock as an analogy for the difference between checking a proposed solution and finding one. The revised papers use standard SAT terminology. In the [interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/), each dial represents a Boolean variable, a combination is a truth assignment, and a working key is a satisfying assignment.
 
-**Reading the notation.** In this three-variable example, $1$ means true, $0$ means false, $\neg$ means NOT, $\lor$ means OR and $\land$ means AND. The first two clauses require $x_1$ and $x_2$ to agree. The last clause requires at least one of $x_1,x_2,x_3$ to be true.
+**Main experimental result.** On seven encodings of 160 source instances, equivalence substitution raised the number of encodings solved from 1,054 to 1,120. On a broader set of 1,776 instances, it added 24.4% to mean elapsed time on shared completions and solved no additional instances. These results describe the tested configurations. **P versus NP remains open.**
+
+### Notation and a worked example
+
+A formula $F$ in conjunctive normal form (CNF) is a conjunction of $m$ clauses over $n$ Boolean variables. Each clause is a disjunction of literals. A literal is a variable or its negation.
 
 $$
-F=(\neg x_1\lor x_2)\land(x_1\lor\neg x_2)\land(x_1\lor x_2\lor x_3)
+F=\bigwedge_{j=1}^{m} C_j,\qquad C_j=\bigvee_{\ell\in C_j}\ell,\qquad x_i\in\{0,1\}.
 $$
 
-| In the lab | In SAT research | Example notation |
+For example, consider three clauses over three variables. The first two enforce equality between $x_1$ and $x_2$. The third requires at least one variable to be true.
+
+$$
+F=(\neg x_1\lor x_2)\land(x_1\lor\neg x_2)\land(x_1\lor x_2\lor x_3).
+$$
+
+| Concept | Notation | Interpretation |
 |---|---|---|
-| Lock | A SAT instance expressed as a Boolean formula | $F=C_1\land C_2\land C_3$ requires all three clauses to hold. |
-| Dial | A Boolean variable | $x_1\in\{0,1\}$ means the first variable can take either value. |
-| Rule | A clause is an OR of literals. Each literal is a variable or its negation. | $C_1=(\neg x_1\lor x_2)$ says that if $x_1=1$, then $x_2=1$. |
-| Combination | A truth assignment, valid or invalid | $\alpha=(0,1,0)$ lists values in variable order. It violates $C_2$, so $\alpha\nvDash F$. |
-| Working key | A satisfying assignment, also called a model | $\beta=(1,1,0)$ satisfies every clause, written $\beta\models F$. |
-| Impossible lock | An unsatisfiable formula (UNSAT) | Adding conflicting requirements gives $G=F\land x_1\land\neg x_1$. Then $G\equiv\bot$, where $\bot$ means false. |
-| Safe turn | A choice that preserves at least one solution if one exists | $\mathrm{SAT}(F)\Rightarrow\mathrm{SAT}(F\land x_1)$. Setting $x_1=1$ keeps the model $\beta$. |
-| Linked dials | Variables that agree or have opposite values in every model | $F\models(x_1\leftrightarrow x_2)$ means every model of $F$ makes the two values equal. |
-| Pair testing | Pairwise probing checks whether two settings together force a contradiction | $F\land\neg x_1\land x_2\models\bot$ rules out the pair $(0,1)$ regardless of $x_3$. |
-| Equality rewrite | Substitution of an equivalent variable | $F[x_2\leftarrow x_1]\equiv x_1\lor x_3$. Replace $x_2$ with $x_1$ and simplify. |
+| Truth assignment | $\alpha=(0,1,0)$ | Values appear in the order $x_1,x_2,x_3$. Here $\alpha$ violates the second clause. |
+| Model | $\beta=(1,1,0),\ \beta\models F$ | All three clauses evaluate to true. |
+| Model set | $\mathrm{Mod}(F)=\{(0,0,1),(1,1,0),(1,1,1)\}$ | Exactly three assignments satisfy $F$. |
+| Unsatisfiability | $F\land\neg x_1\land x_2\equiv\bot$ | No assignment extends the partial assignment $x_1=0,\ x_2=1$. |
+| Logical consequence | $F\models(x_1\leftrightarrow x_2)$ | Every model assigns the same value to both variables. |
+| Satisfiability-preserving restriction | $\mathrm{SAT}(F)\Rightarrow\mathrm{SAT}(F\land x_1)$ | Fixing $x_1=1$ preserves two models and excludes the third. |
+| Equivalence substitution | $F[x_2\leftarrow x_1]\equiv x_1\lor x_3$ | The simplified formula uses two variables. Recover the original models by setting $x_2=x_1$. |
 
-**One example in both vocabularies.** The lab’s 12-dial lock has 16 rules and one working key. In SAT terms, the formula has 12 variables, 16 clauses and exactly one satisfying assignment among $2^{12}=4{,}096$ possibilities. The clause $x_1 \lor \neg x_2 \lor x_3$ is false only when the first three variables are `010`. That rules out all $2^9=512$ assignments with that prefix.
-
-Checking a proposed assignment takes at most three literal tests per clause. Finding a satisfying assignment or proving none exists can take exponentially many steps with our solver. **P versus NP remains open.**
+**Why the distinction matters.** Fixing $x_1=1$ preserves satisfiability even though $F$ does not imply $x_1$. A solver can return a valid model without proving that every model makes the same choice.
 
 > **[Read the comprehensive review report (PDF)](papers/LockLab-Cross-Check.pdf)**  
-> The report evaluates 126 claims across Notes 01–25 and 28–30. Two later additions are the [Note 26 proof audit](papers/LockLab-26.pdf) and [Note 27 benchmark pilot](benchmarks/note-27/). Both await independent review or replication.
+> This report uses the original pagination and evaluates 126 claims across Notes 01–25 and 28–30. Two later additions are the [Note 26 proof audit](papers/LockLab-Note-26.pdf) and [Note 27 benchmark pilot](papers/LockLab-Note-27.pdf). Both await independent review or replication.
 
 <a name="benchmark-results"></a>
 
 ## 2. Solver benchmark results
 
-### Which solver is which?
+### Solver configurations
 
-- **[Unified-256](benchmarks/unified-256/)** is the default. The 256 is the maximum number of on/off dials, so a 200-variable lock has a 200-bit key. The solver uses forced settings and odd/even relationships between dials to narrow the search, then tries the remaining choices.
-- **[Unified-256-Adaptive](benchmarks/unified-256-adaptive/)** uses the same engine and adds a fixed rule for testing pairs of dials before search. It runs this check when no extracted equations remain and there are at most 2.5 clauses per used variable. If setting two dials to `01` forces a contradiction, the solver can discard every key with that pair set to `01`. The extra checks take time.
+- **[Unified-256](benchmarks/unified-256/)** is the default solver for up to 256 Boolean variables. It combines propagation, parity reasoning and complete branching.
+- **[Unified-256-Adaptive](papers/LockLab-Note-25.pdf)** adds conditional pairwise probing at the root. It tests joint assignments to two variables when no extracted parity equations remain and the current clause count is at most 2.5 times the number of active variables.
 
-The **[optional equality rewrite](benchmarks/unified-256-rewrite/)** combines dials that must agree or take opposite values. In the tables, “with rewrite” means this extra step runs before Adaptive.
+The **[optional equivalence substitution](benchmarks/unified-256-rewrite/)** preprocesses the formula before Adaptive runs. The tables label this configuration “with rewrite.”
 
-### What datasets did we use?
+### Benchmark datasets and sources
 
 | Dataset | What it tests | Source |
 |---|---|---|
-| UF / UUF | Random three-literal rules with a working key (UF) or none (UUF). The scaling study used 999 formulas with 150–250 variables. | [SATLIB at UBC](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/descr.html) |
-| AIM | 72 constructed locks with exactly one key or none. All 14 extra completions in Note 25 came from this set. | [SATLIB at UBC](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/DIMACS/AIM/descr.html) |
-| Graph coloring | Can neighboring vertices always get different colors using just three colors? | [SATLIB Flat](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/GCP/descr.html) supplied 1,199 formulas. LockLab encoded 200 [McKay graphs](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) and **generated** 40 additional graphs. |
-| DUBOIS, PRET and PHOLE | Impossible puzzles involving contradictory rules, two-coloring or more pigeons than holes. | [SATLIB at UBC](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html) |
-| Sparse random | 40 locks with relatively few rules per dial. All had working keys. | **Generated by LockLab** for [Note 23](benchmarks/pair-testing/Note-23.md) |
-| Parity, mixed rules and concealed copies | Can the solver recognize odd/even relationships when other rules or copies of dials obscure them? | **Generated by LockLab**. [Notes 28–30](benchmarks/structure-recognition/) include 160 parity and mixed controls plus seven encodings of each of 160 source locks. |
-| Contradictory cycles and wheel graphs | Can the solver detect a contradiction around a ring or color a wheel with three colors? | **Generated by LockLab** for [Note 27](benchmarks/note-27/), 40 of each. |
+| UF / UUF | Random satisfiable (UF) and unsatisfiable (UUF) 3-CNF formulas. The scaling study used 999 instances with 150–250 variables. | [SATLIB at UBC](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/descr.html) |
+| AIM | 48 formulas with unique models and 24 unsatisfiable formulas. All 14 additional completions in Note 25 came from AIM. | [SATLIB at UBC](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/DIMACS/AIM/descr.html) |
+| Graph coloring | Does the graph admit a proper 3-coloring? | [SATLIB Flat](https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/GCP/descr.html) supplied 1,199 formulas. LockLab encoded 200 [McKay graphs](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) and **generated** 40 additional graphs. |
+| DUBOIS, PRET and PHOLE | Unsatisfiable instances from constructed contradictions, two-coloring and the pigeonhole principle. | [SATLIB at UBC](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html) |
+| Sparse random | 40 satisfiable random 3-CNF formulas with 200 variables and 400 clauses each. | **Generated by LockLab** for [Note 23](papers/LockLab-Note-23.pdf) |
+| Parity, mixed constraints and concealed copies | Do parity constraints remain recognizable under alternative encodings? | **Generated by LockLab**. [Notes 28–30](papers/) include 160 parity and mixed controls plus seven encodings of each of 160 source instances. |
+| Contradictory cycles and wheel graphs | Can the solver detect a contradiction around a ring or color a wheel with three colors? | **Generated by LockLab** for [Note 27](papers/LockLab-Note-27.pdf), 40 of each. |
 
 The studies reuse inputs. Note 25 includes 1,199 Flat formulas among its 1,616 cases. The broader 1,776-case comparison adds 160 parity and mixed controls to that same set. [Dataset details and sampling](benchmarks/pair-testing/)
 
@@ -64,8 +69,8 @@ The studies reuse inputs. Note 25 includes 1,199 Flat formulas among its 1,616 c
 | What was tested? | What changed? | Takeaway |
 |---|---|---|
 | [Random 3-SAT at 250 variables](benchmarks/unified-256/) | All four settings solved 200/200. Unified-256 averaged **503 ms** vs 2,203 for MiniSat and 2,782 for Glucose. | Unified-256 was fastest on 155 of 200. |
-| [Pair testing on mixed inputs · 25](benchmarks/unified-256-adaptive/) | Adaptive solved **1,613/1,616** vs 1,599 for Unified-256. All 14 gains came from AIM. | Glucose solved 1,616 and MiniSat solved 1,615. |
-| [Concealed copies · 29–30](benchmarks/unified-256-rewrite/main-summary.csv) | The rewrite raised Adaptive from 1,054 to **1,120/1,120**. | The 66 recoveries were encodings of 20 impossible locks. |
+| [Pairwise probing on mixed inputs · 25](papers/LockLab-Note-25.pdf) | Adaptive solved **1,613/1,616** vs 1,599 for Unified-256. All 14 gains came from AIM. | Glucose solved 1,616 and MiniSat solved 1,615. |
+| [Concealed copies · 29–30](benchmarks/unified-256-rewrite/main-summary.csv) | The rewrite raised Adaptive from 1,054 to **1,120/1,120**. | The 66 recoveries were encodings of 20 unsatisfiable instances. |
 | [Broader controls · 28–30](benchmarks/unified-256-rewrite/controls-summary.csv) | Both solved 1,773/1,776. Mean time rose from 6.18 to 7.69 ms. | The rewrite cost **24.4%** extra here. |
 
 ### Note 27 · Does the rewrite help on fresh examples?
@@ -82,14 +87,14 @@ The rewrite exceeded the 10% slowdown limit on coloring and gained no completion
 <details>
 <summary>How to compare the numbers and read earlier results</summary>
 
-Compare times **within each study**. A timeout leaves the answer unknown. SAT means a working key exists. UNSAT means none exists.
+Compare timings **within each study**. SAT means that a model exists. UNSAT means that no model exists. A timeout leaves the decision unresolved.
 
 - **Scaling.** All four configurations solved all 999 SATLIB UF/UUF cases across 150–250 variables. Times average each input’s median CPU time over three runs. [Full timings](benchmarks/unified-256/results/timings.csv) · [499 UNSAT proofs](benchmarks/unified-256/results/proofs.csv)
 - **Notes 23–25.** Completion required three correct calls with one CPU second each. PAR-2 averages CPU time with two seconds per timeout. On Note 25, MiniSat scored 6.42 ms, Glucose 8.71, Adaptive 10.62 and Unified-256 26.57. Outside AIM, Adaptive raised cost from 8.09 to 9.65 ms. [Scores](benchmarks/unified-256-adaptive/scores.csv)
-- **Notes 28–30.** Same three-call completion rule. Elapsed times average median wall times on shared finishes only. Seven representations per lock test sensitivity to encoding. [Data and methods](benchmarks/structure-recognition/)
-- **Earlier comparisons.** Pair testing gained 14 completions on AIM in [Note 23](benchmarks/pair-testing/Note-23.md) and lost one on pigeonhole formulas in [Note 24](benchmarks/pair-testing/Note-24.md). In the [2,160-case comparison](benchmarks/unified/competition/), 40 parity contradictions moved Unified from third to first by mean PAR-2.
+- **Notes 28–30.** Same three-call completion rule. Elapsed times average median wall times on shared finishes only. Seven representations per source instance test sensitivity to encoding. [Data and methods](benchmarks/structure-recognition/)
+- **Earlier comparisons.** Pairwise probing gained 14 completions on AIM in [Note 23](papers/LockLab-Note-23.pdf) and lost one on pigeonhole formulas in [Note 24](papers/LockLab-Note-24.pdf). In the [2,160-case comparison](benchmarks/unified/competition/), 40 parity contradictions moved Unified from third to first by mean PAR-2.
 
-- **Other results.** Pair testing settled all 166 impossible McKay graphs before ordinary search, but mean time across all 200 rose from 0.706 to 0.872 ms. Unified-256 timed out on the two largest PHOLE cases.
+- **Other results.** Pairwise probing settled all 166 non-three-colorable McKay graphs before ordinary search, but mean time across all 200 rose from 0.706 to 0.872 ms. Unified-256 timed out on the two largest PHOLE cases.
 
 [Dataset guide and timings](benchmarks/pair-testing/) · [All eight Note 23 configurations](benchmarks/pair-testing/23-scores.csv) · [Note 24 SATLIB](benchmarks/pair-testing/24-satlib-scores.csv) · [Note 24 graphs](benchmarks/pair-testing/24-graphs-scores.csv)
 
@@ -99,15 +104,17 @@ Compare times **within each study**. A timeout leaves the answer unknown. SAT me
 
 ### A. Mathematical structure
 
-Setting every dial to one fails in general. A useful shortcut is to discover which dials must move together. In [Note 20](experiments/concealed/), 209,952 dials reduced to six choices and 64 keys. In [Note 21](experiments/reductions/), recovering 27 groups still left links between them. Accounting for the ring of links gave exactly 648 keys. These are specialized constructions.
+An all-ones assignment fails even for the satisfiable clause $\neg x_1\lor\neg x_2\lor\neg x_3$. More informative results come from identifying dependencies. In [Note 20](papers/LockLab-Note-20.pdf), six independent Boolean choices parameterized all $2^6=64$ models of a constructed instance with 209,952 variables. In [Note 21](papers/LockLab-Note-21.pdf), the 27 recovered groups remained coupled by cyclic constraints. The resulting instance had exactly 648 models. These studies used specialized constructions outside the 256-variable benchmark.
 
 ### B. Solver improvements
 
-[Note 28](papers/LockLab-28.md) disabled one feature at a time. Removing parity recognition lost 30 completions, pair testing lost 14 and signed scoring lost one. The effects can overlap. Notes 29–30 showed that how a formula represents the same relationships can determine whether the solver recognizes them.
+[Note 28](papers/LockLab-Note-28.pdf) disabled one feature at a time. Removing parity recognition lost 30 completions, pairwise probing lost 14 and signed scoring lost one. The effects can overlap. Notes 29–30 showed that how a formula represents the same relationships can determine whether the solver recognizes them.
 
-### C. Establishing bounds for P = NP
+### C. Restricted bounds and the open problem
 
-On the [Note 9 family](papers/Safe-Turn-Bounds.pdf), the specified conditional flip needs exactly $R(n)=2(n-1)/5$ readings in the worst case for $n=5k+1$. This measures one operation. For a whole solver, let $N$ be input length and $r$ the remaining Boolean choices after polynomial-time preprocessing.
+For the [Note 9 family](papers/LockLab-Note-09.pdf) with $n=5k+1$, the specified conditional flip has exact worst-case query complexity $R(n)=2k=2(n-1)/5$. This bound concerns a single operation.
+
+For the full decision problem, let $N$ denote input length. Suppose preprocessing costs $p(N)$ and leaves at most $2^r$ cases, each decidable in time $v(N)$. Then
 
 $$
 T(N)\le p(N)+2^r v(N),\qquad r\le c\log_2 N\implies 2^r\le N^c.
@@ -117,64 +124,64 @@ With polynomial $p,v$ and fixed $c$, this would suffice if the reduction were co
 
 ### Why 3-SAT is NP-complete
 
-A key is checkable in polynomial time. Cook–Levin reduces every problem in NP to SAT, and auxiliary variables convert SAT to 3-SAT with polynomial growth while preserving satisfiability. A polynomial-time algorithm deciding every 3-SAT instance would prove **P = NP**. Benchmark wins and limits on specific proof rules leave the general question open.
+A proposed model can be checked in time linear in the encoded formula length, so 3-SAT belongs to NP. The Cook–Levin theorem establishes NP-hardness of SAT. A polynomial-time reduction to 3-CNF preserves satisfiability using auxiliary variables. Together these facts establish NP-completeness of 3-SAT.
 
 <a name="research-papers"></a>
 
 ## 4. Research papers by focus area
 
-Select a paper on the left or its supporting work on the right.
+Each PDF opens with a one-page summary followed by the full study. The right column links to supporting material. [Collected edition, 227 pages](papers/LockLab-Full-Studies.pdf) · [Individual PDFs](papers/) · [Original studies and previous README](archive/)
 
 ### A. Mathematical structure
 
 | Paper | Question and supporting work |
 | --- | --- |
-| [01 · All-ones orientation](papers/All-Ones-Orientation.pdf) | [Can relabeling the dials reveal a key?](experiments/algebraic/) |
-| [02 · Algebraic lock](papers/Algebraic-Lock.pdf) | [What can low-degree polynomial equations recover?](experiments/algebraic/) |
-| [04 · Safe groups](papers/Safe-Groups.pdf) | [Can a group satisfy every rule it touches?](experiments/safe-groups/) |
-| [05 · Hidden links](papers/Hidden-Links.pdf) | [How can probes recover equalities across clauses?](experiments/hidden-links/) |
-| [16 · Coordinated reductions](papers/LockLab-Coordinated-Reductions.pdf) | [When do joint substitutions expose small tables?](experiments/interfaces/) |
-| [18 · Many exceptions, few choices?](papers/LockLab-Exception-Choices.pdf) | [Seven unfixed dials, 50 keys and the cost of recovering a key from a pattern](experiments/exception-choices/) |
-| [19 · What parity leaves out](papers/LockLab-Overlapping.pdf) | [Overlapping exceptions, identical equations with different keys and signed branching](experiments/overlapping/) |
-| [20 · Finding hidden groups of dials](papers/LockLab-Concealed.pdf) | [How can we recover linked dials when all their occurrence counts match?](experiments/concealed/) |
-| [21 · What survives between groups?](papers/LockLab-Reductions.pdf) | [Can we count keys on rings or combine local choices without trying every tuple?](experiments/reductions/) |
-| [29 · Same lock, different clues](papers/LockLab-29.pdf) | [How does concealment change recognition when the solutions are preserved?](benchmarks/structure-recognition/LockLab-29.zip) |
+| [01 · Variable complementation and the all-ones assignment](papers/LockLab-Note-01.pdf) | [Can changing variable polarities reveal a model?](experiments/algebraic/) |
+| [02 · Boolean polynomial encodings of 3-CNF](papers/LockLab-Note-02.pdf) | [What can low-degree polynomial equations recover?](experiments/algebraic/) |
+| [04 · Autarkies and partial assignments with extensions](papers/LockLab-Note-04.pdf) | [Can a group satisfy every clause it touches?](experiments/safe-groups/) |
+| [05 · Binary implications and signed equivalence](papers/LockLab-Note-05.pdf) | [How can probes recover equalities across clauses?](experiments/hidden-links/) |
+| [16 · Coordinated substitutions and elimination width](papers/LockLab-Note-16.pdf) | [When do joint substitutions expose small tables?](experiments/interfaces/) |
+| [18 · Affine exception spaces and residual model counts](papers/LockLab-Note-18.pdf) | [Seven unfixed variables, 50 models and the cost of recovering a model from a pattern](experiments/exception-choices/) |
+| [19 · Information lost by parity summaries](papers/LockLab-Note-19.pdf) | [Overlapping exceptions, identical equations with different models and signed branching](experiments/overlapping/) |
+| [20 · Recognizing variable groups under balanced occurrences](papers/LockLab-Note-20.pdf) | [How can we recover dependent variables when all their occurrence counts match?](experiments/concealed/) |
+| [21 · Counting models in a quotient constraint system](papers/LockLab-Note-21.pdf) | [Can we count models on rings or combine local choices without trying every tuple?](experiments/reductions/) |
+| [29 · Encoding sensitivity under equality constraints](papers/LockLab-Note-29.pdf) | [How does concealment change recognition when the solutions are preserved?](benchmarks/structure-recognition/LockLab-29.zip) |
 
 ### B. Solver improvements
 
 | Paper | Question and supporting work |
 | --- | --- |
-| [03 · One safe dial](papers/One-Safe-Dial.pdf) | [Which trial assignments expose tractable structure?](experiments/safe-dial/) |
-| [06 · Finding safe choices](papers/Branch-Repair.pdf) | [Can a solver certify that it can discard a branch?](experiments/branch-repair/) |
-| [07 · Where the 41 locks stalled](papers/Examining-41-Locks.pdf) | [Why can one safe move leave work unfinished?](experiments/proof-gaps/) |
-| [08 · One safe turn](papers/One-Safe-Turn.pdf) | [Can a repair depend on a few other dials?](experiments/conditional-repairs/) |
-| [11 · The 130 missed repairs](papers/The-130-Missed-Repairs.pdf) | [Which proof strategies recover missed turns?](experiments/one-dial/) |
-| [13 · LockLab Unified](papers/LockLab-Unified.pdf) | [How do algebra, proofs and complete search work together?](benchmarks/unified/) |
-| [15 · Repeated subproblems](papers/LockLab-Repeated-Subproblems.pdf) | [When does recognizing a repeated problem repay its cost?](experiments/repetition/) |
-| [22 · Which equations should wait?](papers/LockLab-Screening.pdf) | [How does selecting triples before elimination change the remaining work?](experiments/screening/) |
-| [23 · When does pair testing pay?](benchmarks/pair-testing/Note-23.md) | [Which cases did the pair pass recover, and what did it cost?](benchmarks/pair-testing/23-scores.csv) |
-| [24 · Automatic selection](benchmarks/pair-testing/Note-24.md) | [Do equal-size graphs benefit equally from pair testing?](benchmarks/pair-testing/24-graphs-scores.csv) |
-| [25 · Unified-256-Adaptive](benchmarks/unified-256-adaptive/) | [How did rule-based selection compare with learned selection?](benchmarks/unified-256-adaptive/scores.csv) |
-| [27 · Fresh benchmark pilot](benchmarks/note-27/) | [Where does rewriting repay its cost?](benchmarks/note-27/results.csv) |
-| [28 · Which mathematical findings help Adaptive?](papers/LockLab-28.md) | [Which features changed coverage, search effort or elapsed time?](benchmarks/structure-recognition/LockLab-28.zip) |
-| [30 · Recognizing equivalent dials](papers/LockLab-30.pdf) | [When does an equality rewrite help, and what does the proof audit establish?](benchmarks/structure-recognition/LockLab-30.zip) |
+| [03 · Forced literals under bounded probing](papers/LockLab-Note-03.pdf) | [Which trial assignments expose tractable structure?](experiments/safe-dial/) |
+| [06 · Satisfiability-preserving restrictions via model repair](papers/LockLab-Note-06.pdf) | [Can a solver certify that it can discard a branch?](experiments/branch-repair/) |
+| [07 · Proof search on 41 unresolved instances](papers/LockLab-Note-07.pdf) | [Why can one restriction leave work unfinished?](experiments/proof-gaps/) |
+| [08 · Conditional XOR repairs and fixed query sets](papers/LockLab-Note-08.pdf) | [Can a repair depend on a few other variables?](experiments/conditional-repairs/) |
+| [11 · Certifying single-variable overwrites](papers/LockLab-Note-11.pdf) | [Which proof strategies certify the remaining repairs?](experiments/one-dial/) |
+| [13 · Unified inference and complete branching](papers/LockLab-Note-13.pdf) | [How do algebra, proofs and complete search work together?](benchmarks/unified/) |
+| [15 · Reusing subproblems through boundary tables](papers/LockLab-Note-15.pdf) | [When does recognizing a repeated problem repay its cost?](experiments/repetition/) |
+| [22 · Screening constraints before elimination](papers/LockLab-Note-22.pdf) | [How does selecting triples before elimination change the remaining work?](experiments/screening/) |
+| [23 · Pairwise probing on sparse and structured formulas](papers/LockLab-Note-23.pdf) | [Which cases did the pair pass recover, and what did it cost?](benchmarks/pair-testing/23-scores.csv) |
+| [24 · Search reduction versus total CPU time](papers/LockLab-Note-24.pdf) | [Do equal-size graphs benefit equally from pairwise probing?](benchmarks/pair-testing/24-graphs-scores.csv) |
+| [25 · Unified-256-Adaptive on a mixed benchmark](papers/LockLab-Note-25.pdf) | [How did rule-based selection compare with learned selection?](benchmarks/unified-256-adaptive/scores.csv) |
+| [27 · Equivalence substitution on cycles and wheel graphs](papers/LockLab-Note-27.pdf) | [Where does rewriting repay its cost?](benchmarks/note-27/results.csv) |
+| [28 · Ablation study of structural inference in Adaptive](papers/LockLab-Note-28.pdf) | [Which features changed coverage, search effort or elapsed time?](benchmarks/structure-recognition/LockLab-28.zip) |
+| [30 · Equivalence substitution and recovery of parity structure](papers/LockLab-Note-30.pdf) | [When does an equality rewrite help, and what does the proof audit establish?](benchmarks/structure-recognition/LockLab-30.zip) |
 
 ### C. Bounds and proof complexity
 
 | Paper | Question and supporting work |
 | --- | --- |
-| [09 · Safe-turn bounds](papers/Safe-Turn-Bounds.pdf) | [How many readings are necessary in the worst case?](experiments/safe-turns/) |
-| [10 · Compact repairs](papers/Compact-Repairs.pdf) | [Can finding a short repair encode the original problem?](experiments/compact-repairs/) |
-| [12 · How deep is a safe turn?](papers/Safe-Turn-Depth.pdf) | [How far must split-and-propagate proofs go?](experiments/depth/) |
-| [14 · Logarithmic choices](papers/LockLab-Logarithmic-Choices.pdf) | [Can rank bound the decisions needed to reduce a formula to 2-SAT?](experiments/choices/) |
-| [17 · A key before a safe turn](papers/LockLab-Safe-Moves.pdf) | [Can global recovery cost less than certifying a local change?](experiments/safe-moves/) |
-| [26 · Internal proof audit](papers/LockLab-26.pdf) | [Scripts, proof snapshots and reviewer checklist](papers/LockLab-26.zip) |
+| [09 · Exact query complexity for a restricted repair family](papers/LockLab-Note-09.pdf) | [How many queries are necessary in the worst case?](experiments/safe-turns/) |
+| [10 · Description length versus discovery of model repairs](papers/LockLab-Note-10.pdf) | [Can finding a short repair encode the original problem?](experiments/compact-repairs/) |
+| [12 · Decision-tree depth for overwrite certificates](papers/LockLab-Note-12.pdf) | [How far must split-and-propagate proofs go?](experiments/depth/) |
+| [14 · Rank bounds for reductions to 2-SAT](papers/LockLab-Note-14.pdf) | [Can rank bound the decisions needed to reduce a formula to 2-SAT?](experiments/choices/) |
+| [17 · Model recovery and the proof cost of substitution](papers/LockLab-Note-17.pdf) | [Can global recovery cost less than certifying a local change?](experiments/safe-moves/) |
+| [26 · Internal audit of the resolution separation](papers/LockLab-Note-26.pdf) | [Scripts, proof snapshots and reviewer checklist](papers/LockLab-26.zip) |
 
 [Proofs and downloads for Notes 20–22](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md#full-study-packages-and-proofs) · [Research synopsis](SYNOPSIS.md)
 
 ### What the new results establish
 
-Note 26 checked 12 arithmetic implications and 18,944 formula–substitution pairs. The proposed exponential cost of certifying a small move applies under specific expansion, girth and resolution assumptions. A unique solution alone is insufficient. The binary copies in Note 29 violate those assumptions, so the benchmark cannot validate the separation.
+[Note 26](papers/LockLab-Note-26.pdf) checked 12 arithmetic implications and 18,944 formula–substitution pairs. The proposed separation in Notes 17–19 concerns the length of resolution proofs certifying small substitutions under specific expansion and girth assumptions. It remains under review. Note 29 uses binary equivalence clauses that violate the construction’s assumptions, so those benchmarks cannot establish the separation.
 
 <a name="roadmap"></a>
 
@@ -186,11 +193,16 @@ Note 26 checked 12 arithmetic implications and 18,944 formula–substitution pai
 
 <a name="how-unified-works"></a>
 
-## 5. How LockLab’s frontier solver works
+## 5. How the Unified solver works
 
-[Unified-256](benchmarks/unified-256/) uses four 64-bit words for up to 256 dials. It extracts parity equations, applies Gaussian elimination and propagates forced values. It ranks trial moves by literal signs and keeps a move when a repair proves that some solution survives if one exists. Otherwise it searches both branches.
+[Unified-256](benchmarks/unified-256/) represents variable sets with four 64-bit words. Its main operations are
 
-Adaptive tests pairs at the root when no extracted equations remain and there are at most 2.5 clauses per used variable. The [optional rewrite](benchmarks/unified-256-rewrite/) runs first, then expands a returned key and checks every original clause.
+1. **Propagation.** Apply forced assignments and detect falsified clauses.
+2. **Parity reasoning.** Represent recognized XOR constraints as $Ax=b$ over $\mathbb F_2$. For example, $x_1\oplus x_2\oplus x_3=1$ requires an odd number of true variables.
+3. **Branching and repair.** Score candidate literals using their signs. Discard a branch when a repair argument establishes that the remaining branch preserves satisfiability. Otherwise retain both alternatives.
+4. **Verification.** Check a returned assignment against the original clauses. A complete search can still require exponential time.
+
+Adaptive’s pairwise probes and the [optional rewrite](benchmarks/unified-256-rewrite/) have different roles. In the introductory example, probing can rule out the pair $(0,1)$. Equivalence substitution uses the stronger conclusion $F\models(x_1\leftrightarrow x_2)$ to eliminate a variable and reconstruct its value afterward.
 
 <a name="reproduce-the-work"></a>
 
@@ -224,22 +236,22 @@ For Note 26, extract the [audit package](papers/LockLab-26.zip) and follow its R
 - Xu, Hutter, Hoos and Leyton-Brown, [SATzilla — Portfolio-based Algorithm Selection for SAT](https://new.aaai.org/Library/JAIR/Vol32/jair32-014.php).
 
 <details>
-<summary>Full bibliography by topic, from safe moves to proof complexity</summary>
+<summary>Full bibliography by topic, from restrictions to proof complexity</summary>
 
 ### Safe choices and repairs
 
-The first five entries follow the bibliography in [Note 06](papers/Branch-Repair.pdf#page=6). A useful starting point is the distinction between **what must hold** in every solution and **what can safely be imposed** while preserving a solution.
+The first five entries follow the bibliography in [Note 06](papers/LockLab-Note-06.pdf#page=7). A useful starting point is the distinction between **what must hold** in every solution and **what can safely be imposed** while preserving a solution.
 
 1. Gwynne and Kullmann, [Generalising unit-refutation completeness and SLUR via nested input resolution](https://arxiv.org/abs/1204.6529) (2013 preprint revision). Definition 4.3 gives the hierarchy behind unit propagation and failed-literal elimination, the two levels tested here.
 2. Buss and Thapen, [DRAT and Propagation Redundancy Proofs Without New Variables](https://lmcs.episciences.org/7400) (2021). Definitions 1.12 and 1.13 formalize how a witness can justify adding a constraint without changing whether a solution exists.
 3. Heule, Kiesl and Biere, [Encoding Redundancy for Satisfaction-Driven Clause Learning](https://fmv.jku.at/papers/HeuleKieslBiere-TACAS19.pdf) (2019). Explains how to search for evidence that a branch can be discarded and how to check a residual clause by assuming its negation.
 4. Anders, Codel and Heule, [Simplify, Order, Break, Repeat](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2026.4) (2026). Section 2.1 interprets a substitution as a repair for assignments violating a new constraint. Our level-2 test allows stronger contradiction checks than ordinary unit propagation.
 5. Bonacina, Bonet, Kolokolova and Lauria, [Conditional Autarkies: Hard Formulas Made Easy](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2026.8) (2026). Section 2.1 distinguishes ordinary and conditional autarkies. The direct-satisfaction comparison in Note 06 uses ordinary autarkies.
-6. Bordeaux, Cadoli and Mancini, [A Unifying Framework for Structural Properties of CSPs: Definitions, Complexity, Tractability](https://www.microsoft.com/en-us/research/publication/a-unifying-framework-for-structural-properties-of-csps-definitions-complexity-tractability/) (2008). The definition of *fixability* explains the single-dial case where all other bits can stay unchanged.
+6. Bordeaux, Cadoli and Mancini, [A Unifying Framework for Structural Properties of CSPs: Definitions, Complexity, Tractability](https://www.microsoft.com/en-us/research/publication/a-unifying-framework-for-structural-properties-of-csps-definitions-complexity-tractability/) (2008). The definition of *fixability* explains the single-variable case where all other bits can stay unchanged.
 7. Kullmann and Marques-Silva, [Computing maximal autarkies with few and simple oracle queries](https://arxiv.org/abs/1505.02371) (2015). Background for the partial assignments that satisfy every clause they touch in Notes 04 and 07.
 8. Heule, Kiesl and Biere, [Short Proofs Without New Variables](https://www.cs.cmu.edu/~mheule/publications/spr.pdf). How a witness can justify an extra constraint while preserving satisfiability. Note 08 tests a particular family of conditional changes.
 
-### Compact repairs and one-dial proofs
+### Compact repairs and single-variable proofs
 
 - Moser and Scheder, [A Full Derandomization of Schöning’s k-SAT Algorithm](https://page.math.tu-berlin.de/~felsner/SemWS17-18/k-sat-Moser-Scheder.pdf). Searching within a bounded distance of a given assignment.
 - Ginsberg, Parkes and Roy, [Supermodels and Robustness](https://cdn.aaai.org/AAAI/1998/AAAI98-047.pdf). Repairing small changes to a satisfying assignment.
@@ -275,13 +287,13 @@ The first five entries follow the bibliography in [Note 06](papers/Branch-Repair
 ### Graph structure and proof depth
 
 - Itsykson, Riazanov and Smirnov, [Tight Bounds for Tseitin Formulas](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2022.6) (2022). How the structure of a parity graph affects proof size in specific proof systems. Note 12 gives a separate argument for the lab’s split trees.
-- Allender, Chen, Lou, Papakonstantinou and Tang, [Width-Parameterized SAT: Time-Space Tradeoffs](https://theoryofcomputing.org/articles/v010a012/v010a012.pdf) (2014). How decomposing a graph can help a SAT solver. The related [separator argument](experiments/depth/proofs.md#6-a-sufficient-condition-for-finding-shallow-proofs) bounds the depth for a restricted class of locks.
+- Allender, Chen, Lou, Papakonstantinou and Tang, [Width-Parameterized SAT: Time-Space Tradeoffs](https://theoryofcomputing.org/articles/v010a012/v010a012.pdf) (2014). How decomposing a graph can help a SAT solver. The related [separator argument](experiments/depth/proofs.md#6-a-sufficient-condition-for-finding-shallow-proofs) bounds the depth for a restricted class of instances.
 
 ### Complexity, search and decision
 
 - Har-Peled, [NP Completeness I, Theorem 1.3.2](https://courses.grainger.illinois.edu/cs573/fa2013/lec/lec/01_npc.pdf). The 3-SAT result used in the [specified-turn reduction](experiments/safe-turns/supplement.md).
 - Cook, [The P versus NP Problem](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf), and the [Clay Mathematics Institute overview](https://www.claymath.org/millennium/p-vs-np/). The formal problem statement and the role of NP-completeness.
-- Trevisan, [Computational Complexity, §2.4](https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf#page=14), and Aspnes, [Notes on Computational Complexity Theory, §5.3.1](https://cs.yale.edu/homes/aspnes/classes/468/notes.pdf#page=52). How to reduce SAT to 3-SAT and recover a key from a decision procedure.
+- Trevisan, [Computational Complexity, §2.4](https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf#page=14), and Aspnes, [Notes on Computational Complexity Theory, §5.3.1](https://cs.yale.edu/homes/aspnes/classes/468/notes.pdf#page=52). How to reduce SAT to 3-SAT and recover a model from a decision procedure.
 - Impagliazzo and Paturi, [On the Complexity of k-SAT](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturi_2001_jcss.pdf) (2001), and [ETH for problems beyond 3-SAT](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf). The Exponential Time Hypothesis and what a faster exponential algorithm would establish.
 
 ### Rank, repeated work and proof limits
@@ -296,12 +308,12 @@ The mathematical appendices for [Note 14](experiments/choices/PROOFS.md), [Note 
 
 ### Exception patterns and signed branching
 
-The [Note 18 derivations](experiments/exception-choices/THEORY.md) address the cost of describing and recovering keys. [Note 19](experiments/overlapping/THEORY.md) studies what a solver loses when it sees only the parity summary.
+The [Note 18 derivations](experiments/exception-choices/THEORY.md) address the cost of describing and recovering models. [Note 19](experiments/overlapping/THEORY.md) studies what a solver loses when it sees only the parity summary.
 
 - Sayir, [Binary Linear Codes over the Erasure Channel](https://kc-sigproc-dev.eng.cam.ac.uk/wp-content/uploads/sites/14/2025/03/cod1.pdf), pp. 7–8. A known set of erased positions makes linear decoding possible.
 - Moore and Robson, [Hard Tiling Problems with Simple Tiles](https://arxiv.org/abs/math/0003039) (2001). The monotone one-in-three problem used in the fixed-pattern reduction.
 - Heule and van Maaren, [Look-Ahead Based SAT Solvers](https://www.cs.cmu.edu/~mheule/publications/p01c05-lah.pdf), second edition of the Handbook of Satisfiability (2021), Chapter 5. Complementary literal weights inform the signed branching experiment.
-- Feldman, Perkins and Vempala, [On the Complexity of Random Satisfiability Problems with Planted Solutions](https://arxiv.org/abs/1311.4821) (2018 revision). Background for the planted distribution. Note 19 studies a restricted observation model and accepts any valid key.
+- Feldman, Perkins and Vempala, [On the Complexity of Random Satisfiability Problems with Planted Solutions](https://arxiv.org/abs/1311.4821) (2018 revision). Background for the planted distribution. Note 19 studies a restricted observation model and accepts any model.
 
 ### Hidden groups, NAE rules and screening
 
@@ -322,8 +334,8 @@ The full bibliographies are in the appendices for [Note 20](experiments/conceale
 
 ## 8. Historical letters of interest
 
-- **Alan Turing to Max Newman, circa 1940.** Turing wrote, [“I am rather puzzled why you draw this distinction between proof finders and proof checkers.”](https://www.cs.virginia.edu/~evans/ctbook/Computability.pdf#page=12) A machine can try candidate proofs in order of length and check each one. If a proof exists, the search eventually finds it. The same idea gives the Lock Lab a brute-force solver that may still check all 2ⁿ keys. Whether 3-SAT can always be solved in polynomial time remains open. See the [King’s College archive](https://turingarchive.kings.cam.ac.uk/correspondence-amtd/amt-d-2) and [*Letters on Logic to Max Newman* in Oxford’s edition](https://academic.oup.com/book/42030/chapter-abstract/355743787) (pp. 212 and 215).
-- **John Nash to the NSA, 1955.** Nash conjectured that for sufficiently complex encryption systems the average work of recovering a key could grow exponentially with its length. Read the [declassified NSA scans](https://www.nsa.gov/serve-from-netstorage/Portals/70/documents/news-features/press-room/press-releases/2012/nash-exhibit/nash_letters1.pdf) or Mike Rosulek’s transcription of the [January letters](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=2), [conjecture](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=4), [February letter](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=5) and [NSA replies](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=8).
+- **Alan Turing to Max Newman, circa 1940.** Turing wrote, [“I am rather puzzled why you draw this distinction between proof finders and proof checkers.”](https://www.cs.virginia.edu/~evans/ctbook/Computability.pdf#page=12) A machine can try candidate proofs in order of length and check each one. If a proof exists, the search eventually finds it. The SAT analogue is exhaustive enumeration of up to $2^n$ assignments. Whether 3-SAT can always be solved in polynomial time remains open. See the [King’s College archive](https://turingarchive.kings.cam.ac.uk/correspondence-amtd/amt-d-2) and [*Letters on Logic to Max Newman* in Oxford’s edition](https://academic.oup.com/book/42030/chapter-abstract/355743787) (pp. 212 and 215).
+- **John Nash to the NSA, 1955.** Nash conjectured that for sufficiently complex encryption systems the average work of recovering a cryptographic key could grow exponentially with its length. Read the [declassified NSA scans](https://www.nsa.gov/serve-from-netstorage/Portals/70/documents/news-features/press-room/press-releases/2012/nash-exhibit/nash_letters1.pdf) or Mike Rosulek’s transcription of the [January letters](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=2), [conjecture](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=4), [February letter](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=5) and [NSA replies](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=8).
 - **Kurt Gödel to John von Neumann, March 20, 1956.** Gödel asked how quickly an optimal machine could decide whether a formula has a proof of a given length. Read the [English translation at Carnegie Mellon](https://www.cs.cmu.edu/~sutner/CDM/resources/GoedelvonNeumann.pdf) or the [German text and translation at Charles University](https://www.karlin.mff.cuni.cz/~krajicek/goedel-letter.pdf).
 
 These letters anticipate related questions about computational effort. For the modern formulation and the role of NP-completeness, see [Stephen Cook’s problem description](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf) and the [Clay Mathematics Institute overview](https://www.claymath.org/millennium/p-vs-np/).

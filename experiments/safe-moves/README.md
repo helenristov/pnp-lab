@@ -4,7 +4,7 @@
 
 Research note 17 · 15 December 2026 · Draft for review
 
-[Illustrated paper](../../papers/LockLab-Safe-Moves.pdf) · [Try the 128-dial lock](LockLab-121.html) · [Full mathematical arguments and references](PROOFS.md) · [Archive results](data/summary.csv) · [Scale results](data/sizes.csv)
+[Illustrated paper](../../papers/LockLab-Note-17.pdf) · [Try the 128-dial lock](LockLab-121.html) · [Full mathematical arguments and references](PROOFS.md) · [Archive results](data/summary.csv) · [Scale results](data/sizes.csv)
 
 **There were 15,637 safe first replacements and the short proof test found zero.** That happened on a single 128-dial formula with exactly 50 keys. All of them agree on 121 dials. An independent search plus enumeration established that fact after the solver stopped. The distinction between a safe move and an efficiently discoverable proof of that move is the central result of the experiment.
 

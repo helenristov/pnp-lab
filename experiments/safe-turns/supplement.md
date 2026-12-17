@@ -1,6 +1,6 @@
 # Two different questions about a proposed move
 
-This supplement extends page 8 of the [paper](../../papers/Safe-Turn-Bounds.pdf). The only external complexity fact used here is [NP-completeness of 3-SAT, Theorem 1.3.2](https://courses.grainger.illinois.edu/cs573/fa2013/lec/lec/01_npc.pdf). The specific reduction below is a lab argument. The general relation to value fixability is discussed by [Bordeaux, Cadoli and Mancini](https://cse.unl.edu/~choueiry/Documents/Bordeaux-Cadoli-Mancini-JAIR2008.pdf).
+This supplement extends page 8 of the [paper](../../papers/LockLab-Note-09.pdf). The only external complexity fact used here is [NP-completeness of 3-SAT, Theorem 1.3.2](https://courses.grainger.illinois.edu/cs573/fa2013/lec/lec/01_npc.pdf). The specific reduction below is a lab argument. The general relation to value fixability is discussed by [Bordeaux, Cadoli and Mancini](https://cse.unl.edu/~choueiry/Documents/Bordeaux-Cadoli-Mancini-JAIR2008.pdf).
 
 ## Can the specified dial be set safely?
 

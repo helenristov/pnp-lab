@@ -1,10 +1,10 @@
 # Note 13 · How many choices remain?
 
-[Illustrated paper](../../papers/LockLab-Unified.pdf) · [Unified solver](README.md) · [Experiment](bounds.py) · [Stress results](results/stress.csv) · [Ten-way benchmark](competition/)
+[Illustrated paper](../../papers/LockLab-Note-13.pdf) · [Unified solver](README.md) · [Experiment](bounds.py) · [Stress results](results/stress.csv) · [Ten-way benchmark](competition/)
 
 ## Three different bounds
 
-For the family of $n=5k+1$ dials in [Note 9](../../papers/Safe-Turn-Bounds.pdf), $R(n)=2(n-1)/5$ is the exact minimum worst-case number of other dials a conditional flip needs to read on a hypothetical working key. The cost of discovering the rule from the clauses is a separate question.
+For the family of $n=5k+1$ dials in [Note 9](../../papers/LockLab-Note-09.pdf), $R(n)=2(n-1)/5$ is the exact minimum worst-case number of other dials a conditional flip needs to read on a hypothetical working key. The cost of discovering the rule from the clauses is a separate question.
 
 [Note 12](../../experiments/depth/proofs.md) measures the depth of one safety proof. On a chain of $k$ blocks its best split-and-propagate proof has depth $1+\lceil\log_2 k\rceil$. Across eligible strict 3-SAT locks the worst-case minimum depth in that proof system grows linearly. A separate argument forces exponentially many leaves on some locks. Algebraic shortcuts can escape this restriction.
 

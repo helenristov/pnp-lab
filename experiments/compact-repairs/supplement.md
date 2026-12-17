@@ -57,4 +57,4 @@ Thus a uniform guarantee of an $N^{1-\epsilon}$ factor for the worst number of c
 
 The two reductions are about different algorithmic tasks. The first concerns deciding whether a low-cost direction exists. The second concerns actually constructing an efficiently evaluable rule under a positive-case guarantee. Neither establishes an unconditional superpolynomial lower bound. The lock family is engineered so that finding an initial key is easy. It isolates the extra cost of preserving most of a source key.
 
-The [paper](../../papers/Compact-Repairs.pdf) gives the complete clause lists in symbolic form and links to the earlier work and research literature on the final page.
+The [paper](../../papers/LockLab-Note-10.pdf) gives the complete clause lists in symbolic form and links to the earlier work and research literature on the final page.

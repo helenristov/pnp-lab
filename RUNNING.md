@@ -45,7 +45,7 @@ The full benchmark uses the original SATLIB archives and checks their hashes. Th
 
 ## LockLab Unified
 
-[Note 13](papers/LockLab-Unified.pdf) connects the [combined solver](benchmarks/unified/), its [controlled comparisons](benchmarks/unified/results/summary.csv) and the [mathematical bound](benchmarks/unified/bound.md). Start here for the five-dial demo and the recorded results from six configurations, 720 historical inputs and 34 stress cases.
+[Note 13](papers/LockLab-Note-13.pdf) connects the [combined solver](benchmarks/unified/), its [controlled comparisons](benchmarks/unified/results/summary.csv) and the [mathematical bound](benchmarks/unified/bound.md). Start here for the five-dial demo and the recorded results from six configurations, 720 historical inputs and 34 stress cases.
 
 ```sh
 python demo.py 13
@@ -388,7 +388,7 @@ The [study guide](experiments/proof-gaps/) maps the fields in the JSON Lines log
 
 ## Run One Safe Turn
 
-These commands run from the repository root. Keep assertions enabled. [Read the paper](papers/One-Safe-Turn.pdf) or [browse the results](experiments/conditional-repairs/final/).
+These commands run from the repository root. Keep assertions enabled. [Read the paper](papers/LockLab-Note-08.pdf) or [browse the results](experiments/conditional-repairs/final/).
 
 | Goal | Command | Expected result |
 | --- | --- | --- |
@@ -415,7 +415,7 @@ The key-retention experiment reuses Note 07 from its recorded starting points. I
 | Recognize a 101-dial construction | `python experiments/safe-turns/safe_turn.py --blocks 20` | 40 inputs and 20 output equations |
 | Regenerate all Note 09 results | `python experiments/safe-turns/check.py` | Five JSON records and six CNF files match |
 
-The full Note 09 check uses only Python. [Study guide](experiments/safe-turns/) · [Paper](papers/Safe-Turn-Bounds.pdf) · [Self-contained ZIP](downloads/Safe-Turn-Experiments.zip)
+The full Note 09 check uses only Python. [Study guide](experiments/safe-turns/) · [Paper](papers/LockLab-Note-09.pdf) · [Self-contained ZIP](downloads/Safe-Turn-Experiments.zip)
 
 ## Run compact repairs
 
@@ -430,7 +430,7 @@ python experiments/compact-repairs/check.py --full
 
 The full run compares 11 result files, including the original 300-formula survey. Two independent enumerators count 7,678,499 working keys. The search is run separately before this audit. The 130 cases missed by the depth-eight method are the starting point for Note 11.
 
-[Study guide](experiments/compact-repairs/) · [Paper](papers/Compact-Repairs.pdf) · [Mathematical supplement](experiments/compact-repairs/supplement.md) · [Standalone ZIP](downloads/Compact-Repair-Experiments.zip)
+[Study guide](experiments/compact-repairs/) · [Paper](papers/LockLab-Note-10.pdf) · [Mathematical supplement](experiments/compact-repairs/supplement.md) · [Standalone ZIP](downloads/Compact-Repair-Experiments.zip)
 
 ## Run the 130 missed repairs
 
@@ -455,7 +455,7 @@ python experiments/one-dial/check.py --full --workers 4
 
 The quick check replays proof trees, validates witness keys and rebuilds three tables. The controls check all 500 first answers in the order that tries the fewest threatened clauses first, then test three deliberately damaged records. The full run regenerates all 12 data files in a temporary folder. Allow several minutes. Use fewer workers to reduce parallelism.
 
-[Study guide](experiments/one-dial/) · [Paper](papers/The-130-Missed-Repairs.pdf) · [130-case CSV](experiments/one-dial/data/missed-130.csv) · [Evaluation plan](experiments/one-dial/protocol.md) · [Standalone ZIP](downloads/One-Dial-Experiments.zip)
+[Study guide](experiments/one-dial/) · [Paper](papers/LockLab-Note-11.pdf) · [130-case CSV](experiments/one-dial/data/missed-130.csv) · [Evaluation plan](experiments/one-dial/protocol.md) · [Standalone ZIP](downloads/One-Dial-Experiments.zip)
 
 ## Run the depth experiment
 

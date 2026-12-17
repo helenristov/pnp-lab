@@ -1,6 +1,6 @@
 # LockLab Unified · Note 13
 
-[Benchmarks](../README.md) · [Ten-way results](competition/) · [Illustrated paper](../../papers/LockLab-Unified.pdf) · [Bound and proof](bound.md) · [Run guide](../../RUNNING.md#locklab-unified) · [Download the demo](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/unified/LockLab-Unified.html)
+[Benchmarks](../README.md) · [Ten-way results](competition/) · [Illustrated paper](../../papers/LockLab-Note-13.pdf) · [Bound and proof](bound.md) · [Run guide](../../RUNNING.md#locklab-unified) · [Download the demo](https://raw.githubusercontent.com/helenristov/pnp-lab/main/benchmarks/unified/LockLab-Unified.html)
 
 A research prototype for combining the Boolean Lock Lab experiments in one SAT search. It uses only LockLab methods. It has no external SAT engine, training phase or answer lookup. This is an independent implementation of selected ideas from the [twelve studies](https://github.com/helenristov/pnp-lab/tree/1e05826e8bceb878e2ebc70a4a7bb37e1b08c027). The external solvers run as competitors only.
 

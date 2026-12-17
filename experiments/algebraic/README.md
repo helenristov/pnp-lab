@@ -1,6 +1,6 @@
 # Local and algebraic solvers
 
-These experiments accompany [note 01](../../papers/All-Ones-Orientation.pdf) and [note 02](../../papers/Algebraic-Lock.pdf). The solver receives the clauses alone. It tries to find a mask of reversals that makes the displayed all-ones setting solve the puzzle. The original key is the bitwise complement of the mask.
+These experiments accompany [note 01](../../papers/LockLab-Note-01.pdf) and [note 02](../../papers/LockLab-Note-02.pdf). The solver receives the clauses alone. It tries to find a mask of reversals that makes the displayed all-ones setting solve the puzzle. The original key is the bitwise complement of the mask.
 
 Use Python 3.12 with the standard library. Run the following from the `experiments/algebraic` directory.
 

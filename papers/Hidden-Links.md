@@ -2,7 +2,7 @@
 
 **Boolean Lock Lab · Research note 05 · 13 December 2026**
 
-[Research synopsis](../SYNOPSIS.md) · [Six-page PDF](Hidden-Links.pdf) · [Algorithm and experiments](../experiments/hidden-links/) · [Proof checker](../experiments/hidden-links/replay.py)
+[Research synopsis](../SYNOPSIS.md) · [Six-page PDF](LockLab-Note-05.pdf) · [Algorithm and experiments](../experiments/hidden-links/) · [Proof checker](../experiments/hidden-links/replay.py)
 
 ## Two dials that never share a rule
 

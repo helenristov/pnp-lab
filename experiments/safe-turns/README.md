@@ -1,6 +1,6 @@
 # Boolean Lock Lab · The information cost of a safe turn
 
-Exploratory research note 09, prepared with ChatGPT. The arguments have not been peer reviewed. Read the [illustrated paper](../../papers/Safe-Turn-Bounds.pdf) for the constructions and proofs. This study extends [One Safe Turn](https://github.com/helenristov/pnp-lab/tree/073970091e1d440ad30b2215e8272bf160ac68cc/experiments/conditional-repairs). The new work makes no claim to a resolution of P versus NP.
+Exploratory research note 09, prepared with ChatGPT. The arguments have not been peer reviewed. Read the [illustrated paper](../../papers/LockLab-Note-09.pdf) for the constructions and proofs. This study extends [One Safe Turn](https://github.com/helenristov/pnp-lab/tree/073970091e1d440ad30b2215e8272bf160ac68cc/experiments/conditional-repairs). The new work makes no claim to a resolution of P versus NP.
 
 [Run from the repository root](../../RUNNING.md#run-the-adaptive-repair) · [Download the standalone study](../../downloads/Safe-Turn-Experiments.zip) · [Paper source](../../papers/source/safe_turn_bounds.py)
 

@@ -1,6 +1,6 @@
 # Boolean Lock Lab · Can we discover a compact repair?
 
-Exploratory research note 10, prepared with ChatGPT. The [illustrated paper](../../papers/Compact-Repairs.pdf) gives the proofs and a four-dial example. The [mathematical supplement](supplement.md) records the quantifiers and the assumptions behind the reductions. These results leave P versus NP open. They have not been peer reviewed.
+Exploratory research note 10, prepared with ChatGPT. The [illustrated paper](../../papers/LockLab-Note-10.pdf) gives the proofs and a four-dial example. The [mathematical supplement](supplement.md) records the quantifiers and the assumptions behind the reductions. These results leave P versus NP open. They have not been peer reviewed.
 
 [Root commands](../../RUNNING.md#run-compact-repairs) · [Standalone ZIP](../../downloads/Compact-Repair-Experiments.zip) · [Paper source](../../papers/source/compact_repairs.py)
 

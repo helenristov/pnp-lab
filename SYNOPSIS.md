@@ -2,7 +2,7 @@
 
 **Boolean Lock Lab · Research synopsis · 16 December 2026**
 
-[All 22 studies](README.md#4-research-papers-by-focus-area) · [Note 10](papers/Compact-Repairs.pdf) · [Note 11](papers/The-130-Missed-Repairs.pdf) · [Note 12](papers/Safe-Turn-Depth.pdf) · [Note 13](papers/LockLab-Unified.pdf) · [Unified](benchmarks/unified/) · [Note 18](experiments/exception-choices/) · [Note 19](experiments/overlapping/) · [Note 20](experiments/concealed/) · [Note 21](experiments/reductions/) · [Note 22](experiments/screening/) · [Run the examples](RUNNING.md)
+[All 22 studies](README.md#4-research-papers-by-focus-area) · [Note 10](papers/LockLab-Note-10.pdf) · [Note 11](papers/LockLab-Note-11.pdf) · [Note 12](papers/LockLab-Note-12.pdf) · [Note 13](papers/LockLab-Note-13.pdf) · [Unified](benchmarks/unified/) · [Note 18](experiments/exception-choices/) · [Note 19](experiments/overlapping/) · [Note 20](experiments/concealed/) · [Note 21](experiments/reductions/) · [Note 22](experiments/screening/) · [Run the examples](RUNNING.md)
 
 **Unified can recognize and exploit mathematical structure by combining rules that look unrelated.** In 40 benchmark locks, each dial appeared twice in the parity equations. That made the total count of ones across all the equations even, yet the rules required an odd total. That contradiction ruled out every possible key at once. The five external solvers took [about 47 to 129 times as long](benchmarks/unified/competition/results/sensitivity.csv) on average to reach the same conclusion on these 40 locks. [See the original ten-solver comparison](benchmarks/unified/competition/).
 
@@ -14,7 +14,7 @@ Notes 10 and 11 ask whether a short repair rule can be discovered efficiently. T
 
 Note 12 recovered those five turns with a second split choice. On another 100 locks, it proved a turn on all 89 eligible cases. The additional attempts cost more than increasing the depth limit in the original search on the same sample. The main mathematical result concerns the limits of binary splitting and unit propagation. [See the comparison and proof](#how-deep-must-a-proof-go).
 
-[Note 13](papers/LockLab-Unified.pdf) combines parity, signed links, repairs and complete search. Unified solved all 2,160 locks in each of five rounds. Its mean PAR-2 of 0.471 ms ranked first of ten in this run. Removing 40 impossible parity locks moved it to third. [Benchmark and sensitivity check](benchmarks/unified/competition/)
+[Note 13](papers/LockLab-Note-13.pdf) combines parity, signed links, repairs and complete search. Unified solved all 2,160 locks in each of five rounds. Its mean PAR-2 of 0.471 ms ranked first of ten in this run. Removing 40 impossible parity locks moved it to third. [Benchmark and sensitivity check](benchmarks/unified/competition/)
 
 [Follow the solver results](#solver-improvements) · [Follow the mathematical formulation](#mathematical-formulation) · [Review the remaining cases](experiments/combined/remaining.csv)
 
@@ -22,25 +22,25 @@ Note 12 recovered those five turns with a second split choice. On another 100 lo
 
 The lock is a model of 3-SAT. Each dial is a Boolean variable. Each visible rule gives three alternatives, at least one of which must hold. A key must satisfy every rule. Checking a key takes one pass. Finding one requires choices that work across all the rules at once. The dials interact through shared rules.
 
-1. **[All ones](papers/All-Ones-Orientation.pdf).** Could we flip the labels on selected dials so the key always reads all ones? Any working key gives a way to do that. A successful choice of flips also gives a key, by reversing those flips. Finding the right labels carries the original search problem with it.
-2. **[Algebra](papers/Algebraic-Lock.pdf).** We translated each rule into an equation over bits. Combining equations exposed dependencies that individual rules concealed. Limiting the degree of the equations kept the calculations manageable, but two 31-dial puzzles remained undecided.
-3. **[One safe dial](papers/One-Safe-Dial.pdf).** Trying all eight settings of three selected dials before using algebra resolved both puzzles. One had a unique key and the other had none. A 28-dial lock with 26,411 keys defeated the bounded procedure. Every dial could take either value across the keys.
-4. **[Safe groups](papers/Safe-Groups.pdf).** We looked for settings that satisfy every rule touching a small group. That lets us put the group aside. On the 28-dial lock, setting dials 5–9 to `01000` settled all 18 rules they touched. Six moves finished the lock. The same five-dial limit stalled on a simple six-dial ring.
+1. **[All ones](papers/LockLab-Note-01.pdf).** Could we flip the labels on selected dials so the key always reads all ones? Any working key gives a way to do that. A successful choice of flips also gives a key, by reversing those flips. Finding the right labels carries the original search problem with it.
+2. **[Algebra](papers/LockLab-Note-02.pdf).** We translated each rule into an equation over bits. Combining equations exposed dependencies that individual rules concealed. Limiting the degree of the equations kept the calculations manageable, but two 31-dial puzzles remained undecided.
+3. **[One safe dial](papers/LockLab-Note-03.pdf).** Trying all eight settings of three selected dials before using algebra resolved both puzzles. One had a unique key and the other had none. A 28-dial lock with 26,411 keys defeated the bounded procedure. Every dial could take either value across the keys.
+4. **[Safe groups](papers/LockLab-Note-04.pdf).** We looked for settings that satisfy every rule touching a small group. That lets us put the group aside. On the 28-dial lock, setting dials 5–9 to `01000` settled all 18 rules they touched. Six moves finished the lock. The same five-dial limit stalled on a simple six-dial ring.
 5. **[Hidden links](papers/Hidden-Links.md).** The ring has just two keys, `000000` and `111111`. Neither value is forced on any one dial, yet every pair must agree. The new program recognized all 15 equalities in one sweep. A single choice now determines the whole ring.
-6. **[Finding safe choices](papers/Branch-Repair.pdf).** Propose the settings forced by a trial. Check whether applying them to any key on the opposite branch would leave every rule satisfied. A successful check lets us keep the trial and its consequences.
-7. **[Where the 41 locks stalled](papers/Examining-41-Locks.pdf).** Allow a bounded proof by cases. If no other move follows, try two dials together and keep their consequences only when they finish the lock.
-8. **[One Safe Turn](papers/One-Safe-Turn.pdf).** Allow the repair to depend on a few other dials. Certify every case, then commit just the target. Test the cost of discovering a rule separately from the cost of verifying it.
-9. **[The Information Cost of a Safe Turn](papers/Safe-Turn-Bounds.pdf).** Let each answer determine which dial to read next. Measure how many questions a repair needs separately from the effort spent discovering the repair.
-10. **[Can we discover a compact repair?](papers/Compact-Repairs.pdf)** A stored key gives a short rule. Finding a rule with one fixed safe target for every solvable formula in polynomial time would already decide 3-SAT.
-11. **[The 130 Missed Repairs](papers/The-130-Missed-Repairs.pdf).** We changed how the proof search chooses its next variable, compared depth limits and tested the method on two new samples.
-12. **[How Deep Is a Safe Turn?](papers/Safe-Turn-Depth.pdf)** We compared a different order of decisions with a stronger algebraic rule and bounded the worst-case depth of one-dial proofs.
-13. **[How many choices remain?](papers/LockLab-Unified.pdf)** The combined solver shares algebra and proven links. A separate substitution test asks how much search can be eliminated before choosing any values.
-14. **[Logarithmic choices](papers/LockLab-Logarithmic-Choices.pdf)** asks when only a few independent bits need to be enumerated.
-15. **[Repeated subproblems](papers/LockLab-Repeated-Subproblems.pdf)** exploits repeated pieces of the grid counterexample.
-16. **[Coordinated reductions](papers/LockLab-Coordinated-Reductions.pdf)** tests simultaneous rewrites and table width on rings and archived formulas.
-17. **[A key before a safe turn](papers/LockLab-Safe-Moves.pdf)** separates the effort to find a key from the effort to prove a small substitution safe.
-18. **[Many exceptions, few choices?](papers/LockLab-Exception-Choices.pdf)** Seven free dials accounted for the parity of 545 rows on a lock with 50 keys. A small description can still take substantial work to find.
-19. **[What parity leaves out](papers/LockLab-Overlapping.pdf)** The same parity equations can correspond to 16, 12 or zero keys. Following signed neighbors also reduced the number of search nodes on random formulas.
+6. **[Finding safe choices](papers/LockLab-Note-06.pdf).** Propose the settings forced by a trial. Check whether applying them to any key on the opposite branch would leave every rule satisfied. A successful check lets us keep the trial and its consequences.
+7. **[Where the 41 locks stalled](papers/LockLab-Note-07.pdf).** Allow a bounded proof by cases. If no other move follows, try two dials together and keep their consequences only when they finish the lock.
+8. **[One Safe Turn](papers/LockLab-Note-08.pdf).** Allow the repair to depend on a few other dials. Certify every case, then commit just the target. Test the cost of discovering a rule separately from the cost of verifying it.
+9. **[The Information Cost of a Safe Turn](papers/LockLab-Note-09.pdf).** Let each answer determine which dial to read next. Measure how many questions a repair needs separately from the effort spent discovering the repair.
+10. **[Can we discover a compact repair?](papers/LockLab-Note-10.pdf)** A stored key gives a short rule. Finding a rule with one fixed safe target for every solvable formula in polynomial time would already decide 3-SAT.
+11. **[The 130 Missed Repairs](papers/LockLab-Note-11.pdf).** We changed how the proof search chooses its next variable, compared depth limits and tested the method on two new samples.
+12. **[How Deep Is a Safe Turn?](papers/LockLab-Note-12.pdf)** We compared a different order of decisions with a stronger algebraic rule and bounded the worst-case depth of one-dial proofs.
+13. **[How many choices remain?](papers/LockLab-Note-13.pdf)** The combined solver shares algebra and proven links. A separate substitution test asks how much search can be eliminated before choosing any values.
+14. **[Logarithmic choices](papers/LockLab-Note-14.pdf)** asks when only a few independent bits need to be enumerated.
+15. **[Repeated subproblems](papers/LockLab-Note-15.pdf)** exploits repeated pieces of the grid counterexample.
+16. **[Coordinated reductions](papers/LockLab-Note-16.pdf)** tests simultaneous rewrites and table width on rings and archived formulas.
+17. **[A key before a safe turn](papers/LockLab-Note-17.pdf)** separates the effort to find a key from the effort to prove a small substitution safe.
+18. **[Many exceptions, few choices?](papers/LockLab-Note-18.pdf)** Seven free dials accounted for the parity of 545 rows on a lock with 50 keys. A small description can still take substantial work to find.
+19. **[What parity leaves out](papers/LockLab-Note-19.pdf)** The same parity equations can correspond to 16, 12 or zero keys. Following signed neighbors also reduced the number of search nodes on random formulas.
 
 ## How Hidden Links works
 
@@ -98,7 +98,7 @@ The [27-dial verifier](experiments/conditional-repairs/verify27.py) checked ever
 
 The [new search](experiments/safe-turns/discover.py) turns dial 18 on in the same 27-dial lock. For a key with dial 18 off, read dial 1. Read dial 21 if the answer was 0, or dial 27 if it was 1. The [four paths](experiments/safe-turns/#the-two-reading-rule) cover the 357 keys that need a repair. All 864 other keys already have dial 18 on. Two readings suffice on any path. One would be a fixed rule and is already ruled out.
 
-[Note 09](papers/Safe-Turn-Bounds.pdf) separates three costs.
+[Note 09](papers/LockLab-Note-09.pdf) separates three costs.
 
 - **Using the rule.** On a family of $5k+1$ dials, even an adaptive repair needs $2k$ readings in the worst case. With a uniform choice among source keys, the best adaptive rule reads $1.5k$ on average.
 - **Representing its output.** On that family, $2^k$ different masks are necessary. Just $k$ XOR comparisons and a switch flip can generate them. This is a compact way to describe the repairs.
@@ -110,7 +110,7 @@ A [four-dial lock](experiments/safe-turns/data/core.cnf) with six keys admits no
 
 [Note 10](experiments/compact-repairs/) allows the repair to change inspected dials. This solves the four-dial obstruction with at most two changes. In general, storing one working key gives a linear-size circuit for a fixed turn. It returns the input if it already has the requested value, and the stored key otherwise.
 
-Preserving most of a key is a stricter task. The [construction on pages 7–9](papers/Compact-Repairs.pdf#page=7) always admits the all-zero key. When a hidden formula is solvable, any rule changing at most one fifth of the dials on every key reveals a solution to the hidden formula. Longer groups of equal dials extend the argument to any fixed approximation factor for worst-case movement. These statements concern specific constructions.
+Preserving most of a key is a stricter task. The [construction on PDF pages 8–10](papers/LockLab-Note-10.pdf#page=8) always admits the all-zero key. When a hidden formula is solvable, any rule changing at most one fifth of the dials on every key reveals a solution to the hidden formula. Longer groups of equal dials extend the argument to any fixed approximation factor for worst-case movement. These statements concern specific constructions.
 
 ## Why did the proof search miss 130 turns?
 

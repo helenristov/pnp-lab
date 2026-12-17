@@ -6,7 +6,7 @@ Can we recover the groups that matter after removing Note 19's frequency clue? Y
 
 The detector uses all three signs in each clause. It knows how to propose sets of 81 dials but receives no list of members, coordinates, planted keys or links. It proves local relations, joins them and checks what remains. The hard part can survive that last step. Even when every intended copy group is found, the remaining constraints can encode an NP-complete decision problem.
 
-Read the [nine-page paper](LockLab-Concealed.pdf) or open the full [mathematical appendix](Proofs.html) in a browser with MathML support. The [Markdown source](THEORY.md) includes the proofs, explicit sign changes, references and limitations. The proof arguments depend on a reproducible finite check and still need independent review.
+Read the [nine-page paper](../../papers/LockLab-Note-20.pdf) or open the full [mathematical appendix](Proofs.html) in a browser with MathML support. The [Markdown source](THEORY.md) includes the proofs, explicit sign changes, references and limitations. The proof arguments depend on a reproducible finite check and still need independent review.
 
 ## Three results to try
 

@@ -2,7 +2,7 @@
 
 **What survives between groups?** Research draft, 15 December 2026.
 
-Open [the nine-page paper](LockLab-Reductions.pdf) for the results or [the offline proof index](LockLab-Reductions-Proofs.html) for the arguments, limitations and sources. [The Markdown appendix](THEORY.md) contains the same mathematics as the index.
+Open [the nine-page paper](../../papers/LockLab-Note-21.pdf) for the results or [the offline proof index](LockLab-Reductions-Proofs.html) for the arguments, limitations and sources. [The Markdown appendix](THEORY.md) contains the same mathematics as the index.
 
 After the signed-copy reduction in Note 20, a lock can still have thousands of groups. This study looks for constraints that tell us which local choices can be combined. It investigates two constructed families.
 

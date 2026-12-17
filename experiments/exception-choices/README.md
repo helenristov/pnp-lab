@@ -1,6 +1,6 @@
 # LockLab Note 18 · Many exceptions, few choices?
 
-Research draft for review · 15 December 2026. The material here is separate from the published Unified solver. See [the research paper](../../papers/LockLab-Exception-Choices.pdf) and [the mathematical appendix](THEORY.md) or its [offline MathML edition](Proofs.html).
+Research draft for review · 15 December 2026. The material here is separate from the published Unified solver. See [the research paper](../../papers/LockLab-Note-18.pdf) and [the mathematical appendix](THEORY.md) or its [offline MathML edition](Proofs.html).
 
 **On the featured lock, seven free dials determine the status of 545 parity equations.** Every one of the 50 working keys has 210–222 exceptions. A bounded search from the clauses found the seven dials before checking the final 128 candidates. That discovery took 1,939 nodes. The earlier direct method found one key in 221. The seven-bit description explains all solutions. The results supply no speed or complexity guarantee for general 3-SAT.
 

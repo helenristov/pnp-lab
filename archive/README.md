@@ -1,4 +1,47 @@
-# Boolean Lock Lab · README archive
+# LockLab · Research archive
+
+[Current README](../README.md) · [Revised papers](../papers/)
+
+## Original studies before the SAT terminology revision
+
+[Read the previous README with working relative links](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/README.md) · [Exact archived README](pre-sat-a682ffc/README.md)
+
+These are unmodified copies from [revision a682ffc](https://github.com/helenristov/pnp-lab/tree/a682ffc69ad6e485e6f75fd31e3760012d46d1cb). The snapshot links preserve the original directory context for Markdown reports.
+
+| Note | Archived source | Original location |
+|---|---|---|
+| 01 | [All-Ones-Orientation.pdf](pre-sat-a682ffc/papers/All-Ones-Orientation.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/All-Ones-Orientation.pdf) |
+| 02 | [Algebraic-Lock.pdf](pre-sat-a682ffc/papers/Algebraic-Lock.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/Algebraic-Lock.pdf) |
+| 03 | [One-Safe-Dial.pdf](pre-sat-a682ffc/papers/One-Safe-Dial.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/One-Safe-Dial.pdf) |
+| 04 | [Safe-Groups.pdf](pre-sat-a682ffc/papers/Safe-Groups.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/Safe-Groups.pdf) |
+| 05 | [Hidden-Links.pdf](pre-sat-a682ffc/papers/Hidden-Links.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/Hidden-Links.pdf) |
+| 06 | [Branch-Repair.pdf](pre-sat-a682ffc/papers/Branch-Repair.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/Branch-Repair.pdf) |
+| 07 | [Examining-41-Locks.pdf](pre-sat-a682ffc/papers/Examining-41-Locks.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/Examining-41-Locks.pdf) |
+| 08 | [One-Safe-Turn.pdf](pre-sat-a682ffc/papers/One-Safe-Turn.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/One-Safe-Turn.pdf) |
+| 09 | [Safe-Turn-Bounds.pdf](pre-sat-a682ffc/papers/Safe-Turn-Bounds.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/Safe-Turn-Bounds.pdf) |
+| 10 | [Compact-Repairs.pdf](pre-sat-a682ffc/papers/Compact-Repairs.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/Compact-Repairs.pdf) |
+| 11 | [The-130-Missed-Repairs.pdf](pre-sat-a682ffc/papers/The-130-Missed-Repairs.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/The-130-Missed-Repairs.pdf) |
+| 12 | [Safe-Turn-Depth.pdf](pre-sat-a682ffc/papers/Safe-Turn-Depth.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/Safe-Turn-Depth.pdf) |
+| 13 | [LockLab-Unified.pdf](pre-sat-a682ffc/papers/LockLab-Unified.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Unified.pdf) |
+| 14 | [LockLab-Logarithmic-Choices.pdf](pre-sat-a682ffc/papers/LockLab-Logarithmic-Choices.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Logarithmic-Choices.pdf) |
+| 15 | [LockLab-Repeated-Subproblems.pdf](pre-sat-a682ffc/papers/LockLab-Repeated-Subproblems.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Repeated-Subproblems.pdf) |
+| 16 | [LockLab-Coordinated-Reductions.pdf](pre-sat-a682ffc/papers/LockLab-Coordinated-Reductions.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Coordinated-Reductions.pdf) |
+| 17 | [LockLab-Safe-Moves.pdf](pre-sat-a682ffc/papers/LockLab-Safe-Moves.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Safe-Moves.pdf) |
+| 18 | [LockLab-Exception-Choices.pdf](pre-sat-a682ffc/papers/LockLab-Exception-Choices.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Exception-Choices.pdf) |
+| 19 | [LockLab-Overlapping.pdf](pre-sat-a682ffc/papers/LockLab-Overlapping.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Overlapping.pdf) |
+| 20 | [LockLab-Concealed.pdf](pre-sat-a682ffc/papers/LockLab-Concealed.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Concealed.pdf) |
+| 21 | [LockLab-Reductions.pdf](pre-sat-a682ffc/papers/LockLab-Reductions.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Reductions.pdf) |
+| 22 | [LockLab-Screening.pdf](pre-sat-a682ffc/papers/LockLab-Screening.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-Screening.pdf) |
+| 23 | [Note-23.md](pre-sat-a682ffc/benchmarks/pair-testing/Note-23.md) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/benchmarks/pair-testing/Note-23.md) |
+| 24 | [Note-24.md](pre-sat-a682ffc/benchmarks/pair-testing/Note-24.md) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/benchmarks/pair-testing/Note-24.md) |
+| 25 | [README.md](pre-sat-a682ffc/benchmarks/unified-256-adaptive/README.md) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/benchmarks/unified-256-adaptive/README.md) |
+| 26 | [LockLab-26.pdf](pre-sat-a682ffc/papers/LockLab-26.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-26.pdf) |
+| 27 | [README.md](pre-sat-a682ffc/benchmarks/note-27/README.md) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/benchmarks/note-27/README.md) |
+| 28 | [LockLab-28.md](pre-sat-a682ffc/papers/LockLab-28.md) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-28.md) |
+| 29 | [LockLab-29.pdf](pre-sat-a682ffc/papers/LockLab-29.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-29.pdf) |
+| 30 | [LockLab-30.pdf](pre-sat-a682ffc/papers/LockLab-30.pdf) | [View at revision](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/papers/LockLab-30.pdf) |
+
+## Earlier README editions
 
 [Current research overview](../README.md) · [Papers](../papers/) · [Run the experiments](../RUNNING.md)
 
