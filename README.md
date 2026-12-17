@@ -1,6 +1,6 @@
 # LockLab
 
-[Try the lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [All 24 studies](#research-papers) · [Run the solver](#reproduce-the-work) · [Full report](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md) · [Archive](archive/)
+[Try the lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [All 25 studies](#research-papers) · [Run the solver](#reproduce-the-work) · [Detailed report through Note 24](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md) · [Archive](archive/)
 
 ## 1. Introduction to LockLab
 
@@ -13,6 +13,23 @@ Checking one key takes at most three tests per clause. Finding a key, or proving
 <a name="benchmark-results"></a>
 
 ## 2. Solver benchmark results
+
+### Unified-256-Adaptive · Note 25
+
+**[Unified-256-Adaptive](benchmarks/unified-256-adaptive/) completed 1,613 of 1,616 cases (99.81%).** It uses a fixed rule to decide whether to test pairs of dials before search. It recovered 14 cases without losing any that Unified-256 solved, and reduced the overall timeout-penalized cost by **60.0%**. It also completed more cases at lower cost than either machine-learning evaluation.
+
+| Configuration | Completed | AIM | PAR-2 ms ↓ |
+|---|---:|---:|---:|
+| Unified-256 | 1,599 | 57/72 | 26.57 |
+| **Unified-256-Adaptive** | **1,613** | **71/72** | **10.62** |
+| Adaptive-ML · held-out family | 1,605 | 63/72 | 21.80 |
+| Adaptive-ML · mixed folds | 1,612 | 70/72 | 11.64 |
+| MiniSat 2.2 | 1,615 | 72/72 | **6.42** |
+| Glucose 4.2 | **1,616** | 72/72 | 8.71 |
+
+Each case required three correct runs with a one-second CPU limit per run. PAR-2 averages CPU time and charges two seconds per timeout. **All 14 gains came from AIM.** Excluding AIM, both LockLab versions completed 1,542/1,544 cases and Adaptive cost more (9.65 vs. 8.09 ms). Unified-256 remains the default.
+
+[All nine configurations and test design](benchmarks/unified-256-adaptive/) · [Scores by dataset](benchmarks/unified-256-adaptive/scores.csv) · [Dataset guide](benchmarks/pair-testing/)
 
 ### Unified-256 on random 3-SAT
 
@@ -45,9 +62,9 @@ In the [earlier ten-solver comparison](benchmarks/unified/competition/), origina
 
 </details>
 
-### When does trying two dials together help?
+### Earlier pair experiments · Notes 23–24
 
-A contradiction under two settings rules out every key containing that pair. On AIM, pair testing recovered **14 cases**. On 40 generated graphs it took **13.4×** as long as its matched control. Compare the pair variant with its control to isolate the effect of that test. The published Unified-256 uses a different search policy.
+A contradiction under two settings rules out every key containing that pair. On AIM, pair testing recovered **14 cases**. On 40 generated graphs it took **13.4×** as long as its matched control. Compare the pair variant with its control to isolate the effect of that test. These earlier variants used a different search policy from Unified-256-Adaptive.
 
 | Cases completed in all three rounds | unified-256 | Pair control | Pair testing | MiniSat 2.2 | Glucose 4.2 |
 |---|---:|---:|---:|---:|---:|
@@ -93,7 +110,7 @@ Relabeling every dial to display 1 requires knowing which labels to reverse. Tha
 - **Safe moves.** On [41 stalled cases](experiments/proof-gaps/) repairs solved 22 and pair trials finished 19. A [follow-up](experiments/one-dial/) certified a first move on all 130 earlier misses. One safe move can still leave a difficult search.
 - **Signed choices.** On [144 new cases](experiments/overlapping/), using literal signs raised decisions within budget from 110 to 141 and complete covers from 84 to 128. Decision nodes fell 53.1%.
 - **Screening equations.** On [120 fresh cases](experiments/screening/results/new.csv), checked keys rose from 92 to 120. The median largest local system fell from 288 groups to 12. A random walk also solved all 120.
-- **Next test.** Can an automatic choice between existing policies save time on unfamiliar inputs after paying for the selection itself? Note 24 found that size and density alone were insufficient.
+- **Selection limits.** In Note 25 both Unified-256 settings timed out on `aim-200-1_6-no-3`, `hole9` and `hole10`. Switching between them could not recover those three cases. The next test is whether the AIM gains transfer to unfamiliar sparse UNSAT datasets.
 
 <details>
 <summary>Additional results from repair, reuse and screening experiments</summary>
@@ -155,7 +172,7 @@ A key is checkable in polynomial time. Cook–Levin reduces every problem in NP 
 
 ## 4. Research papers by focus area
 
-The 22 papers are exploratory drafts. Notes 23 and 24 are benchmark reports. Each title opens the paper or report. The second link opens the supporting work.
+The 22 papers are exploratory drafts. Notes 23–25 are benchmark reports. Each title opens the paper or report. The second link opens the supporting work.
 
 ### A. Mathematical structure
 
@@ -185,6 +202,7 @@ The 22 papers are exploratory drafts. Notes 23 and 24 are benchmark reports. Eac
 | [22 · Which equations should wait?](papers/LockLab-Screening.pdf) | [How does selecting triples before elimination change the remaining work?](experiments/screening/) |
 | [23 · When does pair testing pay?](benchmarks/pair-testing/Note-23.md) | [Which cases did the pair pass recover, and what did it cost?](benchmarks/pair-testing/23-scores.csv) |
 | [24 · Automatic selection](benchmarks/pair-testing/Note-24.md) | [Do equal-size graphs benefit equally from pair testing?](benchmarks/pair-testing/24-graphs-scores.csv) |
+| [25 · Unified-256-Adaptive](benchmarks/unified-256-adaptive/) | [How did rule-based selection compare with learned selection?](benchmarks/unified-256-adaptive/scores.csv) |
 
 ### C. Bounds and proof complexity
 
@@ -210,7 +228,7 @@ The 22 papers are exploratory drafts. Notes 23 and 24 are benchmark reports. Eac
 4. Keep a commitment when a repair proves that at least one key survives if a key exists.
 5. Otherwise retain both branches. Check a key against every original clause or exhaust the alternatives. Worst-case search remains exponential.
 
-The pair pass and large constructed-family experiments run separately. MiniSat and Glucose are independent comparison solvers.
+**Unified-256-Adaptive** is an experimental configuration. It tests pairs at the root only when no equations remain in the extracted set and there are at most 2.5 current clauses per used variable. The ML experiments make an additional choice about enabling that option. The default executable and large constructed-family experiments remain separate. MiniSat and Glucose are independent comparison solvers.
 
 <a name="reproduce-the-work"></a>
 
@@ -222,13 +240,14 @@ Use Python 3.12 on Linux or WSL. Running Unified-256 also requires a C++17 compi
 git clone https://github.com/helenristov/pnp-lab.git
 cd pnp-lab
 python -B benchmarks/pair-testing/check.py
+python -B benchmarks/unified-256-adaptive/check.py
 ./benchmarks/unified-256/unified-256 benchmarks/unified-256/examples/cross256.cnf --trace
 python -B benchmarks/unified-256/certify.py
 ```
 
-The first check recalculates scores from 25,968 recorded calls. The solver then runs one 256-dial example. The final command checks the 499 saved UNSAT proofs.
+The two checks recalculate scores from 25,968 recorded calls for Notes 23–24 and 43,632 for Note 25. The solver then runs one 256-dial example. The final command checks the 499 saved UNSAT proofs.
 
-[Running guide](RUNNING.md) · [Fresh scaling benchmark](benchmarks/unified-256/) · [All experiment commands](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md#6-code-to-reproduce-the-work)
+[Running guide](RUNNING.md) · [Fresh scaling benchmark](benchmarks/unified-256/) · [Earlier experiment commands](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md#6-code-to-reproduce-the-work)
 
 <a name="research-references"></a>
 
