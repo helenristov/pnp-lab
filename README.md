@@ -1,6 +1,6 @@
 # LockLab
 
-[Open the interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [unified-256](benchmarks/unified-256/) · [Benchmarks](#2-solver-benchmark-results) · [Key insights](#3-breakthroughs-and-key-insights) · [22 papers](#4-research-papers-by-focus-area) · [Run the code](#6-code-to-reproduce-the-work) · [README archive](archive/)
+[Open the interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [unified-256](benchmarks/unified-256/) · [Benchmarks](#2-solver-benchmark-results) · [Key insights](#3-breakthroughs-and-key-insights) · [22 papers and 2 benchmark reports](#4-research-papers-by-focus-area) · [Run the code](#6-code-to-reproduce-the-work) · [README archive](archive/)
 
 ## 1. Introduction to LockLab
 
@@ -16,7 +16,7 @@ For example, $x_1\lor\neg x_2\lor x_3$ fails only at `010` on those three dials.
 
 Checking a proposed key takes at most $3m$ literal tests. Finding one requires choices that work across all the rules at once. The lab investigates whether the structure in those rules can make the search efficient, even when the right answer is **no key exists**.
 
-**[unified-256](benchmarks/unified-256/) is LockLab’s complete solver for up to 256 Boolean dials.** At 250 variables it averaged **503 ms** per formula, compared with **2,203 ms** for MiniSat and **2,782 ms** for Glucose. All four configurations returned the correct decision on every tested formula. [See the benchmark and its limits](#2-solver-benchmark-results).
+**[unified-256](benchmarks/unified-256/) is LockLab’s complete solver for up to 256 Boolean dials.** At 250 variables it averaged **503 ms** per formula, compared with **2,203 ms** for MiniSat and **2,782 ms** for Glucose. All four configurations correctly decided all 999 formulas in that random SATLIB study. [See the benchmark and its limits](#2-solver-benchmark-results).
 
 The [original Unified solver](benchmarks/unified/) showed how recognizing mathematical structure can save work. On 40 impossible parity locks, a single algebraic contradiction ruled out every key. Unified averaged **0.201 ms** on those locks, while the fastest external solver averaged **9.539 ms**. The [earlier comparison](benchmarks/unified/competition/) measured a different set of inputs. The new random problems show a second way to save time through better choices during search. **P versus NP remains open.**
 
@@ -27,6 +27,8 @@ The [original Unified solver](benchmarks/unified/) showed how recognizing mathem
 <a name="benchmark-results"></a>
 
 ## 2. Solver benchmark results
+
+[Random SATLIB scaling](#unified-256-on-150250-variables) · [Pair testing and structured problems](#when-does-trying-two-dials-together-help) · [Dataset sources and timing tables](benchmarks/pair-testing/)
 
 ### unified-256 on 150–250 variables
 
@@ -106,6 +108,32 @@ The catalog lists 100 UUF200 formulas. The [downloaded archive](benchmarks/unifi
 **Scope.** The four solvers ran in randomized order on the same pinned CPU core for each formula and round. Nine such groups could run in parallel on [one host](benchmarks/unified-256/results/system.json). Timings include input conversion, initialization, search and key extraction. They exclude file loading, compilation and independent verification. The solver’s own mean time grew **45.5×** from 150 to 250 variables. These results show a relative advantage on this family. They establish no polynomial worst-case bound for general 3-SAT.
 
 [Earlier ten-solver comparison on 2,160 locks](benchmarks/unified/competition/) · [Previous benchmark report](https://github.com/helenristov/pnp-lab/blob/9b9df7edc9ac8ef5dff26697c79ca6541a21b6eb/README.md#2-solver-benchmark-results) · [Separate results from Notes 18–22](#new-experimental-results-from-notes-18-and-19)
+
+### When does trying two dials together help?
+
+If setting two dials together forces a contradiction, every key containing that pair fails. Checking pairs up front takes time. **On AIM, pair testing raised completion from 57/72 to 71/72. On 40 generated graph-coloring problems it took 13.4 times as long as the same solver without that extra test.** The experimental variant and its matched control share the same search policy. The published unified-256 uses a different policy and has no pair pass.
+
+[Note 23 · Pair testing](benchmarks/pair-testing/Note-23.md) · [Note 24 · Automatic selection](benchmarks/pair-testing/Note-24.md) · [Dataset guide and CPU timings](benchmarks/pair-testing/)
+
+| Cases completed in all three rounds | unified-256 | Pair control | Pair testing | MiniSat 2.2 | Glucose 4.2 |
+|---|---:|---:|---:|---:|---:|
+| Note 23 · AIM | 57/72 | 57/72 | **71/72** | 72/72 | 72/72 |
+| Note 23 · Random 200, sparse random and generated graphs | 120/120 | 120/120 | 120/120 | 120/120 | 120/120 |
+| Note 24 · Flat graph coloring | 1,199/1,199 | 1,199/1,199 | 1,199/1,199 | 1,199/1,199 | 1,199/1,199 |
+| Note 24 · DUBOIS and PRET | 20/20 | 20/20 | 20/20 | 20/20 | 20/20 |
+| Note 24 · Pigeonhole | 3/5 | 2/5 | 2/5 | 4/5 | 5/5 |
+| Note 24 · McKay graphs | 200/200 | 200/200 | 200/200 | 200/200 | 200/200 |
+
+**How to read the table.** Each call had one CPU second. Every returned answer agreed with the reference. A timeout leaves that run unresolved. An earlier ten-second AIM benchmark gave unified-256 **58/72**. In a separate ten-second follow-up the pair variant still completed **71/72**, missing `aim-200-1_6-no-3` in all three rounds. The smaller AIM instances informed the pilot, so the AIM comparison is retrospective.
+
+**What the datasets test**
+
+- **Random 3-SAT.** Each clause tests three dials. The 40 UF/UUF cases in Note 23 come from the earlier SATLIB sample with 860 clauses for 200 dials. LockLab also generated 40 sparse formulas with just 400 clauses for 200 dials. All 40 sparse formulas had a key.
+- **AIM.** This SATLIB generator creates single-key and impossible locks separately. Even at the same 200 dials and 400 written clauses as our sparse sample, an AIM lock can have no key. The ratio of clauses to dials alone cannot tell us whether pair testing will pay off.
+- **Graph coloring.** Give each region of a map one of three colors so neighboring regions differ. LockLab uses three Boolean dials per region. It tested 40 generated graphs and 200 graphs from Brendan McKay’s collection. The 1,199 Flat formulas came pre-encoded from SATLIB. The [worked example](benchmarks/pair-testing/#graph-coloring) explains the clauses.
+- **Other impossible locks.** DUBOIS contains generated contradictions. PRET encodes impossible two-coloring problems. Pigeonhole asks whether more pigeons than holes can fit without sharing. Unified-256 timed out on the two largest pigeonhole cases.
+
+**Why measure time as well as decisions?** Pair testing settled all 166 impossible McKay graphs before ordinary search. Across all 200 graphs, including the 34 solvable ones, average CPU time rose from **0.706 to 0.872 ms**. The next test is whether automatic selection saves time on unfamiliar problems after charging for the selection itself. Neither study establishes a general speed advantage or a polynomial bound.
 
 ## 3. Breakthroughs and key insights
 
@@ -300,7 +328,7 @@ A proposed assignment can be checked in polynomial time, so 3-SAT is in NP. The 
 
 ## 4. Research papers by focus area
 
-These 22 notes are exploratory research drafts. The mathematical arguments in the later notes still need independent review. Each paper appears once under its main question. The study links lead to code, data and derivations.
+Notes 1–22 are exploratory research drafts. Notes 23 and 24 report benchmark results. The mathematical arguments in the later notes still need independent review. Each paper appears once under its main question. The study links lead to code, data and derivations.
 
 ### A. Mathematical structure
 
@@ -328,6 +356,8 @@ These 22 notes are exploratory research drafts. The mathematical arguments in th
 | **[13 · LockLab Unified](papers/LockLab-Unified.pdf)** | [How do algebra, proofs and complete search work together?](benchmarks/unified/) |
 | [15 · Repeated subproblems](papers/LockLab-Repeated-Subproblems.pdf) | [When does recognizing a repeated problem repay its cost?](experiments/repetition/) |
 | **[22 · Which equations should wait?](papers/LockLab-Screening.pdf)** | [How does selecting triples before elimination change the remaining work?](experiments/screening/) |
+| [23 · When does pair testing pay?](benchmarks/pair-testing/Note-23.md) | [Which cases did the pair pass recover, and what did it cost?](benchmarks/pair-testing/23-scores.csv) |
+| [24 · Automatic selection](benchmarks/pair-testing/Note-24.md) | [Do equal-size graphs benefit equally from pair testing?](benchmarks/pair-testing/24-graphs-scores.csv) |
 
 ### C. Bounds and proof complexity
 
@@ -422,6 +452,14 @@ Expect 4, 2, 2 and 0 keys for the four completed templates in Note 20, 648 on th
 
 <a name="run-unified-256"></a>
 
+### Check the benchmark tables for Notes 23 and 24
+
+From the repository root, recalculate the scores from [three rounds of CPU timings](benchmarks/pair-testing/). This standard-library check covers 25,968 calls. It checks the arithmetic without running the solvers.
+
+```sh
+python -B benchmarks/pair-testing/check.py
+```
+
 ### Run unified-256
 
 From the repository root on Linux or WSL, use Python 3.12 and a C++17 compiler with unsigned 128-bit arithmetic. The first command runs a 256-dial example that crosses all four words. The second replays the 499 saved UNSAT proofs. Both run independently of external SAT packages.
@@ -504,7 +542,13 @@ python -m venv .venv
 
 ## 7. Research references
 
-The [22 studies](#4-research-papers-by-focus-area) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
+The [22 research papers and two benchmark reports](#4-research-papers-by-focus-area) report the lab’s experiments. The works below explain the mathematical methods, their origins and their limits.
+
+### Benchmark sources and algorithm selection
+
+- [UBC SATLIB](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html) supplies UF/UUF, AIM, Flat, DUBOIS, PRET and PHOLE. See [the dataset guide](benchmarks/pair-testing/) for sample sizes, encodings and exclusions.
+- [Brendan McKay’s graph collection](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) supplies the connected nine-vertex graphs in Note 24.
+- Xu, Hutter, Hoos and Leyton-Brown, [SATzilla — Portfolio-based Algorithm Selection for SAT](https://new.aaai.org/Library/JAIR/Vol32/jair32-014.php).
 
 ### Safe choices and repairs
 
