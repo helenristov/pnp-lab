@@ -10,6 +10,9 @@ A dial is a Boolean variable. Each 3-SAT rule is a clause with three alternative
 
 Checking one key takes at most three tests per clause. Finding a key, or proving none exists, can take much longer. **LockLab’s strongest results come from recognizing structure that lets it skip search.** The benefit depends on the input, and P versus NP remains open.
 
+> **[Read the comprehensive research review (PDF)](papers/LockLab-Cross-Check.pdf)**  
+> Which results hold in general, and which depend on the lock’s structure? This 15-page internal review classifies 99 claims and interpretations across the first 22 papers. It links each verdict to the relevant paper and supporting work, and flags proofs that still need independent review.
+
 <a name="benchmark-results"></a>
 
 ## 2. Solver benchmark results
@@ -171,6 +174,8 @@ A key is checkable in polynomial time. Cook–Levin reduces every problem in NP 
 <a name="research-papers"></a>
 
 ## 4. Research papers by focus area
+
+Start with the [claim-by-claim review of Notes 1–22](papers/LockLab-Cross-Check.pdf). Page 2 indexes the papers, pages 3–13 give the verdicts, and pages 14–15 summarize the findings and verification checks.
 
 The 22 papers are exploratory drafts. Notes 23–25 are benchmark reports. Each title opens the paper or report. The second link opens the supporting work.
 
