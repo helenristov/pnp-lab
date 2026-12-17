@@ -8,18 +8,24 @@ LockLab studies how the way we express a Boolean satisfiability (SAT) problem af
 
 **A note on terminology.** I started with a lock analogy to make the difference between checking a solution and finding one easier to see. I’ll rewrite the research notes to use more conventional SAT terminology. In the meantime, here’s how to read the language used in the [interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) and earlier papers.
 
-| In the lab | In SAT research |
-|---|---|
-| Lock | A SAT instance, expressed as a Boolean formula |
-| Dial | A Boolean variable, set to false (0) or true (1) |
-| Rule | A clause. In 3-SAT, at least one of its three literals must be true. A literal is a variable or its negation. |
-| Combination | A truth assignment, whether or not it satisfies the formula |
-| Working key | A satisfying assignment, also called a model |
-| Impossible lock | An unsatisfiable formula (UNSAT). No assignment satisfies every clause. |
-| Safe turn | A choice that preserves satisfiability whenever the original formula is satisfiable |
-| Linked dials | Variables that must have equal or opposite values in every model |
-| Pair testing | Pairwise probing to see whether assigning two variables together forces a contradiction |
-| Equality rewrite | Substituting one variable or its negation for another after establishing their relationship |
+**Reading the notation.** In this three-variable example, $1$ means true, $0$ means false, $\neg$ means NOT, $\lor$ means OR and $\land$ means AND. The first two clauses require $x_1$ and $x_2$ to agree. The last clause requires at least one of $x_1,x_2,x_3$ to be true.
+
+$$
+F=(\neg x_1\lor x_2)\land(x_1\lor\neg x_2)\land(x_1\lor x_2\lor x_3)
+$$
+
+| In the lab | In SAT research | Example notation |
+|---|---|---|
+| Lock | A SAT instance expressed as a Boolean formula | $F=C_1\land C_2\land C_3$ requires all three clauses to hold. |
+| Dial | A Boolean variable | $x_1\in\{0,1\}$ means the first variable can take either value. |
+| Rule | A clause is an OR of literals. Each literal is a variable or its negation. | $C_1=(\neg x_1\lor x_2)$ says that if $x_1=1$, then $x_2=1$. |
+| Combination | A truth assignment, valid or invalid | $\alpha=(0,1,0)$ lists values in variable order. It violates $C_2$, so $\alpha\nvDash F$. |
+| Working key | A satisfying assignment, also called a model | $\beta=(1,1,0)$ satisfies every clause, written $\beta\models F$. |
+| Impossible lock | An unsatisfiable formula (UNSAT) | Adding conflicting requirements gives $G=F\land x_1\land\neg x_1$. Then $G\equiv\bot$, where $\bot$ means false. |
+| Safe turn | A choice that preserves at least one solution if one exists | $\mathrm{SAT}(F)\Rightarrow\mathrm{SAT}(F\land x_1)$. Setting $x_1=1$ keeps the model $\beta$. |
+| Linked dials | Variables that agree or have opposite values in every model | $F\models(x_1\leftrightarrow x_2)$ means every model of $F$ makes the two values equal. |
+| Pair testing | Pairwise probing checks whether two settings together force a contradiction | $F\land\neg x_1\land x_2\models\bot$ rules out the pair $(0,1)$ regardless of $x_3$. |
+| Equality rewrite | Substitution of an equivalent variable | $F[x_2\leftarrow x_1]\equiv x_1\lor x_3$. Replace $x_2$ with $x_1$ and simplify. |
 
 **One example in both vocabularies.** The lab’s 12-dial lock has 16 rules and one working key. In SAT terms, the formula has 12 variables, 16 clauses and exactly one satisfying assignment among $2^{12}=4{,}096$ possibilities. The clause $x_1 \lor \neg x_2 \lor x_3$ is false only when the first three variables are `010`. That rules out all $2^9=512$ assignments with that prefix.
 
