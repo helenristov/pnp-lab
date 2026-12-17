@@ -1,14 +1,26 @@
-# LockLab — Structural recognition in Boolean satisfiability
+# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [Notes 01–30](#research-papers) · [Collected PDF](papers/LockLab-Full-Studies.pdf) · [Roadmap](#roadmap) · [Run the solver](#reproduce-the-work) · [Previous README](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/README.md)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [Notes 01–30](#research-papers) · [Comprehensive report](papers/LockLab-Full-Studies.pdf) · [Roadmap](#roadmap) · [Run the solver](#reproduce-the-work)
 
-## 1. Introduction to LockLab
+[Styled HTML edition (download to view)](https://github.com/helenristov/pnp-lab/blob/main/docs/LockLab-README.html) · [Previous README](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/README.md)
+
+## <img src="docs/section.svg" alt=""> 1. Introduction to LockLab
 
 **How much does the encoding of a Boolean formula affect the cost of solving it?** LockLab studies how SAT solvers recognize logical dependencies and parity constraints, and how those relationships affect search and proof complexity.
 
 I started LockLab with a combination lock as an analogy for the difference between checking a proposed solution and finding one. The revised papers use standard SAT terminology. In the [interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/), each dial represents a Boolean variable, a combination is a truth assignment, and a working key is a satisfying assignment.
 
+**How LockLab built its own SAT solvers.** LockLab began by testing individual techniques for reducing search. The first Unified solver combined them in one program. It applies forced assignments, solves recognized parity equations using linear algebra, and branches on the remaining choices. For example, if two variables must agree, the solver can use one decision to set both.
+
+[Unified-256](benchmarks/unified-256/) expanded the original 128-variable limit to 256 by storing each variable set in four 64-bit words. [Unified-256-Adaptive](papers/LockLab-Note-25.pdf) added a rule for deciding when to test pairs of variables before searching. An [experimental preprocessing step](benchmarks/unified-256-rewrite/) also merges equivalent variables. LockLab benchmarked its solvers against MiniSat and Glucose to measure when these techniques save time.
+
 **Main experimental result.** On seven encodings of 160 source instances, equivalence substitution raised the number of encodings solved from 1,054 to 1,120. On a broader set of 1,776 instances, it added 24.4% to mean elapsed time on shared completions and solved no additional instances. These results describe the tested configurations. **P versus NP remains open.**
+
+> [!NOTE]
+> **[Read the comprehensive report (PDF, 227 pages)](papers/LockLab-Full-Studies.pdf)**  
+> All 30 studies are collected here. Each opens with a one-page summary followed by the full paper.
+
+The separate [claim-by-claim review (PDF)](papers/LockLab-Cross-Check.pdf) uses the original pagination and evaluates 126 claims across Notes 01–25 and 28–30. Two later additions are the [Note 26 proof audit](papers/LockLab-Note-26.pdf) and [Note 27 benchmark pilot](papers/LockLab-Note-27.pdf). Both await independent review or replication.
 
 ### Notation and a worked example
 
@@ -36,12 +48,9 @@ $$
 
 **Why the distinction matters.** Fixing $x_1=1$ preserves satisfiability even though $F$ does not imply $x_1$. A solver can return a valid model without proving that every model makes the same choice.
 
-> **[Read the comprehensive review report (PDF)](papers/LockLab-Cross-Check.pdf)**  
-> This report uses the original pagination and evaluates 126 claims across Notes 01–25 and 28–30. Two later additions are the [Note 26 proof audit](papers/LockLab-Note-26.pdf) and [Note 27 benchmark pilot](papers/LockLab-Note-27.pdf). Both await independent review or replication.
-
 <a name="benchmark-results"></a>
 
-## 2. Solver benchmark results
+## <img src="docs/section.svg" alt=""> 2. Solver benchmark results
 
 ### Solver configurations
 
@@ -100,7 +109,7 @@ Compare timings **within each study**. SAT means that a model exists. UNSAT mean
 
 </details>
 
-## 3. Breakthroughs and key insights
+## <img src="docs/section.svg" alt=""> 3. Breakthroughs and key insights
 
 ### A. Mathematical structure
 
@@ -128,7 +137,7 @@ A proposed model can be checked in time linear in the encoded formula length, so
 
 <a name="research-papers"></a>
 
-## 4. Research papers by focus area
+## <img src="docs/section.svg" alt=""> 4. Research papers by focus area
 
 Each PDF opens with a one-page summary followed by the full study. The right column links to supporting material. [Collected edition, 227 pages](papers/LockLab-Full-Studies.pdf) · [Individual PDFs](papers/) · [Original studies and previous README](archive/)
 
@@ -193,7 +202,7 @@ Each PDF opens with a one-page summary followed by the full study. The right col
 
 <a name="how-unified-works"></a>
 
-## 5. How the Unified solver works
+## <img src="docs/section.svg" alt=""> 5. How the Unified solver works
 
 [Unified-256](benchmarks/unified-256/) represents variable sets with four 64-bit words. Its main operations are
 
@@ -206,7 +215,7 @@ Adaptive’s pairwise probes and the [optional rewrite](benchmarks/unified-256-r
 
 <a name="reproduce-the-work"></a>
 
-## 6. Code to reproduce the work
+## <img src="docs/section.svg" alt=""> 6. Code to reproduce the work
 
 Use Python 3.12 on Linux or WSL. Running Unified-256 also requires a C++17 compiler with unsigned 128-bit support.
 
@@ -229,7 +238,7 @@ For Note 26, extract the [audit package](papers/LockLab-26.zip) and follow its R
 
 <a name="research-references"></a>
 
-## 7. Research references
+## <img src="docs/section.svg" alt=""> 7. Research references
 
 - [UBC SATLIB](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html) supplies UF/UUF, AIM, Flat, DUBOIS, PRET and PHOLE. See [the dataset guide](benchmarks/pair-testing/) for sample sizes, encodings and exclusions.
 - [Brendan McKay’s graph collection](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) supplies the connected nine-vertex graphs in Note 24.
@@ -332,7 +341,7 @@ The full bibliographies are in the appendices for [Note 20](experiments/conceale
 
 <a name="historical-letters"></a>
 
-## 8. Historical letters of interest
+## <img src="docs/section.svg" alt=""> 8. Historical letters of interest
 
 - **Alan Turing to Max Newman, circa 1940.** Turing wrote, [“I am rather puzzled why you draw this distinction between proof finders and proof checkers.”](https://www.cs.virginia.edu/~evans/ctbook/Computability.pdf#page=12) A machine can try candidate proofs in order of length and check each one. If a proof exists, the search eventually finds it. The SAT analogue is exhaustive enumeration of up to $2^n$ assignments. Whether 3-SAT can always be solved in polynomial time remains open. See the [King’s College archive](https://turingarchive.kings.cam.ac.uk/correspondence-amtd/amt-d-2) and [*Letters on Logic to Max Newman* in Oxford’s edition](https://academic.oup.com/book/42030/chapter-abstract/355743787) (pp. 212 and 215).
 - **John Nash to the NSA, 1955.** Nash conjectured that for sufficiently complex encryption systems the average work of recovering a cryptographic key could grow exponentially with its length. Read the [declassified NSA scans](https://www.nsa.gov/serve-from-netstorage/Portals/70/documents/news-features/press-room/press-releases/2012/nash-exhibit/nash_letters1.pdf) or Mike Rosulek’s transcription of the [January letters](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=2), [conjecture](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=4), [February letter](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=5) and [NSA replies](https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=8).
