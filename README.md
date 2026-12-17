@@ -10,6 +10,27 @@
 
 I started LockLab with a combination lock as an analogy for the difference between checking a proposed solution and finding one. The revised papers use standard SAT terminology. In the [interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/), each dial represents a Boolean variable, a combination is a truth assignment, and a working key is a satisfying assignment.
 
+<details>
+<summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
+
+<p>Thirty research papers and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.</p>
+
+<table><thead><tr><th>Original LockLab</th><th>Conventional SAT</th><th>What we actually meant</th></tr></thead><tbody><tr><td>Lock</td><td>Boolean formula</td><td>The problem.</td></tr>
+<tr><td>Dial</td><td>Boolean variable</td><td>Something we can change.</td></tr>
+<tr><td>Dial position</td><td>Truth value</td><td>Zero or one.</td></tr>
+<tr><td>Combination</td><td>Truth assignment</td><td>A candidate solution.</td></tr>
+<tr><td>Working key</td><td>Satisfying assignment</td><td>We’re in.</td></tr>
+<tr><td>Impossible lock</td><td>Unsatisfiable formula</td><td>No amount of fiddling will help.</td></tr>
+<tr><td>Safe turn</td><td>Satisfiability-preserving assignment</td><td>A decision we can justify.</td></tr>
+<tr><td>Hidden gears</td><td>Logical dependencies</td><td>Things were connected all along.</td></tr>
+<tr><td>Trying every combination</td><td>Exhaustive search</td><td>There goes the weekend.</td></tr>
+<tr><td>Locksmith</td><td>SAT solver</td><td>Someone had to do it.</td></tr>
+<tr><td>Universal master key</td><td>Polynomial-time algorithm for SAT</td><td>Still accepting applications.</td></tr>
+</tbody></table>
+
+<p><em>No physical locks were picked during this research. Several mathematical assumptions, however, did not survive testing.</em></p>
+</details>
+
 **How LockLab built its own SAT solvers.** LockLab began by testing individual techniques for reducing search. The first Unified solver combined them in one program. It applies forced assignments, solves recognized parity equations using linear algebra, and branches on the remaining choices. For example, if two variables must agree, the solver can use one decision to set both.
 
 [Unified-256](benchmarks/unified-256/) expanded the original 128-variable limit to 256 by storing each variable set in four 64-bit words. [Unified-256-Adaptive](papers/LockLab-Note-25.pdf) added a rule for deciding when to test pairs of variables before searching. An [experimental preprocessing step](benchmarks/unified-256-rewrite/) also merges equivalent variables. LockLab benchmarked its solvers against MiniSat and Glucose to measure when these techniques save time.
