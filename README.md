@@ -4,9 +4,26 @@
 
 ## 1. Introduction to LockLab
 
-**How many keys can you rule out before guessing?** The [interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) has 12 on/off dials, 16 rules and one working key among 4,096 combinations. Each dial is a Boolean variable. The rule $x_1 \lor \neg x_2 \lor x_3$ rejects every key starting with `010`, eliminating 512 at once. Rules can overlap.
+LockLab studies how the way we express a Boolean satisfiability (SAT) problem affects a solver’s ability to recognize structure and avoid unnecessary search.
 
-Checking a key takes at most three tests per rule. Finding one or proving none exists can take exponentially many steps with our solver. LockLab studies when recognizing relationships between dials lets us skip that search. **P versus NP remains open.**
+**A note on terminology.** I started with a lock analogy to make the difference between checking a solution and finding one easier to see. I’ll rewrite the research notes to use more conventional SAT terminology. In the meantime, here’s how to read the language used in the [interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) and earlier papers.
+
+| In the lab | In SAT research |
+|---|---|
+| Lock | A SAT instance, expressed as a Boolean formula |
+| Dial | A Boolean variable, set to false (0) or true (1) |
+| Rule | A clause. In 3-SAT, at least one of its three literals must be true. A literal is a variable or its negation. |
+| Combination | A truth assignment, whether or not it satisfies the formula |
+| Working key | A satisfying assignment, also called a model |
+| Impossible lock | An unsatisfiable formula (UNSAT). No assignment satisfies every clause. |
+| Safe turn | A choice that preserves satisfiability whenever the original formula is satisfiable |
+| Linked dials | Variables that must have equal or opposite values in every model |
+| Pair testing | Pairwise probing to see whether assigning two variables together forces a contradiction |
+| Equality rewrite | Substituting one variable or its negation for another after establishing their relationship |
+
+**One example in both vocabularies.** The lab’s 12-dial lock has 16 rules and one working key. In SAT terms, the formula has 12 variables, 16 clauses and exactly one satisfying assignment among $2^{12}=4{,}096$ possibilities. The clause $x_1 \lor \neg x_2 \lor x_3$ is false only when the first three variables are `010`. That rules out all $2^9=512$ assignments with that prefix.
+
+Checking a proposed assignment takes at most three literal tests per clause. Finding a satisfying assignment or proving none exists can take exponentially many steps with our solver. **P versus NP remains open.**
 
 > **[Read the comprehensive review report (PDF)](papers/LockLab-Cross-Check.pdf)**  
 > The report evaluates 126 claims across Notes 01–25 and 28–30. Two later additions are the [Note 26 proof audit](papers/LockLab-26.pdf) and [Note 27 benchmark pilot](benchmarks/note-27/). Both await independent review or replication.
