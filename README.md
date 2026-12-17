@@ -1,6 +1,6 @@
 # LockLab
 
-[Try the lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [All 25 studies](#research-papers) · [Run the solver](#reproduce-the-work) · [Detailed report through Note 24](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md) · [Archive](archive/)
+[Try the lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [All 28 studies](#research-papers) · [Roadmap](#roadmap) · [Run the solver](#reproduce-the-work) · [Detailed report through Note 24](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md) · [Archive](archive/)
 
 ## 1. Introduction to LockLab
 
@@ -11,11 +11,28 @@ A dial is a Boolean variable. Each 3-SAT rule is a clause with three alternative
 Checking one key takes at most three tests per clause. Finding a key, or proving none exists, can take much longer. **LockLab’s strongest results come from recognizing structure that lets it skip search.** The benefit depends on the input, and P versus NP remains open.
 
 > **[Read the comprehensive research review (PDF)](papers/LockLab-Cross-Check.pdf)**  
-> Which results hold in general, and which depend on the lock’s structure? This 17-page internal review classifies 112 claims and interpretations across 22 mathematical papers and three solver benchmark reports. It links verdicts to their sources and flags proofs that still need independent review.
+> The 19-page review evaluates **126 claims and interpretations across 28 completed studies** (Notes 1–25 and 28–30). It identifies restricted results, counterexamples and proofs awaiting outside review. [Notes 26 and 27 are pending](#roadmap).
 
 <a name="benchmark-results"></a>
 
 ## 2. Solver benchmark results
+
+### Recognizing equivalent dials · Notes 28–30
+
+**The experimental rewrite recovered all 66 missed representations of 20 impossible locks.** It also slowed the broader benchmark by 24.4% without gaining a completion. [Unified-256-Adaptive](benchmarks/unified-256-adaptive/) remains the reference. The [equality rewrite](benchmarks/unified-256-rewrite/) is optional.
+
+| Paired test in Note 30 | Adaptive | With rewrite | Mean elapsed time, Adaptive → rewrite |
+|---|---:|---:|---:|
+| All seven encodings of 160 locks | 1,054/1,120 | **1,120/1,120** | 21.26 → 1.77 ms |
+| Fully concealed subset | 140/160 | **160/160** | 37.31 → 1.80 ms |
+| Five placements on 20 impossible locks | 51/100 | **100/100** | 295.11 → 2.55 ms |
+| Broader Note 28 benchmark | 1,773/1,776 | 1,773/1,776 | 6.18 → 7.69 ms |
+
+Completion requires three correct calls within one CPU second each. Times include preprocessing and average the per-input median wall times **only where both versions finished**. The rows overlap. On the 140 shared fully concealed finishes, the rewrite reduced main search splits from 1,395,597 to zero. It was faster on 60 of those 140, with large gains on the expensive cases. These timings use a different metric from Note 25’s PAR-2.
+
+[Note 28](papers/LockLab-28.md) switched off one feature at a time. Removing parity recognition cost 30 completions, pair testing cost 14 and weighted scoring cost one. These separate effects cannot be added. [Note 29](papers/LockLab-29.pdf) then varied how the same equations appeared. [Note 30](papers/LockLab-30.pdf) restored the visible relationships before running the same solver.
+
+[Full packages and data](benchmarks/structure-recognition/) · [Paired comparisons](benchmarks/unified-256-rewrite/main-summary.csv) · [Broader benchmark](benchmarks/unified-256-rewrite/controls-summary.csv)
 
 ### Unified-256-Adaptive · Note 25
 
@@ -175,9 +192,7 @@ A key is checkable in polynomial time. Cook–Levin reduces every problem in NP 
 
 ## 4. Research papers by focus area
 
-Start with the [claim-by-claim review of Notes 1–25](papers/LockLab-Cross-Check.pdf). Page 2 indexes all 25 studies. Pages 3–13 review the mathematics, pages 14–15 compare the solver experiments, and pages 16–17 summarize the mathematical findings and verification checks.
-
-The 22 papers are exploratory drafts. Notes 23–25 are benchmark reports. Each title opens the paper or report. The second link opens the supporting work.
+The [cross-check report](papers/LockLab-Cross-Check.pdf) indexes **28 completed studies** on page 2. Pages 3–13 review the 22 mathematical papers. Pages 14–17 cover the six solver studies, with the latest findings on pages 16–17. Pages 18–19 summarize the mathematical conclusions and verification record. These exploratory studies have not received external peer review.
 
 ### A. Mathematical structure
 
@@ -192,6 +207,7 @@ The 22 papers are exploratory drafts. Notes 23–25 are benchmark reports. Each 
 | [19 · What parity leaves out](papers/LockLab-Overlapping.pdf) | [Overlapping exceptions, identical equations with different keys and signed branching](experiments/overlapping/) |
 | [20 · Finding hidden groups of dials](papers/LockLab-Concealed.pdf) | [How can we recover linked dials when all their occurrence counts match?](experiments/concealed/) |
 | [21 · What survives between groups?](papers/LockLab-Reductions.pdf) | [Can we count keys on rings or combine local choices without trying every tuple?](experiments/reductions/) |
+| [29 · Same lock, different clues](papers/LockLab-29.pdf) | [How does concealment change recognition when the solutions are preserved?](benchmarks/structure-recognition/LockLab-29.zip) |
 
 ### B. Solver improvements
 
@@ -208,6 +224,8 @@ The 22 papers are exploratory drafts. Notes 23–25 are benchmark reports. Each 
 | [23 · When does pair testing pay?](benchmarks/pair-testing/Note-23.md) | [Which cases did the pair pass recover, and what did it cost?](benchmarks/pair-testing/23-scores.csv) |
 | [24 · Automatic selection](benchmarks/pair-testing/Note-24.md) | [Do equal-size graphs benefit equally from pair testing?](benchmarks/pair-testing/24-graphs-scores.csv) |
 | [25 · Unified-256-Adaptive](benchmarks/unified-256-adaptive/) | [How did rule-based selection compare with learned selection?](benchmarks/unified-256-adaptive/scores.csv) |
+| [28 · Which mathematical findings help Adaptive?](papers/LockLab-28.md) | [Which features changed coverage, search effort or elapsed time?](benchmarks/structure-recognition/LockLab-28.zip) |
+| [30 · Recognizing equivalent dials](papers/LockLab-30.pdf) | [When does an equality rewrite help, and what does the proof audit establish?](benchmarks/structure-recognition/LockLab-30.zip) |
 
 ### C. Bounds and proof complexity
 
@@ -220,6 +238,24 @@ The 22 papers are exploratory drafts. Notes 23–25 are benchmark reports. Each 
 | [17 · A key before a safe turn](papers/LockLab-Safe-Moves.pdf) | [Can global recovery cost less than certifying a local change?](experiments/safe-moves/) |
 
 [Proofs and downloads for Notes 20–22](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md#full-study-packages-and-proofs) · [Research synopsis](SYNOPSIS.md)
+
+### What the new results establish
+
+In Note 29 a copied dial must equal its original. Every key extends in exactly one way. The visible and concealed controls match in size and signed literal counts. In Note 30 the [adapter](benchmarks/unified-256-rewrite/adapter.py) uses an [earlier simplification](benchmarks/unified/bounds.py) to express equivalent dials with a shared representative. It expands the resulting key and checks the original clauses.
+
+This explains the search cost on **this copy construction**. The binary equality clauses create four-cycles, violating the strict triple and girth assumptions in Notes 17–19. The benchmark neither proves nor refutes that proposed separation. The [internal proof review](papers/LockLab-30.pdf) is on pages 3–5.
+
+<a name="roadmap"></a>
+
+### Research roadmap
+
+| Note | Status | What remains |
+|---|---|---|
+| 26 · Independent proof review | **Pending** | Obtain outside review of the constructions, probability bounds and resolution model in Notes 17–19. Note 30’s internal audit is a starting point. |
+| 27 · Independent benchmarking | **Pending** | Freeze the solver settings, one-call budget and tolerable slowdown before testing unfamiliar sparse UNSAT and coloring families. Report each family separately. |
+| 31 · Mathematical limitations | Proposed | Index counterexamples by hypothesis and distinguish limits of a particular detector from general lower bounds. |
+
+Notes 26 and 27 keep their original numbers. Pending and proposed work is excluded from the study count. A further open question is whether the recognition gains extend to encodings without explicit copy rules.
 
 <a name="how-unified-works"></a>
 
@@ -251,6 +287,8 @@ python -B benchmarks/unified-256/certify.py
 ```
 
 The two checks recalculate scores from 25,968 recorded calls for Notes 23–24 and 43,632 for Note 25. The solver then runs one 256-dial example. The final command checks the 499 saved UNSAT proofs.
+
+For Notes 28–30, follow the [package checks and reproduction instructions](benchmarks/structure-recognition/README.md). To compare both settings directly, use the [optional rewrite example](benchmarks/unified-256-rewrite/README.md). The reference solver requires no changes.
 
 [Running guide](RUNNING.md) · [Fresh scaling benchmark](benchmarks/unified-256/) · [Earlier experiment commands](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md#6-code-to-reproduce-the-work)
 
