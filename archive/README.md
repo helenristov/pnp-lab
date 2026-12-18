@@ -2,6 +2,10 @@
 
 [Current README](../README.md) · [Revised papers](../papers/)
 
+## Before the five-finding overview
+
+[Markdown](README-before-five-findings-4f35ef7.md) · [Styled HTML](LockLab-README-before-five-findings-4f35ef7.html) · [Original rendering with working links](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md)
+
 ## Before Notes 36 and 39–41
 
 [Markdown](README-before-note-36-833463e.md) · [Styled HTML](LockLab-README-before-note-36-833463e.html) · [Original rendering with working relative links](https://github.com/helenristov/pnp-lab/blob/833463eea3761fb1b0b0e439f76ee1a0f8d714d6/README.md)
