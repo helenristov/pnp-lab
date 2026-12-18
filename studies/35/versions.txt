@@ -1,0 +1,3 @@
+python-sat==1.9.dev27
+cnfgen==0.9.6
+networkx==3.7

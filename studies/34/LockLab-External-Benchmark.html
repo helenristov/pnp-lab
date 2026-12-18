@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LockLab · External SATLIB comparison</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  html{background:#f5f9f9}body{max-width:920px;padding:3em 5%;margin:auto;font:17px/1.6 system-ui;color:#163449;background:white}h1{border-top:6px solid #008477;padding-top:.65em;font:700 2.1em/1.12 Georgia}h2,a{color:#00675f}h2{border-bottom:1px solid #acc}table{display:table;width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.65em;border-bottom:1px solid #d5e6e4}th{background:#153749;color:white}tr:nth-child(even){background:#f1f8f6}blockquote,pre{background:#e8f7f4;padding:1em;border-left:4px solid #008477;margin:1em 0;color:#13364a}pre{overflow:auto}p{overflow-wrap:anywhere}@media(max-width:750px){body{font-size:15px}table{display:block;overflow:auto}td{min-width:115px}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">LockLab · External SATLIB comparison</h1>
+</header>
+<h1 id="locklab-on-external-satlib-benchmarks">LockLab on external
+SATLIB benchmarks</h1>
+<p><strong>Follow-up to Notes 32–33 · 17 December 2026</strong><br />
+Six configurations · 657 distinct formulas · 11,826 timed calls per
+corrected pass</p>
+<blockquote>
+<p><strong>MiniSat led overall. Adaptive was faster than both reference
+solvers on all eight PRET inputs in both passes.</strong> The original
+parity reasoning handled them before main search began. The recent
+rewrite and extra proof checks did not increase completions on this
+panel.</p>
+</blockquote>
+<h2 id="what-carried-over">What carried over?</h2>
+<ul>
+<li><strong>A specific advantage.</strong> The PRET graph contradictions
+took Adaptive 1.263 ms on average, versus 5.205 for MiniSat and 3.494
+for Glucose in the single-worker run. Those ratios are 4.12 and 2.77. A
+separate counter check on all eight found 40 or 100 extracted parity
+equations, an algebraic conflict, zero main nodes and zero splits. This
+small family appeared in earlier studies. The same advantage was absent
+on the five simplified parity-learning inputs.</li>
+<li><strong>The broader picture.</strong> Adaptive beat MiniSat on 24
+and Glucose on 89 of 656 shared completions, beating both on 15,
+including all eight PRET instances. In the parallel pass it beat both on
+13, again including all eight PRET instances. On the 280 CBS, RTI and
+BMS inputs the single-worker mean was 3.298 ms for Adaptive, 1.715 for
+MiniSat and 2.491 for Glucose.</li>
+<li><strong>One missed answer.</strong> All four LockLab variants timed
+out on aim-200-1_6-no-3.cnf in all three repetitions. Both reference
+solvers completed it as UNSAT. There were 12 timeouts and no incorrect
+completed answers in each corrected pass. The high penalized AIM score
+reflects this one input. Adaptive’s mean on the other 71 was 2.640
+ms.</li>
+<li><strong>No selector activation.</strong> The two-match selector
+skipped all 657 inputs. This panel measures its cost when idle. It
+cannot estimate its success rate when activated. Always rewriting gained
+no completion and changed no split count on the 656 shared completions.
+Its shared mean time was about 63% higher than Adaptive’s. The 48-check
+setting changed one split count, increasing the total from 16,200 to
+16,202.</li>
+<li><strong>Recommendation.</strong> Keep Adaptive unchanged and the
+rewrite optional. An informative follow-up would be a separately
+selected, externally authored corpus with documented equivalences,
+alongside unrelated controls. This study makes no complexity claim.</li>
+</ul>
+<h2 id="results-on-657-external-formulas">Results on 657 external
+formulas</h2>
+<p>All times are milliseconds. Lower is better. The first timing column
+includes timeout penalties. The two shared columns exclude the same
+single formula from every solver. The last column uses the separate
+parallel pass.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Configuration</th>
+<th style="text-align: right;">Solved</th>
+<th style="text-align: right;">Penalized</th>
+<th style="text-align: right;">Shared mean</th>
+<th style="text-align: right;">Shared median</th>
+<th style="text-align: right;">Parallel shared mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adaptive</td>
+<td style="text-align: right;">656</td>
+<td style="text-align: right;">5.958</td>
+<td style="text-align: right;">2.919</td>
+<td style="text-align: right;">2.639</td>
+<td style="text-align: right;">3.221</td>
+</tr>
+<tr class="even">
+<td>48 checks</td>
+<td style="text-align: right;">656</td>
+<td style="text-align: right;">5.955</td>
+<td style="text-align: right;">2.916</td>
+<td style="text-align: right;">2.653</td>
+<td style="text-align: right;">3.197</td>
+</tr>
+<tr class="odd">
+<td>Selector</td>
+<td style="text-align: right;">656</td>
+<td style="text-align: right;">6.052</td>
+<td style="text-align: right;">3.012</td>
+<td style="text-align: right;">2.684</td>
+<td style="text-align: right;">3.273</td>
+</tr>
+<tr class="even">
+<td>Always rewrite</td>
+<td style="text-align: right;">656</td>
+<td style="text-align: right;">7.801</td>
+<td style="text-align: right;">4.764</td>
+<td style="text-align: right;">4.695</td>
+<td style="text-align: right;">4.998</td>
+</tr>
+<tr class="odd">
+<td>MiniSat 2.2</td>
+<td style="text-align: right;">657</td>
+<td style="text-align: right;">1.392</td>
+<td style="text-align: right;">1.392</td>
+<td style="text-align: right;">1.104</td>
+<td style="text-align: right;">1.438</td>
+</tr>
+<tr class="even">
+<td>Glucose 4.2</td>
+<td style="text-align: right;">657</td>
+<td style="text-align: right;">1.759</td>
+<td style="text-align: right;">1.760</td>
+<td style="text-align: right;">1.178</td>
+<td style="text-align: right;">1.928</td>
+</tr>
+</tbody>
+</table>
+<h2 id="penalized-time-by-family">Penalized time by family</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th style="text-align: right;">Adaptive</th>
+<th style="text-align: right;">48 checks</th>
+<th style="text-align: right;">Selector</th>
+<th style="text-align: right;">Always rewrite</th>
+<th style="text-align: right;">MiniSat</th>
+<th style="text-align: right;">Glucose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CBS</td>
+<td style="text-align: right;">2.766</td>
+<td style="text-align: right;">2.761</td>
+<td style="text-align: right;">2.777</td>
+<td style="text-align: right;">4.831</td>
+<td style="text-align: right;">1.506</td>
+<td style="text-align: right;">2.019</td>
+</tr>
+<tr class="even">
+<td>RTI</td>
+<td style="text-align: right;">2.774</td>
+<td style="text-align: right;">2.667</td>
+<td style="text-align: right;">2.724</td>
+<td style="text-align: right;">4.789</td>
+<td style="text-align: right;">1.470</td>
+<td style="text-align: right;">1.857</td>
+</tr>
+<tr class="odd">
+<td>BMS</td>
+<td style="text-align: right;">6.484</td>
+<td style="text-align: right;">6.496</td>
+<td style="text-align: right;">6.538</td>
+<td style="text-align: right;">7.929</td>
+<td style="text-align: right;">3.005</td>
+<td style="text-align: right;">5.481</td>
+</tr>
+<tr class="even">
+<td>UF100</td>
+<td style="text-align: right;">2.634</td>
+<td style="text-align: right;">2.714</td>
+<td style="text-align: right;">2.731</td>
+<td style="text-align: right;">4.779</td>
+<td style="text-align: right;">1.375</td>
+<td style="text-align: right;">1.698</td>
+</tr>
+<tr class="odd">
+<td>UUF100</td>
+<td style="text-align: right;">3.588</td>
+<td style="text-align: right;">3.390</td>
+<td style="text-align: right;">3.726</td>
+<td style="text-align: right;">5.565</td>
+<td style="text-align: right;">2.203</td>
+<td style="text-align: right;">2.989</td>
+</tr>
+<tr class="even">
+<td>AIM</td>
+<td style="text-align: right;">30.381</td>
+<td style="text-align: right;">30.415</td>
+<td style="text-align: right;">30.372</td>
+<td style="text-align: right;">32.137</td>
+<td style="text-align: right;">0.795</td>
+<td style="text-align: right;">0.784</td>
+</tr>
+<tr class="odd">
+<td>FLAT30</td>
+<td style="text-align: right;">1.634</td>
+<td style="text-align: right;">1.659</td>
+<td style="text-align: right;">1.712</td>
+<td style="text-align: right;">2.749</td>
+<td style="text-align: right;">0.612</td>
+<td style="text-align: right;">0.600</td>
+</tr>
+<tr class="even">
+<td>FLAT75</td>
+<td style="text-align: right;">3.616</td>
+<td style="text-align: right;">3.637</td>
+<td style="text-align: right;">4.030</td>
+<td style="text-align: right;">5.858</td>
+<td style="text-align: right;">1.176</td>
+<td style="text-align: right;">1.147</td>
+</tr>
+<tr class="odd">
+<td>DUBOIS</td>
+<td style="text-align: right;">0.999</td>
+<td style="text-align: right;">1.059</td>
+<td style="text-align: right;">1.097</td>
+<td style="text-align: right;">2.194</td>
+<td style="text-align: right;">0.798</td>
+<td style="text-align: right;">0.680</td>
+</tr>
+<tr class="even">
+<td>PRET</td>
+<td style="text-align: right;">1.263</td>
+<td style="text-align: right;">1.154</td>
+<td style="text-align: right;">1.326</td>
+<td style="text-align: right;">2.559</td>
+<td style="text-align: right;">5.205</td>
+<td style="text-align: right;">3.494</td>
+</tr>
+<tr class="odd">
+<td>PARITY</td>
+<td style="text-align: right;">1.548</td>
+<td style="text-align: right;">1.681</td>
+<td style="text-align: right;">1.422</td>
+<td style="text-align: right;">3.049</td>
+<td style="text-align: right;">0.722</td>
+<td style="text-align: right;">0.734</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-numbers-measure">What the numbers measure</h2>
+<p>All solvers received identical normalized clause lists per formula.
+Each run started in a new fork. The timed region included solver
+initialization for that formula, clause loading, optional preprocessing,
+solving, extraction of a SAT model and validation. It excluded
+compilation, imports, parsing, process creation and teardown. Adaptive
+used the archived C++ engine through its Python wrapper. MiniSat 2.2 and
+Glucose 4.2 ran through PySAT 1.9.dev27. These are comparisons of the
+tested integrations. Interface overhead can dominate small problems.
+None of these measurements establishes the relative speed of the
+standalone C++ cores alone.</p>
+<p><strong>Completion.</strong> An input counted only when all three
+calls returned the expected verdict. Each SAT witness was checked
+against the normalized input. UNSAT was checked against SATLIB labels
+without independent proof certificates. Each call received one CPU
+second via ITIMER_PROF. The reported score averages elapsed milliseconds
+with a 2,000 ms penalty per timeout. It is an elapsed-time variant of
+PAR-2 with a CPU cutoff. A shared mean uses exactly the same 656
+completed formulas for every solver. The shared median is the median of
+per-input three-call means. Search splits are comparable within the
+LockLab family. CDCL decision counts have a different meaning.</p>
+<p><strong>Timing amendment.</strong> The pre-run protocol requested CPU
+times. Two preliminary passes produced zero CPU readings on some short
+calls and were excluded from timing comparisons. The first also exposed
+garbage collection of inherited objects. A diagnostic measured about 38
+ms in a collection on Flat75. The corrected runs froze inherited objects
+before forking, re-enabled collection for new objects in each child and
+used a monotonic elapsed clock. The CPU watchdog stayed fixed. Two
+corrected passes used the same formulas and deterministic solver-order
+shuffles. The single-worker run is the primary timing comparison because
+no benchmark workers compete. The seven-worker pass is a sensitivity
+check. These are same-machine repetitions, with no independent lab
+involved. Hardware was an AMD EPYC 9V74 under Linux with Python 3.12.16
+and g++ 14.2. Short timings are noisy. The ZIP preserves the rejected
+pilots and the amended code.</p>
+<h2 id="selection-and-provenance">Selection and provenance</h2>
+<p>The <a
+href="https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html">University of
+British Columbia SATLIB index</a> supplied all input archives. No custom
+aliases or LockLab-generated formulas were added. The benchmark owners
+designed the families. I chose the eligible sets and a deterministic
+sample before running the solvers. The 657 formulas are distinct by
+normalized SHA-256. Overlap with prior work includes AIM, Flat, PRET and
+DUBOIS. The test is external in data origin, with a deliberate focus on
+new backbone samples. It is not a blind selection by a third party.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th style="text-align: right;">Count</th>
+<th>Design</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CBS</td>
+<td style="text-align: right;">200</td>
+<td>Five random 3-SAT formulas per published combination of eight clause
+counts and five backbone sizes. A backbone variable has the same value
+in every model.</td>
+</tr>
+<tr class="even">
+<td>RTI and BMS</td>
+<td style="text-align: right;">80</td>
+<td>40 matched identifiers, each with an original random instance and a
+backbone-minimal subinstance. These are related observations.</td>
+</tr>
+<tr class="odd">
+<td>UF100 and UUF100</td>
+<td style="text-align: right;">80</td>
+<td>40 satisfiable and 40 unsatisfiable random 3-SAT instances with 100
+variables.</td>
+</tr>
+<tr class="even">
+<td>AIM</td>
+<td style="text-align: right;">72</td>
+<td>Complete set of artificial formulas, 48 SAT and 24 UNSAT.</td>
+</tr>
+<tr class="odd">
+<td>Flat30 and Flat75</td>
+<td style="text-align: right;">200</td>
+<td>Two complete sets of satisfiable three-coloring encodings on 30 and
+75 vertices.</td>
+</tr>
+<tr class="even">
+<td>DUBOIS</td>
+<td style="text-align: right;">12</td>
+<td>Eligible structured UNSAT formulas through 150 variables. The
+300-variable case exceeds the input limit.</td>
+</tr>
+<tr class="odd">
+<td>PRET</td>
+<td style="text-align: right;">8</td>
+<td>Complete set of inconsistent two-coloring instances with parity
+constraints.</td>
+</tr>
+<tr class="even">
+<td>PARITY</td>
+<td style="text-align: right;">5</td>
+<td>Simplified eight-bit parity-learning instances, all SAT. These
+differ from the controlled parity encodings in Notes 29–33.</td>
+</tr>
+</tbody>
+</table>
+<p>In total, 573 SAT and 84 UNSAT. The distribution is not
+representative of all SAT workloads. Variable limits and clause width
+exclude many industrial instances. Samples were ranked by SHA-256 of the
+prefix ext33/ and the member path, pairing BMS with RTI by numeric ID.
+The manifest identifies every input, its expected answer and its hashes.
+Tautological clauses were dropped, duplicate literals collapsed and the
+extra file terminator on PRET ignored after checking the declared clause
+count. The test preserves the published encodings apart from that
+normalization.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>The package includes the normalized corpus, archive links and
+checksums, selection script, archived solver snapshot, selector code,
+benchmark, raw logs and analysis. The bundled Note 30 archive is a
+dependency of the earlier harness. Its formulas were not used as
+benchmark inputs. Use a writable copy on Linux. The budget comparison
+temporarily changes the packaged check limit during compilation and
+restores the file. Run builds serially. The script below summarizes the
+recorded results. Running the benchmark again overwrites logs, so use a
+clean copy and remove prior root log CSVs before changing the CPU
+selection.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> SHA256SUMS</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install python-sat==1.9.dev27</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> analyze.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> compare.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional rerun on this host with CPU 1 available</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">taskset</span> <span class="at">-c</span> 1 python <span class="at">-B</span> bench.py</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> analyze.py</span></code></pre></div>
+<p>The serial logs are at the package root. The parallel directory
+contains the seven-worker validation. The pilot and cpu directories
+contain excluded timing runs. See protocol.md for the original selection
+rule, diagnostic.txt for the collection check and summary.csv for
+unrounded scores. Solver documentation is available through <a
+href="https://pysathq.github.io/docs/html/api/solvers.html">PySAT</a>.
+The <a href="https://github.com/helenristov/pnp-lab">LockLab
+repository</a> describes the original configurations.</p>
+</body>
+</html>

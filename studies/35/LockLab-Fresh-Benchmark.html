@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LockLab · Fresh benchmark</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  html{background:#f5f9f9}body{max-width:920px;padding:3em 5%;margin:auto;font:17px/1.6 system-ui;color:#163449;background:white}h1{border-top:6px solid #008477;padding-top:.65em;font:700 2.1em/1.12 Georgia}h2,a{color:#00675f}h2{border-bottom:1px solid #acc}table{display:table;width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.65em;border-bottom:1px solid #d5e6e4}th{background:#153749;color:white}tr:nth-child(even){background:#f1f8f6}blockquote,pre{background:#e8f7f4;padding:1em;border-left:4px solid #008477;margin:1em 0;color:#13364a}pre{overflow:auto}p{overflow-wrap:anywhere}@media(max-width:750px){body{font-size:15px}table{display:block;overflow:auto}td{min-width:115px}}
+  </style>
+  <style>.plot{margin:1rem 0 2rem}.row{display:grid;align-items:center;grid-template-columns:7em 1fr 4.4em;gap:.55em;line-height:1.9;font-variant-numeric:tabular-nums}.track{height:.8em;background:#e7eff0}.row strong{text-align:right}.row span{font-weight:550}th,td{padding:.48em}table{font-size:.86em}h3{margin-top:1.35em}@media(max-width:760px){table{display:block;overflow:auto}}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">LockLab · Fresh benchmark</h1>
+</header>
+<h1 id="does-native-hold-up-on-harder-inputs">Does Native+ hold up on
+harder inputs?</h1>
+<p><strong>LockLab · Frozen solver comparison · 17 December
+2026</strong><br />
+232 distinct formulas · 12 additional replays · 2,928 timed calls</p>
+<blockquote>
+<p><strong>Both LockLab builds completed 21 of 24 new 250-variable
+formulas. MiniSat completed nine and Glucose seven.</strong> The
+advantage replicated on this generated distribution at the one
+CPU-second cutoff. The extra probing in Native+ was inactive here. On
+the 80 published SATLIB holdouts MiniSat had the best mean time, and the
+wider probes cost time on sparse random inputs.</p>
+</blockquote>
+<h2 id="the-most-demanding-check">The most demanding check</h2>
+<p>The first 12 dense 250-variable formulas produced an unexpectedly
+large difference, so I kept those results intact, replayed them and
+tested the next 24 seeds without changing the solver. The only changed
+completion on replay was a borderline Native+ timeout. In the 24-case
+confirmation, all three trials agreed in completion status on every
+solver and input. Every completed call matched its reference.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Configuration</th>
+<th style="text-align: right;">SAT out of 14</th>
+<th style="text-align: right;">UNSAT out of 10</th>
+<th style="text-align: right;">Total out of 24</th>
+<th style="text-align: right;">Penalized mean, ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Native+</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">607.29</td>
+</tr>
+<tr class="even">
+<td>Native</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">606.21</td>
+</tr>
+<tr class="odd">
+<td>MiniSat 2.2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1,379.10</td>
+</tr>
+<tr class="even">
+<td>Glucose 4.2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1,552.09</td>
+</tr>
+</tbody>
+</table>
+<p>The zeroes reflect timeouts. Only five of these 24 inputs finished
+under every configuration. The main evidence here is the difference in
+completion counts at the fixed budget. The penalized times should not be
+described as direct speedup factors. Both LockLab builds solved the same
+cases with identical split counts. The 24 formulas are new seeds from
+the same family, not an independent laboratory replication.</p>
+<p><strong>Decision.</strong> Retain Native+ for the previously
+demonstrated AIM use case. This experiment does not justify replacing
+Native as a general default. MiniSat remained fastest on 108 of the 197
+shared first-panel inputs. The next useful external test would use
+independently chosen dense 3-SAT inputs and several time limits, with an
+independent certificate check for UNSAT.</p>
+<h2 id="variables-1065-ternary-clauses">250 variables · 1,065 ternary
+clauses</h2>
+<p>Each bar shows the fraction completed correctly in all three trials.
+These are generated random formulas. The middle panel repeats the same
+original 12 inputs. Only the final panel adds formulas.</p>
+<h3 id="initial-sample">Initial sample</h3>
+<div class="plot">
+<div class="row">
+<span>Native+</span>
+<div class="track">
+<div style="width:91.667%;height:100%;background:#007f74">
+
+</div>
+</div>
+<strong>11 / 12</strong>
+</div>
+<div class="row">
+<span>Native</span>
+<div class="track">
+<div style="width:100.000%;height:100%;background:#27506b">
+
+</div>
+</div>
+<strong>12 / 12</strong>
+</div>
+<div class="row">
+<span>MiniSat 2.2</span>
+<div class="track">
+<div style="width:25.000%;height:100%;background:#b96223">
+
+</div>
+</div>
+<strong>3 / 12</strong>
+</div>
+<div class="row">
+<span>Glucose 4.2</span>
+<div class="track">
+<div style="width:16.667%;height:100%;background:#72579c">
+
+</div>
+</div>
+<strong>2 / 12</strong>
+</div>
+</div>
+<h3 id="replay-of-initial-sample">Replay of initial sample</h3>
+<div class="plot">
+<div class="row">
+<span>Native+</span>
+<div class="track">
+<div style="width:100.000%;height:100%;background:#007f74">
+
+</div>
+</div>
+<strong>12 / 12</strong>
+</div>
+<div class="row">
+<span>Native</span>
+<div class="track">
+<div style="width:100.000%;height:100%;background:#27506b">
+
+</div>
+</div>
+<strong>12 / 12</strong>
+</div>
+<div class="row">
+<span>MiniSat 2.2</span>
+<div class="track">
+<div style="width:25.000%;height:100%;background:#b96223">
+
+</div>
+</div>
+<strong>3 / 12</strong>
+</div>
+<div class="row">
+<span>Glucose 4.2</span>
+<div class="track">
+<div style="width:16.667%;height:100%;background:#72579c">
+
+</div>
+</div>
+<strong>2 / 12</strong>
+</div>
+</div>
+<h3 id="fresh-confirmation">Fresh confirmation</h3>
+<div class="plot">
+<div class="row">
+<span>Native+</span>
+<div class="track">
+<div style="width:87.500%;height:100%;background:#007f74">
+
+</div>
+</div>
+<strong>21 / 24</strong>
+</div>
+<div class="row">
+<span>Native</span>
+<div class="track">
+<div style="width:87.500%;height:100%;background:#27506b">
+
+</div>
+</div>
+<strong>21 / 24</strong>
+</div>
+<div class="row">
+<span>MiniSat 2.2</span>
+<div class="track">
+<div style="width:37.500%;height:100%;background:#b96223">
+
+</div>
+</div>
+<strong>9 / 24</strong>
+</div>
+<div class="row">
+<span>Glucose 4.2</span>
+<div class="track">
+<div style="width:29.167%;height:100%;background:#72579c">
+
+</div>
+</div>
+<strong>7 / 24</strong>
+</div>
+</div>
+<h2 id="first-panel-208-unseen-formulas">First panel · 208 unseen
+formulas</h2>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Solver</th>
+<th style="text-align: right;">Completed in all three trials</th>
+<th style="text-align: right;">Timeout calls</th>
+<th style="text-align: right;">Penalized mean, ms</th>
+<th style="text-align: right;">Shared mean, ms</th>
+<th style="text-align: right;">Shared median, ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Native+</td>
+<td style="text-align: right;">207</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">30.67</td>
+<td style="text-align: right;">7.32</td>
+<td style="text-align: right;">2.10</td>
+</tr>
+<tr class="even">
+<td>Native</td>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">29.08</td>
+<td style="text-align: right;">7.19</td>
+<td style="text-align: right;">2.09</td>
+</tr>
+<tr class="odd">
+<td>MiniSat 2.2</td>
+<td style="text-align: right;">199</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">97.37</td>
+<td style="text-align: right;">8.21</td>
+<td style="text-align: right;">1.53</td>
+</tr>
+<tr class="even">
+<td>Glucose 4.2</td>
+<td style="text-align: right;">197</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">118.50</td>
+<td style="text-align: right;">16.73</td>
+<td style="text-align: right;">1.67</td>
+</tr>
+</tbody>
+</table>
+<p>All 2,437 completed calls matched the reference answers. There were
+59 timeout calls and 197 formulas with full completion across all
+configurations. Native+ finished two of three calls on its one missed
+formula. Native finished all three with an average elapsed time of 999.2
+ms there. Both used 12,267 main splits whenever they finished that case.
+A single cutoff miss does not demonstrate a difference in search
+quality.</p>
+<h3 id="where-the-ranking-changes">Where the ranking changes</h3>
+<p>Mean elapsed milliseconds below include a 2,000 ms charge for each
+timeout. The groups vary in size and the scores depend heavily on their
+mix.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Inputs</th>
+<th style="text-align: right;">Count</th>
+<th style="text-align: right;">Native+</th>
+<th style="text-align: right;">Native</th>
+<th style="text-align: right;">MiniSat</th>
+<th style="text-align: right;">Glucose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Published SATLIB holdouts</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">3.39</td>
+<td style="text-align: right;">3.36</td>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">3.26</td>
+</tr>
+<tr class="even">
+<td>Generated 150-variable random</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">10.94</td>
+<td style="text-align: right;">11.58</td>
+<td style="text-align: right;">12.85</td>
+<td style="text-align: right;">36.51</td>
+</tr>
+<tr class="odd">
+<td>Generated 200-variable random</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">51.97</td>
+<td style="text-align: right;">49.36</td>
+<td style="text-align: right;">105.76</td>
+<td style="text-align: right;">298.07</td>
+</tr>
+<tr class="even">
+<td>Generated 250-variable random</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">404.62</td>
+<td style="text-align: right;">379.49</td>
+<td style="text-align: right;">1,535.31</td>
+<td style="text-align: right;">1,681.70</td>
+</tr>
+<tr class="odd">
+<td>Generated graph coloring</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1.96</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: right;">1.32</td>
+</tr>
+<tr class="even">
+<td>Generated perfect matching</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">2.05</td>
+<td style="text-align: right;">2.55</td>
+<td style="text-align: right;">1.18</td>
+<td style="text-align: right;">1.22</td>
+</tr>
+<tr class="odd">
+<td>Generated Tseitin contradictions</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">7.26</td>
+<td style="text-align: right;">4.90</td>
+</tr>
+<tr class="even">
+<td>Generated sparse random</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">16.14</td>
+<td style="text-align: right;">15.48</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">1.36</td>
+</tr>
+</tbody>
+</table>
+<p>The independent input archives and the generated sets answer
+different questions. Every solver completed all 80 published holdouts.
+MiniSat was fastest on that panel. On the generated Tseitin cases both
+LockLab configurations handled all 20 without a main split. On sparse
+satisfiable cases, probing more variables reduced total splits from
+2,359 to 2,321 but added 4.3% to mean time. Native+ was slower than
+Native on 22 of those 24 cases.</p>
+<h3 id="attribution">Attribution</h3>
+<p>Native and Native+ share the same native loader and mathematical
+engine. Native+ only changes the probe width for qualifying sparse
+inputs. Both versions recorded identical split counts on every jointly
+completed dense random formula and every SATLIB holdout. Across the 207
+formulas completed by both, wider probing reduced splits on 12, left
+them unchanged on 194 and increased them on one. It recovered no
+additional completion in this first panel. All 13 changed counts were on
+the sparse random set.</p>
+<p>The earlier AIM recovery still stands for that particular case. It
+should not be generalized to a default-policy benefit. The earlier
+657-formula panel had a different mix of datasets and a different
+execution schedule. The current test evaluates the frozen builds on
+other inputs. It does not re-estimate the original Python-to-native
+interface improvement.</p>
+<h2 id="methods-and-interpretation">Methods and interpretation</h2>
+<h3 id="how-fresh-are-the-inputs">How fresh are the inputs?</h3>
+<p>I checked 208 distinct formulas against 8,740 earlier fingerprints.
+Each hash sorts literals within a clause and clauses within a formula,
+retaining variable names, signs and multiplicities. None matched. This
+detects simple reorderings but not arbitrary variable renamings or
+logical equivalence. Historical material included the prior 657
+formulas, validation inputs, the Note 30 package and parsable random SAT
+archives of the 256-variable study. This is a check against available
+records, not against every possible external corpus.</p>
+<ul>
+<li><strong>Published holdouts.</strong> The <a
+href="https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html">UBC SATLIB</a>
+archives supplied one new member from each of 40 controlled backbone
+strata, plus 20 paired identifiers from the RTI and BMS collections. The
+80 formulas are all satisfiable. The RTI originals and BMS subinstances
+are related. The collections were known, but these members were excluded
+from the earlier panel.</li>
+<li><strong>Fresh generation.</strong> <a
+href="https://cnfgen.readthedocs.io/">CNFgen</a> 0.9.6 and NetworkX 3.7
+generated 128 additional inputs using the frozen seeds. Random 3-SAT
+used 12 cases at each of 150, 200 and 250 variables and 4.26 clauses per
+variable. Sparse 3-SAT used 24 cases with 240 variables and 576 clauses.
+The graph tests used 24 three-coloring instances on 80 vertices with 188
+edges, 24 perfect matching instances on cubic graphs of 160 vertices,
+and 20 odd-charge Tseitin contradictions on connected cubic graphs of
+24–32 vertices. The matching and coloring encodings each use 240
+variables. This is a self-run test with standard generators, not an
+external lab replication.</li>
+<li><strong>Confirmation.</strong> The first results motivated a
+separate check using the next 24 seeds at 250 variables, generated
+before observing their timings. I also repeated the original 12 with a
+different schedule. These extra 36 runs are reported separately. The
+repeat adds no unique inputs.</li>
+</ul>
+<h3 id="what-the-numbers-count">What the numbers count</h3>
+<p>The earlier Native+ implementation, native loader and C++ solver were
+frozen. Native+ appears as Wide in the logs and the earlier optimized
+Adaptive as Fast. Native+ probes up to 16 ranked variables below the
+root when the existing sparse pair-probing condition holds, instead of
+one. Dense random 3-SAT does not enter this branch. The runner uses <a
+href="https://pysathq.github.io/docs/html/api/solvers.html">PySAT</a>
+1.9.dev27 for MiniSat 2.2, Glucose 4.2 and the untimed reference solver
+CaDiCaL 1.9.5. Reference SAT models were validated before benchmarking.
+All returned SAT models were checked against the full input. UNSAT
+results were compared with CaDiCaL and published labels where available.
+Independent UNSAT proof certificates were not generated.</p>
+<p>Each formula ran three times on each configuration. All four
+configurations ran sequentially in shuffled order per formula on the
+same pinned worker. Seven workers ran in parallel. A fresh child process
+received one CPU second per call. Elapsed time includes input
+conversion, solver initialization per instance, solving and model
+checking, excluding file parsing, imports, compilation and process
+creation. A timeout contributes 2,000 ms to the mean penalized elapsed
+time. For a partial completion, only the timed-out calls receive the
+penalty. A completed formula requires three correct calls. A timeout is
+unresolved, never an incorrect verdict. This setup can be sensitive to
+scheduling and CPU clock granularity near the cutoff. Compare within
+this experiment, not against the old one-worker absolute times.</p>
+<p>The shared mean first averages three runs per formula and then
+averages across formulas solved by all four. The shared median takes the
+median of those per-formula averages. The shared sample excludes many
+difficult cases. Penalized means can instead be dominated by timeouts.
+Both views matter. Split counts are comparable only between the two
+LockLab configurations. No finding here is an asymptotic bound or
+evidence for a resolution of P versus NP.</p>
+<h3 id="reproduction">Reproduction</h3>
+<p>The package includes normalized inputs, frozen solver snapshots, raw
+logs, provenance, prior fingerprints, scoring scripts and checksums.
+Linux x86-64, Python 3.12.16 with development headers, g++ 14.2, AMD
+EPYC 9V74. Run from the extracted directory without Python optimization
+flags.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> SHA256SUMS</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> versions.txt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> check_inputs.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> analyze.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> follow_summary.py</span></code></pre></div>
+<p>To rerun the timed work use a separate copy, move existing worker
+CSVs out of the root and followup directories, then run bench.py and
+replay.py with Python before rescoring. The runner pins up to seven
+available CPUs. The archived normalized inputs suffice. Optional
+generate.py downloads the selected archives if absent and checks hashes
+before rebuilding the first panel. The follow.py script produces the
+confirmation inputs. The supplied historical.sha256 file avoids needing
+the old private study packages.</p>
+<p>The public repository and solver defaults remain unchanged.</p>
+</body>
+</html>

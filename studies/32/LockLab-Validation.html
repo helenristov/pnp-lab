@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LockLab · Notes 32–33 validation</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  html{background:#f5f9f9}body{max-width:920px;padding:3em 5%;margin:auto;font:17px/1.6 system-ui;color:#163449;background:white}h1{border-top:6px solid #008477;padding-top:.65em;font:700 2.1em/1.12 Georgia}h2,a{color:#00675f}h2{border-bottom:1px solid #acc}table{display:table;width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.65em;border-bottom:1px solid #d5e6e4}th{background:#153749;color:white}tr:nth-child(even){background:#f1f8f6}blockquote,pre{background:#e8f7f4;padding:1em;border-left:4px solid #008477;margin:1em 0;color:#13364a}pre{overflow:auto}p{overflow-wrap:anywhere}@media(max-width:750px){body{font-size:15px}table{display:block;overflow:auto}td{min-width:115px}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">LockLab · Notes 32–33 validation</h1>
+</header>
+<h1 id="when-fewer-branches-cost-more">When fewer branches cost
+more</h1>
+<p><strong>LockLab · Follow-up to Notes 32 and 33 · 17 December
+2026</strong><br />
+Exploratory validation of frozen configurations on 360 inputs across
+five panels</p>
+<blockquote>
+<p><strong>Keep Adaptive’s current default.</strong> On new OnePair
+cases, rewriting recovered four timeouts and removed all main search
+splits. On inputs with aliases it cut splits by 28.8% but raised time by
+72.4%. The two-match test recognized equivalences without reliably
+predicting their value.</p>
+</blockquote>
+<h2 id="what-replicated">What replicated?</h2>
+<p>The four configurations made 5,760 calls. All 5,728 completed calls
+matched the expected verdict. The other 32 calls timed out on four
+distinct UNSAT formulas. The comparison below uses mean milliseconds
+including penalties. Lower is better. Each row is a separate
+comparison.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Input panel</th>
+<th style="text-align: right;">Adaptive</th>
+<th style="text-align: right;">48 checks</th>
+<th style="text-align: right;">Selector</th>
+<th style="text-align: right;">Always</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SATLIB, 80</td>
+<td style="text-align: right;">1.706</td>
+<td style="text-align: right;">1.667</td>
+<td style="text-align: right;">1.721</td>
+<td style="text-align: right;">3.250</td>
+</tr>
+<tr class="even">
+<td>Two decoys, 80</td>
+<td style="text-align: right;">1.711</td>
+<td style="text-align: right;">1.802</td>
+<td style="text-align: right;">3.154</td>
+<td style="text-align: right;">3.152</td>
+</tr>
+<tr class="odd">
+<td>Eight aliases, 80</td>
+<td style="text-align: right;">1.839</td>
+<td style="text-align: right;">1.787</td>
+<td style="text-align: right;">3.171</td>
+<td style="text-align: right;">3.197</td>
+</tr>
+<tr class="even">
+<td>OnePair, 80</td>
+<td style="text-align: right;">129.640</td>
+<td style="text-align: right;">130.366</td>
+<td style="text-align: right;">2.166</td>
+<td style="text-align: right;">2.065</td>
+</tr>
+<tr class="odd">
+<td>Coloring, 40</td>
+<td style="text-align: right;">25.532</td>
+<td style="text-align: right;">25.518</td>
+<td style="text-align: right;">24.009</td>
+<td style="text-align: right;">26.952</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OnePair.</strong> The two configurations without rewriting
+completed 76/80. Both rewrite configurations completed 80/80. The four
+recovered formulas were 60-edge UNSAT cases with distinct graph IDs 00,
+03, 05 and 08. All four attempts at each timed out under each
+configuration without rewriting. The other four panels had full
+completion under every configuration.</p>
+<p>Restricting the comparison to the same 76 completed OnePair inputs
+removes the timeout penalty. Mean elapsed time fell from 31.200 to 2.066
+ms with selection, about 15.1 times as fast. Always rewriting averaged
+2.031 ms. The selector activated on every OnePair input, so this is
+evidence for the rewrite on this family. It provides no evidence that
+selection outperforms always rewriting on that family.</p>
+<h2 id="where-the-selector-failed">Where the selector failed</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Panel</th>
+<th style="text-align: right;">Selected</th>
+<th style="text-align: right;">Main splits, baseline to selector on
+shared completions</th>
+<th style="text-align: right;">Mean score change with approximate 95%
+interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SATLIB</td>
+<td style="text-align: right;">0/80</td>
+<td style="text-align: right;">492 → 492</td>
+<td style="text-align: right;">+0.9% [−11.9, +15.4]</td>
+</tr>
+<tr class="even">
+<td>Two decoys</td>
+<td style="text-align: right;">80/80</td>
+<td style="text-align: right;">529 → 493</td>
+<td style="text-align: right;">+84.3% [+69.7, +97.8]</td>
+</tr>
+<tr class="odd">
+<td>Eight aliases</td>
+<td style="text-align: right;">80/80</td>
+<td style="text-align: right;">691 → 492</td>
+<td style="text-align: right;">+72.4% [+59.4, +85.3]</td>
+</tr>
+<tr class="even">
+<td>OnePair</td>
+<td style="text-align: right;">80/80</td>
+<td style="text-align: right;">508,593 → 0</td>
+<td style="text-align: right;">−98.3% [−99.0, −95.9]</td>
+</tr>
+<tr class="odd">
+<td>Coloring</td>
+<td style="text-align: right;">0/40</td>
+<td style="text-align: right;">17,151 → 17,151</td>
+<td style="text-align: right;">−6.0% [−7.8, +3.8]</td>
+</tr>
+</tbody>
+</table>
+<p>On the alias panel, 55 inputs needed fewer splits, seven tied and 18
+needed more. The mean slowdown includes preprocessing and
+reconstruction. Fewer branch points do not guarantee lower total cost.
+The decoys contain real equalities on disconnected variables. Rewriting
+them cannot simplify the original constraints logically, although it can
+change search order. The small apparent coloring gain occurred with no
+rewrite and identical branching, so it should not be taken as a
+demonstrated speedup.</p>
+<p><strong>Increasing the check limit.</strong> The 48-check
+configuration gained no completions on any panel. Each panel’s paired
+interval for the change in mean score included zero. On shared OnePair
+completions it saved just 64 of 508,593 splits. The earlier ordering
+exception therefore remains a local result.</p>
+<p><strong>Decision.</strong> None of the three alternatives met the
+pre-run criterion of replicated benefits without completion losses or a
+family slowdown above 10%. The evidence supports optional rewriting on
+this constructed family. It does not justify declaring a general
+advantage, an independent replication, or a new complexity result. An
+external replay on independently selected inputs is the most useful next
+check. ## What was tested</p>
+<p>This follow-up tests existing configurations of Unified-256-Adaptive.
+All four use its existing conditional pair probing. The rewrite selector
+is a separate step. No training or parameter fitting took place during
+the runs.</p>
+<ul>
+<li><strong>Adaptive</strong> uses 32 speculative proof checks and no
+equality preprocessing.</li>
+<li><strong>48 checks</strong> changes that one existing limit, with no
+equality preprocessing.</li>
+<li><strong>Selector</strong> retains 32 checks and enables the Note 30
+rewrite when the Note 32 scan identifies at least two distinct variable
+pairs with complementary binary clauses.</li>
+<li><strong>Always</strong> retains 32 checks and applies the rewrite
+unconditionally.</li>
+</ul>
+<p>Each configuration ran four times per formula in rotated order, once
+in each position. For each call, a child process timed selection,
+preprocessing, solver execution, reconstruction and model validation.
+Compilation, process creation and file loading were excluded. The CPU
+watchdog was one second. Successful costs are elapsed milliseconds, and
+each timeout contributes 2,000 ms. This is a penalized elapsed-time
+score with a CPU cutoff. A formula counts as completed only when all
+four trials return the expected verdict. Repeat calls are technical
+replicates. They are not extra problem instances.</p>
+<h2 id="provenance-and-independence">Provenance and independence</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Panel</th>
+<th style="text-align: right;">Inputs</th>
+<th>Why the verdict is known</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SATLIB</td>
+<td style="text-align: right;">80</td>
+<td>A fixed sample of 40 UF50 and 40 UUF50 formulas from the archived
+2,000-instance collection. Each has 50 variables and 218 clauses. Labels
+come from SATLIB.</td>
+</tr>
+<tr class="even">
+<td>Decoy</td>
+<td style="text-align: right;">80</td>
+<td>The same 80 formulas with two disconnected, independently
+satisfiable equalities on four fresh variables. The conjunction
+preserves SAT status and gives four extensions per original model.</td>
+</tr>
+<tr class="odd">
+<td>Alias</td>
+<td style="text-align: right;">80</td>
+<td>Eight original variables each receive an equal copy. Random
+occurrences use that copy. Each original model extends uniquely.</td>
+</tr>
+<tr class="even">
+<td>OnePair</td>
+<td style="text-align: right;">80</td>
+<td>Note 29’s generator with seed 331218. Each of 40 connected graphs
+has a satisfiable and an inconsistent charge assignment. Sizes span 24
+to 60 original variables.</td>
+</tr>
+<tr class="odd">
+<td>Coloring</td>
+<td style="text-align: right;">40</td>
+<td>New connected bipartite graphs on 24–63 vertices. In half the cases
+a four-clique forces a contradiction for three colors.</td>
+</tr>
+</tbody>
+</table>
+<p>The SATLIB inputs were sampled from existing material and may have
+appeared in previous experiments. The two transformed sets reuse them.
+The transformations also shuffle clause order. Each policy comparison
+uses identical clauses in identical order on a given input. Differences
+between panels cannot be attributed to an individual transformation
+alone. OnePair uses new graphs from a familiar construction. The
+coloring inputs deliberately have elementary correctness checks. These
+are small controlled experiments on one machine, without independent
+replication or large industrial benchmarks.</p>
+<h2 id="a-mathematical-limit-on-interpreting-the-result">A mathematical
+limit on interpreting the result</h2>
+<p>For the matched unsatisfiable pairs in Note 33, write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L_R(F)</annotation></semantics></math>
+for the shortest ordinary DAG resolution refutation, counting derived
+inferences with reuse. Given a shared implication
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>u</mi><mo>∨</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">\neg u\lor v</annotation></semantics></math>,
+one resolution inference converts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∨</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">C\lor u</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∨</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">C\lor v</annotation></semantics></math>.
+If the reverse implication is also shared, four such changes allow
+either proof to simulate the other with four extra inferences. Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>L</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>4</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>L</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>L</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_R(F) \le L_R(G)+4,\qquad L_R(G) \le L_R(F)+4.
+</annotation></semantics></math></p>
+<p>This bounds the <strong>difference</strong>, not either absolute
+length. For example, the abstract sequences
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">a_n=2^n</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">b_n=2^n+4</annotation></semantics></math>
+obey the same inequality. That numerical example illustrates the logical
+gap. It makes no assertion that the tested formulas require exponential
+proofs. Also, the 65,535-to-zero example changes only clause order, so
+its minimum resolution length is identical under both orderings. The
+difference measures this implementation’s behavior.</p>
+<p>For a fixed solver
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+compare the elapsed work on a panel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+with the worst case over all encoded instances up to length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mrow><mi>F</mi><mo>∈</mo><mi>D</mi><mo>,</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>F</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>N</mi></mrow></munder><msub><mi>T</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><munder><mo>max</mo><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>F</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>N</mi></mrow></munder><msub><mi>T</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max_{F\in D,\ |F|\le N} T_A(F) \le \max_{|F|\le N} T_A(F).
+</annotation></semantics></math></p>
+<p>The inequality points in the wrong direction for a worst-case upper
+bound. A timeout also censors a runtime. The penalty is a scoring
+convention. A polynomial worst-case guarantee would require a single
+correct decision procedure and fixed constants bounding its total work
+on every input size, including UNSAT instances. A proof of a lower bound
+for one solver or a restricted proof system would not exclude other
+algorithms.</p>
+<h2 id="checking-the-results">Checking the results</h2>
+<p>The ZIP includes protocol.md, the frozen engine and adapter, the
+input archive, the exact generated inputs, four-round logs,
+configuration scripts and summary tables. Linux x86-64, Python 3.12.16,
+g++ 14.2 and AMD EPYC 9V74. The engine checked SAT witnesses against the
+original clauses. UNSAT answers were compared to known labels. No new
+refutation certificates were produced. The analysis verifies regenerated
+inputs, verdicts, selector decisions and completed split counts. The
+paired percentile intervals use 4,000 within-panel bootstrap samples of
+sources, clustering both labels of each OnePair graph. They describe
+sample variability conditional on these timings. They do not correct for
+multiple comparisons or account for a new machine.</p>
+<p>Run serially in a writable copy. The 48-check build temporarily
+modifies a packaged source file and restores it. The first analysis
+reads saved logs. Repeating the experiment overwrites them.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> SHA256SUMS</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> analyze.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> run.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> analyze.py</span></code></pre></div>
+<p><a href="https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html">University
+of British Columbia SATLIB</a> · <a
+href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/structure-recognition/LockLab-30.zip">Note
+30 source archive</a> · <a
+href="https://people.inf.ethz.ch/emo/SatSem05/Papers/BensassonWidgerson01.pdf">Resolution
+width and length, Ben-Sasson and Wigderson</a> · <a
+href="https://www.claymath.org/millennium/p-vs-np/">Clay Mathematics
+Institute, P vs NP</a></p>
+</body>
+</html>

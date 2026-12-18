@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LockLab · Research overview</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  body{margin:auto;max-width:960px;padding:4vw 5vw 8vw;color:#1a3242;font:17px/1.6 system-ui,sans-serif}h1{font: bold 2.4em/1.15 Georgia;color:#11324b;border-top:6px solid #008478;padding-top:.6em}h2{margin:2em 0 .6em;border-bottom:1px solid #a2c3c0;color:#00675f}h3{margin-top:1.7em}a{color:#006e69;text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:.92em}th,td{text-align:left;padding:.7em;border-bottom:1px solid #d0dfde;vertical-align:top}th{background:#143548;color:white}tr:nth-child(even){background:#f1f7f6}pre{background:#112e42;color:#effffa;overflow:auto;padding:1em}blockquote{background:#e8f7f4;border-left:4px solid teal;padding:1em;margin:1em 0}summary{color:teal;cursor:pointer}math[display=block]{overflow:auto;padding:.65em 0} @media(max-width:680px){table{display:block;overflow-x:auto}td{min-width:140px}body{font-size:15px}}
+  </style>
+<style>table{display:table}th,td{overflow-wrap:anywhere}pre{box-sizing:border-box}math[display=block]{max-width:100%} @media(max-width:760px){table{display:block;overflow-x:auto}td{min-width:132px}h1{font-size:2em}}</style><style>#lingo{border-left:4px solid teal;padding:.75em 1em;background:#e8f7f4;margin:1.5em 0}#lingo summary{color:#00675f}#lingo table{background:white}#lingo p:last-child{margin-bottom:0}@media(max-width:680px){#lingo table,#lingo tbody,#lingo tr,#lingo td{display:block}#lingo thead{display:none}#lingo td{padding:.25em .7em;border:none}#lingo tr{padding:.45em 0}#lingo td:first-child{font-weight:bold;color:#00675f}#lingo td:nth-child(2):before{content:'SAT · ';font-weight:bold}#lingo td:last-child{font-style:italic}}</style></head>
+<body>
+<h1 id="locklab-structural-recognition-in-boolean-satisfiability">LockLab — Structural recognition in Boolean satisfiability</h1>
+<p><a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">Interactive lab</a> · <a href="#benchmark-results">Benchmarks</a> · <a href="#research-papers">Notes 01–30</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">Comprehensive report</a> · <a href="#roadmap">Roadmap</a> · <a href="#reproduce-the-work">Run the solver</a> · <a href="https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/README.md">Previous README</a></p>
+<h2 id="introduction-to-locklab">1. Introduction to LockLab</h2>
+<p><strong>How much does the encoding of a Boolean formula affect the cost of solving it?</strong> LockLab studies how SAT solvers recognize logical dependencies and parity constraints, and how those relationships affect search and proof complexity.</p>
+<p>I started LockLab with a combination lock as an analogy for the difference between checking a proposed solution and finding one. The revised papers use standard SAT terminology. In the <a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">interactive lab</a>, each dial represents a Boolean variable, a combination is a truth assignment, and a working key is a satisfying assignment.</p>
+<details id="lingo"><summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
+<p>Thirty research papers and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.</p>
+<table><thead><tr><th>Original LockLab</th><th>Conventional SAT</th><th>What we actually meant</th></tr></thead><tbody><tr><td>Lock</td><td>Boolean formula</td><td>The problem.</td></tr>
+<tr><td>Dial</td><td>Boolean variable</td><td>Something we can change.</td></tr>
+<tr><td>Dial position</td><td>Truth value</td><td>Zero or one.</td></tr>
+<tr><td>Combination</td><td>Truth assignment</td><td>A candidate solution.</td></tr>
+<tr><td>Working key</td><td>Satisfying assignment</td><td>We’re in.</td></tr>
+<tr><td>Impossible lock</td><td>Unsatisfiable formula</td><td>No amount of fiddling will help.</td></tr>
+<tr><td>Safe turn</td><td>Satisfiability-preserving assignment</td><td>A decision we can justify.</td></tr>
+<tr><td>Hidden gears</td><td>Logical dependencies</td><td>Things were connected all along.</td></tr>
+<tr><td>Trying every combination</td><td>Exhaustive search</td><td>There goes the weekend.</td></tr>
+<tr><td>Locksmith</td><td>SAT solver</td><td>Someone had to do it.</td></tr>
+<tr><td>Universal master key</td><td>Polynomial-time algorithm for SAT</td><td>Still accepting applications.</td></tr>
+</tbody></table><p><em>No physical locks were picked during this research. Several mathematical assumptions, however, did not survive testing.</em></p></details>
+<p><strong>How LockLab built its own SAT solvers.</strong> LockLab began by testing individual techniques for reducing search. The first Unified solver combined them in one program. It applies forced assignments, solves recognized parity equations using linear algebra, and branches on the remaining choices. For example, if two variables must agree, the solver can use one decision to set both.</p>
+<p><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256/">Unified-256</a> expanded the original 128-variable limit to 256 by storing each variable set in four 64-bit words. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-25.pdf">Unified-256-Adaptive</a> added a rule for deciding when to test pairs of variables before searching. An <a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256-rewrite/">experimental preprocessing step</a> also merges equivalent variables. LockLab benchmarked its solvers against MiniSat and Glucose to measure when these techniques save time.</p>
+<p><strong>Main experimental result.</strong> On seven encodings of 160 source instances, equivalence substitution raised the number of encodings solved from 1,054 to 1,120. On a broader set of 1,776 instances, it added 24.4% to mean elapsed time on shared completions and solved no additional instances. These results describe the tested configurations. <strong>P versus NP remains open.</strong></p>
+<blockquote>
+<p><strong><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">Read the comprehensive report (PDF, 227 pages)</a></strong><br />
+All 30 studies are collected here. Each opens with a one-page summary followed by the full paper.</p>
+</blockquote>
+<p>The separate <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Cross-Check.pdf">claim-by-claim review (PDF)</a> uses the original pagination and evaluates 126 claims across Notes 01–25 and 28–30. Two later additions are the <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-26.pdf">Note 26 proof audit</a> and <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-27.pdf">Note 27 benchmark pilot</a>. Both await independent review or replication.</p>
+<h3 id="notation-and-a-worked-example">Notation and a worked example</h3>
+<p>A formula <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> in conjunctive normal form (CNF) is a conjunction of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> clauses over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> Boolean variables. Each clause is a disjunction of literals. A literal is a variable or its negation.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><munderover><mo>⋀</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>C</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mi>j</mi></msub><mo>=</mo><munder><mo>⋁</mo><mrow><mo>ℓ</mo><mo>∈</mo><msub><mi>C</mi><mi>j</mi></msub></mrow></munder><mo>ℓ</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F=\bigwedge_{j=1}^{m} C_j,\qquad C_j=\bigvee_{\ell\in C_j}\ell,\qquad x_i\in\{0,1\}.
+</annotation></semantics></math></p>
+<p>For example, consider three clauses over three variables. The first two enforce equality between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>. The third requires at least one variable to be true.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>2</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F=(\neg x_1\lor x_2)\land(x_1\lor\neg x_2)\land(x_1\lor x_2\lor x_3).
+</annotation></semantics></math></p>
+<table>
+
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Notation</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Truth assignment</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha=(0,1,0)</annotation></semantics></math></td>
+<td>Values appear in the order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">x_1,x_2,x_3</annotation></semantics></math>. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> violates the second clause.</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>β</mi><mo>⊨</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">\beta=(1,1,0),\ \beta\models F</annotation></semantics></math></td>
+<td>All three clauses evaluate to true.</td>
+</tr>
+<tr class="odd">
+<td>Model set</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathrm{Mod}(F)=\{(0,0,1),(1,1,0),(1,1,1)\}</annotation></semantics></math></td>
+<td>Exactly three assignments satisfy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>.</td>
+</tr>
+<tr class="even">
+<td>Unsatisfiability</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>∧</mo><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∧</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≡</mo><mi>⊥</mi></mrow><annotation encoding="application/x-tex">F\land\neg x_1\land x_2\equiv\bot</annotation></semantics></math></td>
+<td>No assignment extends the partial assignment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_1=0,\ x_2=1</annotation></semantics></math>.</td>
+</tr>
+<tr class="odd">
+<td>Logical consequence</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>⊨</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>↔</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F\models(x_1\leftrightarrow x_2)</annotation></semantics></math></td>
+<td>Every model assigns the same value to both variables.</td>
+</tr>
+<tr class="even">
+<td>Satisfiability-preserving restriction</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">T</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">T</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo>∧</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{SAT}(F)\Rightarrow\mathrm{SAT}(F\land x_1)</annotation></semantics></math></td>
+<td>Fixing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_1=1</annotation></semantics></math> preserves two models and excludes the third.</td>
+</tr>
+<tr class="odd">
+<td>Equivalence substitution</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>x</mi><mn>2</mn></msub><mo>←</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>≡</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">F[x_2\leftarrow x_1]\equiv x_1\lor x_3</annotation></semantics></math></td>
+<td>The simplified formula uses two variables. Recover the original models by setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_2=x_1</annotation></semantics></math>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why the distinction matters.</strong> Fixing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_1=1</annotation></semantics></math> preserves satisfiability even though <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> does not imply <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>. A solver can return a valid model without proving that every model makes the same choice.</p>
+<p><a id="benchmark-results"></a></p>
+<h2 id="solver-benchmark-results">2. Solver benchmark results</h2>
+<h3 id="solver-configurations">Solver configurations</h3>
+<ul>
+<li><strong><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256/">Unified-256</a></strong> is the default solver for up to 256 Boolean variables. It combines propagation, parity reasoning and complete branching.</li>
+<li><strong><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-25.pdf">Unified-256-Adaptive</a></strong> adds conditional pairwise probing at the root. It tests joint assignments to two variables when no extracted parity equations remain and the current clause count is at most 2.5 times the number of active variables.</li>
+</ul>
+<p>The <strong><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256-rewrite/">optional equivalence substitution</a></strong> preprocesses the formula before Adaptive runs. The tables label this configuration “with rewrite.”</p>
+<h3 id="benchmark-datasets-and-sources">Benchmark datasets and sources</h3>
+<table>
+
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>What it tests</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UF / UUF</td>
+<td>Random satisfiable (UF) and unsatisfiable (UUF) 3-CNF formulas. The scaling study used 999 instances with 150–250 variables.</td>
+<td><a href="https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/descr.html">SATLIB at UBC</a></td>
+</tr>
+<tr class="even">
+<td>AIM</td>
+<td>48 formulas with unique models and 24 unsatisfiable formulas. All 14 additional completions in Note 25 came from AIM.</td>
+<td><a href="https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/DIMACS/AIM/descr.html">SATLIB at UBC</a></td>
+</tr>
+<tr class="odd">
+<td>Graph coloring</td>
+<td>Does the graph admit a proper 3-coloring?</td>
+<td><a href="https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/GCP/descr.html">SATLIB Flat</a> supplied 1,199 formulas. LockLab encoded 200 <a href="https://users.cecs.anu.edu.au/~bdm/data/graphs.html">McKay graphs</a> and <strong>generated</strong> 40 additional graphs.</td>
+</tr>
+<tr class="even">
+<td>DUBOIS, PRET and PHOLE</td>
+<td>Unsatisfiable instances from constructed contradictions, two-coloring and the pigeonhole principle.</td>
+<td><a href="https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html">SATLIB at UBC</a></td>
+</tr>
+<tr class="odd">
+<td>Sparse random</td>
+<td>40 satisfiable random 3-CNF formulas with 200 variables and 400 clauses each.</td>
+<td><strong>Generated by LockLab</strong> for <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-23.pdf">Note 23</a></td>
+</tr>
+<tr class="even">
+<td>Parity, mixed constraints and concealed copies</td>
+<td>Do parity constraints remain recognizable under alternative encodings?</td>
+<td><strong>Generated by LockLab</strong>. <a href="https://github.com/helenristov/pnp-lab/tree/main/papers/">Notes 28–30</a> include 160 parity and mixed controls plus seven encodings of each of 160 source instances.</td>
+</tr>
+<tr class="odd">
+<td>Contradictory cycles and wheel graphs</td>
+<td>Can the solver detect a contradiction around a ring or color a wheel with three colors?</td>
+<td><strong>Generated by LockLab</strong> for <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-27.pdf">Note 27</a>, 40 of each.</td>
+</tr>
+</tbody>
+</table>
+<p>The studies reuse inputs. Note 25 includes 1,199 Flat formulas among its 1,616 cases. The broader 1,776-case comparison adds 160 parity and mixed controls to that same set. <a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/pair-testing/">Dataset details and sampling</a></p>
+<h3 id="results-at-a-glance">Results at a glance</h3>
+<table>
+
+<thead>
+<tr class="header">
+<th>What was tested?</th>
+<th>What changed?</th>
+<th>Takeaway</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256/">Random 3-SAT at 250 variables</a></td>
+<td>All four settings solved 200/200. Unified-256 averaged <strong>503 ms</strong> vs 2,203 for MiniSat and 2,782 for Glucose.</td>
+<td>Unified-256 was fastest on 155 of 200.</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-25.pdf">Pairwise probing on mixed inputs · 25</a></td>
+<td>Adaptive solved <strong>1,613/1,616</strong> vs 1,599 for Unified-256. All 14 gains came from AIM.</td>
+<td>Glucose solved 1,616 and MiniSat solved 1,615.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/unified-256-rewrite/main-summary.csv">Concealed copies · 29–30</a></td>
+<td>The rewrite raised Adaptive from 1,054 to <strong>1,120/1,120</strong>.</td>
+<td>The 66 recoveries were encodings of 20 unsatisfiable instances.</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/unified-256-rewrite/controls-summary.csv">Broader controls · 28–30</a></td>
+<td>Both solved 1,773/1,776. Mean time rose from 6.18 to 7.69 ms.</td>
+<td>The rewrite cost <strong>24.4%</strong> extra here.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="note-27-does-the-rewrite-help-on-fresh-examples">Note 27 · Does the rewrite help on fresh examples?</h3>
+<p>Both settings answered <strong>80/80</strong> correctly. Each row compares the same 40 generated inputs. Lower times are better.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th style="text-align: right;">Adaptive</th>
+<th style="text-align: right;">With rewrite</th>
+<th style="text-align: right;">Mean elapsed time change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Contradictory cycles</td>
+<td style="text-align: right;">1.066 ms</td>
+<td style="text-align: right;">0.936 ms</td>
+<td style="text-align: right;">12% less time</td>
+</tr>
+<tr class="even">
+<td>Three-color wheel graphs</td>
+<td style="text-align: right;">1.790 ms</td>
+<td style="text-align: right;">2.755 ms</td>
+<td style="text-align: right;">54% more time</td>
+</tr>
+</tbody>
+</table>
+<p>The rewrite exceeded the 10% slowdown limit on coloring and gained no completions. Keep it optional. Each run uses one call per setting on each easy synthetic input. A repeat confirmed the direction of both changes. <a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/note-27/">Protocol, timing correction and raw results</a></p>
+<details>
+<summary>
+How to compare the numbers and read earlier results
+</summary>
+<p>Compare timings <strong>within each study</strong>. SAT means that a model exists. UNSAT means that no model exists. A timeout leaves the decision unresolved.</p>
+<ul>
+<li><p><strong>Scaling.</strong> All four configurations solved all 999 SATLIB UF/UUF cases across 150–250 variables. Times average each input’s median CPU time over three runs. <a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/unified-256/results/timings.csv">Full timings</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/unified-256/results/proofs.csv">499 UNSAT proofs</a></p></li>
+<li><p><strong>Notes 23–25.</strong> Completion required three correct calls with one CPU second each. PAR-2 averages CPU time with two seconds per timeout. On Note 25, MiniSat scored 6.42 ms, Glucose 8.71, Adaptive 10.62 and Unified-256 26.57. Outside AIM, Adaptive raised cost from 8.09 to 9.65 ms. <a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/unified-256-adaptive/scores.csv">Scores</a></p></li>
+<li><p><strong>Notes 28–30.</strong> Same three-call completion rule. Elapsed times average median wall times on shared finishes only. Seven representations per source instance test sensitivity to encoding. <a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/structure-recognition/">Data and methods</a></p></li>
+<li><p><strong>Earlier comparisons.</strong> Pairwise probing gained 14 completions on AIM in <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-23.pdf">Note 23</a> and lost one on pigeonhole formulas in <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-24.pdf">Note 24</a>. In the <a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified/competition/">2,160-case comparison</a>, 40 parity contradictions moved Unified from third to first by mean PAR-2.</p></li>
+<li><p><strong>Other results.</strong> Pairwise probing settled all 166 non-three-colorable McKay graphs before ordinary search, but mean time across all 200 rose from 0.706 to 0.872 ms. Unified-256 timed out on the two largest PHOLE cases.</p></li>
+</ul>
+<p><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/pair-testing/">Dataset guide and timings</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/pair-testing/23-scores.csv">All eight Note 23 configurations</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/pair-testing/24-satlib-scores.csv">Note 24 SATLIB</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/pair-testing/24-graphs-scores.csv">Note 24 graphs</a></p>
+</details>
+<h2 id="breakthroughs-and-key-insights">3. Breakthroughs and key insights</h2>
+<h3 id="a.-mathematical-structure">A. Mathematical structure</h3>
+<p>An all-ones assignment fails even for the satisfiable clause <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>2</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\neg x_1\lor\neg x_2\lor\neg x_3</annotation></semantics></math>. More informative results come from identifying dependencies. In <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-20.pdf">Note 20</a>, six independent Boolean choices parameterized all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>6</mn></msup><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">2^6=64</annotation></semantics></math> models of a constructed instance with 209,952 variables. In <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-21.pdf">Note 21</a>, the 27 recovered groups remained coupled by cyclic constraints. The resulting instance had exactly 648 models. These studies used specialized constructions outside the 256-variable benchmark.</p>
+<h3 id="b.-solver-improvements">B. Solver improvements</h3>
+<p><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-28.pdf">Note 28</a> disabled one feature at a time. Removing parity recognition lost 30 completions, pairwise probing lost 14 and signed scoring lost one. The effects can overlap. Notes 29–30 showed that how a formula represents the same relationships can determine whether the solver recognizes them.</p>
+<h3 id="c.-restricted-bounds-and-the-open-problem">C. Restricted bounds and the open problem</h3>
+<p>For the <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-09.pdf">Note 9 family</a> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>5</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=5k+1</annotation></semantics></math>, the specified conditional flip has exact worst-case query complexity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>k</mi><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">R(n)=2k=2(n-1)/5</annotation></semantics></math>. This bound concerns a single operation.</p>
+<p>For the full decision problem, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> denote input length. Suppose preprocessing costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(N)</annotation></semantics></math> and leaves at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>r</mi></msup><annotation encoding="application/x-tex">2^r</annotation></semantics></math> cases, each decidable in time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(N)</annotation></semantics></math>. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mn>2</mn><mi>r</mi></msup><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>r</mi><mo>≤</mo><mi>c</mi><msub><mo>log</mo><mn>2</mn></msub><mi>N</mi><mo>⟹</mo><msup><mn>2</mn><mi>r</mi></msup><mo>≤</mo><msup><mi>N</mi><mi>c</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T(N)\le p(N)+2^r v(N),\qquad r\le c\log_2 N\implies 2^r\le N^c.
+</annotation></semantics></math></p>
+<p>With polynomial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">p,v</annotation></semantics></math> and fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, this would suffice if the reduction were correct and efficiently discoverable for <strong>every</strong> SAT and UNSAT input. No such general bound is known here.</p>
+<h3 id="why-3-sat-is-np-complete">Why 3-SAT is NP-complete</h3>
+<p>A proposed model can be checked in time linear in the encoded formula length, so 3-SAT belongs to NP. The Cook–Levin theorem establishes NP-hardness of SAT. A polynomial-time reduction to 3-CNF preserves satisfiability using auxiliary variables. Together these facts establish NP-completeness of 3-SAT.</p>
+<p><a id="research-papers"></a></p>
+<h2 id="research-papers-by-focus-area">4. Research papers by focus area</h2>
+<p>Each PDF opens with a one-page summary followed by the full study. The right column links to supporting material. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">Collected edition, 227 pages</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/papers/">Individual PDFs</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/archive/">Original studies and previous README</a></p>
+<h3 id="a.-mathematical-structure-1">A. Mathematical structure</h3>
+<table>
+
+<thead>
+<tr class="header">
+<th>Paper</th>
+<th>Question and supporting work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-01.pdf">01 · Variable complementation and the all-ones assignment</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/algebraic/">Can changing variable polarities reveal a model?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-02.pdf">02 · Boolean polynomial encodings of 3-CNF</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/algebraic/">What can low-degree polynomial equations recover?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-04.pdf">04 · Autarkies and partial assignments with extensions</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/safe-groups/">Can a group satisfy every clause it touches?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-05.pdf">05 · Binary implications and signed equivalence</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/hidden-links/">How can probes recover equalities across clauses?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-16.pdf">16 · Coordinated substitutions and elimination width</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/interfaces/">When do joint substitutions expose small tables?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-18.pdf">18 · Affine exception spaces and residual model counts</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/exception-choices/">Seven unfixed variables, 50 models and the cost of recovering a model from a pattern</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-19.pdf">19 · Information lost by parity summaries</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/overlapping/">Overlapping exceptions, identical equations with different models and signed branching</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-20.pdf">20 · Recognizing variable groups under balanced occurrences</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/concealed/">How can we recover dependent variables when all their occurrence counts match?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-21.pdf">21 · Counting models in a quotient constraint system</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/reductions/">Can we count models on rings or combine local choices without trying every tuple?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-29.pdf">29 · Encoding sensitivity under equality constraints</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/structure-recognition/LockLab-29.zip">How does concealment change recognition when the solutions are preserved?</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="b.-solver-improvements-1">B. Solver improvements</h3>
+<table>
+
+<thead>
+<tr class="header">
+<th>Paper</th>
+<th>Question and supporting work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-03.pdf">03 · Forced literals under bounded probing</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/safe-dial/">Which trial assignments expose tractable structure?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-06.pdf">06 · Satisfiability-preserving restrictions via model repair</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/branch-repair/">Can a solver certify that it can discard a branch?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-07.pdf">07 · Proof search on 41 unresolved instances</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/proof-gaps/">Why can one restriction leave work unfinished?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-08.pdf">08 · Conditional XOR repairs and fixed query sets</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/conditional-repairs/">Can a repair depend on a few other variables?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-11.pdf">11 · Certifying single-variable overwrites</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/one-dial/">Which proof strategies certify the remaining repairs?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-13.pdf">13 · Unified inference and complete branching</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified/">How do algebra, proofs and complete search work together?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-15.pdf">15 · Reusing subproblems through boundary tables</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/repetition/">When does recognizing a repeated problem repay its cost?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-22.pdf">22 · Screening constraints before elimination</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/screening/">How does selecting triples before elimination change the remaining work?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-23.pdf">23 · Pairwise probing on sparse and structured formulas</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/pair-testing/23-scores.csv">Which cases did the pair pass recover, and what did it cost?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-24.pdf">24 · Search reduction versus total CPU time</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/pair-testing/24-graphs-scores.csv">Do equal-size graphs benefit equally from pairwise probing?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-25.pdf">25 · Unified-256-Adaptive on a mixed benchmark</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/unified-256-adaptive/scores.csv">How did rule-based selection compare with learned selection?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-27.pdf">27 · Equivalence substitution on cycles and wheel graphs</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/note-27/results.csv">Where does rewriting repay its cost?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-28.pdf">28 · Ablation study of structural inference in Adaptive</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/structure-recognition/LockLab-28.zip">Which features changed coverage, search effort or elapsed time?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-30.pdf">30 · Equivalence substitution and recovery of parity structure</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/benchmarks/structure-recognition/LockLab-30.zip">When does an equality rewrite help, and what does the proof audit establish?</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="c.-bounds-and-proof-complexity">C. Bounds and proof complexity</h3>
+<table>
+
+<thead>
+<tr class="header">
+<th>Paper</th>
+<th>Question and supporting work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-09.pdf">09 · Exact query complexity for a restricted repair family</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/safe-turns/">How many queries are necessary in the worst case?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-10.pdf">10 · Description length versus discovery of model repairs</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/compact-repairs/">Can finding a short repair encode the original problem?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-12.pdf">12 · Decision-tree depth for overwrite certificates</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/depth/">How far must split-and-propagate proofs go?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-14.pdf">14 · Rank bounds for reductions to 2-SAT</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/choices/">Can rank bound the decisions needed to reduce a formula to 2-SAT?</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-17.pdf">17 · Model recovery and the proof cost of substitution</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/tree/main/experiments/safe-moves/">Can global recovery cost less than certifying a local change?</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-26.pdf">26 · Internal audit of the resolution separation</a></td>
+<td><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-26.zip">Scripts, proof snapshots and reviewer checklist</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md#full-study-packages-and-proofs">Proofs and downloads for Notes 20–22</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/SYNOPSIS.md">Research synopsis</a></p>
+<h3 id="what-the-new-results-establish">What the new results establish</h3>
+<p><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-26.pdf">Note 26</a> checked 12 arithmetic implications and 18,944 formula–substitution pairs. The proposed separation in Notes 17–19 concerns the length of resolution proofs certifying small substitutions under specific expansion and girth assumptions. It remains under review. Note 29 uses binary equivalence clauses that violate the construction’s assumptions, so those benchmarks cannot establish the separation.</p>
+<p><a id="roadmap"></a></p>
+<h3 id="research-roadmap">Research roadmap</h3>
+<ol type="1">
+<li><strong>Solver.</strong> Test whether a cheap check for matching clause pairs predicts when to rewrite. Compare against always and never rewriting on unseen families, charging for the check itself.</li>
+<li><strong>Replication.</strong> Repeat Note 27 independently on harder sparse contradictions and graph coloring. Report each family separately.</li>
+<li><strong>Proof.</strong> Seek outside review of Notes 17–19, especially the probability arguments. Proposed Note 31 would catalogue counterexamples by assumption.</li>
+</ol>
+<p><a id="how-unified-works"></a></p>
+<h2 id="how-the-unified-solver-works">5. How the Unified solver works</h2>
+<p><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256/">Unified-256</a> represents variable sets with four 64-bit words. Its main operations are</p>
+<ol type="1">
+<li><strong>Propagation.</strong> Apply forced assignments and detect falsified clauses.</li>
+<li><strong>Parity reasoning.</strong> Represent recognized XOR constraints as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math> over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\mathbb F_2</annotation></semantics></math>. For example, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>⊕</mo><msub><mi>x</mi><mn>2</mn></msub><mo>⊕</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_1\oplus x_2\oplus x_3=1</annotation></semantics></math> requires an odd number of true variables.</li>
+<li><strong>Branching and repair.</strong> Score candidate literals using their signs. Discard a branch when a repair argument establishes that the remaining branch preserves satisfiability. Otherwise retain both alternatives.</li>
+<li><strong>Verification.</strong> Check a returned assignment against the original clauses. A complete search can still require exponential time.</li>
+</ol>
+<p>Adaptive’s pairwise probes and the <a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256-rewrite/">optional rewrite</a> have different roles. In the introductory example, probing can rule out the pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>. Equivalence substitution uses the stronger conclusion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>⊨</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>↔</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F\models(x_1\leftrightarrow x_2)</annotation></semantics></math> to eliminate a variable and reconstruct its value afterward.</p>
+<p><a id="reproduce-the-work"></a></p>
+<h2 id="code-to-reproduce-the-work">6. Code to reproduce the work</h2>
+<p>Use Python 3.12 on Linux or WSL. Running Unified-256 also requires a C++17 compiler with unsigned 128-bit support.</p>
+<pre id="cb1" style="background:#eff5f7;color:#122f40;border-left:4px solid #087768;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;line-height:1.6;font-size:15px"><code style="color:inherit;background:transparent;white-space:inherit;font-size:inherit">git clone https://github.com/helenristov/pnp-lab.git
+cd pnp-lab
+python -B benchmarks/pair-testing/check.py
+python -B benchmarks/unified-256-adaptive/check.py
+./benchmarks/unified-256/unified-256 benchmarks/unified-256/examples/cross256.cnf --trace
+python -B benchmarks/unified-256/certify.py</code></pre>
+<p>For Note 26, extract the <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-26.zip">audit package</a> and follow its README. To verify Note 27 from the repository root, run</p>
+<pre id="cb2" style="background:#eff5f7;color:#122f40;border-left:4px solid #087768;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;line-height:1.6;font-size:15px"><code style="color:inherit;background:transparent;white-space:inherit;font-size:inherit">(cd benchmarks/note-27 &amp;&amp; python -B check.py)</code></pre>
+<p><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/note-27/">Fresh benchmark instructions</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/structure-recognition/">Notes 28–30</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/RUNNING.md">Running guide</a></p>
+<p><a id="research-references"></a></p>
+<h2 id="research-references">7. Research references</h2>
+<ul>
+<li><a href="https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html">UBC SATLIB</a> supplies UF/UUF, AIM, Flat, DUBOIS, PRET and PHOLE. See <a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/pair-testing/">the dataset guide</a> for sample sizes, encodings and exclusions.</li>
+<li><a href="https://users.cecs.anu.edu.au/~bdm/data/graphs.html">Brendan McKay’s graph collection</a> supplies the connected nine-vertex graphs in Note 24.</li>
+<li>Xu, Hutter, Hoos and Leyton-Brown, <a href="https://new.aaai.org/Library/JAIR/Vol32/jair32-014.php">SATzilla — Portfolio-based Algorithm Selection for SAT</a>.</li>
+</ul>
+<details>
+<summary>
+Full bibliography by topic, from restrictions to proof complexity
+</summary>
+<h3 id="safe-choices-and-repairs">Safe choices and repairs</h3>
+<p>The first five entries follow the bibliography in <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-06.pdf#page=7">Note 06</a>. A useful starting point is the distinction between <strong>what must hold</strong> in every solution and <strong>what can safely be imposed</strong> while preserving a solution.</p>
+<ol type="1">
+<li>Gwynne and Kullmann, <a href="https://arxiv.org/abs/1204.6529">Generalising unit-refutation completeness and SLUR via nested input resolution</a> (2013 preprint revision). Definition 4.3 gives the hierarchy behind unit propagation and failed-literal elimination, the two levels tested here.</li>
+<li>Buss and Thapen, <a href="https://lmcs.episciences.org/7400">DRAT and Propagation Redundancy Proofs Without New Variables</a> (2021). Definitions 1.12 and 1.13 formalize how a witness can justify adding a constraint without changing whether a solution exists.</li>
+<li>Heule, Kiesl and Biere, <a href="https://fmv.jku.at/papers/HeuleKieslBiere-TACAS19.pdf">Encoding Redundancy for Satisfaction-Driven Clause Learning</a> (2019). Explains how to search for evidence that a branch can be discarded and how to check a residual clause by assuming its negation.</li>
+<li>Anders, Codel and Heule, <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2026.4">Simplify, Order, Break, Repeat</a> (2026). Section 2.1 interprets a substitution as a repair for assignments violating a new constraint. Our level-2 test allows stronger contradiction checks than ordinary unit propagation.</li>
+<li>Bonacina, Bonet, Kolokolova and Lauria, <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2026.8">Conditional Autarkies: Hard Formulas Made Easy</a> (2026). Section 2.1 distinguishes ordinary and conditional autarkies. The direct-satisfaction comparison in Note 06 uses ordinary autarkies.</li>
+<li>Bordeaux, Cadoli and Mancini, <a href="https://www.microsoft.com/en-us/research/publication/a-unifying-framework-for-structural-properties-of-csps-definitions-complexity-tractability/">A Unifying Framework for Structural Properties of CSPs: Definitions, Complexity, Tractability</a> (2008). The definition of <em>fixability</em> explains the single-variable case where all other bits can stay unchanged.</li>
+<li>Kullmann and Marques-Silva, <a href="https://arxiv.org/abs/1505.02371">Computing maximal autarkies with few and simple oracle queries</a> (2015). Background for the partial assignments that satisfy every clause they touch in Notes 04 and 07.</li>
+<li>Heule, Kiesl and Biere, <a href="https://www.cs.cmu.edu/~mheule/publications/spr.pdf">Short Proofs Without New Variables</a>. How a witness can justify an extra constraint while preserving satisfiability. Note 08 tests a particular family of conditional changes.</li>
+</ol>
+<h3 id="compact-repairs-and-single-variable-proofs">Compact repairs and single-variable proofs</h3>
+<ul>
+<li>Moser and Scheder, <a href="https://page.math.tu-berlin.de/~felsner/SemWS17-18/k-sat-Moser-Scheder.pdf">A Full Derandomization of Schöning’s k-SAT Algorithm</a>. Searching within a bounded distance of a given assignment.</li>
+<li>Ginsberg, Parkes and Roy, <a href="https://cdn.aaai.org/AAAI/1998/AAAI98-047.pdf">Supermodels and Robustness</a>. Repairing small changes to a satisfying assignment.</li>
+<li>Dubois and Dequen, <a href="https://ijcai.org/proceedings/2001/35">A backbone-search heuristic for efficient solving of hard 3-SAT formulae</a>. Literals shared by all solutions.</li>
+<li>Pollitt et al., <a href="https://www.cs.cmu.edu/~mheule/publications/PoS25-viv.pdf">Revisiting Clause Vivification</a>. Proving that some literals can be dropped from a clause.</li>
+<li>Heule and van Maaren, <a href="https://www.cs.utexas.edu/~marijn/publications/JSAT2_3_Heule.pdf">March_dl</a>. Heuristics for selecting a variable to split on.</li>
+<li>Illinois CS 473, <a href="https://courses.grainger.illinois.edu/cs473/sp2011/Lectures/24_notes.pdf#page=7">SAT self-reduction</a>. Recovering a satisfying assignment with repeated decision queries.</li>
+</ul>
+<h3 id="decision-trees-and-information">Decision trees and information</h3>
+<ul>
+<li>Buhrman and de Wolf, <a href="https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf">Complexity Measures and Decision Tree Complexity</a>. How to count adaptive queries independently of the computation between them.</li>
+<li>Stanford EE276, <a href="https://web.stanford.edu/class/ee276/files/previous_notes/lecture_2.pdf">Entropy, Relative Entropy, and Mutual Information</a>. Background for the average information content of a flip pattern.</li>
+<li>Akshay et al., <a href="https://arxiv.org/abs/1804.05507">What’s hard about Boolean Functional Synthesis</a>. How to construct Boolean outputs that satisfy a relation on inputs.</li>
+</ul>
+<h3 id="probing-groups-and-hidden-links">Probing, groups and hidden links</h3>
+<ul>
+<li>Aspvall, Plass and Tarjan, <a href="https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2007WS/2SAT.pdf">A Linear-Time Algorithm for Testing the Truth of Certain Quantified Boolean Formulas</a> (1979). The implication graph behind the short-clause test in Notes 01, 04 and 05.</li>
+<li>Williams, Gomes and Selman, <a href="https://www.cs.cornell.edu/gomes/papers/sat03.pdf">On the connections between backdoors, restarts, and heavy-tailedness in combinatorial search</a> (2003). Why assigning a few variables can expose a much easier remainder.</li>
+<li>Dechter, <a href="https://ics.uci.edu/~dechter/publications/r76A.pdf">Bucket elimination: A unifying framework for reasoning</a> (1999). Background for the exact table elimination in Note 03 and its dependence on width.</li>
+<li>Heule and van Maaren, <a href="https://www.cs.cmu.edu/~mheule/publications/doublelook.pdf">Effective Incorporation of Double Look-Ahead Procedures</a> (2007) and <a href="https://www.cs.cmu.edu/~mheule/publications/p01c05_lah.pdf#page=22">Look-Ahead Based SAT Solvers</a> (2009). Additional trial assignments and the use of autarkies in SAT search.</li>
+<li>Biere, Järvisalo and Kiesl, <a href="https://fmv.jku.at/papers/BiereJarvisaloKiesl-SAT-Handbook-2021-Preprocessing-Chapter-Manuscript.pdf">Preprocessing in SAT Solving</a> (2021). Probing and substitution of equivalent literals, as used in Note 05.</li>
+<li>Soos and Bryant, <a href="https://arxiv.org/abs/2304.04292">Proof Generation for CDCL Solvers Using Gauss-Jordan Elimination</a> (2023). Reasoning about XOR constraints in SAT solvers.</li>
+<li>Easley and Kleinberg, <a href="https://courses.cit.cornell.edu/info204_2007sp/balance.pdf">Positive and Negative Relationships</a>. Structural balance in signed graphs, useful for understanding the agreement and disagreement patterns in Note 04.</li>
+</ul>
+<h3 id="algebra-and-proof-complexity">Algebra and proof complexity</h3>
+<ul>
+<li>Henshall, Schachte, Søndergaard and Whiting, <a href="https://cjtcs.cs.uchicago.edu/articles/CATS2009/8/contents.html">An Algorithm for Affine Approximation of Binary Decision Diagrams</a> (2010). Extracting linear consequences of a Boolean function.</li>
+<li>Hall, <a href="https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/jlms/s1-10.37.26">On Representatives of Subsets</a> (1935). The matching criterion behind the construction in Note 01.</li>
+<li>Ben-Sasson and Wigderson, <a href="https://people.inf.ethz.ch/emo/SatSem05/Papers/BensassonWidgerson01.pdf">Short Proofs Are Narrow—Resolution Made Simple</a> (2001). How the width of clauses constrains resolution proofs.</li>
+<li>Clegg, Edmonds and Impagliazzo, <a href="https://www.cse.yorku.ca/~jeff/research/proof_systems/grobner.pdf">Using the Groebner Basis Algorithm to Find Proofs of Unsatisfiability</a> (1996). Polynomial reasoning about unsatisfiable formulas, the background for Note 02.</li>
+<li>Alekhnovich and Razborov, <a href="https://www.mathnet.ru/eng/tm403">Lower Bounds for Polynomial Calculus: Nonbinomial Case</a> (2003), and Razborov, <a href="https://ems.press/books/standalone/262/5184">Propositional proof complexity</a> (2023). Why bounds on specific proof systems leave the general P versus NP question open.</li>
+</ul>
+<h3 id="graph-structure-and-proof-depth">Graph structure and proof depth</h3>
+<ul>
+<li>Itsykson, Riazanov and Smirnov, <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2022.6">Tight Bounds for Tseitin Formulas</a> (2022). How the structure of a parity graph affects proof size in specific proof systems. Note 12 gives a separate argument for the lab’s split trees.</li>
+<li>Allender, Chen, Lou, Papakonstantinou and Tang, <a href="https://theoryofcomputing.org/articles/v010a012/v010a012.pdf">Width-Parameterized SAT: Time-Space Tradeoffs</a> (2014). How decomposing a graph can help a SAT solver. The related <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/depth/proofs.md#6-a-sufficient-condition-for-finding-shallow-proofs">separator argument</a> bounds the depth for a restricted class of instances.</li>
+</ul>
+<h3 id="complexity-search-and-decision">Complexity, search and decision</h3>
+<ul>
+<li>Har-Peled, <a href="https://courses.grainger.illinois.edu/cs573/fa2013/lec/lec/01_npc.pdf">NP Completeness I, Theorem 1.3.2</a>. The 3-SAT result used in the <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/safe-turns/supplement.md">specified-turn reduction</a>.</li>
+<li>Cook, <a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">The P versus NP Problem</a>, and the <a href="https://www.claymath.org/millennium/p-vs-np/">Clay Mathematics Institute overview</a>. The formal problem statement and the role of NP-completeness.</li>
+<li>Trevisan, <a href="https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf#page=14">Computational Complexity, §2.4</a>, and Aspnes, <a href="https://cs.yale.edu/homes/aspnes/classes/468/notes.pdf#page=52">Notes on Computational Complexity Theory, §5.3.1</a>. How to reduce SAT to 3-SAT and recover a model from a decision procedure.</li>
+<li>Impagliazzo and Paturi, <a href="https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturi_2001_jcss.pdf">On the Complexity of k-SAT</a> (2001), and <a href="https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf">ETH for problems beyond 3-SAT</a>. The Exponential Time Hypothesis and what a faster exponential algorithm would establish.</li>
+</ul>
+<h3 id="rank-repeated-work-and-proof-limits">Rank, repeated work and proof limits</h3>
+<p>The mathematical appendices for <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/choices/PROOFS.md">Note 14</a>, <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/repetition/PROOFS.md">Note 15</a>, <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/interfaces/PROOFS.md">Note 16</a> and <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/safe-moves/PROOFS.md">Note 17</a> give the assumptions, arguments and full study bibliographies.</p>
+<ul>
+<li>Nishimura, Ragde and Szeider, <a href="https://ac.tuwien.ac.at/files/pub/nishimura-ragde-szeider-2004.pdf">Detecting Backdoor Sets with Respect to Horn and Binary Clauses</a>, and Meesum et al., <a href="https://arxiv.org/abs/1705.02822">Rank Vertex Cover as a Natural Problem for Algebraic Compression</a>. Related measures for reducing a search to a tractable residual problem.</li>
+<li>Van Bremen et al., <a href="https://www.cs.toronto.edu/~meel/Papers/aaai21-bdsrm.pdf">Symmetric Component Caching for Model Counting on Combinatorial Instances</a>. Matching equivalent subproblems before reusing results.</li>
+<li>Szeider, <a href="https://ac.tuwien.ac.at/files/pub/szeider-2003.pdf">Homomorphisms of Conjunctive Normal Forms</a>, and Gogate and Dechter, <a href="https://arxiv.org/abs/1207.4109">A Complete Anytime Algorithm for Treewidth</a>. Clause maps and bounds on elimination width.</li>
+<li>Eén and Biere, <a href="https://www.cs.toronto.edu/~fbacchus/csc2512/Readings/EenBiere-SAT05.pdf">Effective Preprocessing in SAT Through Variable and Clause Elimination</a>, and <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol271-sat2023/LIPIcs.SAT.2023.3/LIPIcs.SAT.2023.3.pdf">CadiBack</a>. Variable elimination and identifying bits fixed in every model.</li>
+<li>Pudlák, Scheder and Talebanfard, <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol080-icalp2017/LIPIcs.ICALP.2017.85/LIPIcs.ICALP.2017.85.pdf">Tighter Hard Instances for PPSZ</a>, and Heule, Kiesl and Biere, <a href="https://pubmed.ncbi.nlm.nih.gov/32226181/">Strong Extension-Free Proof Systems</a>. Related examples of limited reasoning and other ways to certify reductions.</li>
+</ul>
+<h3 id="exception-patterns-and-signed-branching">Exception patterns and signed branching</h3>
+<p>The <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/exception-choices/THEORY.md">Note 18 derivations</a> address the cost of describing and recovering models. <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/overlapping/THEORY.md">Note 19</a> studies what a solver loses when it sees only the parity summary.</p>
+<ul>
+<li>Sayir, <a href="https://kc-sigproc-dev.eng.cam.ac.uk/wp-content/uploads/sites/14/2025/03/cod1.pdf">Binary Linear Codes over the Erasure Channel</a>, pp. 7–8. A known set of erased positions makes linear decoding possible.</li>
+<li>Moore and Robson, <a href="https://arxiv.org/abs/math/0003039">Hard Tiling Problems with Simple Tiles</a> (2001). The monotone one-in-three problem used in the fixed-pattern reduction.</li>
+<li>Heule and van Maaren, <a href="https://www.cs.cmu.edu/~mheule/publications/p01c05-lah.pdf">Look-Ahead Based SAT Solvers</a>, second edition of the Handbook of Satisfiability (2021), Chapter 5. Complementary literal weights inform the signed branching experiment.</li>
+<li>Feldman, Perkins and Vempala, <a href="https://arxiv.org/abs/1311.4821">On the Complexity of Random Satisfiability Problems with Planted Solutions</a> (2018 revision). Background for the planted distribution. Note 19 studies a restricted observation model and accepts any model.</li>
+</ul>
+<h3 id="hidden-groups-nae-rules-and-screening">Hidden groups, NAE rules and screening</h3>
+<p>The full bibliographies are in the appendices for <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/concealed/THEORY.md#references">Note 20</a>, <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/reductions/THEORY.md#sources-and-prior-work">Note 21</a> and <a href="https://github.com/helenristov/pnp-lab/blob/main/experiments/screening/THEORY.md#sources">Note 22</a>.</p>
+<ul>
+<li>Darmann and Döcker, <a href="https://doi.org/10.1016/j.tcs.2020.02.010">On a simple hard variant of Not-All-Equal 3-Sat</a>, <a href="https://arxiv.org/abs/1908.04198">Theorem 2 in the preprint</a>. The restricted NP-complete problem used to test what can remain after grouping.</li>
+<li>Lagniez, Lonca and Marquis, <a href="https://ijcai.org/proceedings/2016/112">Improving Model Counting by Leveraging Definability</a>. Recovering variables from a smaller set of coordinates.</li>
+<li>Stanley, <a href="https://www.ms.uky.edu/~sohum/putnam/enu_comb_stanley.pdf">Enumerative Combinatorics, volume 1</a>, §4.7. Counting walks with transfer matrices.</li>
+<li>Gaspers and Szeider, <a href="https://arxiv.org/abs/1110.6387">Backdoors to Satisfaction</a>, and Dreier, Ordyniak and Szeider, <a href="https://doi.org/10.1016/j.jcss.2024.103520">SAT backdoors — Depth beats size</a>. How fixing a set of variables can expose a tractable problem.</li>
+<li>Radicchi et al., <a href="https://arxiv.org/abs/cond-mat/0309488">Defining and identifying communities in networks</a>. Counting triangles around edges, the idea behind the support score.</li>
+<li>Aspvall, Plass and Tarjan, <a href="https://doi.org/10.1016/0020-0190(79)90002-4">A linear-time algorithm for testing the truth of certain quantified Boolean formulas</a>. The implication graph used for 2-SAT.</li>
+<li>Kane and Watanabe, <a href="https://eccc.weizmann.ac.il/report/2013/176/">A short implicant of CNFs with relatively many satisfying assignments</a>. Partial assignments that guarantee a formula holds.</li>
+<li>Selman, Kautz and Cohen, <a href="https://cdn.aaai.org/AAAI/1994/AAAI94-051.pdf">Noise strategies for improving local search</a>. Background for the random-walk comparison.</li>
+</ul>
+</details>
+<p><a id="historical-letters"></a></p>
+<h2 id="historical-letters-of-interest">8. Historical letters of interest</h2>
+<ul>
+<li><strong>Alan Turing to Max Newman, circa 1940.</strong> Turing wrote, <a href="https://www.cs.virginia.edu/~evans/ctbook/Computability.pdf#page=12">“I am rather puzzled why you draw this distinction between proof finders and proof checkers.”</a> A machine can try candidate proofs in order of length and check each one. If a proof exists, the search eventually finds it. The SAT analogue is exhaustive enumeration of up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math> assignments. Whether 3-SAT can always be solved in polynomial time remains open. See the <a href="https://turingarchive.kings.cam.ac.uk/correspondence-amtd/amt-d-2">King’s College archive</a> and <a href="https://academic.oup.com/book/42030/chapter-abstract/355743787"><em>Letters on Logic to Max Newman</em> in Oxford’s edition</a> (pp. 212 and 215).</li>
+<li><strong>John Nash to the NSA, 1955.</strong> Nash conjectured that for sufficiently complex encryption systems the average work of recovering a cryptographic key could grow exponentially with its length. Read the <a href="https://www.nsa.gov/serve-from-netstorage/Portals/70/documents/news-features/press-room/press-releases/2012/nash-exhibit/nash_letters1.pdf">declassified NSA scans</a> or Mike Rosulek’s transcription of the <a href="https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=2">January letters</a>, <a href="https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=4">conjecture</a>, <a href="https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=5">February letter</a> and <a href="https://web.engr.oregonstate.edu/~rosulekm/pubs/nash.pdf#page=8">NSA replies</a>.</li>
+<li><strong>Kurt Gödel to John von Neumann, March 20, 1956.</strong> Gödel asked how quickly an optimal machine could decide whether a formula has a proof of a given length. Read the <a href="https://www.cs.cmu.edu/~sutner/CDM/resources/GoedelvonNeumann.pdf">English translation at Carnegie Mellon</a> or the <a href="https://www.karlin.mff.cuni.cz/~krajicek/goedel-letter.pdf">German text and translation at Charles University</a>.</li>
+</ul>
+<p>These letters anticipate related questions about computational effort. For the modern formulation and the role of NP-completeness, see <a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">Stephen Cook’s problem description</a> and the <a href="https://www.claymath.org/millennium/p-vs-np/">Clay Mathematics Institute overview</a>.</p>
+</body></html>

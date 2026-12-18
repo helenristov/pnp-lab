@@ -2,6 +2,21 @@
 
 [Collected edition (227 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
 
+## Notes 32–35
+
+[Experiments and original reports](../studies/) · [Review addendum](../studies/REVIEW.md) · [Research roadmap](../ROADMAP.md)
+
+| Note | Consolidated study | Evidence |
+|---|---|---|
+| 32 | [When should a SAT solver rewrite a formula?](LockLab-Note-32.pdf) | [Study files](../studies/32/) |
+| 33 | [Representation, resolution and search order](LockLab-Note-33.pdf) | [Study files](../studies/33/) |
+| 34 | [From Adaptive to Native and Native+](LockLab-Note-34.pdf) | [Study files](../studies/34/) |
+| 35 | [Do the flagship solvers generalize?](LockLab-Note-35.pdf) | [Study files](../studies/35/) |
+
+Note 31 is reserved for independent proof review.
+
+## Notes 01–30
+
 Each PDF begins with a summary followed by the complete paper. The summary links to the original study and its supporting material. Notes 23–25, 27 and 28 were typeset from Markdown. The research findings and benchmarks come from the original studies.
 
 | Note | Revised study | Pages |

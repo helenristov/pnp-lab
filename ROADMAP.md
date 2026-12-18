@@ -1,0 +1,34 @@
+# LockLab research roadmap
+**17 December 2026** · [Repository](https://github.com/helenristov/pnp-lab) · [Studies 01–30](https://github.com/helenristov/pnp-lab/tree/main/papers)
+
+## Flagship solvers
+
+LockLab has two flagship SAT solvers.
+
+- **LockLab Native** (Unified-256-Adaptive-Native)
+- **LockLab Native+** (Unified-256-Adaptive-Native+)
+
+## Results now available
+
+| Note | Investigation | Decision |
+|---|---|---|
+| [32](papers/LockLab-Note-32.pdf) | Automatic rewrite selection and validation | Retain as experimental. Irrelevant equalities trigger expensive work. |
+| [33](papers/LockLab-Note-33.pdf) | Equivalent encodings and clause order | Measure repair checks and splits separately. A larger budget helped the traced case without a reliable general gain. |
+| [34](papers/LockLab-Note-34.pdf) | External SATLIB evaluation, native packing and AIM diagnosis | Keep both flagship configurations available for comparison. |
+| [35](papers/LockLab-Note-35.pdf) | Fresh benchmark and dense follow-up | Replicate the 250-variable result on independently selected families. |
+
+The original plan proposed scaling for Note 34. The actual study examined performance within 256 variables. Larger instances remain open. Note 31 remains reserved for independent review of Notes 17–19 and 26.
+
+## Open work
+
+1. Freeze the two builds and compare on independently selected dense instances across several CPU budgets and machines. Report SAT and UNSAT separately. Preserve unsuccessful trials.
+2. Test whether useful probing can be predicted before paying for it. Keep sources and their alternative encodings in the same evaluation split.
+3. Audit every graph condition and probability argument in the proposed proof separation. Catalogue counterexamples separately from gaps in the proof.
+4. Identify which structures permit polynomial preprocessing with at most logarithmically many residual choices. Test the assumptions on both satisfiable and unsatisfiable inputs.
+5. Validate bit boundaries, model reconstruction and resource use before scaling beyond 256 variables.
+
+## Decision rules
+Run independent proof review alongside solver evaluation when possible. Keep a fixed baseline, verify returned models, document UNSAT evidence and count timeouts separately. Require independent validation before changing defaults. Treat restricted bounds and observed speedups as separate claims. Neither establishes a polynomial-time guarantee for general SAT.
+
+## Starting evidence
+[Note 27](https://github.com/helenristov/pnp-lab/tree/main/benchmarks/note-27) reports opposite effects on cycles and wheel coloring. [Notes 29–30](https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256-rewrite) report 66 recovered encodings from 20 source instances, with 24.4% overhead on the wider control set. The outstanding practical question is whether the cost of recognizing useful structure is justified.

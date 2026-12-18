@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LockLab · PRET and parity learning</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  html{background:#f5f9f9}body{max-width:920px;padding:3em 5%;margin:auto;font:17px/1.6 system-ui;color:#163449;background:white}h1{border-top:6px solid #008477;padding-top:.65em;font:700 2.1em/1.12 Georgia}h2,a{color:#00675f}h2{border-bottom:1px solid #acc}table{display:table;width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.65em;border-bottom:1px solid #d5e6e4}th{background:#153749;color:white}tr:nth-child(even){background:#f1f8f6}blockquote,pre{background:#e8f7f4;padding:1em;border-left:4px solid #008477;margin:1em 0;color:#13364a}pre{overflow:auto}p{overflow-wrap:anywhere}@media(max-width:750px){body{font-size:15px}table{display:block;overflow:auto}td{min-width:115px}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">LockLab · PRET and parity learning</h1>
+</header>
+<h1 id="why-pret-and-parity-learning-give-different-results">Why PRET
+and parity learning give different results</h1>
+<p><strong>LockLab · 17 December 2026 · Experimental implementation
+study</strong></p>
+<blockquote>
+<p><strong>The earlier benchmark remains valid for the tested
+programs.</strong> The earlier comparison did not isolate mathematical
+search time. Adaptive used zero main splits on all 13 target formulas. A
+faster interface reduced end-to-end time by 39.2% on 656 shared
+completions without changing search decisions as measured by main split
+counts.</p>
+</blockquote>
+<h2 id="matched-rerun">Matched rerun</h2>
+<p>Two runs of 657 formulas × four configurations × three repetitions
+produced 15,768 timed calls, including 12 timeouts. The same AIM case,
+aim-200-1_6-no-3.cnf, timed out every time for both Adaptive versions.
+All other calls matched their expected labels. MiniSat and Glucose
+completed all inputs. The original and optimized Adaptive builds
+returned identical statuses and split counts to the archived benchmark
+for every corresponding call. The native and Python packers produced
+identical bytes for every formula, and additional tests checked word
+boundaries and invalid input.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Configuration</th>
+<th style="text-align: right;">Completed</th>
+<th style="text-align: right;">Mean on 656 shared (ms)</th>
+<th style="text-align: right;">Mean with timeout penalties (ms)</th>
+<th style="text-align: right;">PRET mean (ms)</th>
+<th style="text-align: right;">PARITY mean (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original Adaptive</td>
+<td style="text-align: right;">656/657</td>
+<td style="text-align: right;">2.909</td>
+<td style="text-align: right;">5.948</td>
+<td style="text-align: right;">1.281</td>
+<td style="text-align: right;">1.604</td>
+</tr>
+<tr class="even">
+<td>Adaptive with native packing</td>
+<td style="text-align: right;">656/657</td>
+<td style="text-align: right;">1.767</td>
+<td style="text-align: right;">4.809</td>
+<td style="text-align: right;">1.204</td>
+<td style="text-align: right;">0.783</td>
+</tr>
+<tr class="odd">
+<td>MiniSat 2.2</td>
+<td style="text-align: right;">657/657</td>
+<td style="text-align: right;">1.314</td>
+<td style="text-align: right;">1.314</td>
+<td style="text-align: right;">5.199</td>
+<td style="text-align: right;">0.565</td>
+</tr>
+<tr class="even">
+<td>Glucose 4.2</td>
+<td style="text-align: right;">657/657</td>
+<td style="text-align: right;">1.723</td>
+<td style="text-align: right;">1.723</td>
+<td style="text-align: right;">3.638</td>
+<td style="text-align: right;">0.625</td>
+</tr>
+</tbody>
+</table>
+<p>The native variant ran faster than original Adaptive on 651 of 656
+common inputs in the first pass and 646 in the second, comparing
+per-input means. The respective mean reductions were 40.4% and 38.1%.
+The combined mean was about 2.6% slower than Glucose on shared
+completions. MiniSat remained fastest. This comparison does not
+establish equivalence with Glucose or a better worst-case bound.</p>
+<p><strong>Sensitivity to short timings.</strong> The native PRET means
+were 0.598 and 1.810 ms. A single 28.722 ms call on pret150_25.cnf is
+retained. The other five calls on that formula ranged from 0.582 to
+0.749 ms. Averaging the eight per-input medians across six calls gives
+0.607 ms for native packing, 1.270 for original Adaptive, 5.128 for
+MiniSat and 3.649 for Glucose. The cause of the outlier is unknown.</p>
+<p><strong>Interpretation.</strong> The strongest evidence for the
+engineering change comes from the larger panel and the five learning
+cases. On the latter, 51.2% less elapsed time still left both external
+solvers faster in both passes. Keep the implementation as a candidate
+optimization pending portability tests. There is no gain in solved
+instances and no new SAT algorithm here.</p>
+<h2 id="shared-completion-means-by-family">Shared-completion means by
+family</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th style="text-align: right;">Shared</th>
+<th style="text-align: right;">Adaptive</th>
+<th style="text-align: right;">Native</th>
+<th style="text-align: right;">MiniSat</th>
+<th style="text-align: right;">Glucose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PRET</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1.281</td>
+<td style="text-align: right;">1.204</td>
+<td style="text-align: right;">5.199</td>
+<td style="text-align: right;">3.638</td>
+</tr>
+<tr class="even">
+<td>PARITY</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.604</td>
+<td style="text-align: right;">0.783</td>
+<td style="text-align: right;">0.565</td>
+<td style="text-align: right;">0.625</td>
+</tr>
+<tr class="odd">
+<td>CBS</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2.806</td>
+<td style="text-align: right;">1.617</td>
+<td style="text-align: right;">1.434</td>
+<td style="text-align: right;">1.930</td>
+</tr>
+<tr class="even">
+<td>BMS</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">6.636</td>
+<td style="text-align: right;">5.778</td>
+<td style="text-align: right;">3.046</td>
+<td style="text-align: right;">5.547</td>
+</tr>
+<tr class="odd">
+<td>RTI</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2.658</td>
+<td style="text-align: right;">1.623</td>
+<td style="text-align: right;">1.444</td>
+<td style="text-align: right;">2.003</td>
+</tr>
+<tr class="even">
+<td>UF100</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2.735</td>
+<td style="text-align: right;">1.651</td>
+<td style="text-align: right;">1.380</td>
+<td style="text-align: right;">1.751</td>
+</tr>
+<tr class="odd">
+<td>UUF100</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">3.536</td>
+<td style="text-align: right;">2.399</td>
+<td style="text-align: right;">2.194</td>
+<td style="text-align: right;">3.010</td>
+</tr>
+<tr class="even">
+<td>FLAT30</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1.647</td>
+<td style="text-align: right;">0.871</td>
+<td style="text-align: right;">0.539</td>
+<td style="text-align: right;">0.574</td>
+</tr>
+<tr class="odd">
+<td>FLAT75</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">3.451</td>
+<td style="text-align: right;">1.496</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">1.059</td>
+</tr>
+<tr class="even">
+<td>DUBOIS</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1.012</td>
+<td style="text-align: right;">0.528</td>
+<td style="text-align: right;">0.821</td>
+<td style="text-align: right;">0.600</td>
+</tr>
+<tr class="odd">
+<td>AIM</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">2.590</td>
+<td style="text-align: right;">1.709</td>
+<td style="text-align: right;">0.666</td>
+<td style="text-align: right;">0.695</td>
+</tr>
+</tbody>
+</table>
+<p>All times above are milliseconds. The combined.csv file contains
+unrounded means, averages of the per-formula medians and
+timeout-penalized scores. Run python -B aggregate.py to recompute this
+table from both logs.</p>
+<h2 id="why-these-families-differ">Why these families differ</h2>
+<p><strong>PRET.</strong> All eight formulas are UNSAT. The four smaller
+formulas each have 160 ternary clauses and yield 40 parity equations.
+The four larger ones each have 400 ternary clauses and yield 100
+equations. There are no binary clauses. Adaptive records an algebraic
+contradiction after one reduction on each instance, without a model to
+return. A reported initial rank of zero here is a logging artifact. The
+contradiction exits the routine before the rank counter is set.</p>
+<p><strong>PARITY.</strong> All five simplified eight-bit learning
+instances are SAT. Adaptive extracts 56–67 equations, with four ternary
+clauses per equation and 30 additional binary clauses per formula. In
+each case the extracted coefficient rank is eight below the variable
+count. A consistent linear subsystem of rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+variables admits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow></msup><annotation encoding="application/x-tex">2^{n-r}</annotation></semantics></math>
+assignments. Here that is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">2^8=256</annotation></semantics></math>
+candidates before considering the binary constraints. This is not a
+count of models of the full formula or of assignments actually
+enumerated. The first algebraic candidate fails the full check. Probing
+finds a valid model in all five runs without a main branch.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>SATLIB input</th>
+<th style="text-align: right;">Variables</th>
+<th style="text-align: right;">Extracted rank</th>
+<th style="text-align: right;">Probes</th>
+<th style="text-align: right;">Reductions</th>
+<th style="text-align: right;">Main splits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>par8-1-c</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>par8-2-c</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>par8-3-c</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>par8-4-c</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>par8-5-c</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>These families differ in satisfiability, size and encoding. This
+evidence describes the measured executions. It cannot attribute the
+entire difference between the families to any single factor.</p>
+<h2 id="separating-interface-and-engine-work">Separating interface and
+engine work</h2>
+<p>The diagnostic ran 51 measured, randomized warm repetitions per input
+and configuration after two warm-ups. Values are means of per-formula
+median microseconds. Component medians need not sum to the total. Warm
+calls reuse a process, so the absolute times are separate from the full
+forked benchmark. The engine phase for Adaptive includes native clause
+ingestion. The PySAT loading phase includes solver creation and clause
+ingestion. Compare end-to-end times for rankings.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parity learning</th>
+<th style="text-align: right;">Loading or packing</th>
+<th style="text-align: right;">Engine call</th>
+<th style="text-align: right;">Model handling</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adaptive</td>
+<td style="text-align: right;">648.0</td>
+<td style="text-align: right;">194.7</td>
+<td style="text-align: right;">236.8</td>
+<td style="text-align: right;">1,085.6</td>
+</tr>
+<tr class="even">
+<td>Adaptive with native packing</td>
+<td style="text-align: right;">18.5</td>
+<td style="text-align: right;">187.6</td>
+<td style="text-align: right;">43.7</td>
+<td style="text-align: right;">252.8</td>
+</tr>
+<tr class="odd">
+<td>MiniSat 2.2</td>
+<td style="text-align: right;">131.5</td>
+<td style="text-align: right;">60.5</td>
+<td style="text-align: right;">51.6</td>
+<td style="text-align: right;">249.9</td>
+</tr>
+<tr class="even">
+<td>Glucose 4.2</td>
+<td style="text-align: right;">148.4</td>
+<td style="text-align: right;">70.8</td>
+<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">274.7</td>
+</tr>
+</tbody>
+</table>
+<p>The native variant packs the normalized literal lists in C++ through
+CPython and ctypes. It uses the same compiled solver instance as
+Adaptive, keeps the engine’s internal checks and independently verifies
+the returned assignment once against the original normalized clauses in
+Python. The older path also repeated verification in a second Python
+routine. The new path removes that duplication. The speedup reported
+here concerns the combination of these changes. There is no change to
+parity extraction, propagation, search, proof budgets or rewrite
+policy.</p>
+<h2 id="what-the-previous-benchmark-still-establishes">What the previous
+benchmark still establishes</h2>
+<p>The original measurements describe the old interfaces. The earlier
+two timing pilots with clock and collection artifacts remain excluded.
+This follow-up compares the same 657 SATLIB formulas using the corrected
+one-worker protocol. The analysis checks the previous per-call verdicts
+and Adaptive’s main splits, and validates all new SAT assignments. The
+old version’s results remain valid for that implementation. Comparing
+these totals as though they measured only mathematical search would be
+misleading.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>The package includes the original and new logs, normalized SATLIB
+inputs, source URLs, input hashes, solver snapshot, fast.py, pack.cpp
+and verification scripts. The first full pass is in first/ and the
+second at the root. Python 3.12.16, python-sat 1.9.dev27, g++ 14.2,
+Linux x86-64 on AMD EPYC 9V74. The new loader requires a C++17 compiler
+and matching Python development headers. Run from an extracted, writable
+copy. Repeating the benchmarks overwrites the logs.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> SHA256SUMS</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> verify.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> analyze.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional measurements</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> profile_cases.py</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> bench.py</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> analyze.py</span></code></pre></div>
+<p>The full benchmark uses one pinned worker, randomized solver order,
+three fresh forked calls per formula per configuration, a one CPU-second
+watchdog and monotonic elapsed timing including input conversion,
+solving, model retrieval and validation. It excludes process creation,
+compilation, imports and file parsing. A timeout receives 2,000 ms for
+the penalized score. All formulas come from the <a
+href="https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html">SATLIB
+collection</a>. External solvers are <a
+href="https://pysathq.github.io/docs/html/api/solvers.html">PySAT
+integrations</a>. The original package contains the deterministic
+selection procedure. Family sizes range from five to 200. This is a
+same-machine replication on previously examined inputs, with no
+independent UNSAT certificates. The first run partly overlapped the
+separate diagnostic on another CPU. The second ran without that
+diagnostic. No public solver or repository files were modified.</p>
+</body>
+</html>

@@ -2,6 +2,12 @@
 
 [Current README](../README.md) · [Revised papers](../papers/)
 
+## Before the flagship solver update
+
+[Markdown](README-before-flagships-96786fa.md) · [Styled HTML](LockLab-README-before-flagships-96786fa.html) · [Original rendering with working relative links](https://github.com/helenristov/pnp-lab/blob/96786fa3a5efda00ea18fa66603b10397b771f4c/README.md)
+
+Both copies preserve the original Git objects from commit 96786fa. Use the original rendering for links relative to the repository root.
+
 ## Original studies before the SAT terminology revision
 
 [Read the previous README with working relative links](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/README.md) · [Exact archived README](pre-sat-a682ffc/README.md)

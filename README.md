@@ -1,14 +1,22 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [Notes 01–30](#research-papers) · [Comprehensive report](papers/LockLab-Full-Studies.pdf) · [Roadmap](#roadmap) · [Run the solver](#reproduce-the-work)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Benchmarks](#benchmark-results) · [Research papers](#research-papers) · [Comprehensive report](papers/LockLab-Full-Studies.pdf) · [Roadmap](#roadmap) · [Run the solver](#reproduce-the-work)
 
-[Styled HTML edition (download to view)](https://github.com/helenristov/pnp-lab/blob/main/docs/LockLab-README.html) · [Previous README](https://github.com/helenristov/pnp-lab/blob/a682ffc69ad6e485e6f75fd31e3760012d46d1cb/README.md)
+[Styled HTML edition (download to view)](https://github.com/helenristov/pnp-lab/blob/main/docs/LockLab-README.html) · [Previous README](https://github.com/helenristov/pnp-lab/blob/96786fa3a5efda00ea18fa66603b10397b771f4c/README.md)
 
 ## <img src="docs/section.svg" alt=""> 1. Introduction to LockLab
 
 **How much does the encoding of a Boolean formula affect the cost of solving it?** LockLab studies how SAT solvers recognize logical dependencies and parity constraints, and how those relationships affect search and proof complexity.
 
 I started LockLab with a combination lock as an analogy for the difference between checking a proposed solution and finding one. The revised papers use standard SAT terminology. In the [interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/), each dial represents a Boolean variable, a combination is a truth assignment, and a working key is a satisfying assignment.
+
+**Our flagship SAT solvers are [LockLab Native](solvers/fast.py) and [LockLab Native+](solvers/candidate.py).** Both build on Unified-256-Adaptive. Native speeds up the conversion of clauses into the solver’s internal representation. Native+ also tests more variables before branching on selected sparse formulas. [Run either solver](#reproduce-the-work).
+
+> [!NOTE]
+> **Both flagships solved 21 of 24 fresh random 3-SAT instances at 250 variables.** MiniSat solved 9 and Glucose solved 7 under the same one CPU-second limit per trial. The two LockLab builds followed the same search policy on this set. On 80 published SATLIB holdouts, all four solvers finished and MiniSat had the lowest mean time. [See the comparison](#benchmark-results).
+
+**[Read the comprehensive report (PDF, 227 pages)](papers/LockLab-Full-Studies.pdf)** · Notes 01–30  
+[Latest papers and experiments](#research-papers) · Notes 32–35 · [Claim review](papers/LockLab-Cross-Check.pdf) · [Review addendum](studies/REVIEW.md)
 
 <details>
 <summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
@@ -34,14 +42,6 @@ I started LockLab with a combination lock as an analogy for the difference betwe
 **How LockLab built its own SAT solvers.** LockLab began by testing individual techniques for reducing search. The first Unified solver combined them in one program. It applies forced assignments, solves recognized parity equations using linear algebra, and branches on the remaining choices. For example, if two variables must agree, the solver can use one decision to set both.
 
 [Unified-256](benchmarks/unified-256/) expanded the original 128-variable limit to 256 by storing each variable set in four 64-bit words. [Unified-256-Adaptive](papers/LockLab-Note-25.pdf) added a rule for deciding when to test pairs of variables before searching. An [experimental preprocessing step](benchmarks/unified-256-rewrite/) also merges equivalent variables. LockLab benchmarked its solvers against MiniSat and Glucose to measure when these techniques save time.
-
-**Main experimental result.** On seven encodings of 160 source instances, equivalence substitution raised the number of encodings solved from 1,054 to 1,120. On a broader set of 1,776 instances, it added 24.4% to mean elapsed time on shared completions and solved no additional instances. These results describe the tested configurations. **P versus NP remains open.**
-
-> [!NOTE]
-> **[Read the comprehensive report (PDF, 227 pages)](papers/LockLab-Full-Studies.pdf)**  
-> All 30 studies are collected here. Each opens with a one-page summary followed by the full paper.
-
-The separate [claim-by-claim review (PDF)](papers/LockLab-Cross-Check.pdf) uses the original pagination and evaluates 126 claims across Notes 01–25 and 28–30. Two later additions are the [Note 26 proof audit](papers/LockLab-Note-26.pdf) and [Note 27 benchmark pilot](papers/LockLab-Note-27.pdf). Both await independent review or replication.
 
 ### Notation and a worked example
 
@@ -73,14 +73,37 @@ $$
 
 ## <img src="docs/section.svg" alt=""> 2. Solver benchmark results
 
+### Flagship results at a glance
+
+Each cell counts formulas solved correctly within the budget. A timeout leaves the verdict unknown. The rows overlap, so adding them would count some formulas twice.
+
+| Test set | Native | Native+ | MiniSat 2.2 | Glucose 4.2 |
+|---|---:|---:|---:|---:|
+| [SATLIB · AIM follow-up](studies/34/aim.csv) | 656/657 | **657/657** | 657/657 | 657/657 |
+| [Fresh initial panel](studies/35/initial.csv) | **208/208** | 207/208 | 199/208 | 197/208 |
+| ↳ Published SATLIB subset | 80/80 | 80/80 | 80/80 | 80/80 |
+| [Additional generated 250-variable cases](studies/35/confirmation.csv) | **21/24** | **21/24** | 9/24 | 7/24 |
+| ↳ Satisfiable | 13/14 | 13/14 | 9/14 | 7/14 |
+| ↳ Unsatisfiable | **8/10** | **8/10** | 0/10 | 0/10 |
+
+**Where the advantage appeared.** Both flagships resolved eight of ten contradictions in the 24-case confirmation. MiniSat and Glucose timed out on all ten. Wider probing was inactive on this family. The study does not isolate which shared feature explains the difference.
+
+**Where it cost time.** Native+ resolved the remaining AIM case in 14.68 ms on average after we used that case to tune the probe width. On the 24 fresh sparse formulas, Native+ made fewer splits overall but took 4.3% longer on average than Native.
+
+**How we measured it.** Note 35 required three correct trials per formula, each with one CPU second. On the 197 initial formulas all four completed, mean elapsed times were 7.19 ms for Native, 7.32 for Native+, 8.21 for MiniSat and 16.73 for Glucose. MiniSat was fastest on 108 of those 197. On the 80 published cases its mean was 2.18 ms versus 3.36 for Native. [Full methods, medians, timeout penalties and logs](studies/).
+
+**Where the data came from.** The initial 208 comprise 80 previously unused satisfiable formulas from [UBC SATLIB](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html) and 128 instances generated by LockLab with CNFgen and NetworkX. These cover random and sparse 3-SAT, coloring, perfect matching and Tseitin contradictions. After replaying 12 dense cases, we tested 24 additional seeds with 250 variables and 1,065 clauses each. Replays add no new formulas. This confirmation tests the same generated distribution. Independent replication remains open.
+
 ### Solver configurations
 
-- **[Unified-256](benchmarks/unified-256/)** is the default solver for up to 256 Boolean variables. It combines propagation, parity reasoning and complete branching.
+- **[LockLab Native](solvers/)** (Unified-256-Adaptive-Native) keeps Adaptive’s search and moves clause packing into C++. It checks each returned model once.
+- **[LockLab Native+](solvers/)** (Unified-256-Adaptive-Native+) raises the below-root probe limit from 1 to 16 when the sparse pair-testing rule applies.
+- **[Unified-256](benchmarks/unified-256/)** is the earlier baseline for up to 256 Boolean variables. It combines propagation, parity reasoning and complete branching.
 - **[Unified-256-Adaptive](papers/LockLab-Note-25.pdf)** adds conditional pairwise probing at the root. It tests joint assignments to two variables when no extracted parity equations remain and the current clause count is at most 2.5 times the number of active variables.
 
 The **[optional equivalence substitution](benchmarks/unified-256-rewrite/)** preprocesses the formula before Adaptive runs. The tables label this configuration “with rewrite.”
 
-### Benchmark datasets and sources
+### Earlier benchmark datasets and sources
 
 | Dataset | What it tests | Source |
 |---|---|---|
@@ -94,7 +117,7 @@ The **[optional equivalence substitution](benchmarks/unified-256-rewrite/)** pre
 
 The studies reuse inputs. Note 25 includes 1,199 Flat formulas among its 1,616 cases. The broader 1,776-case comparison adds 160 parity and mixed controls to that same set. [Dataset details and sampling](benchmarks/pair-testing/)
 
-### Results at a glance
+### Earlier results at a glance
 
 | What was tested? | What changed? | Takeaway |
 |---|---|---|
@@ -136,9 +159,21 @@ Compare timings **within each study**. SAT means that a model exists. UNSAT mean
 
 An all-ones assignment fails even for the satisfiable clause $\neg x_1\lor\neg x_2\lor\neg x_3$. More informative results come from identifying dependencies. In [Note 20](papers/LockLab-Note-20.pdf), six independent Boolean choices parameterized all $2^6=64$ models of a constructed instance with 209,952 variables. In [Note 21](papers/LockLab-Note-21.pdf), the 27 recovered groups remained coupled by cyclic constraints. The resulting instance had exactly 648 models. These studies used specialized constructions outside the 256-variable benchmark.
 
+[Note 33](papers/LockLab-Note-33.pdf) separates proof length from the work a particular solver performs. In one pair, changing four literal occurrences while preserving all models raised Adaptive’s main split count from 0 to **131,071**. For the matched UNSAT formulas, shared implications let each side derive the other’s changed clauses in four steps. Reusing those clauses gives
+
+$$
+L_R(F)\le L_R(G)+4,\qquad L_R(G)\le L_R(F)+4.
+$$
+
+Here $L_R$ counts derived inferences in a shortest unrestricted DAG resolution refutation. This bounds the difference in proof lengths. Both lengths could still be large. In a separate experiment, simply reordering the same clauses changed the split count from 0 to **65,535**. The trace shows the repair checker spending its limited budget on different clauses.
+
 ### B. Solver improvements
 
 [Note 28](papers/LockLab-Note-28.pdf) disabled one feature at a time. Removing parity recognition lost 30 completions, pairwise probing lost 14 and signed scoring lost one. The effects can overlap. Notes 29–30 showed that how a formula represents the same relationships can determine whether the solver recognizes them.
+
+[Note 32](papers/LockLab-Note-32.pdf) found that detecting a real equality can still waste time. Selection raised completions from 76 to 80 on the OnePair panel, where four literal occurrences changed. On formulas with irrelevant equalities it increased mean time by 84.3%. Rewriting remains optional.
+
+[Note 34](papers/LockLab-Note-34.pdf) separated engineering from search. On 656 shared completions, Native lowered mean time from 2.909 to 1.767 ms (**39.2%**) with unchanged search. The later Native+ experiment changed the search itself. Its AIM result is exploratory because that instance guided tuning.
 
 ### C. Restricted bounds and the open problem
 
@@ -160,7 +195,18 @@ A proposed model can be checked in time linear in the encoded formula length, so
 
 ## <img src="docs/section.svg" alt=""> 4. Research papers by focus area
 
-Each PDF opens with a one-page summary followed by the full study. The right column links to supporting material. [Collected edition, 227 pages](papers/LockLab-Full-Studies.pdf) · [Individual PDFs](papers/) · [Original studies and previous README](archive/)
+### Latest studies
+
+Eight reports are grouped into four papers. Each opens with a summary and includes the detailed studies. [Original reports, runnable packages and results](studies/) · [All individual PDFs](papers/) · [Notes 01–30 collected edition](papers/LockLab-Full-Studies.pdf) · [Archive](archive/)
+
+| Note | Paper | Evidence |
+|---|---|---|
+| 32 | [When should a SAT solver rewrite a formula?](papers/LockLab-Note-32.pdf) | [Study files](studies/32/) |
+| 33 | [Representation, resolution and search order](papers/LockLab-Note-33.pdf) | [Study files](studies/33/) |
+| 34 | [From Adaptive to Native and Native+](papers/LockLab-Note-34.pdf) | [Study files](studies/34/) |
+| 35 | [Do the flagship solvers generalize?](papers/LockLab-Note-35.pdf) | [Study files](studies/35/) |
+
+Note 31 remains reserved for an independent audit of the proposed proof separation. The [review addendum](studies/REVIEW.md) covers the studies outside the original claim review.
 
 ### A. Mathematical structure
 
@@ -209,7 +255,7 @@ Each PDF opens with a one-page summary followed by the full study. The right col
 
 [Proofs and downloads for Notes 20–22](https://github.com/helenristov/pnp-lab/blob/5ab30117f965fb7ed64ac8ee98325c6339fe0642/README.md#full-study-packages-and-proofs) · [Research synopsis](SYNOPSIS.md)
 
-### What the new results establish
+### What the proof audit established
 
 [Note 26](papers/LockLab-Note-26.pdf) checked 12 arithmetic implications and 18,944 formula–substitution pairs. The proposed separation in Notes 17–19 concerns the length of resolution proofs certifying small substitutions under specific expansion and girth assumptions. It remains under review. Note 29 uses binary equivalence clauses that violate the construction’s assumptions, so those benchmarks cannot establish the separation.
 
@@ -217,9 +263,11 @@ Each PDF opens with a one-page summary followed by the full study. The right col
 
 ### Research roadmap
 
-1. **Solver.** Test whether a cheap check for matching clause pairs predicts when to rewrite. Compare against always and never rewriting on unseen families, charging for the check itself.
-2. **Replication.** Repeat Note 27 independently on harder sparse contradictions and graph coloring. Report each family separately.
-3. **Proof.** Seek outside review of Notes 17–19, especially the probability arguments. Proposed Note 31 would catalogue counterexamples by assumption.
+1. **Solver.** Test when the cost of wider probing or rewriting pays off on unseen sparse families.
+2. **Replication.** Repeat the dense comparison with independently chosen inputs, multiple time limits and different hardware.
+3. **Proof.** Review the assumptions in Notes 17–19 independently and look for counterexamples. The experiments supply no polynomial bound for general 3-SAT. **P versus NP remains open.**
+
+[Full research roadmap](ROADMAP.md)
 
 <a name="how-unified-works"></a>
 
@@ -234,15 +282,27 @@ Each PDF opens with a one-page summary followed by the full study. The right col
 
 Adaptive’s pairwise probes and the [optional rewrite](benchmarks/unified-256-rewrite/) have different roles. In the introductory example, probing can rule out the pair $(0,1)$. Equivalence substitution uses the stronger conclusion $F\models(x_1\leftrightarrow x_2)$ to eliminate a variable and reconstruct its value afterward.
 
+Both flagships use this search engine. Native packs positive and negative literals into bit masks before search. Native+ widens probing below the root when the pair-testing rule applies, no parity equations were extracted and the clause count is at most 2.5 times the active variable count. Neither version calls MiniSat or Glucose. [Source and supported inputs](solvers/).
+
 <a name="reproduce-the-work"></a>
 
 ## <img src="docs/section.svg" alt=""> 6. Code to reproduce the work
 
-Use Python 3.12 on Linux or WSL. Running Unified-256 also requires a C++17 compiler with unsigned 128-bit support.
+Use Linux or WSL with Python 3.12, matching Python development headers and g++ with C++17 support. The two flagship commands compile in temporary directories. The final command verifies the study packages and recomputes the headline counts from saved trials.
 
 ```sh
 git clone https://github.com/helenristov/pnp-lab.git
 cd pnp-lab
+python -B solvers/solve.py --solver native solvers/examples/sat.cnf
+python -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
+python -B studies/check.py
+```
+
+[Reproduce Notes 32–35](studies/) · [Run your own formula](solvers/) · [Inspect the benchmark code](studies/35/bench.py)
+
+For earlier Unified experiments, continue from the repository root.
+
+```sh
 python -B benchmarks/pair-testing/check.py
 python -B benchmarks/unified-256-adaptive/check.py
 ./benchmarks/unified-256/unified-256 benchmarks/unified-256/examples/cross256.cnf --trace
@@ -255,12 +315,13 @@ For Note 26, extract the [audit package](papers/LockLab-26.zip) and follow its R
 (cd benchmarks/note-27 && python -B check.py)
 ```
 
-[Fresh benchmark instructions](benchmarks/note-27/) · [Notes 28–30](benchmarks/structure-recognition/) · [Running guide](RUNNING.md)
+[Note 27 instructions](benchmarks/note-27/) · [Notes 28–30](benchmarks/structure-recognition/) · [Running guide](RUNNING.md)
 
 <a name="research-references"></a>
 
 ## <img src="docs/section.svg" alt=""> 7. Research references
 
+- [CNFgen](https://cnfgen.readthedocs.io/) and [NetworkX](https://networkx.org/) generated the new random and graph instances. [PySAT](https://pysathq.github.io/) provided the comparison solvers. [Versions and methods](papers/LockLab-Note-35.pdf).
 - [UBC SATLIB](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html) supplies UF/UUF, AIM, Flat, DUBOIS, PRET and PHOLE. See [the dataset guide](benchmarks/pair-testing/) for sample sizes, encodings and exclusions.
 - [Brendan McKay’s graph collection](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) supplies the connected nine-vertex graphs in Note 24.
 - Xu, Hutter, Hoos and Leyton-Brown, [SATzilla — Portfolio-based Algorithm Selection for SAT](https://new.aaai.org/Library/JAIR/Vol32/jair32-014.php).
@@ -323,7 +384,7 @@ The first five entries follow the bibliography in [Note 06](papers/LockLab-Note-
 
 - Har-Peled, [NP Completeness I, Theorem 1.3.2](https://courses.grainger.illinois.edu/cs573/fa2013/lec/lec/01_npc.pdf). The 3-SAT result used in the [specified-turn reduction](experiments/safe-turns/supplement.md).
 - Cook, [The P versus NP Problem](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf), and the [Clay Mathematics Institute overview](https://www.claymath.org/millennium/p-vs-np/). The formal problem statement and the role of NP-completeness.
-- Trevisan, [Computational Complexity, §2.4](https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf#page=14), and Aspnes, [Notes on Computational Complexity Theory, §5.3.1](https://cs.yale.edu/homes/aspnes/classes/468/notes.pdf#page=52). How to reduce SAT to 3-SAT and recover a model from a decision procedure.
+- Trevisan, [Computational Complexity, `2.4](https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf#page=14), and Aspnes, [Notes on Computational Complexity Theory, `5.3.1](https://cs.yale.edu/homes/aspnes/classes/468/notes.pdf#page=52). How to reduce SAT to 3-SAT and recover a model from a decision procedure.
 - Impagliazzo and Paturi, [On the Complexity of k-SAT](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturi_2001_jcss.pdf) (2001), and [ETH for problems beyond 3-SAT](https://cseweb.ucsd.edu/~russell/FGCA/lecture16.pdf). The Exponential Time Hypothesis and what a faster exponential algorithm would establish.
 
 ### Rank, repeated work and proof limits
@@ -351,7 +412,7 @@ The full bibliographies are in the appendices for [Note 20](experiments/conceale
 
 - Darmann and Döcker, [On a simple hard variant of Not-All-Equal 3-Sat](https://doi.org/10.1016/j.tcs.2020.02.010), [Theorem 2 in the preprint](https://arxiv.org/abs/1908.04198). The restricted NP-complete problem used to test what can remain after grouping.
 - Lagniez, Lonca and Marquis, [Improving Model Counting by Leveraging Definability](https://ijcai.org/proceedings/2016/112). Recovering variables from a smaller set of coordinates.
-- Stanley, [Enumerative Combinatorics, volume 1](https://www.ms.uky.edu/~sohum/putnam/enu_comb_stanley.pdf), §4.7. Counting walks with transfer matrices.
+- Stanley, [Enumerative Combinatorics, volume 1](https://www.ms.uky.edu/~sohum/putnam/enu_comb_stanley.pdf), `4.7. Counting walks with transfer matrices.
 - Gaspers and Szeider, [Backdoors to Satisfaction](https://arxiv.org/abs/1110.6387), and Dreier, Ordyniak and Szeider, [SAT backdoors — Depth beats size](https://doi.org/10.1016/j.jcss.2024.103520). How fixing a set of variables can expose a tractable problem.
 - Radicchi et al., [Defining and identifying communities in networks](https://arxiv.org/abs/cond-mat/0309488). Counting triangles around edges, the idea behind the support score.
 - Aspvall, Plass and Tarjan, [A linear-time algorithm for testing the truth of certain quantified Boolean formulas](https://doi.org/10.1016/0020-0190(79)90002-4). The implication graph used for 2-SAT.
