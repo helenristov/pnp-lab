@@ -15,7 +15,7 @@ I started LockLab with a combination lock as an analogy for the difference betwe
 > [!NOTE]
 > **Both flagships solved 21 of 24 fresh random 3-SAT instances at 250 variables.** MiniSat solved 9 and Glucose solved 7 under the same one CPU-second limit per trial. The two LockLab builds followed the same search policy on this set. On 80 published SATLIB holdouts, all four solvers finished and MiniSat had the lowest mean time. [See the comparison](#benchmark-results).
 
-**[Read the comprehensive report (PDF, 227 pages)](papers/LockLab-Full-Studies.pdf)** · Notes 01–30  
+**[Read the comprehensive report (PDF, 258 pages)](papers/LockLab-Full-Studies.pdf)** · Notes 01–30 and 32–35  
 [Papers by focus area](#research-papers) · [Reproduce Notes 32–35](papers/README.md#reproduction) · [Claim review](papers/LockLab-Cross-Check.pdf) · [Review addendum](papers/REVIEW.md)
 
 <details>
@@ -195,7 +195,7 @@ A proposed model can be checked in time linear in the encoded formula length, so
 
 ## <img src="docs/section.svg" alt=""> 4. Research papers by focus area
 
-[All papers and supporting files](papers/) · [Collected edition, Notes 01–30](papers/LockLab-Full-Studies.pdf) · [Review addendum](papers/REVIEW.md) · [Archive](archive/)
+[All papers and supporting files](papers/) · [Collected edition, Notes 01–30 and 32–35](papers/LockLab-Full-Studies.pdf) · [Review addendum](papers/REVIEW.md) · [Archive](archive/)
 
 ### A. Mathematical structure
 

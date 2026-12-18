@@ -1,5 +1,5 @@
 # LockLab research roadmap
-**17 December 2026** · [Repository](https://github.com/helenristov/pnp-lab) · [Studies 01–30](https://github.com/helenristov/pnp-lab/tree/main/papers)
+**17 December 2026** · [Repository](https://github.com/helenristov/pnp-lab) · [Notes 01–30 and 32–35](https://github.com/helenristov/pnp-lab/tree/main/papers)
 
 ## Flagship solvers
 
