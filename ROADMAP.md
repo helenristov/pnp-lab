@@ -1,5 +1,5 @@
 # LockLab research roadmap
-**17 December 2026** · [Repository](https://github.com/helenristov/pnp-lab) · [Notes 01–30 and 32–35](https://github.com/helenristov/pnp-lab/tree/main/papers)
+**17 December 2026** · [Repository](https://github.com/helenristov/pnp-lab) · [Notes 01–30, 32–36 and 39–41](https://github.com/helenristov/pnp-lab/tree/main/papers)
 
 ## Flagship solvers
 
@@ -16,6 +16,10 @@ LockLab has two flagship SAT solvers.
 | [33](papers/LockLab-Note-33.pdf) | Equivalent encodings and clause order | Measure repair checks and splits separately. A larger budget helped the traced case without a reliable general gain. |
 | [34](papers/LockLab-Note-34.pdf) | External SATLIB evaluation, native packing and AIM diagnosis | Keep both flagship configurations available for comparison. |
 | [35](papers/LockLab-Note-35.pdf) | Fresh benchmark and dense follow-up | Replicate the 250-variable result on independently selected families. |
+| [36](papers/LockLab-Note-36.pdf) | Native variable ranking | Replicate the ranking effect beyond the 48 dense formulas. |
+| [39](papers/LockLab-Note-39.pdf) | Projection and prediction | Report measurement costs and performance on cases open after probing. |
+| [40](papers/LockLab-Note-40.pdf) | Count and model preservation | A single affine representation cannot guarantee logarithmic dimension under either requirement. |
+| [41](papers/LockLab-Note-41.pdf) | Decision-only rewriting | Seek external review of the [proofs and related work](papers/LockLab-Notes-40-41-Review.pdf). P versus NP remains open. |
 
 The original plan proposed scaling for Note 34. The actual study examined performance within 256 variables. Larger instances remain open. Note 31 remains reserved for independent review of Notes 17–19 and 26.
 

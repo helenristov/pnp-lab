@@ -2,6 +2,10 @@
 
 [Current README](../README.md) · [Revised papers](../papers/)
 
+## Before Notes 36 and 39–41
+
+[Markdown](README-before-note-36-833463e.md) · [Styled HTML](LockLab-README-before-note-36-833463e.html) · [Original rendering with working relative links](https://github.com/helenristov/pnp-lab/blob/833463eea3761fb1b0b0e439f76ee1a0f8d714d6/README.md)
+
 ## Before the flagship solver update
 
 [Markdown](README-before-flagships-96786fa.md) · [Styled HTML](LockLab-README-before-flagships-96786fa.html) · [Original rendering with working relative links](https://github.com/helenristov/pnp-lab/blob/96786fa3a5efda00ea18fa66603b10397b771f4c/README.md)

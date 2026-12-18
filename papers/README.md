@@ -1,6 +1,6 @@
 # LockLab · Revised SAT studies
 
-[Collected edition (258 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
+[Collected edition (307 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
 
 [Original reports, source and results](#reproduction) · [Review addendum](REVIEW.md) · [Papers by focus area](../README.md#research-papers)
 
@@ -42,6 +42,13 @@ Each numbered PDF opens with a summary. Notes 23–25, 27 and 28 were typeset fr
 | 33 | [Representation, resolution and search order](LockLab-Note-33.pdf) | 8 |
 | 34 | [From Adaptive to Native and Native+](LockLab-Note-34.pdf) | 11 |
 | 35 | [Do the flagship solvers generalize?](LockLab-Note-35.pdf) | 5 |
+| 36 | [What gives LockLab Native its advantage?](LockLab-Note-36.pdf) | 4 |
+| 39 | [What can structure tell us about SAT search?](LockLab-Note-39.pdf) | 23 |
+| 40 | [Limits of residual projection in SAT](LockLab-Note-40.pdf) | 7 |
+| 41 | [Satisfiability and logarithmic residual dimension](LockLab-Note-41.pdf) | 7 |
+| Review | [Notes 40 and 41 · Proofs and prior art](LockLab-Notes-40-41-Review.pdf) | 8 |
+
+The [proof and prior-art review](LockLab-Notes-40-41-Review.pdf) follows Note 41. The first 258 pages of the collected edition are unchanged. Use the PDF bookmarks for Note 36 (259–262), Note 39 (263–285), Note 40 (286–292), Note 41 (293–299) and the review (300–307). Notes 37 and 38 have no published paper here.
 
 Legacy filenames remain available for earlier citations and checksum verification. The numbered PDFs above are the current edition.
 
@@ -49,7 +56,7 @@ Legacy filenames remain available for earlier citations and checksum verificatio
 
 [Flagship solvers](../solvers/) · [Claim review addendum](REVIEW.md) · [Checksums](SHA256SUMS) · [Roadmap](../ROADMAP.md)
 
-The papers combine eight reports. Each ZIP preserves its original source, input data or generators, methods and recorded results. The HTML reports are standalone downloads. Some reports describe the repository before publication. The validation in Note 32 also tests the Note 33 budget change.
+Notes 32–35 combine eight reports. Each ZIP preserves its original source, input data or generators, methods and recorded results. The HTML reports are standalone downloads. Some reports describe the repository before publication. The validation in Note 32 also tests the Note 33 budget change.
 
 | Paper | Original report | Package | Check inside its extracted directory |
 |---|---|---|---|
@@ -62,11 +69,26 @@ The papers combine eight reports. Each ZIP preserves its original source, input 
 | [34](LockLab-Note-34.pdf) | [AIM diagnosis and Native+](LockLab-AIM-Timeout.html) | [ZIP](LockLab-AIM-Timeout.zip) | `python -B certificate.py` |
 | [35](LockLab-Note-35.pdf) | [Fresh benchmark and confirmation](LockLab-Fresh-Benchmark.html) | [ZIP](LockLab-Fresh-Benchmark.zip) | `python -B analyze.py` |
 
+### New studies and verification files
+
+Extract each ZIP to its own directory. Run the commands in a working copy after following the enclosed README for dependencies. Note 39 collects four studies in one PDF. Each source package retains its own original paper. The historical “private” and “draft” labels describe the files at preparation time.
+
+| Paper | Package | Check inside the extracted folder |
+|---|---|---|
+| [36](LockLab-Note-36.pdf) | [Native ranking and branch choices](LockLab-Note-36.zip) | `python -B verify.py > rescored.csv && diff -u results.csv rescored.csv` |
+| [39 · I](LockLab-Note-39.pdf) | [Search effort and projection](LockLab-Note-39.zip) | `python -B check.py` |
+| [39 · II](LockLab-Note-39.pdf) | [Concealed structure](LockLab-Note-39A.zip) | `python -B summarize.py` |
+| [39 · III](LockLab-Note-39.pdf) | [Static prediction](LockLab-Note-39B.zip) | `python -B score.py` |
+| [39 · IV](LockLab-Note-39.pdf) | [Early observation](LockLab-Note-39C.zip) | `python -B score.py` |
+| [40](LockLab-Note-40.pdf) | [Counting and geometry](LockLab-Note-40.zip) | `python -B check.py` |
+| [41](LockLab-Note-41.pdf) | [Decision and reuse](LockLab-Note-41.zip) | `python -B check.py` |
+| [Review](LockLab-Notes-40-41-Review.pdf) | [Separate verification scripts](LockLab-Notes-40-41-Review.zip) | `python -B independent.py` |
+
 ### Verify saved evidence
 
 From the repository root run `python -B papers/check.py` with Python 3.12. It checks the PDF and ZIP hashes, internal file manifests and flagship sources, then counts completions from both AIM passes and the initial, replay and confirmation logs. This checks consistency with the recorded labels. A separate RUP checker in the AIM package verifies the target contradiction.
 
-### Recompute the latest tables
+### Recompute the Note 35 tables
 
 On Linux with Python 3.12, g++, Python headers and unzip, use a disposable directory. Run from the repository root.
 
