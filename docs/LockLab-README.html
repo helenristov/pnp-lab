@@ -236,12 +236,16 @@
 <style>table{display:table}th,td{overflow-wrap:anywhere}pre{box-sizing:border-box}math[display=block]{max-width:100%} @media(max-width:760px){table{display:block;overflow-x:auto}td{min-width:132px}h1{font-size:2em}}</style><style>#lingo{border-left:4px solid teal;padding:.75em 1em;background:#e8f7f4;margin:1.5em 0}#lingo summary{color:#00675f}#lingo table{background:white}#lingo p:last-child{margin-bottom:0}@media(max-width:680px){#lingo table,#lingo tbody,#lingo tr,#lingo td{display:block}#lingo thead{display:none}#lingo td{padding:.25em .7em;border:none}#lingo tr{padding:.45em 0}#lingo td:first-child{font-weight:bold;color:#00675f}#lingo td:nth-child(2):before{content:'SAT · ';font-weight:bold}#lingo td:last-child{font-style:italic}}</style><style>
 blockquote p{margin:0}summary{cursor:pointer}h3{font-size:1.2em;line-height:1.32}details:not(#lingo){padding:.7em 1em;border:1px solid #a2c3c0;border-radius:5px}
 @media(max-width:760px){table:not(#lingo table){display:table;font-size:.88em}td,th{min-width:0;padding:.5em .35em}math{max-width:100%}math[display=block]{font-size:.9em}}
+
+.dimension-formula{box-sizing:border-box;width:fit-content;max-width:100%;margin:1.1em auto;border:1.5px solid #00756c;padding:.05em 1.15em;color:#11324b;background:#fff;font-size:1.25em}
+.dimension-formula math[display=block]{margin:0}
+@media(max-width:480px){.dimension-formula{padding:0 .55em;font-size:1.15em}}
 </style></head>
 <body><h1 id="locklab-structural-recognition-in-boolean-satisfiability">LockLab — Structural recognition in Boolean satisfiability</h1>
 <p><a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">Interactive lab</a> · <a href="#research">Five research findings</a> · <a href="#run">Run the solvers</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/papers/">All 38 studies</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Roadmap</a></p>
 <p>I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 38 research notes.</p>
 <p><strong>LockLab studies how much search a solver can avoid by recognizing mathematical structure.</strong> Our flagship solvers, <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Native and Native+</a>, combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.</p>
-<p><strong><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Read the proof and prior-art review</a></strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">Full research report · 307 pages</a></p>
+<p><strong><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">Full research report · 307 pages</a></p>
 <details id="lingo">
 <summary>
 <strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong>
@@ -457,33 +461,63 @@ T(N)\leq\operatorname{poly}(N)\,2^q.
 </annotation></semantics></math></p>
 <p>In this example <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>18</mn></msup><mi>/</mi><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn><mo>,</mo><mn>384</mn></mrow><annotation encoding="application/x-tex">2^{18}/2^4=16{,}384</annotation></semantics></math> linear candidates share each pattern. In another <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-20.pdf">constructed example</a>, six independent choices described all 64 models of a 209,952-variable formula.</p>
 </details>
-<h3 id="an-easy-formula-can-resist-compression">4. An easy formula can resist compression</h3>
+<h3 id="established-mathematical-limits-on-compression"><a id="an-easy-formula-can-resist-compression"></a>4. Established mathematical limits on compression</h3>
 <blockquote>
-<p><strong>A single choice opens this 17-variable lock. Preserving its exact solution count takes all 17 dimensions.</strong> <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=3">Note 40</a></p>
+<p><strong>LockLab derived an exact arithmetic characterization of the minimum residual dimension</strong> of a single affine representation that preserves the number of satisfying assignments. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=2">Note 40</a></p>
 </blockquote>
-<p>Every clause shares the same positive variable. Setting it to true satisfies every clause. Yet the 17-variable example has <strong>72,097 solutions</strong>, an odd number larger than half the possible assignments. This example belongs to an infinite family. It rules out a universal logarithmic bound for a single affine representation that preserves the exact count.</p>
+<p>For a formula with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M&gt;0</annotation></semantics></math> satisfying assignments, the minimum depends only on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>.</p>
+<p class="dimension-formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><msub><mi>q</mi><mo>min</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mi>M</mi><mo stretchy="false" form="postfix">⌉</mo><mo>−</mo><msub><mi>ν</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">
+\boxed{q_{\min}=\lceil\log_2 M\rceil-\nu_2(M)}
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\nu_2(M)</annotation></semantics></math> counts how many times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> can be divided evenly by two.</p>
+<p><strong>Some formulas are easy to satisfy yet resist logarithmic compression.</strong> In one <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=3">17-variable example</a>, setting a single variable to true satisfies every clause. Preserving the exact count of <strong>72,097 solutions</strong> requires all 17 dimensions.</p>
+<p>This example belongs to an infinite family that rules out one proposed route to a universal polynomial-time SAT solver. In this framework, no rewrite can preserve the exact solution count for every formula and guarantee <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=O(\log N)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is the input length.</p>
 <details>
 <summary>
-<strong>Why the exact count forces a lower bound</strong>
+<strong>Why all 17 dimensions are necessary</strong>
 </summary>
-<p>For a positive model count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>, the minimum residual dimension in this framework is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mo>min</mo></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mi>M</mi><mo stretchy="true" form="postfix">⌉</mo></mrow><mo>−</mo><msub><mi>ν</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
-q_{\min}=\left\lceil\log_2 M\right\rceil-\nu_2(M),
-</annotation></semantics></math></p>
-<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\nu_2(M)</annotation></semantics></math> counts the factors of two in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>. Each accepted pattern contributes the same power of two in models. An odd count forces that power to equal one.</p>
-<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>k</mi></msub><mo>=</mo><msubsup><mo>⋀</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><msub><mi>y</mi><mi>i</mi></msub><mo>∨</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_k=\bigwedge_{i=1}^k(x\lor y_i\lor z_i)</annotation></semantics></math> with distinct pairs, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msup><mn>4</mn><mi>k</mi></msup><mo>+</mo><msup><mn>3</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">M=4^k+3^k</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=2k+1</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">q\geq n</annotation></semantics></math>, which eventually exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msub><mo>log</mo><mn>2</mn></msub><mi>N</mi></mrow><annotation encoding="application/x-tex">c\log_2 N</annotation></semantics></math> for any fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. This limits the representation. It gives no lower bound on general SAT decision time.</p>
+<p>Each accepted pattern represents the same number of solutions, and that number is a power of two. An odd total forces each pattern to represent exactly one solution. Sixteen bits distinguish only 65,536 patterns, too few for 72,097 solutions.</p>
+<p>The example is the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">k=8</annotation></semantics></math> member of the family <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>k</mi></msub><mo>=</mo><msubsup><mo>⋀</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><msub><mi>y</mi><mi>i</mi></msub><mo>∨</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_k=\bigwedge_{i=1}^k(x\lor y_i\lor z_i)</annotation></semantics></math> with distinct pairs. Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to true gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>4</mn><mi>k</mi></msup><annotation encoding="application/x-tex">4^k</annotation></semantics></math> solutions. Setting it to false gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mi>k</mi></msup><annotation encoding="application/x-tex">3^k</annotation></semantics></math> more. For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\geq 1</annotation></semantics></math>, the sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msup><mn>4</mn><mi>k</mi></msup><mo>+</mo><msup><mn>3</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">M=4^k+3^k</annotation></semantics></math> is odd and exceeds half of all possible assignments. The minimum is therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mo>min</mo></msub><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">q_{\min}=2k+1=n</annotation></semantics></math>, the full number of variables.</p>
+<p>This bound applies to the representation. It gives no lower bound on the time required to decide SAT in general.</p>
 </details>
-<h3 id="preserving-one-answer-can-cost-less-than-preserving-every-solution">5. Preserving one answer can cost less than preserving every solution</h3>
+<h3 id="connected-representation-complexity-to-p-versus-np"><a id="preserving-one-answer-can-cost-less-than-preserving-every-solution"></a>5. Connected representation complexity to P versus NP</h3>
 <blockquote>
-<p><strong>Keeping 65,536 solutions and discarding 6,561 left the SAT answer unchanged.</strong> Fix the shared variable to false, though, and the discarded solutions are the only ones left. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-41.pdf#page=4">Note 41</a></p>
+<p><strong>What a rewrite must preserve determines how far it can compress a formula.</strong> LockLab distinguished three requirements in its representation framework. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=5">Note 40</a></p>
 </blockquote>
-<p>The two families in <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=5">Note 40</a> show how the minimum residual dimension changes with the information we keep. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>k</mi></msub><annotation encoding="application/x-tex">F_k</annotation></semantics></math> one variable can satisfy every clause. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>k</mi></msub><annotation encoding="application/x-tex">G_k</annotation></semantics></math> one variable selects which of two blocks must be all ones.</p>
-<table style="width:100%;">
-
+<table>
 <thead>
 <tr class="header">
-<th>What must survive?</th>
-<th>Governing property</th>
+<th>Requirement</th>
+<th>Governing mathematical property</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Preserving the number of solutions</td>
+<td>Arithmetic divisibility</td>
+</tr>
+<tr class="even">
+<td>Preserving the complete solution set</td>
+<td>Affine geometry and Fourier dimension</td>
+</tr>
+<tr class="odd">
+<td>Preserving satisfiability</td>
+<td>Decision complexity</td>
+</tr>
+</tbody>
+</table>
+<p>For satisfiability alone, LockLab established a <strong>conditional equivalence</strong> in <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-41.pdf#page=3">Note 41</a>. A single deterministic polynomial-time rewrite can achieve logarithmic residual dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=O(\log N)</annotation></semantics></math> for every 3-CNF formula <strong>if and only if P = NP</strong>. The rewrite must preserve satisfiability and produce an explicit residual test that runs in polynomial time.</p>
+<p><strong>P versus NP remains open.</strong> Once the verdict is known, a constant can encode it. The challenge is to construct the representation efficiently for every input.</p>
+<details>
+<summary>
+<strong>How the three requirements change the minimum dimension</strong>
+</summary>
+<p>In the 17-variable example, keeping the 65,536 solutions with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> true and discarding the other 6,561 preserves the SAT verdict. If we later fix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to false, those 6,561 are the only solutions left. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-41.pdf#page=4">Note 41</a></p>
+<p>In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>k</mi></msub><annotation encoding="application/x-tex">F_k</annotation></semantics></math>, one variable can satisfy every clause. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>k</mi></msub><annotation encoding="application/x-tex">G_k</annotation></semantics></math>, one variable selects which of two blocks must be all ones. The table gives the minimum residual dimension for each family, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> denoting the number of variables. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=5">Note 40</a></p>
+<table>
+<thead>
+<tr class="header">
+<th>What must be preserved</th>
 <th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>k</mi></msub><annotation encoding="application/x-tex">F_k</annotation></semantics></math></th>
 <th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>k</mi></msub><annotation encoding="application/x-tex">G_k</annotation></semantics></math></th>
 </tr>
@@ -491,30 +525,23 @@ q_{\min}=\left\lceil\log_2 M\right\rceil-\nu_2(M),
 <tbody>
 <tr class="odd">
 <td>Exact solution count</td>
-<td>Arithmetic divisibility</td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td>Complete solution set</td>
-<td>Affine geometry and Fourier dimension</td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td>SAT or UNSAT alone</td>
-<td>Decision complexity</td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
-<p><strong>P versus NP remains open.</strong> Once the verdict is known, a constant can represent it. The challenge is finding the right representation efficiently. Under <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-41.pdf#page=3">Note 41’s assumptions</a>, a universal rewrite must preserve satisfiability on every 3-CNF and leave an explicit, efficiently evaluable residual test.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">P</mi><mo>=</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi></mrow><mo>⇔</mo><mrow><mtext mathvariant="normal">a polynomial-time universal rewrite achieves </mtext><mspace width="0.333em"></mspace></mrow><mi>q</mi><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\mathrm{P}=\mathrm{NP}\iff\text{a polynomial-time universal rewrite achieves }q=O(\log N).
-</annotation></semantics></math></p>
-<p>The proof establishes this equivalence. Whether such a deterministic polynomial-time rewrite exists remains unresolved.</p>
-<p><strong><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Proofs and prior art</a></strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.zip">Verification code</a> · AI-assisted review, pending external peer review.</p>
+</details>
+<p><strong><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.zip">Verification code</a> · AI-assisted review, pending external peer review.</p>
 <p><a id="how-unified-works"></a> <a id="reproduce-the-work"></a> <a id="run"></a></p>
 <h2 id="run-the-solvers">Run the solvers</h2>
 <p>Start with <strong>Native</strong>. Try <strong>Native+</strong> to test additional variables before branching on selected sparse formulas. Both support up to 256 variables.</p>

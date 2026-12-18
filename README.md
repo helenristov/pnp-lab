@@ -6,7 +6,7 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 **LockLab studies how much search a solver can avoid by recognizing mathematical structure.** Our flagship solvers, [Native and Native+](solvers/), combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.
 
-**[Read the proof and prior-art review](papers/LockLab-Notes-40-41-Review.pdf)** · [Full research report · 307 pages](papers/LockLab-Full-Studies.pdf)
+**[Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf)** · [Full research report · 307 pages](papers/LockLab-Full-Studies.pdf)
 
 <details>
 <summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
@@ -86,48 +86,63 @@ In this example $2^{18}/2^4=16{,}384$ linear candidates share each pattern. In a
 
 </details>
 
-### 4. An easy formula can resist compression
+### 4. Established mathematical limits on compression
 
-> **A single choice opens this 17-variable lock. Preserving its exact solution count takes all 17 dimensions.** [Note 40](papers/LockLab-Note-40.pdf#page=3)
+> **LockLab derived an exact arithmetic characterization of the minimum residual dimension** of a single affine representation that preserves the number of satisfying assignments. [Note 40](papers/LockLab-Note-40.pdf#page=2)
 
-Every clause shares the same positive variable. Setting it to true satisfies every clause. Yet the 17-variable example has **72,097 solutions**, an odd number larger than half the possible assignments. This example belongs to an infinite family. It rules out a universal logarithmic bound for a single affine representation that preserves the exact count.
+For a formula with $M>0$ satisfying assignments, the minimum depends only on $M$.
+
+$$
+\boxed{q_{\min}=\lceil\log_2 M\rceil-\nu_2(M)}
+$$
+
+Here $\nu_2(M)$ counts how many times $M$ can be divided evenly by two.
+
+**Some formulas are easy to satisfy yet resist logarithmic compression.** In one [17-variable example](papers/LockLab-Note-40.pdf#page=3), setting a single variable to true satisfies every clause. Preserving the exact count of **72,097 solutions** requires all 17 dimensions.
+
+This example belongs to an infinite family that rules out one proposed route to a universal polynomial-time SAT solver. In this framework, no rewrite can preserve the exact solution count for every formula and guarantee $q=O(\log N)$, where $N$ is the input length.
 
 <details>
-<summary><strong>Why the exact count forces a lower bound</strong></summary>
+<summary><strong>Why all 17 dimensions are necessary</strong></summary>
 
-For a positive model count $M$, the minimum residual dimension in this framework is
+Each accepted pattern represents the same number of solutions, and that number is a power of two. An odd total forces each pattern to represent exactly one solution. Sixteen bits distinguish only 65,536 patterns, too few for 72,097 solutions.
 
-$$
-q_{\min}=\left\lceil\log_2 M\right\rceil-\nu_2(M),
-$$
+The example is the $k=8$ member of the family $F_k=\bigwedge_{i=1}^k(x\lor y_i\lor z_i)$ with distinct pairs. Setting $x$ to true gives $4^k$ solutions. Setting it to false gives $3^k$ more. For every $k\geq 1$, the sum $M=4^k+3^k$ is odd and exceeds half of all possible assignments. The minimum is therefore $q_{\min}=2k+1=n$, the full number of variables.
 
-where $\nu_2(M)$ counts the factors of two in $M$. Each accepted pattern contributes the same power of two in models. An odd count forces that power to equal one.
-
-For $F_k=\bigwedge_{i=1}^k(x\lor y_i\lor z_i)$ with distinct pairs, $M=4^k+3^k$ and $n=2k+1$. Thus $q\geq n$, which eventually exceeds $c\log_2 N$ for any fixed $c$. This limits the representation. It gives no lower bound on general SAT decision time.
+This bound applies to the representation. It gives no lower bound on the time required to decide SAT in general.
 
 </details>
 
-### 5. Preserving one answer can cost less than preserving every solution
+### 5. Connected representation complexity to P versus NP
 
-> **Keeping 65,536 solutions and discarding 6,561 left the SAT answer unchanged.** Fix the shared variable to false, though, and the discarded solutions are the only ones left. [Note 41](papers/LockLab-Note-41.pdf#page=4)
+> **What a rewrite must preserve determines how far it can compress a formula.** LockLab distinguished three requirements in its representation framework. [Note 40](papers/LockLab-Note-40.pdf#page=5)
 
-The two families in [Note 40](papers/LockLab-Note-40.pdf#page=5) show how the minimum residual dimension changes with the information we keep. In $F_k$ one variable can satisfy every clause. In $G_k$ one variable selects which of two blocks must be all ones.
+| Requirement | Governing mathematical property |
+|---|---|
+| Preserving the number of solutions | Arithmetic divisibility |
+| Preserving the complete solution set | Affine geometry and Fourier dimension |
+| Preserving satisfiability | Decision complexity |
 
-| What must survive? | Governing property | $F_k$ | $G_k$ |
-|---|---|---:|---:|
-| Exact solution count | Arithmetic divisibility | $n$ | $0$ |
-| Complete solution set | Affine geometry and Fourier dimension | $n$ | $n$ |
-| SAT or UNSAT alone | Decision complexity | $0$ | $0$ |
+For satisfiability alone, LockLab established a **conditional equivalence** in [Note 41](papers/LockLab-Note-41.pdf#page=3). A single deterministic polynomial-time rewrite can achieve logarithmic residual dimension $q=O(\log N)$ for every 3-CNF formula **if and only if P = NP**. The rewrite must preserve satisfiability and produce an explicit residual test that runs in polynomial time.
 
-**P versus NP remains open.** Once the verdict is known, a constant can represent it. The challenge is finding the right representation efficiently. Under [Note 41’s assumptions](papers/LockLab-Note-41.pdf#page=3), a universal rewrite must preserve satisfiability on every 3-CNF and leave an explicit, efficiently evaluable residual test.
+**P versus NP remains open.** Once the verdict is known, a constant can encode it. The challenge is to construct the representation efficiently for every input.
 
-$$
-\mathrm{P}=\mathrm{NP}\iff\text{a polynomial-time universal rewrite achieves }q=O(\log N).
-$$
+<details>
+<summary><strong>How the three requirements change the minimum dimension</strong></summary>
 
-The proof establishes this equivalence. Whether such a deterministic polynomial-time rewrite exists remains unresolved.
+In the 17-variable example, keeping the 65,536 solutions with $x$ true and discarding the other 6,561 preserves the SAT verdict. If we later fix $x$ to false, those 6,561 are the only solutions left. [Note 41](papers/LockLab-Note-41.pdf#page=4)
 
-**[Proofs and prior art](papers/LockLab-Notes-40-41-Review.pdf)** · [Verification code](papers/LockLab-Notes-40-41-Review.zip) · AI-assisted review, pending external peer review.
+In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects which of two blocks must be all ones. The table gives the minimum residual dimension for each family, with $n$ denoting the number of variables. [Note 40](papers/LockLab-Note-40.pdf#page=5)
+
+| What must be preserved | $F_k$ | $G_k$ |
+|---|---:|---:|
+| Exact solution count | $n$ | $0$ |
+| Complete solution set | $n$ | $n$ |
+| SAT or UNSAT alone | $0$ | $0$ |
+
+</details>
+
+**[Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf)** · [Verification code](papers/LockLab-Notes-40-41-Review.zip) · AI-assisted review, pending external peer review.
 
 <a name="how-unified-works"></a>
 <a name="reproduce-the-work"></a>

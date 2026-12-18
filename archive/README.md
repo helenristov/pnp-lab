@@ -2,6 +2,10 @@
 
 [Current README](../README.md) · [Revised papers](../papers/)
 
+## Before the compression and P versus NP update
+
+[Markdown](README-before-compression-update-d94f643.md) · [Styled HTML](LockLab-README-before-compression-update-d94f643.html) · [Original rendering with working links](https://github.com/helenristov/pnp-lab/blob/d94f64365007c9ed0eec6cad17fc6d544d9befd6/README.md)
+
 ## Before the five-finding overview
 
 [Markdown](README-before-five-findings-4f35ef7.md) · [Styled HTML](LockLab-README-before-five-findings-4f35ef7.html) · [Original rendering with working links](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md)
