@@ -7,7 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 root = Path(__file__).resolve().parents[1]
-studies = root / "studies"
+papers = root / "papers"
 
 
 def require(ok, reason):
@@ -44,7 +44,7 @@ def check_runs(package, paths, size, expected, group=None, label=None):
     print(group or paths[0], label or "all", size, counts)
 
 
-for line in (studies / "SHA256SUMS").read_text().splitlines():
+for line in (papers / "SHA256SUMS").read_text().splitlines():
     digest, path = line.split(maxsplit=1)
     require(hashlib.sha256((root / path).read_bytes()).hexdigest() == digest, path)
     if path.endswith(".zip"):
@@ -54,16 +54,17 @@ for line in (studies / "SHA256SUMS").read_text().splitlines():
                 sha, member = entry.split(maxsplit=1)
                 require(hashlib.sha256(package.read(member.removeprefix("./"))).hexdigest() == sha, member)
 print("Checksums verified. Order: Native, Native+, MiniSat 2.2, Glucose 4.2")
-with ZipFile(studies / "34/LockLab-AIM-Timeout.zip") as z:
+with ZipFile(papers / "LockLab-AIM-Timeout.zip") as z:
     for log in ("pass1/runs.csv", "runs.csv"):
         check_runs(z, [log], 657, [656, 657, 657, 657])
-with ZipFile(studies / "35/LockLab-Fresh-Benchmark.zip") as z:
+with ZipFile(papers / "LockLab-Fresh-Benchmark.zip") as z:
     for name in z.namelist():
         if name in ("fast.py", "candidate.py", "pack.cpp") or (
             name.startswith("engine/") and name.endswith((".py", ".cpp", ".hpp"))
         ):
             require((root / "solvers" / name).read_bytes() == z.read(name), name)
-    for source in (studies / "35").glob("*.py"):
+    for filename in ("bench.py", "analyze.py", "follow_summary.py", "replay.py", "versions.txt"):
+        source = papers / filename
         require(source.read_bytes() == z.read(source.name), source.name)
     logs = [f"worker{i}.csv" for i in range(7)]
     check_runs(z, logs, 208, [208, 207, 199, 197])
