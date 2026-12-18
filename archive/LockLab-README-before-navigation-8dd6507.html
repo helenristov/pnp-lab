@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LockLab · Research overview</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  body{margin:auto;max-width:960px;padding:4vw 5vw 8vw;color:#1a3242;font:17px/1.6 system-ui,sans-serif}h1{font: bold 2.4em/1.15 Georgia;color:#11324b;border-top:6px solid #008478;padding-top:.6em}h2{margin:2em 0 .6em;border-bottom:1px solid #a2c3c0;color:#00675f}h3{margin-top:1.7em}a{color:#006e69;text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:.92em}th,td{text-align:left;padding:.7em;border-bottom:1px solid #d0dfde;vertical-align:top}th{background:#143548;color:white}tr:nth-child(even){background:#f1f7f6}pre{background:#112e42;color:#effffa;overflow:auto;padding:1em}blockquote{background:#e8f7f4;border-left:4px solid teal;padding:1em;margin:1em 0}summary{color:teal;cursor:pointer}math[display=block]{overflow:auto;padding:.65em 0} @media(max-width:680px){table{display:block;overflow-x:auto}td{min-width:140px}body{font-size:15px}}
+  </style>
+<style>table{display:table}th,td{overflow-wrap:anywhere}pre{box-sizing:border-box}math[display=block]{max-width:100%} @media(max-width:760px){table{display:block;overflow-x:auto}td{min-width:132px}h1{font-size:2em}}</style><style>#lingo{border-left:4px solid teal;padding:.75em 1em;background:#e8f7f4;margin:1.5em 0}#lingo summary{color:#00675f}#lingo table{background:white}#lingo p:last-child{margin-bottom:0}@media(max-width:680px){#lingo table,#lingo tbody,#lingo tr,#lingo td{display:block}#lingo thead{display:none}#lingo td{padding:.25em .7em;border:none}#lingo tr{padding:.45em 0}#lingo td:first-child{font-weight:bold;color:#00675f}#lingo td:nth-child(2):before{content:'SAT · ';font-weight:bold}#lingo td:last-child{font-style:italic}}</style><style>
+blockquote p{margin:0}summary{cursor:pointer}h3{font-size:1.2em;line-height:1.32}details:not(#lingo){padding:.7em 1em;border:1px solid #a2c3c0;border-radius:5px}
+@media(max-width:760px){table:not(#lingo table){display:table;font-size:.88em}td,th{min-width:0;padding:.5em .35em}math{max-width:100%}math[display=block]{font-size:.9em}}
+
+.dimension-formula{box-sizing:border-box;width:fit-content;max-width:100%;margin:1.1em auto;border:1.5px solid #00756c;padding:.05em 1.15em;color:#11324b;background:#fff;font-size:1.25em}
+.dimension-formula math[display=block]{margin:0}
+@media(max-width:480px){.dimension-formula{padding:0 .55em;font-size:1.15em}}
+</style></head>
+<body><h1 id="locklab-structural-recognition-in-boolean-satisfiability">LockLab — Structural recognition in Boolean satisfiability</h1>
+<p><a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">Interactive lab</a> · <a href="#research">Five research findings</a> · <a href="#run">Run the solvers</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/papers/">All 38 studies</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Roadmap</a></p>
+<p>I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 38 research notes.</p>
+<p><strong>LockLab studies how much search a solver can avoid by recognizing mathematical structure.</strong> Our flagship solvers, <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Native and Native+</a>, combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.</p>
+<p><strong><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">Full research report · 307 pages</a></p>
+<details id="lingo">
+<summary>
+<strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong>
+</summary>
+<p>
+Thirty-eight research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.
+</p>
+<table>
+<thead>
+<tr>
+<th>
+Original LockLab
+</th>
+<th>
+Conventional SAT
+</th>
+<th>
+What we actually meant
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Lock
+</td>
+<td>
+Boolean formula
+</td>
+<td>
+The problem.
+</td>
+</tr>
+<tr>
+<td>
+Dial
+</td>
+<td>
+Boolean variable
+</td>
+<td>
+Something we can change.
+</td>
+</tr>
+<tr>
+<td>
+Dial position
+</td>
+<td>
+Truth value
+</td>
+<td>
+Zero or one.
+</td>
+</tr>
+<tr>
+<td>
+Combination
+</td>
+<td>
+Truth assignment
+</td>
+<td>
+A candidate solution.
+</td>
+</tr>
+<tr>
+<td>
+Working key
+</td>
+<td>
+Satisfying assignment
+</td>
+<td>
+We’re in.
+</td>
+</tr>
+<tr>
+<td>
+Impossible lock
+</td>
+<td>
+Unsatisfiable formula
+</td>
+<td>
+No amount of fiddling will help.
+</td>
+</tr>
+<tr>
+<td>
+Safe turn
+</td>
+<td>
+Satisfiability-preserving assignment
+</td>
+<td>
+A decision we can justify.
+</td>
+</tr>
+<tr>
+<td>
+Hidden gears
+</td>
+<td>
+Logical dependencies
+</td>
+<td>
+Things were connected all along.
+</td>
+</tr>
+<tr>
+<td>
+Trying every combination
+</td>
+<td>
+Exhaustive search
+</td>
+<td>
+There goes the weekend.
+</td>
+</tr>
+<tr>
+<td>
+Locksmith
+</td>
+<td>
+SAT solver
+</td>
+<td>
+Someone had to do it.
+</td>
+</tr>
+<tr>
+<td>
+Universal master key
+</td>
+<td>
+Polynomial-time algorithm for SAT
+</td>
+<td>
+Still accepting applications.
+</td>
+</tr>
+</tbody>
+</table>
+<p>
+<em>No physical locks were picked during this research. Several mathematical assumptions, however, did not survive testing.</em>
+</p>
+</details>
+<p><a id="research"></a> <a id="key-findings"></a></p>
+<h2 id="research-achievements">Research achievements</h2>
+<p><a id="benchmark-results"></a></p>
+<h3 id="weighted-variable-selection-helped-native-solve-15-more-formulas">1. Weighted variable selection helped Native solve 15 more formulas</h3>
+<blockquote>
+<p><strong>Native solved 41 of 48 dense random 3-SAT formulas.</strong> On this benchmark, that was more than twice MiniSat’s total and more than three times Glucose’s. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-36.pdf">Note 36</a></p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>Solver</th>
+<th style="text-align: right;">Solved</th>
+<th style="text-align: right;">Completion rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>LockLab Native</strong></td>
+<td style="text-align: right;"><strong>41/48</strong></td>
+<td style="text-align: right;"><strong>85.4%</strong></td>
+</tr>
+<tr class="even">
+<td>Native with simpler variable ranking</td>
+<td style="text-align: right;">26/48</td>
+<td style="text-align: right;">54.2%</td>
+</tr>
+<tr class="odd">
+<td>MiniSat 2.2</td>
+<td style="text-align: right;">19/48</td>
+<td style="text-align: right;">39.6%</td>
+</tr>
+<tr class="even">
+<td>Glucose 4.2</td>
+<td style="text-align: right;">13/48</td>
+<td style="text-align: right;">27.1%</td>
+</tr>
+</tbody>
+</table>
+<p>When we simplified only the rule for choosing the next variable, Native lost 15 completions. <strong>Thirteen of those formulas were unsatisfiable.</strong> Weighted ranking helped Native prove that no solution existed.</p>
+<p>Each formula had 250 variables and 1,065 clauses. Each completion required three correct runs within one CPU second apiece. The first 24 cases guided the study. The next 24 used fresh seeds from the same generator. On <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-35.pdf">80 separate SATLIB cases</a>, Native, Native+, MiniSat and Glucose all finished and MiniSat had the lowest mean time. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-36.zip">Trial logs</a></p>
+<h3 id="the-same-formula-took-zero-or-65535-search-splits">2. The same formula took zero or 65,535 search splits</h3>
+<blockquote>
+<p><strong>Only the clause order changed.</strong> Native’s first repair attempt and its remaining budget predicted the exact split count on <strong>128 of 128</strong> additional shuffles of this one formula. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-39.pdf#page=8">Note 39</a></p>
+</blockquote>
+<p>The 64 variables, 160 clauses and logical answer stayed fixed. The order changed how Native spent its limited repair budget before branching. Zero splits still involved computation.</p>
+<p>In a <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-36.pdf">separate experiment</a>, changing the first two values Native tried cut median CPU time from <strong>1,093 ms to 84 ms</strong> on one instance, about a 13-fold speedup. MiniSat took 76 ms.</p>
+<h3 id="linear-algebra-reduced-262144-candidates-to-16-patterns">3. Linear algebra reduced 262,144 candidates to 16 patterns</h3>
+<blockquote>
+<p><strong>A 16,384-fold reduction in candidates.</strong> On the formula above, the linear equations left 18 independent choices. The remaining clauses could distinguish only four independent bits. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-39.pdf#page=9">Note 39</a></p>
+</blockquote>
+<p>Checking 16 patterns per formula recovered <strong>all 80 SAT and 80 UNSAT verdicts</strong> in the OnePair family. Preprocessing and structural analysis also eliminated residual enumeration on 480 concealed encodings drawn from 160 source formulas.</p>
+<p>Candidate reduction and speed can diverge. On 240 random formulas, five preprocessing rounds reduced the median residual dimension from 150 to 133 while mean CPU time <strong>rose 20.6%</strong>.</p>
+<details>
+<summary>
+<strong>How the residual projection bound works</strong>
+</summary>
+<p>For a consistent system <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math> over the binary field, let the columns of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> form a basis of the kernel of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> select the variables appearing in the remaining clauses. The residual dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> counts the independent bits visible to those clauses.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mo>rank</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>rank</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>A</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>P</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mo>rank</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q=\operatorname{rank}(PK)=\operatorname{rank}\begin{pmatrix}A\\P\end{pmatrix}-\operatorname{rank}(A).
+</annotation></semantics></math></p>
+<p>For input length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, explicit enumeration takes at most</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mo>poly</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mn>2</mn><mi>q</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T(N)\leq\operatorname{poly}(N)\,2^q.
+</annotation></semantics></math></p>
+<p>In this example <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>18</mn></msup><mi>/</mi><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn><mo>,</mo><mn>384</mn></mrow><annotation encoding="application/x-tex">2^{18}/2^4=16{,}384</annotation></semantics></math> linear candidates share each pattern. In another <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-20.pdf">constructed example</a>, six independent choices described all 64 models of a 209,952-variable formula.</p>
+</details>
+<h3 id="established-mathematical-limits-on-compression"><a id="an-easy-formula-can-resist-compression"></a>4. Established mathematical limits on compression</h3>
+<blockquote>
+<p><strong>LockLab derived an exact arithmetic characterization of the minimum residual dimension</strong> of a single affine representation that preserves the number of satisfying assignments. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=2">Note 40</a></p>
+</blockquote>
+<p>For a formula with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M&gt;0</annotation></semantics></math> satisfying assignments, the minimum depends only on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>.</p>
+<p class="dimension-formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><msub><mi>q</mi><mo>min</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mi>M</mi><mo stretchy="false" form="postfix">⌉</mo><mo>−</mo><msub><mi>ν</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">
+\boxed{q_{\min}=\lceil\log_2 M\rceil-\nu_2(M)}
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\nu_2(M)</annotation></semantics></math> counts how many times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> can be divided evenly by two.</p>
+<p><strong>Some formulas are easy to satisfy yet resist logarithmic compression.</strong> In one <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=3">17-variable example</a>, setting a single variable to true satisfies every clause. Preserving the exact count of <strong>72,097 solutions</strong> requires all 17 dimensions.</p>
+<p>This example belongs to an infinite family that rules out one proposed route to a universal polynomial-time SAT solver. In this framework, no rewrite can preserve the exact solution count for every formula and guarantee <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=O(\log N)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is the input length.</p>
+<details>
+<summary>
+<strong>Why all 17 dimensions are necessary</strong>
+</summary>
+<p>Each accepted pattern represents the same number of solutions, and that number is a power of two. An odd total forces each pattern to represent exactly one solution. Sixteen bits distinguish only 65,536 patterns, too few for 72,097 solutions.</p>
+<p>The example is the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">k=8</annotation></semantics></math> member of the family <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>k</mi></msub><mo>=</mo><msubsup><mo>⋀</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><msub><mi>y</mi><mi>i</mi></msub><mo>∨</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_k=\bigwedge_{i=1}^k(x\lor y_i\lor z_i)</annotation></semantics></math> with distinct pairs. Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to true gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>4</mn><mi>k</mi></msup><annotation encoding="application/x-tex">4^k</annotation></semantics></math> solutions. Setting it to false gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mi>k</mi></msup><annotation encoding="application/x-tex">3^k</annotation></semantics></math> more. For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\geq 1</annotation></semantics></math>, the sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msup><mn>4</mn><mi>k</mi></msup><mo>+</mo><msup><mn>3</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">M=4^k+3^k</annotation></semantics></math> is odd and exceeds half of all possible assignments. The minimum is therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mo>min</mo></msub><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">q_{\min}=2k+1=n</annotation></semantics></math>, the full number of variables.</p>
+<p>This bound applies to the representation. It gives no lower bound on the time required to decide SAT in general.</p>
+</details>
+<h3 id="connected-representation-complexity-to-p-versus-np"><a id="preserving-one-answer-can-cost-less-than-preserving-every-solution"></a>5. Connected representation complexity to P versus NP</h3>
+<blockquote>
+<p><strong>What a rewrite must preserve determines how far it can compress a formula.</strong> LockLab distinguished three requirements in its representation framework. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=5">Note 40</a></p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>Requirement</th>
+<th>Governing mathematical property</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Preserving the number of solutions</td>
+<td>Arithmetic divisibility</td>
+</tr>
+<tr class="even">
+<td>Preserving the complete solution set</td>
+<td>Affine geometry and Fourier dimension</td>
+</tr>
+<tr class="odd">
+<td>Preserving satisfiability</td>
+<td>Decision complexity</td>
+</tr>
+</tbody>
+</table>
+<p>For satisfiability alone, LockLab established a <strong>conditional equivalence</strong> in <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-41.pdf#page=3">Note 41</a>. A single deterministic polynomial-time rewrite can achieve logarithmic residual dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=O(\log N)</annotation></semantics></math> for every 3-CNF formula <strong>if and only if P = NP</strong>. The rewrite must preserve satisfiability and produce an explicit residual test that runs in polynomial time.</p>
+<p><strong>P versus NP remains open.</strong> Once the verdict is known, a constant can encode it. The challenge is to construct the representation efficiently for every input.</p>
+<details>
+<summary>
+<strong>How the three requirements change the minimum dimension</strong>
+</summary>
+<p>In the 17-variable example, keeping the 65,536 solutions with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> true and discarding the other 6,561 preserves the SAT verdict. If we later fix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to false, those 6,561 are the only solutions left. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-41.pdf#page=4">Note 41</a></p>
+<p>In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>k</mi></msub><annotation encoding="application/x-tex">F_k</annotation></semantics></math>, one variable can satisfy every clause. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>k</mi></msub><annotation encoding="application/x-tex">G_k</annotation></semantics></math>, one variable selects which of two blocks must be all ones. The table gives the minimum residual dimension for each family, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> denoting the number of variables. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-40.pdf#page=5">Note 40</a></p>
+<table>
+<thead>
+<tr class="header">
+<th>What must be preserved</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>k</mi></msub><annotation encoding="application/x-tex">F_k</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>k</mi></msub><annotation encoding="application/x-tex">G_k</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exact solution count</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Complete solution set</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>SAT or UNSAT alone</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</details>
+<p><strong><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.zip">Verification code</a> · AI-assisted review, pending external peer review.</p>
+<p><a id="how-unified-works"></a> <a id="reproduce-the-work"></a> <a id="run"></a></p>
+<h2 id="run-the-solvers">Run the solvers</h2>
+<p>Start with <strong>Native</strong>. Try <strong>Native+</strong> to test additional variables before branching on selected sparse formulas. Both support up to 256 variables.</p>
+<p>Use Linux or WSL with Python 3.12, matching development headers and a C++17 compiler. The first two solver commands compile their builds in temporary directories. The last command checks archived files and selected benchmark results.</p>
+<pre class="sh"><code>git clone https://github.com/helenristov/pnp-lab.git
+cd pnp-lab
+python -B solvers/solve.py --solver native solvers/examples/sat.cnf
+python -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
+python -B papers/check.py</code></pre>
+<p><a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Solver guide</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/README.md#reproduction">Reproduce the studies</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/archive/">Research archive</a></p>
+<p><a id="research-references"></a> <a id="historical-letters"></a> <a id="research-papers"></a> <a id="roadmap"></a></p>
+<h2 id="research-references-and-historical-letters">Research references and historical letters</h2>
+<p><a href="https://github.com/helenristov/pnp-lab/tree/main/papers/">Research library</a> · <a href="https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-papers">Papers by focus area</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Research roadmap</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/REVIEW.md">Claim review</a> · <a href="https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-references">Full bibliography</a> · <a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">Cook’s statement of P versus NP</a></p>
+<ul>
+<li><a href="https://turingarchive.kings.cam.ac.uk/correspondence-amtd/amt-d-2">Alan Turing to Max Newman, circa 1940</a> · Finding and checking proofs.</li>
+<li><a href="https://www.nsa.gov/serve-from-netstorage/Portals/70/documents/news-features/press-room/press-releases/2012/nash-exhibit/nash_letters1.pdf">John Nash to the NSA, 1955</a> · How computational effort can grow with key length.</li>
+<li><a href="https://www.cs.cmu.edu/~sutner/CDM/resources/GoedelvonNeumann.pdf">Kurt Gödel to John von Neumann, 1956</a> · How quickly a machine might decide whether a proof of a given length exists.</li>
+</ul>
+</body></html>

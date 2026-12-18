@@ -1,12 +1,16 @@
+<a name="top"></a>
+
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Five research findings](#research) · [Run the solvers](#run) · [All 38 studies](papers/) · [Roadmap](ROADMAP.md) · [Styled HTML](docs/LockLab-README.html)
+<img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research achievements](#research) · [Benchmarks](papers/LockLab-Note-36.pdf) · [Run the solvers](#run) · [All 38 studies](papers/README.md) · [Roadmap](ROADMAP.md)
+
+<img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
+[Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf) · [Full research report · 307 pages](papers/LockLab-Full-Studies.pdf) · [Evidence and open claims](papers/REVIEW.md) · [Reproduce the results](papers/README.md#reproduction)
 
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 38 research notes.
 
 **LockLab studies how much search a solver can avoid by recognizing mathematical structure.** Our flagship solvers, [Native and Native+](solvers/), combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.
-
-**[Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf)** · [Full research report · 307 pages](papers/LockLab-Full-Studies.pdf)
 
 <details>
 <summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
@@ -31,14 +35,19 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 <a name="research"></a>
 <a name="key-findings"></a>
+<a name="3-breakthroughs-and-key-insights"></a>
 
 ## <img src="docs/section.svg" alt=""> Research achievements
 
 <a name="benchmark-results"></a>
+<a name="2-solver-benchmark-results"></a>
 
 ### 1. Weighted variable selection helped Native solve 15 more formulas
 
-> **Native solved 41 of 48 dense random 3-SAT formulas.** On this benchmark, that was more than twice MiniSat’s total and more than three times Glucose’s. [Note 36](papers/LockLab-Note-36.pdf)
+<table><tr>
+<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-36.pdf"><img src="docs/note-36.svg" width="56" height="54" alt="Note 36"></a></td>
+<td valign="middle"><strong>Native solved 41 of 48 dense random 3-SAT formulas.</strong> On this benchmark, that was more than twice MiniSat’s total and more than three times Glucose’s.</td>
+</tr></table>
 
 | Solver | Solved | Completion rate |
 |---|---:|---:|
@@ -53,7 +62,10 @@ Each formula had 250 variables and 1,065 clauses. Each completion required three
 
 ### 2. The same formula took zero or 65,535 search splits
 
-> **Only the clause order changed.** Native’s first repair attempt and its remaining budget predicted the exact split count on **128 of 128** additional shuffles of this one formula. [Note 39](papers/LockLab-Note-39.pdf#page=8)
+<table><tr>
+<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-39.pdf#page=8"><img src="docs/note-39.svg" width="56" height="54" alt="Note 39"></a></td>
+<td valign="middle"><strong>Only the clause order changed.</strong> Native’s first repair attempt and its remaining budget predicted the exact split count on <strong>128 of 128</strong> additional shuffles of this one formula.</td>
+</tr></table>
 
 The 64 variables, 160 clauses and logical answer stayed fixed. The order changed how Native spent its limited repair budget before branching. Zero splits still involved computation.
 
@@ -61,7 +73,10 @@ In a [separate experiment](papers/LockLab-Note-36.pdf), changing the first two v
 
 ### 3. Linear algebra reduced 262,144 candidates to 16 patterns
 
-> **A 16,384-fold reduction in candidates.** On the formula above, the linear equations left 18 independent choices. The remaining clauses could distinguish only four independent bits. [Note 39](papers/LockLab-Note-39.pdf#page=9)
+<table><tr>
+<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-39.pdf#page=9"><img src="docs/note-39.svg" width="56" height="54" alt="Note 39"></a></td>
+<td valign="middle"><strong>A 16,384-fold reduction in candidates.</strong> On the formula above, the linear equations left 18 independent choices. The remaining clauses could distinguish only four independent bits.</td>
+</tr></table>
 
 Checking 16 patterns per formula recovered **all 80 SAT and 80 UNSAT verdicts** in the OnePair family. Preprocessing and structural analysis also eliminated residual enumeration on 480 concealed encodings drawn from 160 source formulas.
 
@@ -70,25 +85,26 @@ Candidate reduction and speed can diverge. On 240 random formulas, five preproce
 <details>
 <summary><strong>How the residual projection bound works</strong></summary>
 
-For a consistent system $Ax=b$ over the binary field, let the columns of $K$ form a basis of the kernel of $A$. Let $P$ select the variables appearing in the remaining clauses. The residual dimension $q$ counts the independent bits visible to those clauses.
+For a consistent system <i>Ax</i> = <i>b</i> over the binary field, let the columns of <i>K</i> form a basis of the kernel of <i>A</i>. Let <i>P</i> select the variables appearing in the remaining clauses. The residual dimension <i>q</i> counts the independent bits visible to those clauses.
 
-$$
-q=\operatorname{rank}(PK)=\operatorname{rank}\begin{pmatrix}A\\P\end{pmatrix}-\operatorname{rank}(A).
-$$
+<!-- TeX: q=\operatorname{rank}(PK)=\operatorname{rank}\begin{pmatrix}A\\P\end{pmatrix}-\operatorname{rank}(A). -->
+<p align="center"><img alt="q = rank(PK) = rank of the matrix formed by stacking A above P, minus rank(A)." src="docs/residual-projection.svg" width="378"></p>
 
-For input length $N$, explicit enumeration takes at most
+For input length <i>N</i>, explicit enumeration takes at most
 
-$$
-T(N)\leq\operatorname{poly}(N)\,2^q.
-$$
+<!-- TeX: T(N)\leq\operatorname{poly}(N)\,2^q. -->
+<p align="center"><img alt="T(N) ≤ poly(N) × 2 to the power q." src="docs/residual-runtime.svg" width="210"></p>
 
-In this example $2^{18}/2^4=16{,}384$ linear candidates share each pattern. In another [constructed example](papers/LockLab-Note-20.pdf), six independent choices described all 64 models of a 209,952-variable formula.
+In this example 2<sup>18</sup> / 2<sup>4</sup> = 16,384 linear candidates share each pattern. In another [constructed example](papers/LockLab-Note-20.pdf), six independent choices described all 64 models of a 209,952-variable formula.
 
 </details>
 
 ### 4. Established mathematical limits on compression
 
-> **LockLab derived an exact arithmetic characterization of the minimum residual dimension** of a single affine representation that preserves the number of satisfying assignments. [Note 40](papers/LockLab-Note-40.pdf#page=2)
+<table><tr>
+<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-40.pdf#page=2"><img src="docs/note-40.svg" width="56" height="54" alt="Note 40"></a></td>
+<td valign="middle"><strong>LockLab derived an exact arithmetic characterization of the minimum residual dimension</strong> of a single affine representation that preserves the number of satisfying assignments.</td>
+</tr></table>
 
 For a formula with $M>0$ satisfying assignments, the minimum depends only on $M$.
 
@@ -115,7 +131,10 @@ This bound applies to the representation. It gives no lower bound on the time re
 
 ### 5. Connected representation complexity to P versus NP
 
-> **What a rewrite must preserve determines how far it can compress a formula.** LockLab distinguished three requirements in its representation framework. [Note 40](papers/LockLab-Note-40.pdf#page=5)
+<table><tr>
+<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-40.pdf#page=5"><img src="docs/note-40.svg" width="56" height="54" alt="Note 40"></a></td>
+<td valign="middle"><strong>What a rewrite must preserve determines how far it can compress a formula.</strong> LockLab distinguished three requirements in its representation framework.</td>
+</tr></table>
 
 | Requirement | Governing mathematical property |
 |---|---|
@@ -142,11 +161,13 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 
 </details>
 
-**[Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf)** · [Verification code](papers/LockLab-Notes-40-41-Review.zip) · AI-assisted review, pending external peer review.
+**[Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf)** · [Proof verification package](papers/LockLab-Notes-40-41-Review.zip) · AI-assisted review, pending external peer review.
 
 <a name="how-unified-works"></a>
+<a name="5-how-the-unified-solver-works"></a>
 <a name="reproduce-the-work"></a>
 <a name="run"></a>
+<a name="6-code-to-reproduce-the-work"></a>
 
 ## <img src="docs/section.svg" alt=""> Run the solvers
 
@@ -162,17 +183,29 @@ python -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
 python -B papers/check.py
 ```
 
-[Solver guide](solvers/) · [Reproduce the studies](papers/README.md#reproduction) · [Research archive](archive/)
+[Solver source code](solvers/) · [Reproduce the results](papers/README.md#reproduction)
 
 <a name="research-references"></a>
-<a name="historical-letters"></a>
+<a name="7-research-references"></a>
+<a name="research-references-and-historical-letters"></a>
+<a name="-research-references-and-historical-letters"></a>
 <a name="research-papers"></a>
+<a name="4-research-papers-by-focus-area"></a>
 <a name="roadmap"></a>
 
-## <img src="docs/section.svg" alt=""> Research references and historical letters
+## <img src="docs/section.svg" alt=""> Research references
 
-[Research library](papers/) · [Papers by focus area](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-papers) · [Research roadmap](ROADMAP.md) · [Claim review](papers/REVIEW.md) · [Full bibliography](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-references) · [Cook’s statement of P versus NP](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
+[Research library](papers/README.md) · [Papers by focus area](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-papers) · [Research roadmap](ROADMAP.md) · [Full bibliography](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-references) · [Cook’s statement of P versus NP](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
+
+<a name="historical-letters"></a>
+<a name="8-historical-letters-of-interest"></a>
+
+**Historical letters**
 
 - [Alan Turing to Max Newman, circa 1940](https://turingarchive.kings.cam.ac.uk/correspondence-amtd/amt-d-2) · Finding and checking proofs.
 - [John Nash to the NSA, 1955](https://www.nsa.gov/serve-from-netstorage/Portals/70/documents/news-features/press-room/press-releases/2012/nash-exhibit/nash_letters1.pdf) · How computational effort can grow with key length.
 - [Kurt Gödel to John von Neumann, 1956](https://www.cs.cmu.edu/~sutner/CDM/resources/GoedelvonNeumann.pdf) · How quickly a machine might decide whether a proof of a given length exists.
+
+---
+
+[Web Edition](docs/LockLab-README.html) (download and open in a browser) · [Previous README](https://github.com/helenristov/pnp-lab/blob/8dd6507cd7bd35f502bd482555aeaf81f6f9f218/README.md) · [Research archive](archive/) · [Back to top](#top)
