@@ -1,0 +1,11 @@
+Local rows [278, 157, 276]
+Common restrictions 12
+Combined rows 920
+Remaining lines 64
+Surviving masks [0]
+63-point signing: all 651 lines, no collisions, zero satisfies
+Axis contradictions: 15309 of 15309 nonempty pair patterns
+Fiber tests: 1792 rows, only the zero row in each fiber
+Source normalization: 67341 ordered formulas, 538728 assignment comparisons by truth masks; zero-variable boundary cases pass
+Structural tests: 18 cases per seed, 36 total
+PASS

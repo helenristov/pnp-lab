@@ -1,0 +1,597 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={LockLab Unified and Native: Construction and mathematical foundations of a SAT solver family},
+  pdfsubject={Working paper pending review, 18 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}LockLab Unified and Native}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper pending review\enspace $\cdot$ \enspace 18 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sat}{\mathsf{SAT}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\numP}{\mathsf{\#P}}
+\newcommand{\vset}{\mathcal{V}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\cert}{\texttt{verify.py}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\src}[2]{\href{https://github.com/helenristov/pnp-lab/blob/ed2a99bb36a6c4acde42eabecb58add5ecf6db9e/#1}{#2}}
+\newcommand{\study}[1]{\src{papers/LockLab-Note-#1.pdf}{Note~#1}}
+\newcommand{\cfg}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{opening}
+
+\pdfbookmark[1]{LockLab Unified and Native}{title}
+\begin{center}
+{\color{navy}\LARGE\bfseries LockLab Unified and Native\\[3pt]
+\Large Construction and mathematical foundations\\[1pt]of a SAT solver family\par}
+\vspace{8pt}
+{\large Helena Ristov\par}
+\vspace{2pt}
+{\small\itshape LockLab\par}
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.}
+LockLab Unified keeps the Boolean clauses of a satisfiability problem alongside a system of linear equations over \(\F\). Clause propagation and elimination share a partial assignment. When these deductions leave several possibilities, the solver can sometimes prove that every solution on one side of a choice can be transformed into a solution on the other. We derive the conditions that make this commitment sound and distinguish it from a forced assignment. We reconstruct how the original engine was widened to 256 variables, given a conditional pair test, and packaged as Native and Native+. A five-variable example shows how changing a single signed relation converts four solutions into a contradiction. On twelve small formulas, four compiled configurations agree with exhaustive enumeration in all 48 decisions. The comparison tests specified behavior and makes no claim of a general speed advantage.
+\end{quotation}
+
+\section{Why combine two representations?}
+Consider two equations over the two-element field,
+\[
+ x_1\xor x_2\xor x_3=0,\qquad x_1\xor x_2\xor x_4=1 .
+\]
+Addition immediately gives \(x_3\ne x_4\). Suppose the input also implies \(x_3=x_5\) and \(x_4=x_5\). There is no solution. Yet all four constraints can be written as three-literal clauses, with no unit clause to start the usual propagation process. Section~\ref{sec:example} gives the complete encoding and its computed trace.
+
+Unified takes its name from bringing these observations into the same search. It recovers parity equations and signed equalities, stores them together and tests candidate assignments against the original clauses. A clause that supplied no useful equation still has veto power over a proposed solution.
+
+Three questions govern the design. What follows in \emph{every} solution? When can the solver safely keep just \emph{one} side of a choice? When must it retain \emph{both} alternatives? We give the source-level construction first, then the preservation arguments, search policy and checks. The claims concern normalized CNF with at most three literals per clause.
+\newpage
+\section{How the implementations were constructed}\label{sec:construction}
+
+\subsection{From separate experiments to one search}
+The first twelve LockLab studies investigated different parts of the same problem. The implementation history in the \src{benchmarks/unified/README.md}{Unified study} and \study{13} identifies the following design choices. The sequence reconstructs the dependencies of the programs from their source and study records.
+
+\heading{Start with the original clauses}
+Notes 01--02 explored variable orientation and Boolean algebra. A choice of orientation can make a known solution look simple, but the solver still needs a way to discover one. Unified retains each original condition as a forbidden pattern. This gives the engine a common test for a candidate produced by any method.
+
+\heading{Connect the deductions}
+Notes 03--05 studied forced values and signed relationships. Unified groups clauses by variable support, recognizes complete parity patterns, and resolves selected pairs. A signed equality \(x_i=x_j\) becomes the row \(x_i\xor x_j=0\), while inequality gives right-hand side one. Both can then interact with the three-variable equations. A new fixed bit goes to the same propagation queue whichever method proved it.
+
+\heading{Permit a commitment with a proof}
+Notes 06--12 investigated transformations of models and the cost of certifying them. Unified tries a short list of transformations under a bounded proof budget. If a trial happens to produce a satisfying assignment, the engine checks it immediately. If no proof or model emerges, ordinary branching remains available.
+
+\subsection{Separate the effects of the components}
+The original engine has five selectable modes. Each row below adds to the preceding one, except that the second row changes what happens after a failed first algebraic candidate. All modes retain complete branching and can reject a contradicted trial.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{.73\linewidth}@{}}
+\toprule
+Mode & Distinguishing operation\\
+\midrule
+\cfg{restart} & Try the initial ternary equations and discard them if the proposed word fails.\\
+\cfg{retain} & Keep the equations through subsequent propagation and search.\\
+\cfg{local} & Derive binary clauses from padded pairs and use assignments common to both trials.\\
+\cfg{links} & Add signed binary equations from the clause list and from suitable root trials.\\
+\cfg{unified} & Also attempt certified repairs at the root. This is the combined mode throughout this paper.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Here \cfg{restart} names a particular experimental control. The engine does not periodically restart a conflict-driven search. The code for these modes is shared, which lets the studies vary the use of deductions inside one solver.
+
+\newpage
+\subsection{Widening the representation and changing the policy}
+The original \cfg{Solver()} dispatches to a build appropriate to at most 64 or 128 variables. The 256-variable implementation replaces each mask by four machine words and supplies the corresponding bit operations in \cfg{bits.hpp}. Its \cfg{baseline} policy preserves the original variable ranking and trial limits. Its \cfg{improved} policy changes both. This separation lets a comparison use the same word layout on either side.
+
+The studies of pair probing and total cost in \study{23} and \study{24} motivated a conditional pass. The matched configuration in \study{25} inserts it after initial propagation. Only certain sparse inputs with no extracted equations enter the pass. The decision is deterministic. Section~\ref{sec:policy} gives the precise gate and the consequences of a successful test.
+
+\subsection{Building Native and Native+}
+The configurations described in \study{34} and \study{35} use the same base C++ engine as Unified-256. In the revision studied here, the two base copies of \cfg{locklab.cpp} agree byte for byte. The operative program also depends on source fragments and compilation settings.
+
+\heading{1. Assemble the engine}
+The Native constructor \cfg{Fast(Adapter())} asks \cfg{variants.py} for the matched build. The builder reads the literal \cfg{PASS} from the syntax tree of \cfg{legacy/pairpass.py}, adapts its bit operations and inserts it before the main search. It selects the improved score, adds measurement fields and writes the generated source with its bit header to a temporary directory. The wrapper invokes a C++17 compiler with optimization, position-independent code and the improved policy enabled. Python loads the resulting shared object through \cfg{ctypes}.
+
+\heading{2. Move clause conversion into C++}
+The \cfg{Fast} constructor compiles \cfg{pack.cpp} against the running CPython headers and loads the converter through \cfg{PyDLL}. For a list of clauses it checks literal types, range, width and repeated indices while filling the eight words of each row. Other supported containers use the Python packing path. Both routes call the compiled engine in combined mode. The wrapper calls the engine directly, so the separate equality rewrite in \cfg{Adapter.solve} is bypassed.
+
+\heading{3. Construct the wider trial policy}
+Native+ starts with \cfg{candidate()}. It copies the engine tree into a temporary directory and checks the expected source markers before changing them. A new internal limit starts at one and becomes 16 upon entry to the sparse pass. A shortcut for selecting only one candidate is then disabled. The builder produces the same kind of packed interface and restores the original source path. The checked-in baseline stays unchanged.
+
+\heading{4. Return a checked answer}
+The C++ entry point validates a successful word again before returning it. Python reassembles the four result words in variable order and checks the witness against the original input. The other normal outcome is an unsatisfiability decision. An invalid return code raises an error.
+\newpage
+\section{Clause and affine reasoning in the shared engine}\label{sec:core}
+
+Unified keeps the signed clauses and a second representation of some of their consequences. The two representations exchange forced coordinates. An inconsistent consequence suffices to reject a branch. A consistent system yields a proposed assignment whose validity still depends on the clauses. We describe the operations implemented by \texttt{add}, \texttt{extract}, \texttt{extend}, \texttt{reduce} and \texttt{accept} in \texttt{locklab.cpp}.
+
+\subsection{A clause as a forbidden local assignment}
+
+Identify a Boolean word with the set of its true coordinates. Write \(X\xor Y\) for symmetric difference of sets, or addition of their indicator vectors in \(\F^n\). A normalized clause \(C\) has support \(M\subseteq\{1,\ldots,n\}\) and a subset \(B\subseteq M\) of variables occurring negatively. Each variable occurs at most once in \(C\). The packed fields are \texttt{m} and \texttt{bad}. A complete word \(X\) falsifies \(C\) precisely when
+\[
+                        X\cap M=B.
+\]
+For example, \(x_1\vee\neg x_3\vee x_5\) forbids the restriction \((0,1,0)\) on positions \((1,3,5)\). The empty clause has \(M=B=\varnothing\), so every word falsifies it.
+
+Coordinate \(i\) occupies bit \(i-1\). The original Unified wrapper uses a 64-bit or 128-bit mask according to the declared width. Unified-256 represents a mask by four 64-bit words, least significant first. Its packed clause contains the four support words followed by the four forbidden-pattern words. The C++ base in \texttt{solvers/engine/solver} uses this same representation. Native's conversion of list inputs in \texttt{pack.cpp} changes how these eight words are filled. A negative literal still sets exactly its own bit in the second mask. The normalized interfaces accept widths zero through three per clause and at most \(100{,}000\) input clauses.
+
+A state \(S=(K,V)\), with \(V\subseteq K\), fixes the variables of \(K\) and assigns one exactly on \(V\). Put
+\[
+ D_C(S)=(V\xor B)\cap M\cap K,\qquad U_C(S)=M\setminus K .
+\]
+A nonempty \(D_C(S)\) certifies satisfaction under every extension. If \(D_C(S)\) is empty, the residual clause forbids \(B\cap U_C(S)\) on \(U_C(S)\). In particular, an empty residual support is a conflict. For \(U_C(S)=\{i\}\) the only possible satisfying value is \(x_i=1-\mathbf 1_{i\in B}\).
+
+\begin{lemma}[Clause propagation]\label{lem:core-clause}
+Extending a state by the unit assignments above preserves all its satisfying completions. Starting from the initial unit clauses, or from a state already closed under these rules, the occurrence lists detect every newly created unit and conflict unless a conflict has already stopped the call.
+\end{lemma}
+\begin{proof}
+The residual description proves the first assertion. The list for \(i\) and value \(b\) contains every clause in which that value falsifies the literal on \(i\). A clause passing from unresolved to unit or conflict without becoming satisfied must lose at least one unknown literal to a falsifying assignment. Processing that coordinate inspects the clause. If further assignments intervene, the clause is then satisfied, still unit, or in conflict. The initial scan handles empty clauses and input units. Incompatible assignments are rejected, and each new assignment enters the pending set only once within a call.
+\end{proof}
+
+\subsection{Parity patterns, binary consequences and signed equality}
+
+For an ordered triple \(i<j<k\), encode the forbidden restriction \((a,b,c)\) by \(a+2b+4c\). The extraction pass groups clauses with identical supports. In an eight-bit integer it sets bit \(a+2b+4c\) for every observed restriction. Repeated copies of a clause set the same bit. The following tests use containment, so additional forbidden words do not interfere with a valid implication.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Support size & Required indices & Mask & Consequence\\
+\midrule
+3 & \(0,3,5,6\) & \texttt{0x69} & \(x_i\xor x_j\xor x_k=1\)\\
+3 & \(1,2,4,7\) & \texttt{0x96} & \(x_i\xor x_j\xor x_k=0\)\\
+2 & \(1,2\) & \texttt{0x6} & \(x_i\xor x_j=0\)\\
+2 & \(0,3\) & \texttt{0x9} & \(x_i\xor x_j=1\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The binary index is \(a+2b\) for \(i<j\). Binary clauses can come from the input or from two ternary clauses. In particular, for a disjunction \(D\) of two literals and a third variable \(p\),
+\[
+                 (D\vee p)\wedge(D\vee\neg p)\equiv D.
+\]
+The code recognizes this pair as two forbidden words differing in one coordinate, and appends the binary consequence to the working clause list.
+
+\begin{proposition}[Extraction]\label{prop:core-extract}
+Every clause and equation added by this initial pass holds on every model of the input. Each parity class of four forbidden ternary words by itself is equivalent to the corresponding equation.
+\end{proposition}
+\begin{proof}
+If \(D\) is false then its two padded clauses would require opposite values of \(p\). Conversely a true \(D\) satisfies both. On three coordinates the first two rows of the table exclude precisely the four even and the four odd words, respectively. On two coordinates the last two rows exclude the unequal and the equal pairs, respectively. Applying either test to a subset of the clauses gives a necessary condition on the full formula. If both opposite tests apply, the equations conflict.
+\end{proof}
+
+All five modes of the base engine run ternary extraction. The modes \texttt{local}, \texttt{links} and \texttt{unified} add binary consequences. The latter two also extract signed equations from the resulting binary clauses. The \texttt{restart} control clears its equations after an unsuccessful first candidate. The other modes retain them. These tests inspect the initial supports. Later substitutions change the reduced equations without repeating the initial grouping of triples. The Native entry point calls this engine directly, bypassing the separate representative substitution in \texttt{bounds.py}.
+
+\subsection{Reduction under a partial assignment}
+
+Let \(E\) be the equations retained at a state, each valid for all solutions extending that state. Write a row as \((P,b)\), meaning \(\bigoplus_{i\in P}x_i=b\). With \(U=\{1,\ldots,n\}\setminus K\), substitution gives
+\begin{equation}\label{eq:core-row}
+        \bigoplus_{i\in P\cap U}x_i
+          = b\xor \bigl(|P\cap V|\bmod 2\bigr).
+\end{equation}
+In \texttt{reduce}, a nonzero row uses its largest index as pivot. When the pivot is already occupied, the code adds the stored row, including its right-hand side. This cancels that index and strictly decreases the largest remaining index. A zero row with right-hand side one is inconsistent.
+
+\begin{proposition}[Affine completion]\label{prop:core-affine}
+Suppose the substituted system is consistent and has rank \(r\). Let \(J\) be its free coordinates in \(U\). The reduction describes each unknown coordinate by
+\[
+        x_i=c_i\xor\bigoplus_{j\in D_i} z_j,\qquad
+        D_i\subseteq J,\quad z\in\F^{J}.
+\]
+It returns the completion at \(z=0\) and identifies exactly the unknown coordinates fixed by the equations alone. The number of completions of the equations is \(2^{|U|-r}\).
+\end{proposition}
+\begin{proof}
+Each row addition preserves the common solutions of the rows already stored and the row being processed. Distinct nonzero pivots give independent rows. For \(j\in J\) initialize \(c_j=0\), \(D_j=\{j\}\). In increasing pivot order a stored row at \(i\) has the form
+\[
+       x_i=b_i'\xor\bigoplus_{h\in T_i}x_h,\qquad h<i\text{ for every }h\in T_i .
+\]
+Substitution gives \(c_i=b_i'\xor\bigoplus_{h\in T_i}c_h\). The indicator vector of \(D_i\) is the sum over \(\F\) of the indicators of \(D_h\) for \(h\in T_i\). Thus repeated dependencies cancel. A coordinate is constant exactly when \(D_i=\varnothing\), since toggling any free coordinate in a nonempty \(D_i\) changes its value. Every free word extends uniquely and can be recovered by projection to \(J\). Finally \(|J|=|U|-r\).
+\end{proof}
+
+The engine sends each newly fixed pivot through the same clause lists as a decision. After the pending assignments are exhausted it reduces the equations again if any remain. Every repetition that continues the loop fixes a previously unknown bit. Lemma~\ref{lem:core-clause} and Proposition~\ref{prop:core-affine} therefore give termination and preservation of all satisfying completions for this propagation step. This statement is local to the assumptions of the call.
+
+\subsection{What the residual dimension counts}
+
+For a consistent system write \(X(z)\) for its complete word, including the assigned coordinates. The exact number of models extending the state is
+\begin{equation}\label{eq:core-residual}
+ \sum_{z\in\F^{J}}\ \prod_{C=(M,B)\in F}
+    \mathbf 1\!\left[(X(z)\xor B)\cap M\ne\varnothing\right].
+\end{equation}
+Indeed the affine description contains every model exactly once before the clause tests. An individual clause excludes the simultaneous affine equalities \(X_i(z)=\mathbf 1_{i\in B}\) for all \(i\in M\). Their complement can be nonaffine. Formula~\eqref{eq:core-residual} is a counting identity. The decision engine tests proposed words and returns a verified witness on success. Failure of the first word leaves the other possibilities open. The recorded \texttt{initial\_rank} is set on a consistent first reduction after input units, before the ordinary propagation queue runs. A default counter of zero can also reflect a skipped or inconsistent first reduction.
+
+\heading{Two checks by hand}
+Let \(T_{ijk}(b)\) denote the four ternary clauses excluding precisely the words of parity \(1-b\). The conjunction \(T_{123}(0)\wedge T_{124}(1)\) implies \(x_3\xor x_4=1\) by row addition. Add both paddings on \(x_5\) of each of \(x_3\vee\neg x_4\) and \(\neg x_3\vee x_4\). These four clauses imply \(x_3\xor x_4=0\). The combined equations give \(0=1\).
+
+For a consistent example, \(T_{123}(0)\wedge(x_1\vee x_2)\) has one extracted row and two free coordinates. In coordinate order the four even words are \(000,011,101,110\). The first candidate \(000\) fails. The other three pass, so the relation has three models and cannot be affine.
+
+\newpage
+\section{When one side of a decision is enough}\label{sec:repair}
+A forced value and a safe choice answer different questions. Consider \(x_1\vee x_2\). The solutions in coordinate order are \(01,10,11\). Setting \(x_1=1\) sends \(01\) to \(11\) and keeps both other solutions. Satisfiability survives, but one model disappears and the value was never forced. The combined solver uses this distinction only at the root.
+
+\subsection{Repair as a map between solution sets}
+Let \(H\) denote the input together with the current root commitments. Added consequences are understood. For an unknown target \(i\) and preferred bit \(a\), write
+\[
+ A=\{X\models H:x_i=1-a\},\qquad D=\{X\models H:x_i=a\}.
+\]
+The source and destination states are obtained by propagating the two assumptions separately. Their fixed values hold in \(A\) and \(D\), respectively. Either set could still be empty even when propagation succeeds.
+
+\begin{lemma}[Safe commitment]\label{lem:commit}
+If a transformation \(T\) sends every member of \(A\) into \(D\), then \(H\) is satisfiable if and only if \(H\land(x_i=a)\) is satisfiable.
+\end{lemma}
+\begin{proof}
+Any model already in \(D\) suffices. A model in \(A\) has an image in \(D\). Conversely, every member of \(D\) satisfies \(H\). The argument includes the case \(A=\varnothing\).
+\end{proof}
+
+\subsection{Proving safety one output clause at a time}
+Write \(L\) for the set of coordinates to be changed, disjoint from the earlier commitments. An overwrite with true positions \(Y\subseteq L\) gives \(T(X)=(X\setminus L)\cup Y\). A flip gives \(T(X)=X\xor L\). A clause \(C=(M,B)\) disjoint from \(L\) is unchanged. For a touched clause the exact preimages of failure are as follows.
+\begin{align*}
+\text{Overwrite}\quad &
+  Y\cap M=B\cap L
+  \quad\text{and}\quad X\cap(M\setminus L)=B\setminus L,\\
+\text{Flip}\quad &
+  X\cap M=B\xor(L\cap M).
+\end{align*}
+For an overwrite the first equality is independent of the source. If it fails, the output clause is already safe. Otherwise the second equality prescribes a partial input word. For a flip the one equality prescribes the entire input restriction on \(M\).
+
+\begin{proposition}[Clause test]\label{prop:preimage}
+Suppose \(T\) sets the designated target correctly on \(A\) and fixes all earlier commitments. If every touched clause has an impossible failure preimage in \(A\), then \(T(A)\subseteq D\).
+\end{proposition}
+\begin{proof}
+The displayed tests follow by intersecting \(T(X)\) with \(M\) and equating the result to \(B\). An input model satisfies each untouched clause. A false output clause would therefore yield one of the excluded preimages. All clauses and the required commitments hold in the image.
+\end{proof}
+
+\newpage
+\subsection{How the implementation seeks a certificate}
+The routine \cfg{safe} skips an impossible preimage when the prescribed bits already disagree with its source state. Otherwise it asks \cfg{refute} to disprove the preimage under that state. The first test uses propagation. At positive depth a still open test can split on a remaining variable and require both children to be refuted. The two recursive results are combined by conjunction.
+
+\begin{lemma}[One-sided refutation]\label{lem:refute}
+Whenever this routine reports a refutation, the tested state has no satisfying extension.
+\end{lemma}
+\begin{proof}
+A direct conflict is valid by clause propagation and affine reduction. At a split every possible completion assigns one of the two values. By induction a reported success on both branches rules out every completion. Exhausting depth or the call budget without such evidence never certifies a refutation.
+\end{proof}
+
+\heading{The proposals in order}
+Write \(K_0\) for the bits to keep, including earlier commitments and any selected guards. The input and destination states have true bits \(V_A,V_D\) and known sets \(K_A,K_D\). Both know the target and disagree on it. Subject to the available budget, the code tries the following.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Overwrite just the target with \(a\).
+\item Overwrite \(L=K_D\setminus K_0\) with \(V_D\cap L\) if this changes the proposed set.
+\item Flip \(L=(V_A\xor V_D)\setminus K_0\) if this differs from the singleton. An unknown bit has a zero in the stored true mask. This formula proposes a mask. The preimage proof must still work for every completion of the source.
+\item Retry the target overwrite with one allowed refutation split when more than two call units remain.
+\end{enumerate}
+The first three tests use depth zero. All proposals include the target and preserve the kept bits. The example \(x_1\vee x_2\) needs no refutation to justify overwriting \(x_1\) by one, since the changed literal already satisfies its only clause.
+
+\heading{A block can succeed where a singleton fails}
+For \(H=(\neg x_1\vee x_2)\land(x_1\vee\neg x_2)\) the source \(00\) becomes \(10\) if only \(x_1\) is set to one. This violates the first clause. Propagation from \(x_1=1\) also sets \(x_2=1\), and the block overwrite yields \(11\). In both clauses a destination literal is already true. This is an illustration of the certificate. The engine can find a model on this example before invoking repairs.
+
+\newpage
+\subsection{Conditional repairs and their limits}
+A single global transformation need not be the only proposal. If the earlier tests fail, the procedure may read a guard \(g\) unknown in both states. It propagates each value of \(g\) on the source and destination sides and adds the guard to the kept set. A contradictory source side contributes no cases. If the corresponding destination contradicts a surviving source, the proposed proof is abandoned. The procedure uses the first eligible guard in its ranking and has a budget of two readings along any path. The second guard may depend on the first value.
+
+\begin{proposition}[Guarded commitment]\label{prop:guard}
+A successful guarded proof permits the same target commitment as a successful unguarded proof. Its leaf maps may act on different sets of coordinates.
+\end{proposition}
+\begin{proof}
+At a successful leaf, Proposition~\ref{prop:preimage} and Lemma~\ref{lem:refute} give a map from the source models reaching the leaf to destination models preserving every guard on its path. An inconsistent source leaf has empty domain. At an internal guard, the source domain is the disjoint union of the two restrictions by that bit. Applying the map for the observed bit defines a map on the union. Induction toward the root gives a map on \(A\). Lemma~\ref{lem:commit} applies.
+\end{proof}
+
+A successful call retains the propagated destination of the original target. It does not permanently assign a speculative guard. Once a safe choice is made, all subsequent reasoning may assume that choice. Thus a consequence established later can be conditional on an earlier commitment. This matters when reading a trace as evidence about the original formula.
+
+\subsection{What the counters measure}
+The variable \cfg{fuel} starts at 32 for a problem. Each entered refutation that passes its initial budget and model checks spends one unit, including recursive calls. A clause skipped by the preimage test spends none. A satisfying word found in a trial is checked immediately and can end the entire search. An unsuccessful proof attempt has no authority to close a branch.
+
+The wrapper reports \cfg{single\_repairs} for single-target overwrites and \cfg{guarded\_repairs} for successful guarded trees. Its \cfg{block\_repairs} total includes both propagated block overwrites and group flips. The last two also appear separately as \cfg{overwrite\_repairs} and \cfg{flip\_repairs}. Adding the separate counts to the block total would double-count them. Likewise \cfg{proof\_splits} measures branching inside the repair checks, while \cfg{splits} counts main search decisions.
+
+\heading{What a successful repair proves}
+The map gives existence in the preferred branch whenever there is any model. It may merge source and destination models. An enumeration or counting application would require additional information to recover discarded solutions. This is why the exact residual identity in \eqref{eq:core-residual} applies at a specified state and cannot by itself recover the number of models before safe commitments.
+\newpage
+\section{Variable selection, probing and search control}\label{sec:policy}
+
+The engine makes three choices at a search node. It selects a variable to examine, tests both values under propagation, and orders the two recursive calls if a split is still necessary. The first and third choices are heuristic. Deductions from the second choice require a logical justification. We describe the code in \texttt{rank}, \texttt{extend} and \texttt{search} and then the preliminary pair tests used by the adaptive configurations.
+
+\subsection{Two ways to rank the residual variables}
+
+At state \(S=(K,V)\), let \(\mathcal R\) be the multiset of residual clauses. Start with \(F\) and the binary clauses added so far, remove clauses already satisfied by \(S\), and delete falsified literals from the rest. Equal clauses contribute with multiplicity. At a consistent state closed under unit propagation the remaining widths are two and three. Write \(A\) for the variables in \(\mathcal R\), \(P\) for the variables occurring in \(F\), and \(u=|P\cap U|\), where \(U=[n]\setminus K\). In general \(u\) can exceed \(|A|\) because some variables occur only in clauses already satisfied.
+
+For a literal \(\ell\) let \(b_\ell,t_\ell\) count its occurrences in the binary and ternary parts of \(\mathcal R\). Original Unified ranks variables by the product of two smoothed votes,
+\[
+ v_\ell=4b_\ell+t_\ell,\qquad
+ Q_i=(1+v_{x_i})(1+v_{\neg x_i}).
+\]
+Both ranking policies visit the higher score first and break ties by smaller variable index. In both policies the first recursive branch sets \(x_i=1\) if \(v_{x_i}\ge v_{\neg x_i}\) and \(x_i=0\) otherwise.
+
+\heading{The two-pass score}
+The improved combined policy of Unified-256 collects a second degree for each sign in the first pass. With \(\bar a\) denoting the complement of literal \(a\), it sets
+\[
+ d_\ell=8b_\ell+t_\ell,\qquad
+ \mu=1+\left\lfloor\frac{\sum_\ell d_\ell}{2\max(1,u)}\right\rfloor .
+\]
+The second pass through the residual clauses forms
+\begin{align*}
+ s_\ell&=\mu^2+
+ \sum_{(\ell\vee a\vee b)\in\mathcal R}(1+d_{\bar a})(1+d_{\bar b})
+ +8\mu\sum_{(\ell\vee a)\in\mathcal R}(1+d_{\bar a}),\\
+ W_i&=s_{x_i}s_{\neg x_i}.
+\end{align*}
+Each sum counts a clause once per occurrence of \(\ell\), regardless of literal order. Each occurrence contributes through the opposite signs of the other literals in its clause. For example, falsifying \(\ell\) in \(\ell\vee a\) requires \(a\), which puts occurrences of \(\bar a\) at risk. The implementation uses unsigned 64-bit accumulators for \(s_\ell\) and a 128-bit product for \(W_i\). These expressions describe the intended arithmetic, subject to the machine widths.
+
+The code uses \(W_i\) for main search in this policy. Its repair proposals still minimize the weaker vote \(\min(v_{x_i},v_{\neg x_i})\), preferring larger \(Q_i\) on ties and then the first variable encountered. The internal rankings for guard selection and bounded refutation also use \(Q_i\).
+
+\newpage
+\heading{A changed first choice}
+Consider the residual list
+\[
+ (x_1\vee x_2),\qquad
+ (\neg x_2\vee x_3),\qquad
+ (\neg x_3\vee\neg x_1\vee x_4)
+\]
+with \(u=4\). The degree sum is \(35\), giving \(\mu=5\). For example, \(s_{x_1}=25+8\cdot5\cdot9=385\), while \(s_{\neg x_1}=25+9\cdot1=34\).
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}crrrrrr@{}}
+\toprule
+\(i\)& \(v_{x_i}\)& \(v_{\neg x_i}\)& \(Q_i\)& \(s_{x_i}\)& \(s_{\neg x_i}\)& \(W_i\)\\
+\midrule
+1&4&1&10&385&34&13,090\\
+2&4&4&25&105&105&11,025\\
+3&4&1&10&385&34&13,090\\
+4&1&0&2&106&25&2,650\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Original Unified takes \(x_2\) first. The signed score ties \(x_1\) and \(x_3\), so \(x_1\) comes first. Both policies prefer value one for their respective first choices. Neither score shows that a value is forced.
+
+\heading{Where the versions differ}
+In \texttt{benchmarks/unified/locklab.cpp}, the routine \texttt{rank} starts at line 202. Its loop scans the residual masks. In \texttt{benchmarks/unified-256/locklab.cpp}, lines 197--263 use the signed literal codes cached by \texttt{add}. For zero-based index \(j\) the codes \(2j+2,2j+3\) denote the positive and negative signs. Zero marks an absent slot. Toggling the low bit retrieves the code of the opposite sign, so the second pass can index the degree array directly.
+
+\subsection{A separator can change the order}
+
+In the modes \texttt{local}, \texttt{links} and \texttt{unified}, the main ranking includes a graph test when
+\[
+                  |A|\ge6,\qquad |\mathcal R|\le2|A|.
+\]
+The graph \(G\) has vertex set \(A\) and joins two variables whenever they occur together in a residual clause. A row of \(E\) does not by itself add edges. For every \(i\in A\), the routine \texttt{largest\_piece} computes
+\[
+ h(i)=\max\{|C|: C\text{ is a connected component of }G-i\}.
+\]
+The first minimizer in score order is swapped with the first position. If deleting any vertex leaves the graph connected, all scores \(h(i)\) agree and the ordering stays unchanged. This test affects only the order of examination. The engine continues to propagate the whole system, including equations that may connect different components.
+
+\subsection{What two trials establish}
+
+At the start of a main iteration \texttt{search} tests the completion obtained by setting the unassigned bits to zero. If search continues, it ranks the variables and tries selected candidates in order. For a candidate \(i\) it copies \(S\) twice and calls \texttt{extend} first with \(x_i=0\) and then with \(x_i=1\). A verified complete model ends the search immediately, even inside the first trial. Otherwise a surviving trial supplies a partial state \(S_a\) for its assumed value \(a\). Survival alone gives no existence guarantee.
+
+\newpage
+\begin{proposition}[Two-sided consequences]\label{prop:policy-two}
+Let \(H\) be the current formula including the commitments at \(S\). Suppose each trial conflict certifies inconsistency under its assumption and each propagated value follows under that assumption. Two conflicts close the node. One conflict forces the other value. If both trials set an additional variable \(x_j\) to \(c_0,c_1\), respectively, then
+\[
+ H\models
+ \begin{cases}
+ x_j=c_0,&c_0=c_1,\\
+ x_i\xor x_j=c_0,&c_0\ne c_1 .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Every model of \(H\) belongs to one of the two cases \(x_i=a\). A conflict empties that case. In either remaining case \(x_j=c_a\) whenever this value is propagated. The map \(a\mapsto c_a\) is either constant or given by \(a\mapsto a\xor c_0\).
+\end{proof}
+
+All modes use failed trials. From \texttt{local} onward, the solver propagates common assignments first. If there are none, the modes \texttt{links} and \texttt{unified} can append signed equations at the root. A row is skipped if its support is already present. The condition \(|E|<256\) is tested before scanning a batch, so one batch can exceed that threshold. Root equations are valid under the root commitments then in force, which all further descendants preserve. No branch-specific equation from an internal trial is appended to the shared list.
+
+Each successful deduction restarts the iteration. Absent a deduction, combined mode can attempt a repair at the root. If a split remains necessary, the solver reuses the two propagated states of the first candidate. It searches the preferred state recursively, visiting the other only if the first fails. Probe order is always zero before one, even when the preferred recursive state is the one for value one.
+
+\subsection{Policies and probe limits}
+
+The following limits count candidate variables per iteration in combined mode. Each candidate takes up to two individual trials. The same node may run several iterations.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccr@{}}
+\toprule
+Configuration & Main score & Root & Below root & Pair pass\\
+\midrule
+Unified, up to 128 variables & \(Q_i\) & 10 & 4 & No\\
+Unified-256, \texttt{baseline} & \(Q_i\) & 10 & 4 & No\\
+Unified-256, \texttt{improved} & \(W_i\) & 10 & 1 & No\\
+Adaptive, \texttt{matched} & \(W_i\) & 10 & 1 & Conditional\\
+Native & \(W_i\) & 10 & 1 & Conditional\\
+Native+ & \(W_i\) & 10 & 1 or 16 & Conditional\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The two Unified-256 policies share the four-word engine. Its \texttt{baseline} reproduces the older search policy. In the four noncombined modes the 256-variable solver retains \(Q_i\) and the \(10,4\) limits. When only the first variable is needed and the separator test is inactive, the improved implementation selects the maximum without sorting the remaining variables.
+
+\newpage
+\subsection{The matched adaptive pair pass}
+
+The \texttt{matched} build inserts a test between initial propagation and the first main search call. Its entry condition is
+\[
+ \text{combined mode},\qquad E=\varnothing,\qquad
+                   2|\widehat F|\le5|P|.
+\]
+Here \(\widehat F\) is the stored clause list at entry, including extracted binary clauses. The count includes clauses already satisfied by the root state. The denominator uses all occurring variables. Thus this density test differs from the residual graph test. The match concerns the use of the improved ranking and probe limits on both sides of the pair-pass comparison.
+
+The pass visits unassigned occurring variables \(x_i\) in increasing index order and tries \(x_i=a\) for \(a=0,1\). A conflict forces \(x_i=1-a\) at the root. Otherwise it visits the higher-index occurring variables \(x_j\) still unknown in the propagated trial. From copies of that trial it tests \(x_j=0\) and \(x_j=1\). Two conflicts again force \(x_i=1-a\). Exactly one conflict, on \(x_j=b\), adds
+\[
+                (x_i\ne a)\vee(x_j\ne b).
+\]
+In the stored representation the support is \(\{i,j\}\) and the forbidden pattern has bit \(i\) set precisely when \(a=1\) and bit \(j\) set precisely when \(b=1\).
+
+\begin{proposition}[Scope of a pair test]\label{prop:policy-pair}
+The root assignments and binary clauses derived by the matched pass are consequences of \(F\).
+\end{proposition}
+\begin{proof}
+Initial root propagation uses only consequences of \(F\). Suppose all deductions so far have that property. A conflict under \(x_i=a,x_j=b\) rules out their conjunction in every model of \(F\), which proves the displayed disjunction. Ruling out both values of \(x_j\) under \(x_i=a\), or refuting \(x_i=a\) directly, proves \(x_i=1-a\). Propagating a proved root assignment preserves the induction. No repair commitment precedes this pass.
+\end{proof}
+
+For example, take
+\[
+ (x_1\vee x_2\vee x_3)\land(x_1\vee x_2\vee\neg x_4)
+                         \land(\neg x_3\vee x_4).
+\]
+With \(x_1=0\), setting \(x_2=0\) forces \(x_3=1,x_4=0\), contradicting the last clause. Setting \(x_2=1\) survives. The added clause is \(x_1\vee x_2\). Both \(01\) and \(10\) on the first two variables extend with \(x_3=x_4=0\), so neither variable is forced.
+
+\heading{Limits and source evidence}
+The pass allows eight sweeps and \(4{,}096\) binary additions in total. A sweep with neither a forced root value nor an addition stops the pass. The counter charges additions only, including any repeated insertions. The main \texttt{probes} counter excludes these pair trials, and \texttt{binary\_clauses} counts pairs resolved during extraction. The inserted code calls \texttt{add} without repeating extraction.
+
+In \texttt{solvers/engine}, \texttt{variants.py} reads the \texttt{PASS} string in \texttt{legacy/pairpass.py}. Native uses that matched engine through \texttt{Fast}, which calls the packed engine directly and bypasses the optional rewrite in \texttt{Adapter.solve}. Native+ modifies a temporary copy in \texttt{candidate.py}, setting the internal probe limit to 16 upon entry into the pass even if no clause is added. Outside that condition the limit remains one.
+
+\newpage
+\section{Correctness of the decision procedure}\label{sec:decision}
+
+\begin{theorem}[Decision invariant]\label{thm:decision}
+For a normalized input, assume the operations described above are carried out exactly and execution completes without resource or implementation errors. The combined procedure terminates, returns a model only if it satisfies the input, and rejects the input only if it is unsatisfiable.
+\end{theorem}
+\begin{proof}
+The empty clause and incompatible units are immediate contradictions. Extraction adds consequences by Proposition~\ref{prop:core-extract}. A contradictory affine reduction therefore rules out the current assumptions. Every successful candidate, including one discovered during a proof attempt, passes the clause test on a list containing every original clause. A rejected candidate alone causes no pruning.
+
+Initial propagation preserves all models. The pair pass adds only consequences by Proposition~\ref{prop:policy-pair}. Maintain at the root that there is a model of the original input if and only if there is a model respecting the current commitments. A failed trial, common assignment or signed equation preserves all current models by Proposition~\ref{prop:policy-two}. Propositions~\ref{prop:preimage} and~\ref{prop:guard} preserve existence for a successful repair. Each earlier root commitment is kept, so each learned root equation remains valid for every later descendant.
+
+Below the root, propagation and trial deductions are local to the node. A split on an unknown variable partitions its solutions by that bit. Reusing the two saved states loses no model in either part. If all clauses are already satisfied, setting all remaining bits to zero passes the candidate check. If an unresolved clause has no remaining variable and is false, there is no completion. Otherwise any unresolved clause contributes a candidate variable to the ranking. This accounts for the possible exits from an iteration.
+
+Each successful iteration that continues without branching either fixes an unknown variable or adds at least one new signed support at the root. There are at most \(n\) assignments along a path and at most \(\binom n2\) two-variable supports. Pair sweeps, guards and proof calls are bounded. A split fixes a fresh variable, so the recursive depth is finite. Induction from the leaves shows that a failed search excludes every model consistent with its entry commitments. The root invariant then proves the rejection claim.
+\end{proof}
+
+\subsection{Cost and scope}
+With \(p\) occurring variables, the main binary recursion has at most \(2^{p+1}-1\) calls, including the root. This counts main nodes only. Each may run several iterations of propagation, ranking and trials. In the natural extension to variable-width words, the scans, row operations and graph traversals take polynomial work per iteration. The finite budgets do not yield a polynomial bound on the number of search nodes.
+
+The theorem concerns the stated operations. It does not formally verify a C++ compiler, the Python bindings, machine arithmetic or resource handling. The Native command line emits no general certificate of unsatisfiability. A failed run or invalid input gives no mathematical decision.
+
+\newpage
+\section{A five-variable calculation from clauses to answer}\label{sec:example}
+
+Here we reconstruct the two linked examples in the companion program. For a binary clause \(D\), put \(P_p(D)=(D\vee x_p)\land(D\vee\neg x_p)\). For distinct indices \(i,j,p\), define
+\begin{align*}
+ L^0_{ij;p}&=P_p(x_i\vee\neg x_j)\land P_p(\neg x_i\vee x_j),\\
+ L^1_{ij;p}&=P_p(x_i\vee x_j)\land P_p(\neg x_i\vee\neg x_j).
+\end{align*}
+Each group uses four ternary clauses and expresses \(x_i\xor x_j=b\) for superscript \(b\). Using the parity groups of Section~\ref{sec:core}, form
+\[
+ F_b=T_{123}(0)\land T_{124}(1)\land L^0_{35;1}\land L^b_{45;2}.
+\]
+Each input contains sixteen clauses and five variables. Changing \(b\) changes one signed relation, implemented by reversing the sign of \(x_5\) in each of the final four clauses.
+
+\heading{Extraction}
+The two parity groups contribute two equations. Resolving the four padded pairs yields four binary clauses, which give two signed links. With the columns in variable order, the augmented system is
+\[
+\left[\begin{array}{ccccc|c}
+1&1&1&0&0&0\\
+1&1&0&1&0&1\\
+0&0&1&0&1&0\\
+0&0&0&1&1&b
+\end{array}\right].
+\]
+Adding all four rows gives \(0=1\xor b\). Hence \(F_0\) is unsatisfiable. For \(F_1\), put \(u=x_1,v=x_2,w=u\xor v\). Every solution takes the form
+\[
+                (u,v,w,1\xor w,w).
+\]
+The first two bits are arbitrary. The four words are \(00010,01101,10101,11010\). Each satisfies all four groups. Here the consistent system has rank three and two free coordinates, and its entire solution set survives the original clause tests.
+
+\heading{Recorded events}
+All four configurations in the study returned the following counters. The algebra completion flag records either a verified word or a contradiction on the initial algebraic attempt.
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Input & Parity rows & Binaries & Links & Completed & Conflicts & Splits\\
+\midrule
+\(F_1\) & 2&4&2&1&0&0\\
+\(F_0\) & 2&4&2&1&1&0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Both runs finish before the adaptive pass and before any main search split. These examples isolate the interaction between extracted equations. They cannot distinguish the competing branch policies.
+
+\newpage
+\section{Computational checks}\label{sec:checks}
+We used the original Unified constructor, the improved Unified-256 constructor, Native and Native+. Each received an identical list of normalized signed clauses for each example. We enumerated all \(2^n\) full assignments independently of the solvers. For every satisfiable case we tested membership of the returned word in the resulting table and evaluated the original signed clauses again. For an unsatisfiable case we required both an empty table and a return with no witness.
+
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Input & Variables & Clauses & Assignments & Models\\
+\midrule
+Empty formula & 2&0&4&4\\
+One empty clause & 2&1&4&0\\
+One signed triple & 3&1&8&7\\
+Opposite units & 1&2&2&0\\
+Unit implication chain & 4&4&16&1\\
+Chain with opposite final unit & 4&5&16&0\\
+Inequalities on a square & 4&8&16&2\\
+Inequalities on a triangle & 3&6&8&0\\
+Seven sign patterns & 3&7&8&1\\
+Eight sign patterns & 3&8&8&0\\
+Opposite final link \(F_1\) & 5&16&32&4\\
+Equal final link \(F_0\) & 5&16&32&0\\
+\midrule
+Total across twelve inputs & & &154&19\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\heading{Results}
+All 48 decisions agreed with the tables. The 24 returned witnesses passed both checks, and the other 24 calls correctly reported unsatisfiability. The count of 19 is the sum of the sizes of the twelve model sets. The 24 witnesses count one returned assignment per satisfiable input per solver. Multiple solvers may return the same word.
+
+\heading{Coverage}
+The empty formula retains the two declared but unused variables. The chains test unit propagation. The cycles test a consistent and an inconsistent set of binary links. The sign families share the same support and differ in the number of excluded words. The linked cases check extraction and reduction jointly. The program checks the six reported counters only on those final two cases.
+
+\heading{What remains to test}
+The examples have at most five variables. They do not exercise a 64-bit word boundary, establish that every guarded repair path has run, or measure the cost of wider probing. The harness bypasses the text parser. Performance comparisons would need controlled workloads, resource limits and a declared accounting of compilation and conversion costs. The present experiment gives no timing ranking.
+
+\newpage
+\section{Interpretation and reproducibility}
+The central design choice is to keep two kinds of evidence separate. A propagated equation constrains every remaining solution under the current assumptions. A successful repair guarantees that the preferred side contains a solution whenever the current instance has one. This second guarantee is enough for decision and can be insufficient for preserving the complete solution set.
+
+The search belongs to the binary branching tradition of Davis, Logemann and Loveland~\cite{dll}. Combining parity reasoning with a clause solver has substantial prior work~\cite{xorprior}. Satisfiability-preserving redundancy and its witnesses are also established subjects~\cite{redundancy}. We describe the specific construction used by LockLab. No priority claim for those general ideas or equivalence to a particular redundancy calculus is required. The solver family provides no resolution of the question \(\mathsf{P}=\NP\).
+
+\subsection{Source and build record}
+The source links refer to \href{https://github.com/helenristov/pnp-lab/tree/ed2a99bb36a6c4acde42eabecb58add5ecf6db9e}{revision \texttt{ed2a99bb36a6}}. They retain the directory names of that revision. The following files determine the implementations described here.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \src{benchmarks/unified/locklab.cpp}{Original Unified engine} and \src{benchmarks/unified/locklab.py}{wrapper}. The \src{benchmarks/unified/bound.md}{accompanying analysis} states the original search bound.
+\item \src{benchmarks/unified-256/locklab.cpp}{Unified-256}, \src{benchmarks/unified-256/bits.hpp}{bit operations} and \src{benchmarks/unified-256-adaptive/README.md}{Adaptive study}.
+\item \src{solvers/engine/solver/locklab.cpp}{Native base engine}, \src{solvers/engine/variants.py}{variant assembly}, \src{solvers/engine/legacy/pairpass.py}{pair tests}, \src{solvers/pack.cpp}{clause packing}, \src{solvers/fast.py}{Native}, \src{solvers/candidate.py}{Native+} and \src{solvers/solve.py}{command-line driver}.
+\end{itemize}
+
+The companion archive contains \cert, the literal lists, a source manifest and the expected output. From the extracted directory, run the first command for enumeration only or the second for the compiled comparison with a trusted checkout.
+\begin{quote}\small\ttfamily
+python3 -B verify.py -{}-truth-only\\
+python3 -B verify.py -{}-repo /path/to/pnp-lab
+\end{quote}
+The full run checks 16 source files, copies them to a temporary tree and builds the four configurations. We used Linux x86-64, CPython 3.12.16 with development headers and GNU C++ 14.2.0. Keep assertions enabled. The companion guide describes input conventions and the recorded counters. AI tools assisted with source analysis, drafting and verification. Independent review is pending.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{dll} M. Davis, G. Logemann and D. Loveland. A machine program for theorem-proving. \emph{Communications of the ACM} 5 (1962), 394--397. \doi{10.1145/368273.368557}.
+\bibitem{xorprior} T. Laitinen, T. Junttila and I. Niemel\"a. Extending clause learning SAT solvers with complete parity reasoning. \emph{ICTAI}, 2012. \doi{10.1109/ICTAI.2012.18}.
+\bibitem{redundancy} M. Heule, B. Kiesl and A. Biere. Encoding redundancy for satisfaction-driven clause learning. \emph{TACAS}, 2019. \href{https://doi.org/10.1007/978-3-030-17462-0_3}{\texttt{doi:10.1007/978-3-030-17462-0\_3}}.
+\end{thebibliography}
+\endgroup
+\end{document}

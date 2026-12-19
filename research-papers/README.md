@@ -10,4 +10,20 @@ How much of a Boolean assignment must a representation retain as queries fix mor
 
 **[Read the PDF](01/LockLab-Residual-Rank-Thresholds.pdf)** · [Results and supporting notes](01/) · [LaTeX](01/LockLab-Residual-Rank-Thresholds.tex) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/01/LockLab-Residual-Rank-Thresholds-Source.zip)
 
-The manuscript is open for independent review.
+## 02 · [Projective 3-SAT: Unique-extension reductions and lower bounds on representation cost](02/)
+
+**Helena Ristov** · Working paper · 18 December 2026 · 25 pages
+
+Can a geometric pattern fixed for each input size encode a 3-CNF formula through literal signs alone? The paper gives a construction in which every solution extends uniquely. For its specified reference signing and direct readout, a computer-assisted lower bound rules out one edit per clause plus a fixed allowance in the worst case.
+
+**[Read the PDF](02/LockLab-Projective-3SAT.pdf)** · [Results and supporting notes](02/) · [LaTeX](02/LockLab-Projective-3SAT.tex) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/02/LockLab-Projective-3SAT-Source.zip)
+
+## 03 · [LockLab Unified and Native: Construction and mathematical foundations of a SAT solver family](03/)
+
+**Helena Ristov** · Working paper · 18 December 2026 · 17 pages
+
+How does a solver decide when it can safely keep just one branch? The paper traces Unified through Unified-256 and Adaptive to Native and Native+. It explains the shared algebra, clause propagation and model repairs, then checks four implementations against exhaustive truth tables.
+
+**[Read the PDF](03/LockLab-Unified-and-Native.pdf)** · [Results and supporting notes](03/) · [LaTeX](03/LockLab-Unified-and-Native.tex) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/03/LockLab-Unified-and-Native-Source.zip)
+
+All three manuscripts are working papers pending independent review.

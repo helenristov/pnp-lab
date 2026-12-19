@@ -1,0 +1,748 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={Projective 3-SAT: Unique-extension reductions and lower bounds on representation cost},
+  pdfsubject={Working paper pending review, 18 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Projective 3-SAT}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper pending review\enspace $\cdot$ \enspace 18 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sat}{\mathsf{SAT}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\numP}{\mathsf{\#P}}
+\newcommand{\vset}{\mathcal{V}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\cert}{\texttt{verify.py}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+
+\pdfbookmark[1]{Projective 3-SAT}{title}
+\begin{center}
+{\color{navy}\LARGE\bfseries Projective 3-SAT\\[3pt]
+\Large Unique-extension reductions and lower bounds\\[1pt]on representation cost\par}
+\vspace{8pt}
+{\large Helena Ristov\par}
+\vspace{2pt}
+{\small\itshape LockLab\par}
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.}
+Put a Boolean variable at each point of a binary projective space and one signed disjunction on every line. We give a polynomial-time reduction from 3-CNF in which each source solution has exactly one extension. This yields completeness for decision and counting. We then measure representation cost by the number of lines whose signs change from a specified reference signing. For \(m\) clauses on three distinct variables per clause, the worst-case minimum \(R(m)\) under direct coordinate projection satisfies \(R(1)=4\) and \(m+1\le R(m)\le7m\). A computer-assisted argument gives \(\liminf R(m)/m\ge 1+(3/22)\log_3(3/2)\). For \(m\) disjoint positive clauses, any exact projection using \(m+O(1)\) edits gives at least \(2^{m/5}\) extensions to all but an exponentially small fraction of the minimal solutions. We supply the finite certificates and a separate proof of the reduction using a 63-point construction.
+\end{quotation}
+
+\section{Introduction}
+How much of a Boolean formula can be fixed before its input is known? In the problem considered here, every pair of variables occurs together exactly once. The third variable on its line is prescribed by vector addition. Only the signs of the three literals can change.
+
+For the reference signing defined in Section~\ref{sec:template}, changing one line can already produce exponentially many solutions. This makes the number of solutions alone a poor guide to the cost of representing a particular relation. The issue is whether all the choices made at auxiliary points can be recovered from the original variables.
+
+\begin{theorem}[Representation cost]\label{thm:main}
+In the model of Section~\ref{sec:model}, let
+\[
+  \alpha=\log_3(3/2),\qquad
+  \beta=1+\frac{3\alpha}{22}=1.0503277608\ldots .
+\]
+Then \(R(1)=4\), and for every \(m\ge1\),
+\[
+    m+1\le R(m)\le7m,\qquad
+    R(m)\ge \beta m-O(\log m).
+\]
+\end{theorem}
+
+Thus any fixed allowance of extra edits eventually fails in the worst case. The upper bound permits different readout positions for different inputs. The lower bound allows the same freedom and permits changes even on lines shared by all copies of the forcing construction.
+
+\newpage
+\section{The representation model}\label{sec:model}
+Let \(\F\) denote the field of two elements. The points of \(\mathrm{PG}(D-1,2)\) are the \(N=2^D-1\) nonzero vectors of \(\F^D\). Its lines are precisely the sets
+\[
+                    \{p,q,p\xor q\},\qquad p\ne q,
+\]
+where \(\xor\) denotes vector addition, implemented as bitwise XOR on integer labels. Each pair determines one line and each line contains three pairs. There are \(N(N-1)/6\) lines.
+
+A signing \(T\) assigns one clause to each line. The clause is the ordinary disjunction of the three incident variables, each independently positive or negative. The input to \emph{Projective 3-SAT} specifies \(D\) and the explicit sign triples in lexicographic line order. The dimension may grow. Write \(\Sol(T)\) for the set of assignments satisfying every clause.
+
+\begin{definition}[Projection and extension]\label{def:extension}
+For a source formula \(F\), choose one target point \(p(x)\) for each source variable \(x\). The direct readout \(\pi\) takes a target row \(X\) to \((X_{p(x)})_x\), without complementation. It is exact if \(\pi(\Sol(T))=\Sol(F)\). For \(u\in\Sol(F)\), define its multiplicity
+\[
+                   \mu(u)=|\{X\in\Sol(T):\pi(X)=u\}|.
+\]
+Unique extension means exact projection with \(\mu(u)=1\) throughout.
+\end{definition}
+
+For the edit problem, \(F\) has \(m\ge1\) indexed clauses on three distinct variables each. Count only variables that occur. Take \(k\ge3\) least with \(2^k\ge\lceil5m/2\rceil\), and put \(D=2k+3\). Relative to the single reference signing \(T_D\) of Section~\ref{sec:template}, set
+\[
+ R(m)=\max_{F}\ \min_{T,\pi}\dist(T,T_D),
+ \qquad
+ \dist(T,T_D)=|\{\lambda:T(\lambda)\ne T_D(\lambda)\}|.
+\]
+The minimum ranges over unique-extension representations. A line costs one edit even if all three signs change. Neither the edit locations nor the readout positions need be fixed before \(F\) is known. The minimum places no time bound on the choice of representation.
+
+\subsection{Relation to earlier work}
+Feige and Jozeph~\cite[Theorem 1 and Appendix A]{fj} study polarity choices on fixed factor graphs. Porschen, Speckenmeyer and Zhao~\cite{psz} prove hardness for uniform linear CNF, where two clauses meet in at most one variable. Olson, Soundy and Schroeder~\cite{oss} investigate decision and counting experimentally on formulas derived from partial Steiner triple systems. Our restriction specifies a complete binary projective line system in each dimension. We study bijective projection and line distance from a designated signing on that system. These comparisons leave questions of priority open.
+
+\newpage
+\section{A uniquely satisfied reference signing}\label{sec:template}
+In a signed line with variables in increasing label order, encode negative signs by weights \(1,2,4\), respectively. The digit is exactly the mask of the unique falsifying triple. On labels 1 through 31 list the 155 triples \(i<j<k'\) with \(i\xor j=k'\) in lexicographic order. Use the following three strings in succession, taken from the block of Note 03~\cite{note03}.
+\begin{center}
+\ttfamily\small
+3517331136524356477412473574573411264613721645264412\\
+3331752121447177163155422544116577747265163517311716\\
+313243712577222673654133112477341772167241373312341
+\end{center}
+
+\begin{lemma}[The 31-point block]\label{lem:seed}
+The unique satisfying row of this signing is zero.
+\end{lemma}
+\begin{proof}
+All digits are nonzero, so zero works. We give a finite exhaustion with \texttt{geometric\_check.py}. For a five-bit normal \(a\), let \(P_a\) consist of the nonzero vectors perpendicular to it. Use the normals \(5,24,29\). Since \(5\xor24=29\), every point belongs to at least one of the three hyperplanes. Every pair of hyperplanes intersects in the same seven points, with labels \(2,5,7,24,26,29,31\).
+
+For each hyperplane, enumerate the \(2^{15}\) rows on its points in increasing point order. Reject a row if on any of the 35 internal lines its three bits equal the forbidden digit. The three lists have sizes \(278,157,276\), respectively. Group each list by restriction to the seven common bits. Exactly 12 keys occur in all three lists. Taking the Cartesian product within each key and joining the compatible rows yields 920 complete rows. Test the 64 lines internal to none of the three hyperplanes. The only surviving mask is zero. Every solution determines one such join, so the exhaustion is complete.
+\end{proof}
+
+\subsection{Replicating the block}
+Write the label fields as a marker bit, a group \(g\in\F^{D-5}\) and an offset \(a\in\F^4\). Let \(B=2^{D-5}=4^{k-1}\) be the number of groups. Denote the point classes by
+\[
+ L_a=(0,0,a)\ (a\ne0),\qquad M_{g,a}=(1,g,a),\qquad H_{g,a}=(0,g,a)\ (g\ne0).
+\]
+Call them shared, marker and exterior points. Set \(d=M_{0,0}\). In each group map local labels \(1,\ldots,15\) to \(L_a\) and \(16+a\) to \(M_{g,a}\). This is an injective linear map when extended by zero. The copies overlap only on the shared points. Their 35 common lines receive the same signs. Each copy has 120 remaining \emph{mixed} lines, each with one shared point and two markers in the same group.
+
+\newpage
+Every exterior point \(h=H_{g,a}\) receives a forcing clause on its line through \(d\),
+\begin{equation}\label{eq:force}
+               \neg X_h\vee X_d\vee X_{M_{g,a}} .
+\end{equation}
+The markers belong to distinct groups and the exterior point identifies the clause. These lines are disjoint from the list of block lines. Give every still unassigned line three negative literals. This completes \(T_D\). By Lemma~\ref{lem:seed}, all shared and marker bits are zero. Equation~\eqref{eq:force} then sets every exterior bit to zero, which satisfies the remaining lines.
+
+\section{From ordinary clauses to projective lines}\label{sec:placement}
+We first describe the occurrence construction of Note 03~\cite{note03}. It supplies a direct proof of the correspondence between assignments. Section~\ref{sec:upper} modifies the placement to save edits.
+
+\begin{proposition}[Occurrence construction]\label{prop:placement}
+Let a formula consist of \(m\) indexed triples, each on three distinct variables. Let \(s\) of its variables occur exactly twice. For any \(k\ge3\) with \(2^k\ge m+s\), dimension \(2k+3\) suffices for an explicit unique-extension representation.
+\end{proposition}
+\begin{proof}
+Use the same labels, now split into a marker, two type bits and two \(k\)-bit fields. Define
+\[
+ A_i=(0,01,i,0),\quad B_j=(0,10,0,j),\quad
+ C_i=(0,11,i,i),\qquad 0\le i,j<2^k.
+\]
+All these points are exterior. Put the three occurrences of clause \(i\), numbered from zero, at \(A_i,B_i,C_i\). Give each variable occurring twice a spare point at a distinct unused \(A_j\), \(m\le j<m+s\). Call the occupied points active. A line consisting of active points must have all three types. Since \(A_i\xor B_j=(0,11,i,j)\), its third point is active exactly for the intended occurrence triple with \(i=j<m\).
+
+Release every active point by making its forcing line all-negative. Put the original literal signs on each occurrence triple. For a variable with more than one copy the spare rule gives at least three copies. Order them cyclically and impose, for each successive pair \(p,q\),
+\begin{equation}\label{eq:arrow}
+                       \neg X_p\vee X_q\vee X_{p\xor q}.
+\end{equation}
+The third point is inactive, since no occurrence triple repeats a variable. A cycle uses no unordered pair twice, and the two active endpoints identify its line uniquely. These lines cannot be release lines or occurrence triples. The blocks stay intact.
+
+Every inactive point remains zero by the block clauses and the remaining forcing lines. Thus~\eqref{eq:arrow} enforces a cycle of implications, making the copies equal. A source solution determines every copy and every inactive bit. The remaining all-negative lines each contain an inactive point. Conversely, reading any copy of each variable gives a source solution and recovers the entire target row. This proves the bijection.
+\end{proof}
+
+
+\newpage
+\subsection{Preparing an arbitrary 3-CNF}\label{sec:padding}
+For decision and counting, allow \(m\) clauses of width at most three on \(n\) explicitly listed variables, including unused ones. An ordinary padding trick can change the count. For instance, \(x\vee y\) has three solutions, while the conjunction of \(x\vee y\vee z\) and \(x\vee y\vee\neg z\) has six. We use a fixed auxiliary assignment instead.
+
+\begin{lemma}\label{lem:normalize}
+Every such input has a unique-extension normalization with \(M=m+3n+7\) indexed triples on distinct variables within each triple. Each listed and auxiliary variable occurs at least three times.
+\end{lemma}
+\begin{proof}
+Introduce fresh \(a,b,c\). On this support add the seven clauses forbidding the seven nonzero assignments. This leaves only \(000\). Reserve one triple for each input clause. Replace a tautology by \(\neg a\vee b\vee c\). Otherwise remove repeated literals, retain a width-three clause and use the following replacements for smaller widths.
+\begin{center}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Reduced clause}&\textbf{New triple}&\textbf{Value at \(a=b=c=0\)}\\
+\midrule
+\(u\vee v\)&\(u\vee v\vee a\)&\(u\vee v\)\\
+\(u\)&\(u\vee a\vee b\)&\(u\)\\
+Empty&\(a\vee b\vee c\)&False\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For every listed \(x\) add \(x\vee\neg a\vee b\), \(x\vee\neg b\vee c\) and \(x\vee\neg c\vee a\). They accept both values of \(x\) at the forced auxiliary assignment. This preserves the free choices of unused variables. The clause count and occurrence claim follow directly. Every solution has precisely the indicated extension and conversely.
+\end{proof}
+
+\begin{theorem}[Decision and counting]\label{thm:complete}
+Projective 3-SAT is \(\NP\)-complete. Counting its solutions is \(\numP\)-complete under parsimonious reductions.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:normalize}, then Proposition~\ref{prop:placement} with no spares. For this reduction take the least \(k\ge3\) with \(2^k\ge M\). This gives \(N=8\cdot4^k-1=O(M^2)\) and \(O(M^4)\) explicitly written clauses. The assignments correspond bijectively. The reduction changes at most \(3M\) forcing lines, \(3M\) implication lines and \(M\) occurrence lines. Standard 3-SAT and parsimonious counting completeness~\cite[Theorem 7]{trevisan} give hardness. Guessing one bit per point and checking all lines verifies membership, with one accepting branch per satisfying assignment.
+\end{proof}
+
+For the edit bounds we return to the fixed dimension of Section~\ref{sec:model}. Our test family is \(F_m=\bigwedge_{i=1}^m(x_i\vee y_i\vee z_i)\) on \(3m\) distinct variables.
+
+\newpage
+
+\section{An upper bound by sharing occurrences}\label{sec:upper}
+A variable occurring twice is expensive in the separate occurrence construction. The two opposite implications would use the same line, so a third point is needed to close the cycle. If the clauses can share a point instead, the cost falls from three releases and three implications to one release. We show how to realize enough of these savings simultaneously.
+
+\begin{theorem}[Flexible placement]\label{thm:upper}
+For every \(m\ge1\), a polynomial-time construction gives \(R(m)\le7m\). It leaves all shared and mixed lines of \(T_D\) unchanged.
+\end{theorem}
+
+\subsection{Selecting shared positions}
+Delete duplicate clauses, leaving \(n\le m\) clauses on the same variables with the same solutions. Count occurrences after deletion. Form a multigraph with one vertex per clause and an edge for each variable occurring exactly twice, joining the clauses that contain it. Maximum degree is three, and the graph has no loops.
+
+\begin{lemma}\label{lem:selection}
+In any connected component with \(v\) vertices and \(s'\) edges, one can select \(p'\) edges and color them \(A\) or \(B\) so that incident selected edges have different colors and no parallel pair is selected. One can achieve \(5p'\ge 2s'\), except in a two-vertex component with three edges, where one can select one edge.
+\end{lemma}
+\begin{proof}
+Isolated vertices need no edges. For two vertices choose one edge. Otherwise take a spanning tree and properly color its edges with three colors. At the root assign distinct colors to the child edges. At each other vertex at most two child edges remain, and both available colors differ from the parent edge color. Keep the two largest color classes. They contain at least
+\[
+ \left\lceil\frac{2(v-1)}{3}\right\rceil
+   =\left\lfloor\frac{2v}{3}\right\rfloor
+\]
+edges and no parallel pair. For \(v\ge10\), five times this number is at least \(10(v-1)/3\ge 3v\ge2s'\). For \(v=3,5,6,7,8,9\) the counts are at least \(2,3,4,4,5,6\), respectively, sufficient since \(s'\le\lfloor3v/2\rfloor\). For \(v=4\) two edges suffice unless \(s'=6\). Then every degree is three. The simple graph obtained by ignoring multiplicities has a spanning path. Indeed, otherwise a spanning tree must be a star, and any extra edge between leaves gives a spanning path. Star support alone would force degree nine at the center. Take a representative edge for each step of the path and alternate colors.
+\end{proof}
+
+\subsection{Placing the clauses}
+Use the following points, writing the marker first, followed by the two type bits and two \(k\)-bit indices.
+\[
+ A_i=(0,01,i,0),\qquad B_j=(0,10,0,j),\qquad C_{ij}=(0,11,i,j).
+\]
+Each clause receives one slot of each type. Place the variable of a selected edge in the slot of its color at both endpoints. Fill remaining slots arbitrarily. Within each of the first two types, give a selected pair a common index and every other slot a fresh index. The clause with indices \((i,j)\) uses \(A_i,B_j,C_{ij}\). Two clauses with the same pair would share two selected parallel edges, which the lemma excludes.
+
+\newpage
+For each unselected twice-occurring variable add one spare \(A\) point with a fresh index. With \(s\) twice-occurring variables in total before selection, the larger index demand is at most \(n+s\le 5m/2\le 2^k\). Declare the placed points and spares active. All are exterior points. An all-active line must have all three types because their type bits sum to zero. Since \(A_i\xor B_j=C_{ij}\), the all-active lines are exactly the intended clause lines.
+
+\subsection{Installing signs and counting edits}
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Release every active point by making its forcing line all-negative. The blocks force all marker and shared bits to zero, and the unchanged forcing lines set all inactive exterior bits to zero. Write \(Y_p=X_p\) for the logical bit of an active point, with the following exception.
+
+For each component on two vertices with three edges, choose a negative literal in one of its clauses. Such a literal exists since duplicate clauses were deleted. Select its variable as the shared \(A\) point. For every positive literal in that same clause use \(Y_p=\neg X_p\) at its occurrence there. Now the physical signs of this clause are all negative, as in \(T_D\). Only unshared occurrences were complemented. Each affected variable has an ordinary copy in the other clause, so all direct readouts remain available.
+
+On each clause line put its source literals evaluated on the logical bits. For each variable with multiple points, arrange them in a directed cycle and impose on each arc \(p\to q\)
+\[
+                   \neg Y_p\vee Y_q\vee X_{p\xor q}.
+\]
+Every cycle has length at least three. Its third point on each arc is inactive, since a source clause cannot contain the same variable twice. Each arc uses a distinct unordered pair of active points. Each cycle line has exactly two active points, which identify its arc uniquely. Clause lines have three active points, whereas releases have one. No line receives conflicting instructions. Their implications force equality around every cycle. The remaining all-negative lines have an inactive point. Consequently every source solution determines exactly one extension, and every target solution reads out a source solution.
+
+Let \(p\) be the number of selected edges, \(u\) the number of singletons and \(h\) the number of three-edge components on two vertices. There are \(3n+s-2p\) releases and \(3n+s-u-3p\) arcs, since \(u+p\) variables now have just one point. At most \(n-h\) clause lines change. Summing Lemma~\ref{lem:selection} gives \(5p+h\ge2s\), hence
+\[
+       t\le 7n+2s-u-5p-h\le7n\le7m.
+\]
+All choices take polynomial time, including writing the \(O(m^4)\) output clauses.
+\end{proof}
+
+\begin{proposition}[Frozen blocks]\label{prop:frozen}
+For \(F_m\), if all shared and mixed lines stay fixed, the minimum edit count is \(4m\).
+\end{proposition}
+\begin{proof}
+All \(3m\) readouts must vary and be distinct. The blocks force the marker and shared points to zero. Thus the readouts are exterior and each needs a separate forcing edit admitting both values. Lift a solution with one true bit per triple. Lowering any one of the \(m\) true readouts alone must falsify a clause. In the lift that clause had the lowered bit as its sole true literal, so different switches require distinct clauses. None can be a readout release or an unchanged all-negative line. These \(m\) further edits are necessary. Separate occurrence triples attain the bound with \(3m\) releases and \(m\) positive clauses.
+\end{proof}
+
+
+\newpage
+\section{Counting families closed under AND}\label{sec:cover}
+For a signed target let \(r\) be the number of edited shared lines, \(q_g\) the number of mixed edits in group \(g\), and \(f\) the number of all other edits, called exterior edits. These include changed forcing lines. Put \(e=\sum_g q_g\) and \(t=r+e+f\). A group with \(q_g=0\) is intact. Write \(\eta=X_d\). If \(t<B\), at least one group is intact.
+
+\subsection{Local rows and shared patterns}
+The shared pattern \(\ell\) and the marker row \(y\) of a group are encoded by
+\[
+      \ell=\sum_{a:X_{L_a}=1}2^{a-1},\qquad
+      y=\sum_{a:X_{M_{g,a}}=1}2^a .
+\]
+We also view each mask as its set of true offsets. For fixed \(\ell\), let \(\RR_\ell\) be the marker rows satisfying all original mixed lines. The shared clauses have yet to be imposed.
+
+\begin{lemma}[Local data]\label{lem:local}
+Exactly 51 shared patterns have nonempty \(\RR_\ell\), with 92 pairs \((\ell,y)\) in total. Each such row family is closed under intersection. The maximum number of these patterns surviving deletion of \(r=0,1,2,3,4\) shared clauses is \(1,3,4,6,8\), respectively.
+\end{lemma}
+\begin{proof}
+Repeat the hyperplane join of Lemma~\ref{lem:seed} with only the 120 mixed clauses. Each hyperplane now has 28 internal clauses. The join yields 38,992 candidates. Checking all mixed clauses leaves 29 patterns with one row, 15 with two rows, three with three rows, two with four rows and two with eight rows. For each pattern test all pairs of rows for intersection closure. Record the subset of the 35 shared clauses violated by the pattern. For each deletion set of the stated size count the recorded subsets it contains and take the maximum. The exact loops are in \texttt{check\_blocks.py}, \texttt{check\_capacity.py} and \texttt{check\_equality.py}. Every surviving row must appear in the join. Deleting an edited clause before it is replaced can only enlarge the set tested.
+\end{proof}
+
+\heading{A single edit with many effects}
+On the shared line \(\{3,13,14\}\), change digit 35 from 2 to 0. The same enumeration leaves just \(\ell=6442\), with rows \(S=\{3,6,8,9,13,14,15\}\) and \(S\cup\{10\}\). The pair sums \(S\xor S=\{a\xor b:a,b\in S\}\) exhaust the offsets. Every exterior point is therefore the sum of two true markers in different groups. Neither marker is \(d\), since \(0\notin S\). The all-negative line forces that exterior bit to zero. Conversely, with all exterior bits zero every choice of the optional markers works. This one shared edit yields exactly \(2^B\) target solutions.
+
+\newpage
+\subsection{The cover bound}
+A family of Boolean rows is \emph{meet-closed} if it contains the coordinatewise AND of each pair. Products, intersections and direct coordinate projections preserve meet closure. A cover may overlap, but every piece must lie in the family being covered.
+
+A minimal solution of \(F_m\) under coordinatewise order chooses exactly one true bit in each triple. The AND of two distinct minimal solutions makes at least one triple zero. Thus any meet-closed family of target solutions projects to at most one of the \(3^m\) minimal solutions. This also explains the restriction to direct readout. Complementing an output coordinate need not commute with AND.
+
+\begin{lemma}[Mixed edits]\label{lem:mixed}
+At any of the 51 patterns, the rows allowed in a group after \(q\) mixed edits can be covered by \(2^q\) meet-closed families.
+\end{lemma}
+\begin{proof}
+For \(q=0\) use Lemma~\ref{lem:local}. For \(q\ge16\) use singleton rows. Appendix~\ref{app:cert} gives the finite exhaustion for every remaining edit count and proves the validity of its pruning rules.
+\end{proof}
+
+\begin{lemma}[Conditioned covers]\label{lem:pinned}
+Fix one of the 51 patterns \(\ell\), a value of \(\eta\) and any further coordinates to constants. If \(b\) of the exterior edits touch a fixed coordinate, the remaining solution family admits a meet-closed cover of size at most
+\[
+                         2^{e+b}3^{f-b}.
+\]
+The same bound holds if \(b\) counts only some of the edits touching fixed coordinates.
+\end{lemma}
+\begin{proof}
+Take the product of the group covers and intersect with the specified coordinate values. An unchanged exterior line is all-negative or, with \(\eta\) fixed, an implication or a tautology. Each is preserved by AND. For each changed exterior line select a true literal, giving at most three cases. When a coordinate is fixed, a satisfied line costs one case and a remaining clause of width at most two costs at most two. Intersect the cases with the group cover. Each case fixes only literals and therefore preserves closure. Multiplication gives the estimate.
+\end{proof}
+
+When no additional bits are fixed, \(\eta\) costs at most a factor of two. For the smallest numbers of shared edits we can count its two values more carefully. We do this next to obtain a strict finite bound even if several target solutions may project to the same source row.
+
+\newpage
+\subsection{A strict bound at every size}
+\begin{proposition}\label{prop:strict}
+Every exact direct projection onto \(\Sol(F_m)\) needs at least \(m+1\) edits.
+\end{proposition}
+\begin{proof}
+Suppose \(t\le m\). Then \(B\ge25m^2/16>t\). If \(r\ge2\), Lemma~\ref{lem:local} leaves at most \(4,6,8\) patterns at \(r=2,3,4\), and at most 51 thereafter. In each case the bound is strictly less than \(3^r/2\). Sum Lemma~\ref{lem:pinned} over patterns and the two values of \(\eta\). The result is strictly less than \(3^t\), hence too small.
+
+Suppose \(r\le1\). The only possible patterns have the following intact rows. The indices of shared clauses start at zero in the ordered list of the 35 shared lines.
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Pattern}&\textbf{Violated index}&\textbf{Intact rows}\\
+\midrule
+0&None&\(\varnothing\)\\
+2&12&\(\varnothing,\{14\}\)\\
+514&12&\(\{14\},\{0,14\}\)\\
+6442&18&\(S,S\cup\{10\}\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Thus one shared edit allows a subset of either \(\{0,2,514\}\) or \(\{0,6442\}\). With no shared edit only 0 is possible. If \(e\ge2\), summing over at most \(3^r\) patterns and both values of \(\eta\) gives at most \(2(2/3)^e3^t<3^t\).
+
+If \(e=1\), fix a pattern and split group zero by \(\eta\). The product of the marker covers, summed over this split, has size at most two, except at 514 where it is at most four. When group zero is intact this follows from the table and Lemma~\ref{lem:mixed}. Otherwise delete the one edited mixed line. For each of the four patterns and 120 choices, partition the rows by offset 0 and then into chains under inclusion. The summed counts are at most two, or four at 514. This follows from \texttt{check\_equality.py} by separating the zero-violation and one-violation buckets as in Appendix~\ref{app:cert}. Any new signs preserve each chain after restriction. Including exterior edits gives at most \(2\cdot3^f\) for \(r=0\) or \(8\cdot3^f\) for \(r=1\), both strictly below \(3^t\).
+
+If \(e=0,r=1\), within either pattern list the shared rows are nested. All marker rows for a lower pattern are subsets of every row for a higher one. At a single pattern each local list is a chain. Thus the block relation is meet-closed, costing at most \(2\cdot3^f\) after splitting by \(\eta\) and imposing exterior edits. Finally if \(r=e=0\), each of the \(3m\) distinct varying readouts needs its own changed forcing line. All cases contradict the budget or the required cover size.
+\end{proof}
+
+
+\newpage
+\section{Unique extension and the cost of sharing}\label{sec:sharing}
+The preceding argument permits duplicate extensions. To quantify the cost of limiting duplicates we count how many source rows can have small fibers. Write \(B=4^{k-1}\), so \(B\ge25m^2/16\), and retain \(\alpha,\beta\) from Theorem~\ref{thm:main}.
+
+\begin{theorem}[Multiplicity bound]\label{thm:mult}
+Let \(m\ge20\) and suppose a target signing obtained by \(t\le11m/10\) edits projects exactly onto \(\Sol(F_m)\). Put
+\[
+       K=102(16B)^{18},\qquad c=20\alpha/22.
+\]
+Let \(L\) count the minimal source solutions \(u\) with \(\mu(u)<2^{m/5}\). Then
+\begin{equation}\label{eq:mult}
+              L\le K\,3^{(t+c)/\beta}.
+\end{equation}
+\end{theorem}
+We prove the theorem in steps. For each of the \(L\) source solutions select a target extension minimal under inclusion of its true bits. Call this its lift. A strict decrease of a lift cannot be a target solution. It would either project below a minimal source solution or contradict minimality in the same fiber.
+
+\subsection{Where a lift can differ from its least row}
+Fix a lift, its shared pattern \(\ell\), and \(\eta=X_d\). Some group is intact. By Lemma~\ref{lem:local}, \(\RR_\ell\) has a least row \(A=\bigcap_{Y\in\RR_\ell}Y\). In each edited exterior clause choose one true literal. Let \(J\) contain group zero, the mixed-edited groups and the group of each chosen positive marker or exterior literal. Thus \(|J|\le t+1\).
+
+\begin{lemma}\label{lem:support}
+Every true exterior bit occurs as a chosen positive literal. Outside \(J\) all exterior bits are zero and every marker row equals \(A\).
+\end{lemma}
+\begin{proof}
+An unchosen true exterior bit could be set to zero. Its unchanged occurrences are all negative and every edited clause involving it keeps its chosen witness. Thus it would contradict minimality. Now consider a group outside \(J\). Reducing its marker row to \(A\) respects its intact mixed clauses and can only help unchanged all-negative clauses. No true exterior bit in this group needs a forcing witness. The bit \(X_d\) is in group zero and does not change. No chosen positive witness is lost, and a chosen true negative stays true. A strict reduction is therefore impossible.
+\end{proof}
+
+The argument locates all exceptional rows in at most \(t+1\) groups, even though a single shared edit may affect every group. The next step exploits the remaining quadratic number of groups.
+
+\newpage
+\subsection{Simultaneous changes in unused groups}
+Call a group \emph{fresh} for the lift if its index lies outside \(J\cup(J\xor J)\), it has no readout, and it contains no marker or exterior point of an edited exterior line. Here \(J\xor J=\{i\xor j:i,j\in J\}\). The number \(G\) of fresh groups satisfies
+\begin{equation}\label{eq:fresh}
+ G\ \ge\ B-\frac{(t+1)(t+2)}2-3m-3f\ \ge\ m^2/2 .
+\end{equation}
+Indeed zero belongs to \(J\), and each unordered pair of distinct indices adds at most one sum. There are \(3m\) readouts and at most \(3f\) endpoints to avoid. Substitution of \(B\ge25m^2/16\), \(f\le t\le 11m/10\) and \(m\ge20\) gives the second inequality.
+
+\begin{lemma}[Independent changes]\label{lem:fresh}
+Consider either replacing \(A\) by a fixed strictly larger intact row or turning on one exterior bit at a fixed offset. Such a change cannot be legal individually at every fresh group of the chosen lift.
+\end{lemma}
+\begin{proof}
+Each fresh group is nonzero. Half the binary linear functionals on the group space take value 1 there, so one functional takes value 1 on at least \(G/2\) fresh groups. From these repeatedly select an index \(g\) and discard every remaining index in \(g\xor J\), including \(g\). At most \(|J|\) indices are discarded per selection. This leaves a selected set of size at least
+\[
+                 \frac G{2|J|}\ge \frac{m^2}{4(1.1m+1)}\ge m/5.
+\]
+The sum of two distinct selected indices lies outside \(J\) by construction and has functional value zero, so it is unselected.
+
+Suppose the proposed change works separately in each fresh group. Apply it in any subset of the selected groups. A clause that sees a change in only one group is satisfied by the individual test. Two new points from different groups are of the same kind and sum to an exterior point in an unselected group outside \(J\). Its bit is zero by Lemma~\ref{lem:support}. The line is unchanged and all-negative. In the marker case neither new point is \(d\), so the line is not a forcing line. This accounts for every interaction.
+
+These subsets give distinct target solutions with all readouts unchanged. There are at least \(2^{m/5}\) of them, contradicting the definition of the chosen fiber.
+\end{proof}
+
+Only this step needs an upper bound on fiber size. The threshold \(2^{m/5}\) follows from the number of compatible changes, independently of the later cover count.
+
+\newpage
+\subsection{True points that prevent an extra extension}
+Put \(O=(\bigcup_{Y\in\RR_\ell}Y)\setminus A\). For \(a\in O\), define \(Y_a\) as the intersection of all intact rows containing \(a\). This is itself an intact row by Lemma~\ref{lem:local}. Call an exterior offset \(h\) \emph{eligible} if \(\eta=1\) or \(h\in A\). At a fresh group its forcing clause allows the exterior bit to be turned on.
+
+\begin{lemma}\label{lem:blockers}
+The following witnesses exist in each chosen lift.
+\begin{enumerate}
+\item For every \(a\in O\) there is a true \(H_{u,h}\) and a \(b'\in Y_a\setminus A\) such that \(b'\xor h\in A\).
+\item For every eligible \(h\) there is a true \(M_{v,j}\ne d\) such that \(h\xor j\in A\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Replace \(A\) by \(Y_a\) in a fresh group \(g\). Mixed clauses hold. Unchanged forcing clauses can only improve and no edited exterior line is touched. By Lemma~\ref{lem:fresh} the change fails somewhere. A failing all-negative line must contain a new marker at offset \(b'\), a true exterior bit \(H_{u,h}\) and a second true marker in group \(g\xor u\). Two markers in the same group would give a mixed line. By Lemma~\ref{lem:support}, \(u\in J\). Thus \(g\xor u\notin J\) and the second marker's offset \(b'\xor h\) belongs to \(A\).
+
+Next turn on \(H_{g,h}\) at an eligible offset in a fresh group. Its forcing clause holds. An all-negative line through a shared point would need another true exterior bit in group \(g\). Two old true exterior bits would force \(g\in J\xor J\). Both are impossible. Failure somewhere therefore requires two true markers on an all-negative line. At least one is outside \(J\), hence has offset in \(A\). The other has offset \(j\) as claimed. Neither is \(d\), since its line with \(H_{g,h}\) would be the forcing line.
+\end{proof}
+
+Part 1 rules out \(A=\varnothing\) with \(O\ne\varnothing\). The six excluded masks are \(2,64,66,1026,1088,1090\). On the other 45, direct intersection and union of the intact rows give \(|O|\le2\) and \(|A|\le10\). On deleting one mixed clause at most four marker positions vary. To check this, collect all rows with no violations or with just the deleted position violated. Count the bits in their union minus their intersection for all \(45\cdot120\) deletions. The largest count is four (\texttt{check\_capacity.py}).
+
+Partition the lifts by \(\ell,\eta\) and the identities of one such witness point per offset in each part. Break ties in label order, using the least admissible \(b'\) once \(H_{u,h}\) is fixed. There are at most \(51\cdot2(16B)^{2+16}=K\) classes. Within one class all the recorded points are true.
+
+\newpage
+\subsection{The number of coordinates available to a class}\label{sec:charge}
+Fix a nonempty class of \(s\) lifts. Let \(b\) count the edited exterior lines touching \(d\) or any recorded point. Write
+\[
+ E=\{g:q_g>0\},\quad Z=E\cup\{0\},\quad z=|Z|\le |E|+1,\quad
+ a_0=|A|,\quad o=|O|.
+\]
+All these sets and numbers are fixed in the class. For \(q\ge1\) use \(w_1=4\) and \(w_q=16\) for \(q\ge2\). This bounds the number of positions that vary after deleting the \(q\) edited mixed clauses in a group. The enlarged row family includes \(A\).
+
+\begin{lemma}\label{lem:charge}
+The number \(V\) of readout coordinates varying in the class satisfies
+\[
+                      V\le22e+10b+20\le22(e+b)+20 .
+\]
+\end{lemma}
+\begin{proof}
+We bound all coordinates that can vary. Shared coordinates are fixed. Charge at most \(w_{q_g}\) marker positions for \(g\in E\), plus at most two if group zero is intact.
+
+\heading{Outside \(Z\)}
+If an intact row in group \(g\notin Z\) uses optional offset \(a\), it contains \(Y_a\). Use the recorded \(H_{u,h}\) and \(b'\) from Lemma~\ref{lem:blockers}. Unless \(g\xor u\in Z\), the line
+\[
+                 \{M_{g,b'},H_{u,h},M_{g\xor u,b'\xor h}\}
+\]
+has three true bits. Both marker groups are nonzero, so this line had to change. It is counted in \(b\). For each \(a\), at most \(z\) groups have \(g\xor u\in Z\). Each edited line can affect at most two marker groups with at most two optional offsets apiece. Thus at most \(oz+4b\) optional positions outside \(Z\) can be true.
+
+\heading{Exterior bits}
+For eligible \(h\), use the recorded \(M_{v,j}\ne d\). If \(H_{g,h}\) is true, then \(g\xor v\in Z\) or the line through these points and \(M_{g\xor v,h\xor j}\) was edited. Otherwise the third bit is mandatory and neither marker is \(d\). This gives \(z\) positions per eligible offset plus \(b\) overall, since each such line has only one exterior point.
+
+For \(\eta=0\) and \(h\notin A\), a true exterior bit requires a changed forcing line, costing at most \(b\) positions overall, or a true marker at the same group and offset. Outside \(Z\) this adds at most \(oz+4b\). In a group in \(E\) it adds at most \(\min(w_{q_g},16-a_0)\), since \(A\) belongs to the enlarged family. There are no exterior points in group zero.
+
+\newpage
+\heading{Adding the charges}
+Use \(z\le|E|+1\). Allocate one unit of every term proportional to \(z\) to each mixed-edited group. The charges per group are bounded by the following table.
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+&\textbf{Charge for \(q\) edits}&\(\boldsymbol{q=1}\)&\(\boldsymbol{q\ge2}\)\\
+\midrule
+\(\eta=1\)&\(w_q+o+16\)&22&34\\
+\(\eta=0\)&\(w_q+2o+a_0+\min(w_q,16-a_0)\)&22&36\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We used \(a_0\le10\) and \(o\le2\). Each charge is at most \(22q\). The extra unit of \(z\) costs at most \(\max(o+16,2o+a_0)\le18\). The possible two positions of group zero and the terms \(4b+b+b+4b\) give the claimed bound.
+\end{proof}
+
+\subsection{Two bounds on the same class}
+\begin{proof}[Proof of Theorem~\ref{thm:mult}]
+Each triple with \(j=0,1,2,3\) varying readouts can have at most \(1,1,2,3\) singleton patterns, respectively. These counts are at most \(3^{j/3}\). The readouts are distinct, so multiplication across triples gives
+\begin{equation}\label{eq:positions}
+      \log_3 s\le V/3\le \bigl(22(e+b)+20\bigr)/3 .
+\end{equation}
+For the second count consider all target models with the same shared bits, \(X_d\), and recorded points set to their class values. We impose neither the witness selection rule nor minimality. This enlargement matters since the selection rule itself need not preserve closure. Lemma~\ref{lem:pinned} covers this larger family. Each piece contains at most one of our chosen lifts because their minimal projections are distinct. Hence
+\[
+     \log_3 s\le (e+b)\log_3 2+f-b\le t-\alpha(e+b).
+\]
+Substitute \(e+b\ge(3\log_3s-20)/22\) from~\eqref{eq:positions} to obtain \(\beta\log_3s\le t+c\). Summing over the at most \(K\) classes proves~\eqref{eq:mult}, including \(L=0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:upper}, Proposition~\ref{prop:strict} and Theorem~\ref{thm:single} give the finite assertions. Under unique extension all \(3^m\) minimal solutions have multiplicity one. Thus for \(m\ge20\)
+\begin{equation}\label{eq:finite}
+           R(m)\ge\beta\bigl(m-\log_3 K\bigr)-c .
+\end{equation}
+If the optimum for \(F_m\) exceeds \(1.1m\), this holds directly since \(\beta<1.1\). Otherwise apply Theorem~\ref{thm:mult}. The prescribed \(B\) is \(\Theta(m^2)\), giving the logarithmic correction.
+\end{proof}
+
+
+\newpage
+\section{Consequences and limitations}\label{sec:discussion}
+\begin{corollary}\label{cor:large}
+For disjoint positive triples, if exact direct projections use \(t\le m+O(1)\) edits, then all but an exponentially small fraction of their minimal source rows have at least \(2^{m/5}\) extensions.
+\end{corollary}
+\begin{proof}
+The hypothesis puts \(t\) within the range of Theorem~\ref{thm:mult} for all sufficiently large \(m\). Divide~\eqref{eq:mult} by \(3^m\) and use \(\log_3K=O(\log m)\) to obtain
+\[
+              L/3^m\le 3^{-(1-1/\beta)m+O(\log m)}.
+\]
+The exponent has negative linear coefficient, proving the claim.
+\end{proof}
+The statement concerns the \(3^m\) minimal solutions among \(7^m\) total solutions. It is conditional on an exact projection of the stated cost. Its proof does not construct one. The same argument excludes \(m+o(m)\) edits under unique extension.
+
+\subsection{Reading the bound}
+The cost counts distinct lines whose signs change. Changing several signs on the same line costs one edit. For example, allowing one change per source clause and a further thousand changes still gives a fixed additive allowance. For sufficiently large \(m\) the lower bound exceeds that budget. Equation~\eqref{eq:finite} gives the following guarantees after rounding up.
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\textbf{Source clauses}&\textbf{Edits required at least}&\textbf{Excess over \(m\)}\\
+\midrule
+10,000&10,117&117\\
+100,000&104,575&4,575\\
+1,000,000&1,049,775&49,775\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These are guaranteed lower bounds, with no assertion of equality. Unique extension has a second use. Under an exact projection, the target count is \(\sum_u\mu(u)\), and a uniform target sample projects to \(u\) with probability proportional to \(\mu(u)\). Equal positive multiplicities preserve uniformity. Unique extension preserves both counts and uniformity. The corollary by itself does not prove a sampling bias.
+
+\subsection{Open questions}
+One may ask whether \(R(m)/m\) converges, whether its lower limit is at least two, and whether sharing beyond the two occurrence positions in Section~\ref{sec:upper} can improve the upper bound. The lower estimates concern one specified signing and direct readouts. Neither the 63-point variant below nor arbitrary decoders inherit them automatically. A lower bound on edit distance gives no time lower bound for deciding satisfiability. In particular, the test family itself is satisfied by setting every variable to one.
+
+\newpage
+\appendix
+\section{An alternative forcing construction by hand}\label{app:hand}
+The reduction of Section~\ref{sec:placement} can also use the following block. It separates the complexity claims from the computer check of the 31-point signing.
+
+\begin{proposition}
+There is an explicit signing of the 651 lines on the 63 nonzero points of \(\F^6\) whose only model is zero.
+\end{proposition}
+\begin{proof}
+Write points as \((u,y)\) for three-bit \(u,y\) labeled 0 through 7. The seven points with \(y=0\) form the axis. For each \(y\ne0\) its fiber has eight points. Use \(+\) for XOR. Define \(t_p(y)=0\) for \(1\le p\le3\) and \(t_p(y)=y\) for \(4\le p\le7\). For every \(p,y\ne0\) put
+\[
+        \neg X_{p,0}\vee X_{t_p(y),y}\vee X_{t_p(y)+p,y}.
+\]
+The difference of the two fiber endpoints identifies \(p\), so these 49 lines are distinct. All lines across three nonzero fibers are all-negative except those over \(\{1,2,3\}\). On those lines use negative literals in fibers 1 and 2 and a positive literal in fiber 3.
+
+If \(X_{p,0}=1\), select one true endpoint \(t_p(y)+a_y p\) per fiber, \(a_y\in\F\). On each ordinary fiber triple \(i+j=k'\) we must have \(a_i+a_j+a_{k'}=1\). Indeed \(t_p\) is linear, so parity zero gives an all-true forbidden line. Each fiber belongs to an ordinary triple. If both its endpoints were true, changing just its selection would violate one of these parities. Thus the selected endpoint is unique. Adding the equations on \(\{1,4,5\},\{2,4,6\},\{3,5,6\}\) gives \(a_1+a_2+a_3=1\). But the exceptional signs force the sum of the selected points in fibers 1 and 2 to be true in fiber 3. Uniqueness there gives \(a_3=a_1+a_2\), a contradiction.
+
+With the axis zero, work in a fixed nonzero fiber. The reserved pairs all touch a center \(0\) or \(y\). Among the other six labels take a directed cycle in increasing order, using clauses \(\neg U\vee V\vee Z\) where \(Z\) is the zero axis variable of the pair. On the chord from the first label to the third use \(\neg U\vee\neg V\vee Z\). The cycle forces equality and the chord excludes six ones. Each center has a free pair to one of these six, since at most four pairs from that center to the six were reserved. Direct one implication from each center to its least available neighbor. This forces the centers to zero. Assign all remaining lines three negatives. Zero satisfies every clause.
+\end{proof}
+For embedding, use five low bits and map \(32a+j\) to \(a u\xor j\), where \(u\) has marker one and five low zeros. Label the local points by \(8y+u'\). The copies agree on the low subspace, and with \(k\ge3\) the active types lie outside it. The same occurrence construction and proof of Theorem~\ref{thm:complete} apply.
+
+\newpage
+\section{The price of prescribed copies}\label{app:rigid}
+Suppose the target solution set must consist exactly of the words from Proposition~\ref{prop:placement}, with the original separate occurrence positions, an extra copy for each twice-occurring variable, and every inactive bit zero. All copies are uncomplemented. The following optimum concerns that additional constraint.
+
+\begin{proposition}
+For positive triples with distinct supports, \(u\) singly occurring and \(s\) twice-occurring variables, the prescribed words require exactly \(7m+2s-u\) edits.
+\end{proposition}
+\begin{proof}
+There are \(a=3m+s\) active bits. Each takes both values across valid words, so its forcing line must change and must allow both values. Now begin with all active bits one. Lower just one copy of a variable with multiple copies. This is forbidden. A rejecting line must have had that copy as its sole true literal in the initial word. Distinct copies require different lines. A changed release admits either value, an unchanged all-negative line cannot reject a decrease, and no block line contains an active bit. Thus \(a-u\) additional changes are required.
+
+For each clause support set exactly its three source variables to zero and copy consistently. Restoring any one of those variables gives a valid word because only two variables then remain zero. Thus any rejecting line must contain a positive copy of each of the three variables. Different supports require different lines. These lines have three true literals at the initial word, separating them from the single-copy witnesses. They require \(m\) more changes. The sum \(a+(a-u)+m\) is attained by the occurrence construction.
+\end{proof}
+
+\heading{Worst cases}
+The same expression is an upper bound for any signs. If all variables occur at least three times the maximum is \(7m\) for \(m\ge4\), attained by cyclic triples of consecutive indices modulo \(m\). In general write \(H\) for the number of occurrences in variables of degree at least three. The bound becomes \(10m-2u-H\). For odd \(m\) either \(u\ge1\) or \(H\ge3\), by parity. For even \(m\ge4\), take a cycle with a matching of opposite vertices. Give each edge a variable and each vertex the positive triple of its incident edges. This gives \(10m\). For odd \(m\ge5\) subdivide an edge of the preceding even graph and add one private variable at the new vertex. This gives \(10m-2\). For \(m=3\) use supports \(abc,abd,cde\).
+
+For \(m=1\) the maximum is four. For \(m=2\) take \((\neg x\vee y\vee z)\wedge(x\vee\neg y\vee z)\). All nine copies vary and \(111\) is valid, requiring nine releases and nine copy witnesses as above. Each excluded row \(100,010\) has three valid one-bit neighbors. A rejecting line on a consistent copy must contain one literal per variable and hence rejects just one of the two excluded rows. It has two true literals at \(111\), distinct from the other witnesses. The total is 20. These maxima do not apply when positions are free to change.
+\newpage
+
+\section{The exact cost of a single clause}\label{app:single}
+
+\begin{theorem}\label{thm:single}
+For the 31-point template with direct readout and unique extension, \(R(1)=4\).
+\end{theorem}
+\begin{proof}
+At \(m=1\) we have \(D=9\), \(N=511\) and \(B=16\). Take the line through
+\(H_{1,0},H_{2,0},H_{3,0}\). Make their three forcing clauses all-negative and assign the source signs to this line. The intact blocks and remaining forcing clauses fix all other points to zero. Every other all-negative line meets a zero point. Thus the source assignments extend uniquely, with at most four edits. The script \texttt{check\_one\_clause.py} verifies the eight signings on all \(43{,}435\) lines.
+
+Suppose \(t=r+e+f\le3\) encodes \(x\vee y\vee z\). There must be exactly seven target solutions. Three of them project to the singletons \(100,010,001\). The AND of any two singletons and the majority of all three equal the forbidden \(000\). Both operations commute with direct readout. In particular, lowering the true readout at a singleton while fixing everything else must destroy the solution.
+
+\heading{Local data}
+Call a group intact if \(q_g=0\). Some group is intact, so the shared mask \(\ell\) is among the 51 possibilities. The table gives all masks with at most two original shared violations. Rows list the true marker offsets, with \(S=\{3,6,8,9,13,14,15\}\).
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Shared mask & Intact rows & Violations\\
+\midrule
+\(0\) & \(\varnothing\) & 0\\
+\(2\) & \(\varnothing,\{14\}\) & 1\\
+\(514\) & \(\{14\},\{0,14\}\) & 1\\
+\(6442\) & \(S,S\cup\{10\}\) & 1\\
+\(578\) & \(\{14\},\{0,14\}\) & 2\\
+\(546\) & \(\{0,14\}\) & 2\\
+\(6186,22570,22826\) & \(S,S\cup\{10\}\) & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The script \texttt{check\_equality.py} verifies the table and the deletion counts below by grouping all \(2^{16}\) marker rows at each listed mask by their exact sets of mixed violations. Deleting an edited clause permits every row obtainable by changing its signs.
+
+\heading{No exterior edits}
+If \(f=0\), exterior bits occur only negatively, so none is a readout. Clear them all without changing any projection. Each realized \(\ell\) now allows independent choices in all intact groups. Two choices per group would give at least \(2^{16-e}>7\) solutions.
+
+For \(r=3\), all groups are intact and at most six masks survive, giving at most six projections. For \(r=2\), only \(0,546\) remain possible. One mixed deletion allows at most four rows at \(0\) and two at \(546\), again at most six projections. For \(r\le1\), only \(0\) survives. Fixing the shared bits leaves binary or unary marker constraints. Their solutions are majority-closed, contradicting the singleton test.
+
+\newpage
+\heading{Exterior edits and a nonzero shared mask}
+Assume \(f\ge1\) and some target solution has \(\ell\ne0\). Then \(r\ge1\) and \(e+f\le2\). Select one true literal per edited exterior clause. Keep only the exterior bits chosen as positive witnesses. Exterior points occur only negatively on unchanged lines, so this leaves a solution with at most \(f\) true exterior bits.
+
+\heading{Rows containing \(S\)}
+For any exterior point \(H_{u,h}\), write \(h=p\xor q\) with \(p,q\in S\), possible since \(S\xor S=\{0,\ldots,15\}\). The groups form eight disjoint pairs \(\{g,g\xor u\}\). Each pair supplies a line with the exterior point and markers at \(p,q\). At most \(e+f\) pairs have a mixed edit or a change to the selected line. In any remaining pair both markers are true and neither is \(d\), since \(0\notin S\). Thus the all-negative clause forces the exterior bit to zero. All exterior bits vanish. At least \(16-e-2f\) intact groups avoid marker endpoints of edited exterior lines. They can vary offset 10 independently, giving more than seven solutions.
+
+\heading{Mask \(2\)}
+Protect the groups with mixed edits, the group of each selected marker literal of either sign, and the group of each retained exterior bit to maintain its forcing support. This protects at most \(e+f\) groups. Clear all other rows. This preserves \(\eta=X_d\), since an intact row lacks offset 0, and keeps each selected literal true.
+
+Turn on offset 14 in one unprotected nonzero group. A new failure would need an old true marker and a retained exterior bit. Each pair of their groups excludes at most one new group, their XOR. Counting the cleared solution as well gives
+\[
+ 1+15-(e+f)-f(e+f)\ge8\ \text{solutions}.
+\]
+
+\heading{Masks \(514,578,546\)}
+All marker offsets lie in \(U=\{0,3,7,14\}\). Only mask \(514\) can have a mixed edit here, and the one-deletion check preserves the inclusion. If \(\eta=1\), add one exterior bit at an offset outside \(U\xor U\). Avoid groups of exterior points on edited lines, including all retained bits, and sums of two retained exterior groups. At least \(15-3f-\binom f2\ge8\) groups remain. The forcing clause is satisfied. No pair of true markers can block the new bit, and the exclusions prevent conflicts with two exterior bits or with a shared and an exterior bit.
+
+Thus \(\eta=0\), excluding \(546\). If group zero is intact, some edited exterior clause contains \(\neg X_d\). Otherwise adding \(d\) works, since every exterior line through \(d\) is a forcing line. That clause already holds. If group zero has a mixed edit then \(f=1\). In either case at most one edited exterior clause still needs a witness.
+
+Unless a positive exterior witness is needed, clear the exterior bits. Offset 0 varies freely in every intact nonzero group away from the witness, giving more than seven solutions.
+
+Otherwise keep just the witnessed exterior bit. All nonzero groups are intact, since a mixed edit there would leave only the clause satisfied by \(\neg X_d\). The retained bit cannot have offset 0. Seven pairs of nonzero groups supply mandatory markers at 14 with the required group difference, and at most two such lines were edited. Clear offset 0 in all nonzero groups. If the retained bit's forcing clause is unchanged, it requires only offset 14 there. No marker pair in different groups can now sum to offset 14. One member has offset 14 and no row contains offset 0. Add an exterior bit at 14 in any nonzero group avoiding the retained group and all exterior endpoints of edited lines. Its forcing clause holds, and at least \(15-1-3f\ge8\) choices remain.
+
+\newpage
+\heading{Exterior edits and mask zero}
+We have proved \(\ell=0\) for every solution when \(f\ge1\). Here \(e\le2\), whereas marker offset 0 requires at least three mixed violations. Hence \(\eta=0\). Only groups with mixed edits can have true markers. Outside them, an exterior bit needs a changed forcing clause to be true.
+
+If \(e=0\), the three distinct readouts require three different forcing edits. Each then faces at most a unary condition and all-negative clauses. Both readout values must occur, so lowering one at its singleton is possible.
+
+With one mixed-edited group, \(f\le2\). If at most one forcing clause changes, exterior bits vary in at most two groups. No line has three varying points. Two markers in the same group sum to a shared point, and three exterior points on a line require distinct groups. This contradicts majority closure. If both edits change forcing clauses, an exterior bit outside the mixed-edited group has only a unary condition and negative occurrences elsewhere. It is fixed or freely lowerable, hence cannot be a readout. Fix the forced values and lower the free ones without changing any projection. The same majority argument applies.
+
+\heading{Two mixed-edited groups}
+Now \(e=2,f=1\). At mask zero the only extra rows after one deletion are as follows, indexing the lexicographically ordered mixed lines from zero.
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Index & 4 & 14 & 22 & 52 & 54 & 95\\
+\midrule
+Extra masks & 53504 & 16384 & 4096, 20480 & 32768, 36864, 53248 & 1024 & 128\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In each column the true-offset sets, including the empty set, form an inclusion chain. Replacing the deleted clause selects a subset of that chain. The unchanged exterior clauses are implications or all-negative clauses once \(\eta=0\). Dropping the edited exterior clause thus leaves a meet-closed relation at \(\ell=0\). The dropped clause must fail on each pairwise AND of the three singleton lifts, since the resulting projection would be \(000\). A negative literal true on one lift would survive any such AND involving it. A positive literal true on two lifts would survive their AND. Hence the clause has three positive literals, each the sole witness on a different lift.
+
+It cannot be a forcing line since \(\eta=0\). Only the two edited groups can supply markers or support true exterior bits. Thus the line must be \(M_{0,a},M_{g,b},H_{g,u}\), with \(u=a\xor b\). Three exterior points on a line would require three distinct nonzero groups. A line containing a shared bit would lack a witness for that bit. The XOR of the two marker groups must therefore equal one of them, so one group must be zero. At the exterior witness, group \(g\) contains \(u\) by forcing but lacks \(b\). Another row contains \(b\). In the two columns with more than one extra row, taking the XOR of an offset of a smaller row and an offset added in a larger row gives only \(1,2,3\). Hence \(a=u\xor b\in\{1,2,3\}\), whereas all available offsets in group zero lie in \(\{7,8,10,12,14,15\}\). This final contradiction proves the claim.
+\end{proof}
+
+
+\newpage
+\section{Certificate for the mixed-clause bound}\label{app:cert}
+This appendix proves Lemma~\ref{lem:mixed} for \(1\le q\le15\). All computations use integer bit masks. The verifier is \texttt{check\_mixed.py}. After fixing \(\ell\), each mixed clause is automatic or binary, including a replacement on the same line. On eight patterns no original active binary clause has two positive literals. All unchanged constraints on these patterns are closed under AND. Split each changed binary clause by a true literal, giving the desired \(2^q\) bound.
+
+\subsection{What is enumerated}
+For each other pattern, assign to each of the \(2^{16}\) rows \(y\) its exact set \(V(y)\) of originally violated mixed positions. A row survives deletion of a set \(D'\) precisely when \(V(y)\subseteq D'\). For each set \(V\) with \(|V|\le15\), put the rows with this violation set into inclusion chains. Scan in increasing numerical order, appending a row to the first chain whose last element is a subset of it, starting a new chain when necessary. The weight \(w_V\) is the chain count. Every subset of an inclusion chain is closed under AND because the AND of two comparable rows equals one of them. Thus any future signs may be imposed without increasing this bound.
+
+\subsection{Why a branch may be closed}
+For a fixed \(q\), a node records selected positions \(I\), excluded positions \(J'\) and remaining budget \(r'=q-|I|\). Ignore buckets meeting \(J'\) or requiring more than \(r'\) extra deletions. For each residual set \(S=V\setminus I\) sum the remaining weights with that same residual. Write \(w_{ij}\) for these sums in decreasing order over distinct size-\(i\) residuals, padding with zeros.
+\begin{equation}\label{eq:prune}
+                  U(I,J')=\sum_{i=0}^{r'}\sum_{j=1}^{\binom{r'}i}w_{ij}.
+\end{equation}
+Any completion fits at most \(\binom{r'}i\) distinct residual sets of size \(i\), so \(U(I,J')\) bounds its cover cost. If \(U(I,J')\le2^q\), close the node. Otherwise, if some residual is nonempty, select any position in it. In the exclusion branch drop every residual containing the position. In the inclusion branch remove it from each residual, aggregate equal sets and reduce the budget by one. Discard sets too large for the remaining budget.
+
+These branches exhaust all admissible choices. A position absent from all current residuals need never be explored since deleting it cannot admit an additional row within budget. A replacement on it may still remove rows. The chain bound already permits such restrictions. If a later step uses a different kind of cover, the next paragraph accounts separately for the replacement.
+
+\newpage
+\subsection{Exact tests at the remaining leaves}
+When only the empty residual remains, every permissible completion has the same row family before replacement, namely the rows with \(V(y)\subseteq I\). First partition that combined family into chains and compare the count with \(2^q\). If this test fails, enumerate all five restrictions at each selected position, either accepting every pair or forbidding one of the four possible pairs.
+
+For any replacement list on \(I\) the family is defined by a 2-CNF. Its coordinatewise majority of any three rows is a row, because if both literals failed on the majority, two of the three inputs would fail each literal and some input would fail both. For each minimal satisfying row \(p\), the satisfying rows containing \(p\) form a meet-closed family. Indeed, the majority of \(x,y,p\) is \(x\wedge y\) if both \(x,y\) contain \(p\). Every row contains a minimal row by finiteness.
+
+Scan the retained rows in increasing mask order. Add a row to the list of minima exactly when it contains no earlier minimum. Every proper subset is numerically smaller, so the scan is exact. All lists tested have at most \(2^{|I|}\) minima. Split any remaining \(r'\) replacement clauses individually by a true literal, at a cost of at most \(2^{r'}\). This proves the bound \(2^q\) at the last leaves. The procedure terminates because each split decides another position.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+\(q\)&\textbf{Nodes}&\textbf{Weights}&\textbf{Chains}&\textbf{Exact leaves}&\textbf{Lists}\\
+\midrule
+1 &123&62&15&6&30\\
+2 &547&222&60&13&325\\
+3 &1,345&549&140&5&625\\
+4 &1,731&769&118&0&0\\
+5 &1,363&662&41&0&0\\
+6--15 &2,420&1,425&0&0&0\\
+\midrule
+Total &7,529&3,689&374&24&980\\
+\bottomrule
+\end{tabular*}
+\end{center}
+There are \(43\cdot15=645\) trees. The three columns headed Weights, Chains and Exact leaves count branches closed by~\eqref{eq:prune}, by the combined chain test and by exact checking, respectively. The number of nodes is twice the number of leaves minus the number of roots. The exact leaves require \(6\cdot5+13\cdot25+5\cdot125=980\) lists. The transcript gives separate totals for every \(q\). Together with the two endpoint cases and the eight initial patterns, this finishes the proof of Lemma~\ref{lem:mixed}.
+
+\newpage
+\section{Computational verification}\label{sec:verify}
+The source archive includes \cert{}, the input signing, reference transcripts and a verification guide. Run \texttt{python3 verify.py} in the extracted directory with Python 3.10 or later and assertions enabled. All eight programs use the standard library. The runner requires a successful exit and a match with the recorded output for each program.
+
+\heading{Finite parts of proofs}
+The 31-point exhaustion in Lemma~\ref{lem:seed} is called by \texttt{audit.py}. The local tables use \texttt{check\_blocks.py}, \texttt{check\_equality.py} and \texttt{check\_capacity.py}. The first checks all \(51\cdot2^{16}=3{,}342{,}336\) shared-pattern and marker-row combinations. The second checks the exceptional masks used in Proposition~\ref{prop:strict} and Appendix~\ref{app:single}. The third tests the marker variation estimates and numerical charges in Section~\ref{sec:charge}. The full mixed-clause argument uses \texttt{check\_mixed.py}.
+
+\heading{Exact numerical rounding}
+For \(1\le x\le3\), set \(z=(x-1)/(x+1)\). Integrating the geometric series for \(2/(1-z^2)\) from 0 to \(z\) and bounding the tail gives
+\[
+ 0\le\log x-2\sum_{i=0}^{39}\frac{z^{2i+1}}{2i+1}
+ \le\frac{2z^{81}}{81(1-z^2)} .
+\]
+Here \(\log\) is natural. Write \(K=2^h x\) with \(1\le x<2\). The verifier encloses \(\log K=h\log2+\log x\) and \(\log3\) by rational endpoints. It propagates the bounds outward through~\eqref{eq:finite} and checks that the ceilings agree in all three examples. The strict inequality \(\beta>1.05\) also follows from \(3^{60}>2^{60}3^{22}\).
+
+\heading{Tests of the constructions}
+The 63-point audit tests \(7\cdot3^7=15{,}309\) nonempty pair patterns and \(7\cdot256\) fiber rows. The normalization test uses \(1+6+6^2+6^3=259\) possible ordered clauses on three listed variables. It checks \(1+259+259^2=67{,}341\) ordered lists of up to two clauses, giving 538,728 truth-table comparisons. The audit includes 18 structural examples per block. In five additional examples, \texttt{check\_examples.py} checks 96 assignments and obtains counts \(7,6,36,1,0\).
+
+The layout tests in \texttt{check\_layout.py} cover the prescribed examples through 32 clauses, 64 signed pairs and 4,096 signed quadruples on one support, 600 seeded cases and five boundary cases. The program \texttt{check\_one\_clause.py} checks all eight source signs and eight readout rows in the single-clause construction. These example tests complement the proofs. They do not exhaust the class of formulas.
+
+\newpage
+\section{Reproduction guide and provenance}
+The following index distinguishes the logical steps from the finite calculations. A transcript match confirms a repeated computation. The validity of a reduction, the extension argument, and the use of a cover after fixing coordinates also require the corresponding mathematical arguments.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.32\linewidth}p{.61\linewidth}@{}}
+\toprule
+\textbf{Claim}&\textbf{Evidence to examine}\\
+\midrule
+Reduction and counting & Proposition~\ref{prop:placement}, Lemma~\ref{lem:normalize} and the 31-point check. Appendix~\ref{app:hand} supplies a separate block by hand.\\
+Upper bound & The edge selection and sign assignments of Theorem~\ref{thm:upper}. The exceptional two-clause case needs a direct readout for every variable.\\
+Single-clause optimum & Appendix~\ref{app:single} and the local row tables. The lower bound uses the exact total of seven target solutions.\\
+Linear overhead & The compatible changes in Lemma~\ref{lem:fresh}, the conditioning in Lemma~\ref{lem:blockers}, the count in Lemma~\ref{lem:charge} and the certificate in Appendix~\ref{app:cert}.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\heading{Provenance}
+This working paper develops the projective construction in LockLab Note 03 and the subsequent proof audit and edit-cost investigations. Its reference signing is tied to repository revision \href{https://github.com/helenristov/pnp-lab/tree/ed2a99bb36a6c4acde42eabecb58add5ecf6db9e}{\texttt{ed2a99bb36a6}}. The companion package gives instructions for an optional comparison to the original encoder at that revision. AI tools assisted with derivations, drafting and verification code. The results await independent review.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\phantomsection\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{fj}
+U. Feige and S. Jozeph. Universal factor graphs. 2012.
+\href{https://arxiv.org/abs/1204.6484}{arXiv:1204.6484}.
+\bibitem{oss}
+W. Olson, J. Soundy and J. Z. Schroeder. Exploring 3-CNF formulas generated from partial Steiner triple systems. 2026.
+\href{https://arxiv.org/abs/2611.14738}{arXiv:2611.14738}.
+\bibitem{psz}
+S. Porschen, E. Speckenmeyer and X. Zhao. Linear CNF formulas and satisfiability.
+\emph{Discrete Applied Mathematics} \textbf{157} (2009), 1046--1068. \doi{10.1016/j.dam.2008.03.031}.
+\bibitem{note03}
+H. Ristov. \href{https://github.com/helenristov/pnp-lab/blob/ed2a99bb36a6c4acde42eabecb58add5ecf6db9e/papers/LockLab-Note-03.pdf}{LockLab Note 03}, projective construction, printed pp.~5--6. 2026. \href{https://github.com/helenristov/pnp-lab/blob/ed2a99bb36a6c4acde42eabecb58add5ecf6db9e/experiments/safe-dial/geometry.py}{Reference encoder}.
+\bibitem{trevisan}
+L. Trevisan. \href{https://cs.stanford.edu/people/trevisan/cs254-12/lecture05.pdf}{Notes for Lecture 5}. CS254, Stanford University, 2012, Theorems 6--7.
+\end{thebibliography}
+\endgroup
+\end{document}
+

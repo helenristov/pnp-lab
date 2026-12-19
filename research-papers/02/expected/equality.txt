@@ -1,0 +1,7 @@
+Maximum shared masks with r=0..4 shared lines dropped [1, 3, 4, 6, 8]
+Shared masks with at most one violation [0, 2, 514, 6442]
+Possible offsets with one deletion at zero [7, 8, 10, 12, 14, 15]
+Differences between a retained bit and a later added bit [1, 2, 3]
+Max chains for i=0,1,2,3 and i>=4 (ordinary) [1, 1, 2, 4, 6]
+Max chains for i=0,1,2,3 and i>=4 (distinguished, normalized) [1, 1, 2, 2, 6]
+PASS

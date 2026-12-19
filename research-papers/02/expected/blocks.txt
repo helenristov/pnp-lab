@@ -1,0 +1,6 @@
+Shared rows: 51 Local rows: 92
+Max shared rows after dropping r=0..3 clauses: [1, 3, 4, 6]
+Max local cover bounds e=0..10: [1, 3, 9, 27, 69, 165, 348, 682, 1275, 2243, 3879]
+Local rows checked with fixed core: 3342336
+Digit 35 changed from 2 to 0: shared mask 6442, marker masks 58184 and 59208
+PASS

@@ -45,6 +45,10 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 **Working paper 01** · [Residual rank thresholds for disjoint at-most-one constraints (PDF)](research-papers/01/LockLab-Residual-Rank-Thresholds.pdf) · [Notes and verification](research-papers/01/)
 
+**Working paper 02** · [Projective 3-SAT and the cost of preserving every solution (PDF)](research-papers/02/LockLab-Projective-3SAT.pdf) · [Notes and verification](research-papers/02/)
+
+**Working paper 03** · [How LockLab Unified and Native were built (PDF)](research-papers/03/LockLab-Unified-and-Native.pdf) · [Notes and verification](research-papers/03/)
+
 ### Potentially original contributions
 
 The [originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) compares these ten claims with earlier work. Their originality remains unconfirmed.
