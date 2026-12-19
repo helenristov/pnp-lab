@@ -323,18 +323,18 @@ blockquote p{margin:0}summary{cursor:pointer}h3{font-size:1.2em;line-height:1.32
 <body id="top"><h1 id="locklab-structural-recognition-in-boolean-satisfiability">LockLab — Structural recognition in Boolean satisfiability</h1>
 <nav class="overview" aria-label="LockLab overview">
 <div><strong>Explore LockLab</strong>
-<ul><li><a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">Interactive lab</a></li><li><a href="#research">Research &amp; Findings</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-36.pdf">Benchmarks</a></li><li><a href="#run">Run the solvers</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/README.md">All 40 studies</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Roadmap</a></li></ul></div>
+<ul><li><a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">Interactive lab</a></li><li><a href="#research">Research &amp; Findings</a></li><li><a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers">Research papers</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-36.pdf">Benchmarks</a></li><li><a href="#run">Run the solvers</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/README.md">All 43 notes</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Roadmap</a></li></ul></div>
 <div><strong>Research and verification</strong>
-<ul><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Originality-Shortlist.pdf">Originality shortlist</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">Full research report · 324 pages</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/REVIEW.md">Evidence and open claims</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/README.md#reproduction">Reproduce the results</a></li></ul></div>
+<ul><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Originality-Shortlist.pdf">Originality shortlist</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">324-page report · through Note 43</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/REVIEW.md">Evidence and open claims</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/README.md#reproduction">Reproduce the results</a></li></ul></div>
 </nav>
-<p>I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 40 research notes.</p>
+<p>I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.</p>
 <p><strong>LockLab studies how much search a solver can avoid by recognizing mathematical structure.</strong> Our flagship solvers, <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Native and Native+</a>, combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.</p>
 <details id="lingo">
 <summary>
 <strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong>
 </summary>
 <p>
-Forty research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.
+Forty-three research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.
 </p>
 <table>
 <thead>
@@ -485,6 +485,8 @@ Still accepting applications.
 <section class="priority" aria-label="Research and findings">
 
 <nav class="research-links" aria-label="Research sections"><a href="#potentially-original-contributions">Contributions</a> · <a href="#research-achievements-at-a-glance">Achievements</a> · <a href="#mathematical-claims-and-experiments">Claims and experiments</a> · <a href="#open-research-questions">Open questions</a></nav>
+
+<p><strong>Working paper 01</strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/01/LockLab-Residual-Rank-Thresholds.pdf">Residual rank thresholds for disjoint at-most-one constraints (PDF)</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/01">Notes and verification</a></p>
 
 <h3 id="potentially-original-contributions">Potentially original contributions</h3>
 
@@ -763,6 +765,7 @@ T(N)\leq\operatorname{poly}(N)\,2^q.
 <h3 id="open-research-questions">Open research questions</h3>
 
 <ul class="questions">
+<li><strong>The 108-pin case.</strong> Can rank 501 still answer every question that fixes up to 108 bits in the ten-block example? <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-46.pdf">Note 46</a></li>
 <li><strong>Independent verification.</strong> Can independent reviewers confirm the proposed reductions and the assumptions behind the <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-26.pdf">resolution proof</a>?</li>
 <li><strong>Representation and decision time.</strong> When does a limit on what a representation can preserve also constrain the time needed to decide satisfiability? The current bounds apply to specific representations. P versus NP remains open.</li>
 <li><strong>Replication.</strong> Does Native’s advantage on the 48 dense formulas persist on independently selected benchmarks and different time limits?</li>

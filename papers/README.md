@@ -1,12 +1,20 @@
 # LockLab · Revised SAT studies
 
-[Collected edition (324 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
+[Research papers](../research-papers/) · [Collected edition (324 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
 
 [Originality shortlist](LockLab-Originality-Shortlist.pdf) · [Original reports, source and results](#reproduction) · [Review addendum](REVIEW.md) · [Papers by focus area](../README.md#research-papers)
 
 ## New research and reviews
 
-The collection now includes **40 numbered studies and three reviews**. The new papers ask what a saved representation must remember when someone later fixes part of a Boolean assignment.
+The library contains **43 numbered studies and three reviews**. [Working paper 01](../research-papers/01/) develops the residual-rank results from Notes 42 and 44–46.
+
+| Latest note | What it covers | Source and checks |
+|---|---|---|
+| [44 · Reusable answers](LockLab-Note-44.pdf) | How storage, rank and the number of witness rows differ | [ZIP](LockLab-Note-44.zip) |
+| [45 · Rank thresholds](LockLab-Note-45.pdf) | Why the minimum rank jumps from 503 to 505 in the ten-block example | [ZIP](LockLab-Note-45.zip) |
+| [46 · The 108-pin case](LockLab-Note-46.pdf) | Which restricted rank-501 constructions fail and what remains open | [ZIP](LockLab-Note-46.zip) |
+
+Notes 44–46 retain their original draft labels, including “private” where it appears. The **324-page collected edition** covers 40 numbered studies through Note 43 and three reviews. Its final additions are listed below.
 
 | Paper | What it covers | Report pages |
 |---|---|---:|
@@ -66,8 +74,11 @@ Notes 01–41 open with a summary. Notes 23–25, 27 and 28 were typeset from Ma
 | 42 | [Exact residual rank under partial assignments](LockLab-Note-42.pdf) | 3 |
 | 43 | [Information bounds for reusable answers](LockLab-Note-43.pdf) | 4 |
 | Review | [Potentially original contributions](LockLab-Originality-Shortlist.pdf) | 3 |
+| 44 | [Reusable answers and representation costs](LockLab-Note-44.pdf) | 9 |
+| 45 | [Residual rank thresholds for ten blocks](LockLab-Note-45.pdf) | 8 |
+| 46 | [The 108-pin case](LockLab-Note-46.pdf) | 8 |
 
-**Use the PDF bookmarks for the complete contents.** Pages 1–307 retain the previous edition, including its printed contents through Note 35. Bookmarks lead to Note 36 (259–262), Note 39 (263–285), Note 40 (286–292), Note 41 (293–299), the [proof and prior findings review](LockLab-Notes-40-41-Review.pdf) (300–307) and the additions listed above. Notes 37 and 38 have no published paper here.
+**Use the bookmarks in the collected edition to locate Notes 01–43.** Pages 1–307 retain the previous edition, including its printed contents through Note 35. Bookmarks lead to Note 36 (259–262), Note 39 (263–285), Note 40 (286–292), Note 41 (293–299), the [proof and prior findings review](LockLab-Notes-40-41-Review.pdf) (300–307) and the final additions on pages 308–324. Notes 37 and 38 have no published paper here.
 
 Legacy filenames remain available for earlier citations and checksum verification. The numbered PDFs above are the current edition.
 
@@ -102,6 +113,9 @@ Extract each ZIP to its own directory. Run the commands in a working copy after 
 | [40](LockLab-Note-40.pdf) | [Counting and geometry](LockLab-Note-40.zip) | `python -B check.py` |
 | [41](LockLab-Note-41.pdf) | [Decision and reuse](LockLab-Note-41.zip) | `python -B check.py` |
 | [Review](LockLab-Notes-40-41-Review.pdf) | [Separate verification scripts](LockLab-Notes-40-41-Review.zip) | `python -B independent.py` |
+| [44](LockLab-Note-44.pdf) | [Representation costs and row constructions](LockLab-Note-44.zip) | `python3 -B check_note44.py` |
+| [45](LockLab-Note-45.pdf) | [Rank bounds and word assignments](LockLab-Note-45.zip) | `python3 -B check45.py` |
+| [46](LockLab-Note-46.pdf) | [The 108-pin case](LockLab-Note-46.zip) | Follow the included README for two Python checks and one C++20 check. |
 
 ### Verify saved evidence
 

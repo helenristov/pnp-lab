@@ -20,6 +20,10 @@ The [originality shortlist](LockLab-Originality-Shortlist.pdf) compares ten math
 | [Affine review](LockLab-Affine-Lower-Bounds.pdf) | Representation bound in a working draft | On the one-piece example, allowing a third fixed bit raises the minimum rank from zero to the full dimension. The bound depends on which questions the representation must answer. |
 | [42](LockLab-Note-42.pdf) | Exact bound for a restricted family, working draft | In the 1,024-bit example the optimal worst-case rank increases from 500 to 501 when the question limit reaches 102 bits. The bound assumes at most 1,024 fixed affine pieces. |
 | [43](LockLab-Note-43.pdf) | Information bound in a working draft | For sufficiently large inputs, an entirely satisfiable family matches the storage cost of general 3-CNF for questions fixing up to three bits. The reader has no other access to the formula. This measures storage and places no limit on reading time. |
+| [44](LockLab-Note-44.pdf) | Bounds for disjoint blocks | The example at 103 pins requires 376–381 additional witness rows. The exact number remains open in this note. |
+| [45](LockLab-Note-45.pdf) | Computer-assisted proof for ten blocks | With 102 bits per block, the minimum rank is 501 at 107 pins, 502 at 109, 503 at 110 and 505 at 111. |
+| [46](LockLab-Note-46.pdf) | Necessary conditions and restricted exclusions | At 108 pins the minimum remains 501 or 502. Ruling out the six-linear-form construction does not exclude arbitrary affine pieces. |
+| [Working paper 01](../research-papers/01/) | Generalization awaiting independent review | For ten blocks of even size `r ≥ 102` and at most 1,024 pieces, the paper gives thresholds from 10 through `2r − 1` with `r + 6` open. Appendix A gives a rational interval certificate. |
 
 [Read the eight-page proof and prior findings review](LockLab-Notes-40-41-Review.pdf) · [Verification package](LockLab-Notes-40-41-Review.zip). This is an AI-assisted assessment. External peer review and priority remain open.
 

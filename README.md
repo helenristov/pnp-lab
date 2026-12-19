@@ -3,19 +3,19 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Benchmarks](papers/LockLab-Note-36.pdf) · [Run the solvers](#run) · [All 40 studies](papers/README.md) · [Roadmap](ROADMAP.md)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Benchmarks](papers/LockLab-Note-36.pdf) · [Run the solvers](#run) · [All 43 notes](papers/README.md) · [Roadmap](ROADMAP.md)
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
-[Originality shortlist](papers/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf) · [Full research report · 324 pages](papers/LockLab-Full-Studies.pdf) · [Evidence and open claims](papers/REVIEW.md) · [Reproduce the results](papers/README.md#reproduction)
+[Originality shortlist](papers/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf) · [324-page report · through Note 43](papers/LockLab-Full-Studies.pdf) · [Evidence and open claims](papers/REVIEW.md) · [Reproduce the results](papers/README.md#reproduction)
 
-I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 40 research notes.
+I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.
 
 **LockLab studies how much search a solver can avoid by recognizing mathematical structure.** Our flagship solvers, [Native and Native+](solvers/), combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.
 
 <details>
 <summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
 
-<p>Forty research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.</p>
+<p>Forty-three research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.</p>
 
 <table><thead><tr><th>Original LockLab</th><th>Conventional SAT</th><th>What we actually meant</th></tr></thead><tbody><tr><td>Lock</td><td>Boolean formula</td><td>The problem.</td></tr>
 <tr><td>Dial</td><td>Boolean variable</td><td>Something we can change.</td></tr>
@@ -42,6 +42,8 @@ I started LockLab with a simple question. If checking a combination is easy, why
 ## <img src="docs/section.svg" width="5" height="21" alt=""> Research & Findings
 
 [Contributions](#potentially-original-contributions) · [Achievements](#research-achievements-at-a-glance) · [Claims and experiments](#mathematical-claims-and-experiments) · [Open questions](#open-research-questions)
+
+**Working paper 01** · [Residual rank thresholds for disjoint at-most-one constraints (PDF)](research-papers/01/LockLab-Residual-Rank-Thresholds.pdf) · [Notes and verification](research-papers/01/)
 
 ### Potentially original contributions
 
@@ -286,6 +288,7 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 
 ### Open research questions
 
+- **The 108-pin case.** Can rank 501 still answer every question that fixes up to 108 bits in the ten-block example? [Note 46](papers/LockLab-Note-46.pdf)
 - **Independent verification.** Can independent reviewers confirm the proposed reductions and the assumptions behind the [resolution proof](papers/LockLab-Note-26.pdf)?
 - **Representation and decision time.** When does a limit on what a representation can preserve also constrain the time needed to decide satisfiability? The current bounds apply to specific representations. P versus NP remains open.
 - **Replication.** Does Native’s advantage on the 48 dense formulas persist on independently selected benchmarks and different time limits?

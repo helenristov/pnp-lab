@@ -1,5 +1,5 @@
 # LockLab research roadmap
-**18 December 2026** · [Repository](https://github.com/helenristov/pnp-lab) · [Notes 01–30, 32–36 and 39–43](https://github.com/helenristov/pnp-lab/tree/main/papers)
+**18 December 2026** · [Repository](https://github.com/helenristov/pnp-lab) · [Notes 01–30, 32–36 and 39–46](https://github.com/helenristov/pnp-lab/tree/main/papers)
 
 ## Flagship solvers
 
@@ -22,6 +22,9 @@ LockLab has two flagship SAT solvers.
 | [41](papers/LockLab-Note-41.pdf) | Decision-only rewriting | Seek external review of the [proofs and related work](papers/LockLab-Notes-40-41-Review.pdf). P versus NP remains open. |
 | [42](papers/LockLab-Note-42.pdf) | Exact rank for reusable answers | Seek independent review of the draft and its [affine lower bounds](papers/LockLab-Affine-Lower-Bounds.pdf). |
 | [43](papers/LockLab-Note-43.pdf) | Storage for follow-up questions | Check the exact storage claim against earlier counting results in the [originality shortlist](papers/LockLab-Originality-Shortlist.pdf). |
+| [44](papers/LockLab-Note-44.pdf) | Representation costs | Determine the exact number of additional rows at 103 pins. |
+| [45](papers/LockLab-Note-45.pdf) | Rank thresholds for ten blocks | Independently check the uniform extension in [Working paper 01](research-papers/01/). |
+| [46](papers/LockLab-Note-46.pdf) | The 108-pin case | Determine whether rank 501 suffices for arbitrary affine pieces. |
 
 The original plan proposed scaling for Note 34. The actual study examined performance within 256 variables. Larger instances remain open. Note 31 remains reserved for independent review of Notes 17–19 and 26.
 
