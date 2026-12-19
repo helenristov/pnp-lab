@@ -1,6 +1,6 @@
 # Pair testing and the cost of finding a shortcut
 
-[Note 23 · Controlled comparison](../../papers/LockLab-Note-23.pdf) · [Note 24 · Public benchmarks](../../papers/LockLab-Note-24.pdf) · [Main benchmark section](../../README.md#2-solver-benchmark-results)
+[Note 23 · Controlled comparison](../../research-notes/LockLab-Note-23.pdf) · [Note 24 · Public benchmarks](../../research-notes/LockLab-Note-24.pdf) · [Main benchmark section](../../README.md#2-solver-benchmark-results)
 
 A solver can try two dial settings together before ordinary search. If those settings force a contradiction, every combination containing that pair is ruled out. This takes time. On AIM it rescued 14 cases. On a separate graph sample it eliminated most search decisions but increased total CPU time.
 

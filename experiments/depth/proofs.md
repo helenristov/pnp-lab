@@ -1,6 +1,6 @@
 # Proof supplement · How deep is a safe turn?
 
-The [illustrated note](../../papers/LockLab-Note-12.pdf) gives the argument in brief. Here are precise claims for the split-and-unit proof system used in [Note 11](https://github.com/helenristov/pnp-lab/tree/f68c5d5b38adae2c586f5a1a007209d237255375/experiments/one-dial). The constructions use standard graph parity contradictions. We make no priority claim.
+The [illustrated note](../../research-notes/LockLab-Note-12.pdf) gives the argument in brief. Here are precise claims for the split-and-unit proof system used in [Note 11](https://github.com/helenristov/pnp-lab/tree/f68c5d5b38adae2c586f5a1a007209d237255375/experiments/one-dial). The constructions use standard graph parity contradictions. We make no priority claim.
 
 ## 1. The quantity being bounded
 

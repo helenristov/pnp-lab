@@ -1,6 +1,6 @@
 # Where the 41 locks stalled
 
-A follow-up to [Boolean Lock Lab, Note 06](https://github.com/helenristov/pnp-lab/tree/bf498686eb1c2b995107d9c859a18e7ace9a37a7/experiments/branch-repair), 13 December 2026. Read [the five-page paper](../../papers/LockLab-Note-07.pdf), [research overview](../../README.md), [41 keys](results/41-Lock-Keys.csv) or [all 120 results](results/ledger.csv).
+A follow-up to [Boolean Lock Lab, Note 06](https://github.com/helenristov/pnp-lab/tree/bf498686eb1c2b995107d9c859a18e7ace9a37a7/experiments/branch-repair), 13 December 2026. Read [the five-page paper](../../research-notes/LockLab-Note-07.pdf), [research overview](../../README.md), [41 keys](results/41-Lock-Keys.csv) or [all 120 results](results/ledger.csv).
 
 ## Start here
 

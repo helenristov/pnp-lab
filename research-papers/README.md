@@ -1,6 +1,6 @@
 # LockLab research papers
 
-[LockLab](../README.md) · [Research notes](../papers/README.md) · [Evidence and open claims](../papers/REVIEW.md)
+[LockLab](../README.md) · [Research notes](../research-notes/README.md) · [Evidence and open claims](../research-notes/REVIEW.md)
 
 ## 01 · [Residual rank thresholds for disjoint at-most-one constraints](01/)
 

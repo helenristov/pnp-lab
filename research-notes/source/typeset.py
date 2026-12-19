@@ -29,7 +29,7 @@ def prepare(filename):
     for name, variants in FONTS.items():
         path = next((paths[fn] for fn in variants if fn in paths), None)
         if path is None:
-            raise FileNotFoundError(f"Missing {' or '.join(variants)}. See papers/source/README.md")
+            raise FileNotFoundError(f"Missing {' or '.join(variants)}. See research-notes/source/README.md")
         fm.registerFont(TTFont(name, str(path)))
     fm.registerFontFamily("L", normal="L", bold="LB", italic="LI", boldItalic="LB")
     fm.registerFontFamily("S", normal="S", bold="SB", italic="SI", boldItalic="SB")

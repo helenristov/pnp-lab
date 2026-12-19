@@ -1,6 +1,6 @@
 # Unified-256-Adaptive with the experimental equality rewrite
 
-[Note 30](../../papers/LockLab-Note-30.pdf) · [Full study ZIP](../structure-recognition/LockLab-30.zip) · [Reference configuration](../unified-256-adaptive/)
+[Note 30](../../research-notes/LockLab-Note-30.pdf) · [Full study ZIP](../structure-recognition/LockLab-30.zip) · [Reference configuration](../unified-256-adaptive/)
 
 This optional Python adapter runs the earlier [signed equality rewrite](../unified/bounds.py) before the frozen Adaptive engine. It expands a returned key and checks the original clauses. Use `rewrite=False` to run the control. The default Unified executable and the Note 25 configuration are unchanged.
 

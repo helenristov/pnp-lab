@@ -2,7 +2,7 @@
 
 **How many dials can we set safely?** 13 December 2026. Prepared with ChatGPT as an exploratory follow-up to [One Safe Dial](https://github.com/helenristov/pnp-lab/blob/91cb9b9344b060a0afe0f10852ef59d1b7ebdb59/papers/One-Safe-Dial.pdf). The code makes no claim of priority or a resolution of P versus NP.
 
-Read [the paper](../../papers/LockLab-Note-04.pdf) or open a downloaded copy of [Five-Dials.html](Five-Dials.html) in a browser. Both work offline. Flip dial 8. The first block drops from 18 settled rules to 17. Now dial 10 has to read 1. The remaining valid keys fall from 7,546 to 3,773. Under **Trace the search**, compare limits four and five. The trace always starts with a fresh copy of the 76 rules.
+Read [the paper](../../research-notes/LockLab-Note-04.pdf) or open a downloaded copy of [Five-Dials.html](Five-Dials.html) in a browser. Both work offline. Flip dial 8. The first block drops from 18 settled rules to 17. Now dial 10 has to read 1. The remaining valid keys fall from 7,546 to 3,773. Under **Trace the search**, compare limits four and five. The trace always starts with a fresh copy of the 76 rules.
 
 ## What changed since note 03
 
@@ -136,4 +136,4 @@ Nine shared DIMACS inputs, `probe.py` and `algebraic_lock.py` come from [the ear
 - [Structural balance in signed graphs](https://courses.cit.cornell.edu/info204_2007sp/balance.pdf)
 - [Clay Mathematics Institute on P versus NP](https://www.claymath.org/millennium/p-vs-np/)
 
-The [published PDF](../../papers/LockLab-Note-04.pdf) and [layout source](../../papers/source/safe_groups.py) are in the papers directory. The [rendering instructions](../../papers/source/README.md) specify the optional fonts and ReportLab version. The numerical experiments run without those dependencies.
+The [published PDF](../../research-notes/LockLab-Note-04.pdf) and [layout source](../../research-notes/source/safe_groups.py) are in the research-notes directory. The [rendering instructions](../../research-notes/source/README.md) specify the optional fonts and ReportLab version. The numerical experiments run without those dependencies.

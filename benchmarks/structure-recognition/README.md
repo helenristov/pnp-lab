@@ -4,9 +4,9 @@ Each archive includes the study source, input data, results, saved keys, checksu
 
 | Study | Report | Complete package | Results |
 |---|---|---|---|
-| 28 · Which features help Adaptive? | [Report](../../papers/LockLab-Note-28.pdf) | [LockLab-28.zip](LockLab-28.zip) | [Coverage and splits](results.csv) · [elapsed replay](elapsed.csv) |
-| 29 · What changes when equations are hidden? | [PDF](../../papers/LockLab-Note-29.pdf) | [LockLab-29.zip](LockLab-29.zip) | [Concealment levels](note29-results.csv) |
-| 30 · Can the solver recognize equivalent dials? | [PDF](../../papers/LockLab-Note-30.pdf) | [LockLab-30.zip](LockLab-30.zip) | [Experimental adapter and paired results](../unified-256-rewrite/) |
+| 28 · Which features help Adaptive? | [Report](../../research-notes/LockLab-Note-28.pdf) | [LockLab-28.zip](LockLab-28.zip) | [Coverage and splits](results.csv) · [elapsed replay](elapsed.csv) |
+| 29 · What changes when equations are hidden? | [PDF](../../research-notes/LockLab-Note-29.pdf) | [LockLab-29.zip](LockLab-29.zip) | [Concealment levels](note29-results.csv) |
+| 30 · Can the solver recognize equivalent dials? | [PDF](../../research-notes/LockLab-Note-30.pdf) | [LockLab-30.zip](LockLab-30.zip) | [Experimental adapter and paired results](../unified-256-rewrite/) |
 
 ## Check the original runs
 

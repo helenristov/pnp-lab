@@ -2,7 +2,7 @@
 
 **Boolean Lock Lab · Note 19 · Research draft for independent review · 15 December 2026**
 
-Start with [the illustrated report](../../papers/LockLab-Note-19.pdf). Read the complete arguments in [THEORY.md](THEORY.md) or open [Proofs.html](Proofs.html) locally with MathML support. This is exploratory work for independent review. It does not settle P versus NP or claim priority.
+Start with [the illustrated report](../../research-notes/LockLab-Note-19.pdf). Read the complete arguments in [THEORY.md](THEORY.md) or open [Proofs.html](Proofs.html) locally with MathML support. This is exploratory work for independent review. It does not settle P versus NP or claim priority.
 
 The central example is three 256-dial locks with exactly the same binary incidence matrix and parity right-hand side. Changing which literals are negated changes the number of opening combinations from 16 to 12 to zero. A method that only sees the parity equations cannot even tell whether a key exists. A method that reads the signed clauses can learn more.
 

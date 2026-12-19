@@ -1,4 +1,4 @@
-"""Render Note 07 against the checked-in key table. See papers/source/README.md."""
+"""Render Note 07 against the checked-in key table. See research-notes/source/README.md."""
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib import colors
@@ -33,7 +33,7 @@ for name, variants in {
 }.items():
     path = next((fonts[f] for f in variants if f in fonts), None)
     if path is None:
-        raise FileNotFoundError(f"Missing {' or '.join(variants)}. See papers/source/README.md")
+        raise FileNotFoundError(f"Missing {' or '.join(variants)}. See research-notes/source/README.md")
     pdfmetrics.registerFont(TTFont(name,str(path)))
 build = papers / "build"
 build.mkdir(exist_ok=True)

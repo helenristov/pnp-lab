@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="paper.css">
 </head>
 <body>
-<header class="site-header"><a class="brand" href="./"><svg width="31" height="34" viewBox="0 0 31 34" aria-hidden="true"><path d="M7 15V10a8.5 8.5 0 0117 0v5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2.5" y="14" width="26" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 23h7m-3.5-3.5v7" stroke="currentColor" stroke-width="2"/></svg><span>BOOLEAN<span class="brand-sep">/</span>LOCK <small>LAB</small></span></a><a class="button subtle" href="../papers/One-Safe-Dial.pdf" download="One-Safe-Dial.pdf">Download PDF</a></header>
+<header class="site-header"><a class="brand" href="./"><svg width="31" height="34" viewBox="0 0 31 34" aria-hidden="true"><path d="M7 15V10a8.5 8.5 0 0117 0v5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2.5" y="14" width="26" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 23h7m-3.5-3.5v7" stroke="currentColor" stroke-width="2"/></svg><span>BOOLEAN<span class="brand-sep">/</span>LOCK <small>LAB</small></span></a><a class="button subtle" href="../research-notes/One-Safe-Dial.pdf" download="One-Safe-Dial.pdf">Download PDF</a></header>
 <main class="reader"><article class="safe-note" id="page-1">
 <div class="eyebrow">Research note 03 · 13 December 2026</div>
 <h1>Can we open any 3-SAT lock?</h1>
 <p class="deck">One safe dial setting would be enough to start.</p>
-<div class="paper-meta"><a href="../papers/One-Safe-Dial.pdf" target="_blank" rel="noopener">Open original PDF</a> · 6 pages</div>
+<div class="paper-meta"><a href="../research-notes/One-Safe-Dial.pdf" target="_blank" rel="noopener">Open original PDF</a> · 6 pages</div>
 <p>Each dial is a bit. Each written rule lists three alternatives, such as “dial 1 is on, dial 2 is off, or dial 5 is on.” At least one alternative in every rule must hold. We can check a proposed key in one pass. Can we also find a key, whenever one exists, in time polynomial in the input size?</p>
 <h2>A safe choice need not be forced</h2>
 <p>Suppose the only keys are <code>0101</code> and <code>1010</code>. No dial has a fixed value across the two keys. Yet it is safe to set dial 1 to 0 because <code>0101</code> is still possible. After that choice, dial 2 must be 1. Every new choice must respect all earlier ones.</p>
@@ -120,5 +120,5 @@
 </ol>
 <p class="related-note">Related research · <a href="paper.html">Can every lock open on all ones?</a></p>
 </article>
-<div class="paper-actions"><a class="button primary" href="./#lab">Try the 12-dial lock</a><a class="button subtle" href="../papers/One-Safe-Dial.pdf" download="One-Safe-Dial.pdf">Download PDF</a></div>
+<div class="paper-actions"><a class="button primary" href="./#lab">Try the 12-dial lock</a><a class="button subtle" href="../research-notes/One-Safe-Dial.pdf" download="One-Safe-Dial.pdf">Download PDF</a></div>
 </main></body></html>

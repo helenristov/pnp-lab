@@ -4,7 +4,7 @@
 
 **Research note 16 · 15 December 2026 · Draft for review**
 
-[Read the illustrated paper](../../papers/LockLab-Note-16.pdf) · [Proofs and limitations](PROOFS.md) · [2,160 case verdicts](data/classification.csv) · [Recorded timings](data/times.csv)
+[Read the illustrated paper](../../research-notes/LockLab-Note-16.pdf) · [Proofs and limitations](PROOFS.md) · [2,160 case verdicts](data/classification.csv) · [Recorded timings](data/times.csv)
 
 A lock is a 3-SAT formula. Its dials are Boolean variables. A working key satisfies every clause. Our starting question was whether groups sharing more than two dials can be solved efficiently. The answer depends on what information must survive a reduction.
 

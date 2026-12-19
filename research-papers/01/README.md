@@ -27,10 +27,10 @@ These bounds concern the representation of answers to partial assignments. They 
 
 | Note | Role in the paper |
 | --- | --- |
-| [42](../../papers/LockLab-Note-42.pdf) | Proves the first rank increase when a query can empty a block. |
-| [44](../../papers/LockLab-Note-44.pdf) | Compares rank, storage and the number of complete assignments needed to answer queries. |
-| [45](../../papers/LockLab-Note-45.pdf) | Derives the thresholds for blocks of 102 bits. Section 5 of the paper revises the edge assignment used here. |
-| [46](../../papers/LockLab-Note-46.pdf) | Tests candidate constructions at 108 pins and derives a weighted covering question. |
+| [42](../../research-notes/LockLab-Note-42.pdf) | Proves the first rank increase when a query can empty a block. |
+| [44](../../research-notes/LockLab-Note-44.pdf) | Compares rank, storage and the number of complete assignments needed to answer queries. |
+| [45](../../research-notes/LockLab-Note-45.pdf) | Derives the thresholds for blocks of 102 bits. Section 5 of the paper revises the edge assignment used here. |
+| [46](../../research-notes/LockLab-Note-46.pdf) | Tests candidate constructions at 108 pins and derives a weighted covering question. |
 
 ## Check the calculations
 
@@ -49,4 +49,4 @@ To typeset the paper, upload the [source ZIP](https://raw.githubusercontent.com/
 
 Ristov, Helena. “Residual rank thresholds for disjoint at-most-one constraints.” *LockLab Working Paper 01*, 18 December 2026. <https://github.com/helenristov/pnp-lab/tree/main/research-papers/01>
 
-[All research papers](../) · [All research notes](../../papers/README.md) · [Checksums](SHA256SUMS) · [LockLab](../../README.md)
+[All research papers](../) · [All research notes](../../research-notes/README.md) · [Checksums](SHA256SUMS) · [LockLab](../../README.md)

@@ -233,7 +233,7 @@ def audit_depth():
             assert sha256(contents).hexdigest() == digest, name
             # Web links and typesetting paths differ in the repository.
             if name not in ("proofs.md", "README.md", "paper.py"):
-                local = root / "papers" / name if name.endswith(".pdf") else DEPTH / name
+                local = root / "research-notes" / name if name.endswith(".pdf") else DEPTH / name
                 assert contents == local.read_bytes(), name
     print("Depth study matches the five Note 11 cases, source files and standalone results.", flush=True)
 

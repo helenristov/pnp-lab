@@ -3,10 +3,10 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Benchmarks](papers/LockLab-Note-36.pdf) · [Run the solvers](#run) · [All 43 notes](papers/README.md) · [Roadmap](ROADMAP.md)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Run the solvers](#run) · [All 43 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
-[Originality shortlist](papers/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf) · [324-page report · through Note 43](papers/LockLab-Full-Studies.pdf) · [Evidence and open claims](papers/REVIEW.md) · [Reproduce the results](papers/README.md#reproduction)
+[Originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](research-notes/LockLab-Notes-40-41-Review.pdf) · [324-page report · through Note 43](research-notes/LockLab-Full-Studies.pdf) · [Evidence and open claims](research-notes/REVIEW.md) · [Reproduce the results](research-notes/README.md#reproduction)
 
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.
 
@@ -47,66 +47,66 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 ### Potentially original contributions
 
-The [originality shortlist](papers/LockLab-Originality-Shortlist.pdf) compares these ten claims with earlier work. Their originality remains unconfirmed.
+The [originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) compares these ten claims with earlier work. Their originality remains unconfirmed.
 
 <table>
 <tbody>
 <tr><th colspan="2" align="left" scope="rowgroup"><img src="docs/section.svg" width="4" height="15" alt=""> Mathematical limits of compression</th></tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-42.pdf"><img src="docs/note-42.svg" width="56" height="54" alt="Note 42"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-42.pdf">Exact residual-rank thresholds</a></strong> · <em>Working draft</em><br>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-42.pdf"><img src="docs/note-42.svg" width="56" height="54" alt="Note 42"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Note-42.pdf">Exact residual-rank thresholds</a></strong> · <em>Working draft</em><br>
 With at most 1,024 affine pieces in the example, fixing 102 bits instead of 101 raises the minimum worst-case rank from <strong>500 to 501</strong>.</td>
 </tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-43.pdf"><img src="docs/note-43.svg" width="56" height="54" alt="Note 43"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-43.pdf">Exact information requirements</a></strong> · <em>Working draft</em><br>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-43.pdf"><img src="docs/note-43.svg" width="56" height="54" alt="Note 43"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Note-43.pdf">Exact information requirements</a></strong> · <em>Working draft</em><br>
 For large enough <i>n</i>, a satisfiable family matches the fixed-length storage cost of general 3-CNF for questions fixing up to three variables.</td>
 </tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Affine-Lower-Bounds.pdf#page=5"><img src="docs/affine-review.svg" width="56" height="54" alt="Affine review"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Affine-Lower-Bounds.pdf">An abrupt compression threshold</a></strong> · <em>Working draft</em><br>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Affine-Lower-Bounds.pdf#page=5"><img src="docs/affine-review.svg" width="56" height="54" alt="Affine review"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Affine-Lower-Bounds.pdf">An abrupt compression threshold</a></strong> · <em>Working draft</em><br>
 In the one-piece example, allowing questions about three variables instead of two raises the minimum rank from <strong>zero to the full dimension <i>n</i></strong>.</td>
 </tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-14.pdf"><img src="docs/notes-14-15.svg" width="56" height="54" alt="Notes 14–15"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-15.pdf">Separation between representation measures</a></strong> · <em>Restricted-family result</em><br>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-14.pdf"><img src="docs/notes-14-15.svg" width="56" height="54" alt="Notes 14–15"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Note-15.pdf">Separation between representation measures</a></strong> · <em>Restricted-family result</em><br>
 On the same grids, one method’s required rank grows linearly with the number of variables. The other method’s largest required block stays at seven.</td>
 </tr>
 </tbody>
 <tbody>
 <tr><th colspan="2" align="left" scope="rowgroup"><img src="docs/section.svg" width="4" height="15" alt=""> Hidden structure and information loss</th></tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-03.pdf#page=6"><img src="docs/note-03.svg" width="56" height="54" alt="Note 03"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-03.pdf#page=6">Projective 3-SAT</a></strong> · <em>Proposed reduction</em><br>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-03.pdf#page=6"><img src="docs/note-03.svg" width="56" height="54" alt="Note 03"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Note-03.pdf#page=6">Projective 3-SAT</a></strong> · <em>Proposed reduction</em><br>
 Changing only literal signs on a fixed geometric pattern would encode general 3-SAT. Each solution on the variables used in the input would extend uniquely.</td>
 </tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-20.pdf#page=3"><img src="docs/note-20.svg" width="56" height="54" alt="Note 20"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-20.pdf#page=3">Balanced sign transformations</a></strong> · <em>Constructed example</em><br>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-20.pdf#page=3"><img src="docs/note-20.svg" width="56" height="54" alt="Note 20"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Note-20.pdf#page=3">Balanced sign transformations</a></strong> · <em>Constructed example</em><br>
 Four formulas on 81 variables preserve every triple, each variable’s sign counts and each clause’s sign parity, yet have <strong>4, 2, 2 or 0 solutions</strong>.</td>
 </tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-19.pdf#page=6"><img src="docs/note-19.svg" width="56" height="54" alt="Note 19"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-19.pdf">Parity information loss</a></strong> · <em>Constructed family</em><br>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-19.pdf#page=6"><img src="docs/note-19.svg" width="56" height="54" alt="Note 19"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Note-19.pdf">Parity information loss</a></strong> · <em>Constructed family</em><br>
 Exponentially many formulas have the same parity summary, yet each has a different unique solution.</td>
 </tr>
 </tbody>
 <tbody>
 <tr><th colspan="2" align="left" scope="rowgroup"><img src="docs/section.svg" width="4" height="15" alt=""> Repair and proof complexity</th></tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-08.pdf"><img src="docs/notes-08-09.svg" width="56" height="54" alt="Notes 08–09"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-09.pdf">Exact repair complexity</a></strong> · <em>Restricted-family result</em><br>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-08.pdf"><img src="docs/notes-08-09.svg" width="56" height="54" alt="Notes 08–09"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Note-09.pdf">Exact repair complexity</a></strong> · <em>Restricted-family result</em><br>
 For a family of conditional XOR repairs, the notes give the exact worst-case and average numbers of bits a repair must read.</td>
 </tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-10.pdf"><img src="docs/note-10.svg" width="56" height="54" alt="Note 10"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-10.pdf">Universal repair hardness</a></strong> · <em>Proposed theorem</em><br>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-10.pdf"><img src="docs/note-10.svg" width="56" height="54" alt="Note 10"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Note-10.pdf">Universal repair hardness</a></strong> · <em>Proposed theorem</em><br>
 For each fixed positive change budget, the note claims coNP-completeness for deciding whether one target literal is reachable from every solution.</td>
 </tr>
 <tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-17.pdf#page=9"><img src="docs/note-17.svg" width="56" height="54" alt="Note 17"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-17.pdf#page=9">Separation between discovery and proof complexity</a></strong> · <em>Preliminary proof</em><br>
-Linear algebra recovers the unique solution in the proposed family. Certifying any permitted small first substitution would require an exponentially long resolution proof. See Notes <a href="papers/LockLab-Note-18.pdf">18</a>, <a href="papers/LockLab-Note-19.pdf">19</a> and the <a href="papers/LockLab-Note-26.pdf">Note 26 audit</a>.</td>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-17.pdf#page=9"><img src="docs/note-17.svg" width="56" height="54" alt="Note 17"></a></td>
+<td valign="middle"><strong><a href="research-notes/LockLab-Note-17.pdf#page=9">Separation between discovery and proof complexity</a></strong> · <em>Preliminary proof</em><br>
+Linear algebra recovers the unique solution in the proposed family. Certifying any permitted small first substitution would require an exponentially long resolution proof. See Notes <a href="research-notes/LockLab-Note-18.pdf">18</a>, <a href="research-notes/LockLab-Note-19.pdf">19</a> and the <a href="research-notes/LockLab-Note-26.pdf">Note 26 audit</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -117,11 +117,11 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 
 | Achievement | Key result |
 |---|---|
-| [Solver performance](papers/LockLab-Note-36.pdf) | **41/48** dense random 3-SAT formulas solved by Native in the one-second benchmark. |
-| [Search sensitivity](papers/LockLab-Note-39.pdf#page=8) | **0 to 65,535** main search splits on one formula as clause order changed. |
-| [Structural compression](papers/LockLab-Note-39.pdf#page=9) | **262,144 candidates → 16 patterns** on the 64-variable example. |
-| [Compression limits](papers/LockLab-Note-40.pdf#page=2) | **Exact minimum residual dimension** for preserving a positive solution count in one affine representation. |
-| [Connection to P versus NP](papers/LockLab-Note-41.pdf#page=3) | Under the stated rules, a universal polynomial-time rewrite to logarithmic residual dimension exists **if and only if P = NP**. |
+| [Solver performance](research-notes/LockLab-Note-36.pdf) | **41/48** dense random 3-SAT formulas solved by Native in the one-second benchmark. |
+| [Search sensitivity](research-notes/LockLab-Note-39.pdf#page=8) | **0 to 65,535** main search splits on one formula as clause order changed. |
+| [Structural compression](research-notes/LockLab-Note-39.pdf#page=9) | **262,144 candidates → 16 patterns** on the 64-variable example. |
+| [Compression limits](research-notes/LockLab-Note-40.pdf#page=2) | **Exact minimum residual dimension** for preserving a positive solution count in one affine representation. |
+| [Connection to P versus NP](research-notes/LockLab-Note-41.pdf#page=3) | Under the stated rules, a universal polynomial-time rewrite to logarithmic residual dimension exists **if and only if P = NP**. |
 
 <a name="1-weighted-variable-selection-helped-native-solve-15-more-formulas"></a> <a name="weighted-variable-selection-helped-native-solve-15-more-formulas"></a>
 
@@ -129,7 +129,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 <summary><strong>How Native compared with MiniSat and Glucose</strong></summary>
 
 <table><tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-36.pdf"><img src="docs/note-36.svg" width="56" height="54" alt="Note 36"></a></td>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-36.pdf"><img src="docs/note-36.svg" width="56" height="54" alt="Note 36"></a></td>
 <td valign="middle"><strong>Native solved 41 of 48 dense random 3-SAT formulas.</strong> On this benchmark, that was more than twice MiniSat’s total and more than three times Glucose’s.</td>
 </tr></table>
 
@@ -142,7 +142,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 
 When we simplified only the rule for choosing the next variable, Native lost 15 completions. **Thirteen of those formulas were unsatisfiable.** Weighted ranking helped Native prove that no solution existed.
 
-Each formula had 250 variables and 1,065 clauses. Each completion required three correct runs within one CPU second apiece. The first 24 cases guided the study. The next 24 used fresh seeds from the same generator. On [80 separate SATLIB cases](papers/LockLab-Note-35.pdf), Native, Native+, MiniSat and Glucose all finished and MiniSat had the lowest mean time. [Trial logs](papers/LockLab-Note-36.zip)
+Each formula had 250 variables and 1,065 clauses. Each completion required three correct runs within one CPU second apiece. The first 24 cases guided the study. The next 24 used fresh seeds from the same generator. On [80 separate SATLIB cases](research-notes/LockLab-Note-35.pdf), Native, Native+, MiniSat and Glucose all finished and MiniSat had the lowest mean time. [Trial logs](research-notes/LockLab-Note-36.zip)
 
 </details>
 
@@ -152,13 +152,13 @@ Each formula had 250 variables and 1,065 clauses. Each completion required three
 <summary><strong>How clause order affected the repair budget</strong></summary>
 
 <table><tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-39.pdf#page=8"><img src="docs/note-39.svg" width="56" height="54" alt="Note 39"></a></td>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-39.pdf#page=8"><img src="docs/note-39.svg" width="56" height="54" alt="Note 39"></a></td>
 <td valign="middle"><strong>Only the clause order changed.</strong> Native’s first repair attempt and its remaining budget predicted the exact split count on <strong>128 of 128</strong> additional shuffles of this one formula.</td>
 </tr></table>
 
 The 64 variables, 160 clauses and logical answer stayed fixed. The order changed how Native spent its limited repair budget before branching. Zero splits still involved computation.
 
-In a [separate experiment](papers/LockLab-Note-36.pdf), changing the first two values Native tried cut median CPU time from **1,093 ms to 84 ms** on one instance, about a 13-fold speedup. MiniSat took 76 ms.
+In a [separate experiment](research-notes/LockLab-Note-36.pdf), changing the first two values Native tried cut median CPU time from **1,093 ms to 84 ms** on one instance, about a 13-fold speedup. MiniSat took 76 ms.
 
 </details>
 
@@ -168,7 +168,7 @@ In a [separate experiment](papers/LockLab-Note-36.pdf), changing the first two v
 <summary><strong>How the residual projection bound works</strong></summary>
 
 <table><tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-39.pdf#page=9"><img src="docs/note-39.svg" width="56" height="54" alt="Note 39"></a></td>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-39.pdf#page=9"><img src="docs/note-39.svg" width="56" height="54" alt="Note 39"></a></td>
 <td valign="middle"><strong>A 16,384-fold reduction in candidates.</strong> On the 64-variable OnePair formula, the linear equations left 18 independent choices. The remaining clauses could distinguish only four independent bits.</td>
 </tr></table>
 
@@ -188,7 +188,7 @@ For input length <i>N</i>, explicit enumeration takes at most
 <!-- TeX: T(N)\leq\operatorname{poly}(N)\,2^q. -->
 <p align="center"><img alt="T(N) ≤ poly(N) × 2 to the power q." src="docs/residual-runtime.svg" width="210"></p>
 
-In this example 2<sup>18</sup> / 2<sup>4</sup> = 16,384 linear candidates share each pattern. In another [constructed example](papers/LockLab-Note-20.pdf), six independent choices described all 64 models of a 209,952-variable formula.
+In this example 2<sup>18</sup> / 2<sup>4</sup> = 16,384 linear candidates share each pattern. In another [constructed example](research-notes/LockLab-Note-20.pdf), six independent choices described all 64 models of a 209,952-variable formula.
 
 </details>
 
@@ -198,7 +198,7 @@ In this example 2<sup>18</sup> / 2<sup>4</sup> = 16,384 linear candidates share 
 <summary><strong>Why preserving 72,097 solutions takes all 17 dimensions</strong></summary>
 
 <table><tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-40.pdf#page=2"><img src="docs/note-40.svg" width="56" height="54" alt="Note 40"></a></td>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-40.pdf#page=2"><img src="docs/note-40.svg" width="56" height="54" alt="Note 40"></a></td>
 <td valign="middle"><strong>LockLab derived an exact arithmetic characterization of the minimum residual dimension</strong> of a single affine representation that preserves the number of satisfying assignments.</td>
 </tr></table>
 
@@ -210,7 +210,7 @@ $$
 
 Here $\nu_2(M)$ counts how many times $M$ can be divided evenly by two.
 
-**Some formulas are easy to satisfy yet resist logarithmic compression.** In one [17-variable example](papers/LockLab-Note-40.pdf#page=3), setting a single variable to true satisfies every clause. Preserving the exact count of **72,097 solutions** requires all 17 dimensions.
+**Some formulas are easy to satisfy yet resist logarithmic compression.** In one [17-variable example](research-notes/LockLab-Note-40.pdf#page=3), setting a single variable to true satisfies every clause. Preserving the exact count of **72,097 solutions** requires all 17 dimensions.
 
 This example belongs to an infinite family that rules out one proposed route to a universal polynomial-time SAT solver. In this framework, no rewrite can preserve the exact solution count for every formula and guarantee $q=O(\log N)$, where $N$ is the input length.
 
@@ -230,7 +230,7 @@ This bound applies to the representation. It gives no lower bound on the time re
 <summary><strong>What the conditional equivalence says about P versus NP</strong></summary>
 
 <table><tr>
-<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-40.pdf#page=5"><img src="docs/note-40.svg" width="56" height="54" alt="Note 40"></a></td>
+<td width="68" align="center" valign="middle"><a href="research-notes/LockLab-Note-40.pdf#page=5"><img src="docs/note-40.svg" width="56" height="54" alt="Note 40"></a></td>
 <td valign="middle"><strong>What a rewrite must preserve determines how far it can compress a formula.</strong> LockLab distinguished three requirements in its representation framework.</td>
 </tr></table>
 
@@ -240,15 +240,15 @@ This bound applies to the representation. It gives no lower bound on the time re
 | Preserving the complete solution set | Affine geometry and Fourier dimension |
 | Preserving satisfiability | Decision complexity |
 
-For satisfiability alone, LockLab established a **conditional equivalence** in [Note 41](papers/LockLab-Note-41.pdf#page=3). A single deterministic polynomial-time rewrite can achieve logarithmic residual dimension $q=O(\log N)$ for every 3-CNF formula **if and only if P = NP**. The rewrite must preserve satisfiability and produce an explicit residual test that runs in polynomial time.
+For satisfiability alone, LockLab established a **conditional equivalence** in [Note 41](research-notes/LockLab-Note-41.pdf#page=3). A single deterministic polynomial-time rewrite can achieve logarithmic residual dimension $q=O(\log N)$ for every 3-CNF formula **if and only if P = NP**. The rewrite must preserve satisfiability and produce an explicit residual test that runs in polynomial time.
 
 **P versus NP remains open.** Once the verdict is known, a constant can encode it. The challenge is to construct the representation efficiently for every input.
 
 <strong>Two families with different minima</strong>
 
-In the 17-variable example with 72,097 solutions, keeping the 65,536 solutions with $x$ true and discarding the other 6,561 preserves the SAT verdict. If we later fix $x$ to false, those 6,561 are the only solutions left. [Note 41](papers/LockLab-Note-41.pdf#page=4)
+In the 17-variable example with 72,097 solutions, keeping the 65,536 solutions with $x$ true and discarding the other 6,561 preserves the SAT verdict. If we later fix $x$ to false, those 6,561 are the only solutions left. [Note 41](research-notes/LockLab-Note-41.pdf#page=4)
 
-In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects which of two blocks must be all ones. The table gives the minimum residual dimension for each family, with $n$ denoting the number of variables. [Note 40](papers/LockLab-Note-40.pdf#page=5)
+In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects which of two blocks must be all ones. The table gives the minimum residual dimension for each family, with $n$ denoting the number of variables. [Note 40](research-notes/LockLab-Note-40.pdf#page=5)
 
 | What must be preserved | $F_k$ | $G_k$ |
 |---|---:|---:|
@@ -256,7 +256,7 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 | Complete solution set | $n$ | $n$ |
 | SAT or UNSAT alone | $0$ | $0$ |
 
-**[Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf)** · [Proof verification package](papers/LockLab-Notes-40-41-Review.zip) · AI-assisted review, pending external peer review.
+**[Proof and prior findings review](research-notes/LockLab-Notes-40-41-Review.pdf)** · [Proof verification package](research-notes/LockLab-Notes-40-41-Review.zip) · AI-assisted review, pending external peer review.
 
 </details>
 
@@ -266,12 +266,12 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 <summary><strong>Six mathematical claims and their assumptions</strong></summary>
 
 <ul>
-<li><strong>Exact repair costs.</strong> On 5<i>k</i> + 1 variables, restricted XOR repairs preserve the bits they read. The worst case takes 2<i>k</i> reads. In a fixed direction, the best adaptive average is 1.5<i>k</i> reads under uniform sampling of solutions that must change. Notes <a href="papers/LockLab-Note-08.pdf">08</a>, <a href="papers/LockLab-Note-09.pdf">09</a></li>
-<li><strong>One target for every solution.</strong> The claim covers each fixed positive change budget, even on satisfiable instances where every variable takes both values across solutions. <a href="papers/LockLab-Note-10.pdf">Note 10</a></li>
-<li><strong>Parity information loss.</strong> For <i>n</i> ≥ 4 with <i>n</i> not divisible by three, the cyclic construction gives 2<sup><i>n</i></sup> formulas with one sorted parity summary. A reader of the original clauses has more information. <a href="papers/LockLab-Note-19.pdf#page=6">Note 19</a></li>
-<li><strong>The third fixed bit.</strong> The example omits one positive triple. With questions fixing at most two variables, the saved set may include assignments that violate the formula. Questions fixing three variables rule them out. <a href="papers/LockLab-Affine-Lower-Bounds.pdf#page=5">Affine review</a></li>
-<li><strong>Two measures on one grid.</strong> For a <i>b</i> × <i>b</i> grid, the rank bound is at least 4<i>b</i>². The block size of seven applies to a different procedure on the fixed seven-variable example. Notes <a href="papers/LockLab-Note-14.pdf">14</a>, <a href="papers/LockLab-Note-15.pdf">15</a></li>
-<li><strong>Storage for reusable answers.</strong> One shared reader sees only the question and the saved fixed-length string. The storage bound puts no time limit on preparation or reading. <a href="papers/LockLab-Note-43.pdf">Note 43</a></li>
+<li><strong>Exact repair costs.</strong> On 5<i>k</i> + 1 variables, restricted XOR repairs preserve the bits they read. The worst case takes 2<i>k</i> reads. In a fixed direction, the best adaptive average is 1.5<i>k</i> reads under uniform sampling of solutions that must change. Notes <a href="research-notes/LockLab-Note-08.pdf">08</a>, <a href="research-notes/LockLab-Note-09.pdf">09</a></li>
+<li><strong>One target for every solution.</strong> The claim covers each fixed positive change budget, even on satisfiable instances where every variable takes both values across solutions. <a href="research-notes/LockLab-Note-10.pdf">Note 10</a></li>
+<li><strong>Parity information loss.</strong> For <i>n</i> ≥ 4 with <i>n</i> not divisible by three, the cyclic construction gives 2<sup><i>n</i></sup> formulas with one sorted parity summary. A reader of the original clauses has more information. <a href="research-notes/LockLab-Note-19.pdf#page=6">Note 19</a></li>
+<li><strong>The third fixed bit.</strong> The example omits one positive triple. With questions fixing at most two variables, the saved set may include assignments that violate the formula. Questions fixing three variables rule them out. <a href="research-notes/LockLab-Affine-Lower-Bounds.pdf#page=5">Affine review</a></li>
+<li><strong>Two measures on one grid.</strong> For a <i>b</i> × <i>b</i> grid, the rank bound is at least 4<i>b</i>². The block size of seven applies to a different procedure on the fixed seven-variable example. Notes <a href="research-notes/LockLab-Note-14.pdf">14</a>, <a href="research-notes/LockLab-Note-15.pdf">15</a></li>
+<li><strong>Storage for reusable answers.</strong> One shared reader sees only the question and the saved fixed-length string. The storage bound puts no time limit on preparation or reading. <a href="research-notes/LockLab-Note-43.pdf">Note 43</a></li>
 </ul>
 
 </details>
@@ -280,16 +280,16 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 <summary><strong>Two controlled experiments on repair order and hidden parity</strong></summary>
 
 <ul>
-<li><strong>Repair order.</strong> Changing only the order of repair checks in Adaptive reproduced all three split counts on one formula. In Native, the first repair outcome and remaining budget predicted the count on <strong>128 of 128</strong> further shuffles of that same input. Notes <a href="papers/LockLab-Note-33.pdf">33</a>, <a href="papers/LockLab-Note-39.pdf">39</a></li>
-<li><strong>Hidden parity.</strong> Four changed literal occurrences concealed two parity equations and cut immediate decisions from 160 to 46. Rewriting raised completions from <strong>1,054 to 1,120</strong> on that panel. On a separate 1,776-case panel it added no completions and increased mean time by 24.4% on common finishes. Notes <a href="papers/LockLab-Note-29.pdf">29</a>, <a href="papers/LockLab-Note-30.pdf">30</a></li>
+<li><strong>Repair order.</strong> Changing only the order of repair checks in Adaptive reproduced all three split counts on one formula. In Native, the first repair outcome and remaining budget predicted the count on <strong>128 of 128</strong> further shuffles of that same input. Notes <a href="research-notes/LockLab-Note-33.pdf">33</a>, <a href="research-notes/LockLab-Note-39.pdf">39</a></li>
+<li><strong>Hidden parity.</strong> Four changed literal occurrences concealed two parity equations and cut immediate decisions from 160 to 46. Rewriting raised completions from <strong>1,054 to 1,120</strong> on that panel. On a separate 1,776-case panel it added no completions and increased mean time by 24.4% on common finishes. Notes <a href="research-notes/LockLab-Note-29.pdf">29</a>, <a href="research-notes/LockLab-Note-30.pdf">30</a></li>
 </ul>
 
 </details>
 
 ### Open research questions
 
-- **The 108-pin case.** Can rank 501 still answer every question that fixes up to 108 bits in the ten-block example? [Note 46](papers/LockLab-Note-46.pdf)
-- **Independent verification.** Can independent reviewers confirm the proposed reductions and the assumptions behind the [resolution proof](papers/LockLab-Note-26.pdf)?
+- **The 108-pin case.** Can rank 501 still answer every question that fixes up to 108 bits in the ten-block example? [Note 46](research-notes/LockLab-Note-46.pdf)
+- **Independent verification.** Can independent reviewers confirm the proposed reductions and the assumptions behind the [resolution proof](research-notes/LockLab-Note-26.pdf)?
 - **Representation and decision time.** When does a limit on what a representation can preserve also constrain the time needed to decide satisfiability? The current bounds apply to specific representations. P versus NP remains open.
 - **Replication.** Does Native’s advantage on the 48 dense formulas persist on independently selected benchmarks and different time limits?
 
@@ -312,10 +312,10 @@ git clone https://github.com/helenristov/pnp-lab.git
 cd pnp-lab
 python -B solvers/solve.py --solver native solvers/examples/sat.cnf
 python -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
-python -B papers/check.py
+python -B research-notes/check.py
 ```
 
-[Solver source code](solvers/) · [Reproduce the results](papers/README.md#reproduction)
+[Solver source code](solvers/) · [Reproduce the results](research-notes/README.md#reproduction)
 
 <a name="research-references"></a>
 <a name="7-research-references"></a>
@@ -327,7 +327,7 @@ python -B papers/check.py
 
 ## <img src="docs/section.svg" alt=""> Research references
 
-[Research library](papers/README.md) · [Papers by focus area](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-papers) · [Research roadmap](ROADMAP.md) · [Full bibliography](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-references) · [Cook’s statement of P versus NP](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
+[Research library](research-notes/README.md) · [Papers by focus area](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-papers) · [Research roadmap](ROADMAP.md) · [Full bibliography](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-references) · [Cook’s statement of P versus NP](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
 
 <a name="historical-letters"></a>
 <a name="8-historical-letters-of-interest"></a>

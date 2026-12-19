@@ -2,7 +2,7 @@
 
 **Which equations should wait?** Research draft, 15 December 2026.
 
-- [Illustrated paper](../../papers/LockLab-Note-22.pdf) for the summary and full paper.
+- [Illustrated paper](../../research-notes/LockLab-Note-22.pdf) for the summary and full paper.
 - [Offline proof index with a live key](LockLab-Screening-Proofs.html) for the worked example, proposed bounds, proofs, limits and sources. Download and open it locally if scripts are disabled in the preview. No network or installation is required for the demonstration.
 - [Mathematical appendix in Markdown](THEORY.md) for the same proofs without the demonstration.
 

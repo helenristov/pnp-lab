@@ -1,6 +1,6 @@
 # One safe turn
 
-[Note 08 PDF](../../papers/LockLab-Note-08.pdf) · [Research report](../../README.md) · [Previous study](../proof-gaps/) · [Saved results](final/)
+[Note 08 PDF](../../research-notes/LockLab-Note-08.pdf) · [Research report](../../README.md) · [Previous study](../proof-gaps/) · [Saved results](final/)
 
 This study asks whether the settings of a few other dials can tell us which bits to flip to keep a solution. We establish exact minimums for one restricted repair rule on two constructed locks. We also test a separate improvement to the solver. P versus NP remains open.
 
@@ -148,4 +148,4 @@ All CSV keys should be imported as text. In the audit counts a variable no longe
 * [Trevisan, complexity notes](https://theory.stanford.edu/~trevisan/notes/complexitynotes01.pdf) gives the classical 3-SAT reduction.
 * [Clay Mathematics Institute, P versus NP](https://www.claymath.org/millennium/p-vs-np/) describes the open problem.
 
-See the [paper build instructions](../../papers/source/README.md#note-08). The experiments require no PDF tools. Run `python illustration.py` to regenerate [the two example keys](turn.svg) and check that every before and after assignment satisfies every original clause.
+See the [paper build instructions](../../research-notes/source/README.md#note-08). The experiments require no PDF tools. Run `python illustration.py` to regenerate [the two example keys](turn.svg) and check that every before and after assignment satisfies every original clause.

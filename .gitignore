@@ -2,8 +2,8 @@ __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
-/papers/build/
-/papers/fonts/
+/research-notes/build/
+/research-notes/fonts/
 /experiments/hidden-links/sweep
 /experiments/hidden-links/build/
 /experiments/proof-gaps/fast.so

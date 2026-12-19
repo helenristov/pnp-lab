@@ -1,6 +1,6 @@
 # Boolean Lock Lab · Note 12 · How deep is a safe turn?
 
-[Read the eight-page note](../../papers/LockLab-Note-12.pdf) · [Detailed proof](proofs.md) · [Five earlier cases and 100 fresh cases](data/comparison.csv) · [Chain results](data/chains.csv) · [Standalone ZIP](../../downloads/Depth-Experiments.zip) · [Run from the repository root](../../RUNNING.md#run-the-depth-experiment)
+[Read the eight-page note](../../research-notes/LockLab-Note-12.pdf) · [Detailed proof](proofs.md) · [Five earlier cases and 100 fresh cases](data/comparison.csv) · [Chain results](data/chains.csv) · [Standalone ZIP](../../downloads/Depth-Experiments.zip) · [Run from the repository root](../../RUNNING.md#run-the-depth-experiment)
 
 **The answer depends on the proof rules.** A single turn can be safe because of a relationship among many dials. In Note 11, a solver establishes that relationship by following forced moves and trying both settings of a dial when needed. The worst-case minimum split depth grows linearly with the number of dials, even when the best possible target and branching choices are allowed. This says nothing about an algorithm allowed to combine parity equations directly. See [the proof model](proofs.md#1-the-quantity-being-bounded).
 
@@ -51,7 +51,7 @@ The fresh gains were on test-024, test-029 and test-055. The retry rule kept the
 - [Batch driver](batch.py), [second-pivot search](retry.py) and [later depth checks](extra.py) produce [per-lock comparisons](data/comparison.csv), [group totals](data/comparison.json), [raw search logs](data/runs.jsonl) and [fresh audit evidence](data/test-evidence.jsonl). Discovery receives the clauses and variable count. The audit determines which certificates describe genuine moves.
 - [Constructors](locks12.py) implement chains and other matchings. [Clause connectivity](separator.py) chooses pivots from the variable graph. [Parity proof](parity_proof.py) extracts complete XOR triples, reduces them modulo two, and checks each selected row combination against the original clauses.
 - [Checks](check.py) include [small exact optima](data/minimax.csv), [72 separator proofs](data/separators.csv), [120 shuffled constructions](data/shuffled.csv), [the 50-dial proof](data/example.json), negative controls for damaged proofs, and [test counts](data/checks.json). The scrambled constructions go up to 3,074 dials. They test algebraic detection, not the existence theorem for large cuts.
-- [Paper source](../../papers/source/safe_turn_depth.py) uses the [shared font setup](../../papers/source/#note-12). The standalone ZIP includes its own renderer and checksum manifest. Neither the code examples nor the experiments need the typesetting tools.
+- [Paper source](../../research-notes/source/safe_turn_depth.py) uses the [shared font setup](../../research-notes/source/#note-12). The standalone ZIP includes its own renderer and checksum manifest. Neither the code examples nor the experiments need the typesetting tools.
 
 ### Data definitions
 

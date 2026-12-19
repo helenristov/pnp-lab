@@ -2,7 +2,7 @@
 
 [Back to the research overview](../../README.md) · [Reference list](../../README.md#7-research-references) · [Saved results](results/summary.txt) · [What happened to the 120 unresolved cases?](../proof-gaps/)
 
-The [six-page note](../../papers/LockLab-Note-06.pdf) contains the formal algorithm on pages 2 and 3. The source is [Branch-Repair.tex](../../papers/source/branch-repair/Branch-Repair.tex). This directory contains an offline Python implementation, the exact sample selection, the raw traces, the audit, two worked examples and one counterexample.
+The [six-page note](../../research-notes/LockLab-Note-06.pdf) contains the formal algorithm on pages 2 and 3. The source is [Branch-Repair.tex](../../research-notes/source/branch-repair/Branch-Repair.tex). This directory contains an offline Python implementation, the exact sample selection, the raw traces, the audit, two worked examples and one counterexample.
 
 ## What is the idea?
 
@@ -98,4 +98,4 @@ The trial order, one candidate per literal, and the seven comparisons are choice
 
 ## Optional typesetting
 
-The [build instructions for Note 06](../../papers/source/README.md#note-06) use LaTeX and an optional Python script for the page headers. Neither is needed for the experiments.
+The [build instructions for Note 06](../../research-notes/source/README.md#note-06) use LaTeX and an optional Python script for the page headers. Neither is needed for the experiments.

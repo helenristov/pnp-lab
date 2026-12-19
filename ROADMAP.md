@@ -1,5 +1,5 @@
 # LockLab research roadmap
-**18 December 2026** · [Repository](https://github.com/helenristov/pnp-lab) · [Notes 01–30, 32–36 and 39–46](https://github.com/helenristov/pnp-lab/tree/main/papers)
+**18 December 2026** · [Repository](https://github.com/helenristov/pnp-lab) · [Notes 01–30, 32–36 and 39–46](https://github.com/helenristov/pnp-lab/tree/main/research-notes)
 
 ## Flagship solvers
 
@@ -12,19 +12,19 @@ LockLab has two flagship SAT solvers.
 
 | Note | Investigation | Decision |
 |---|---|---|
-| [32](papers/LockLab-Note-32.pdf) | Automatic rewrite selection and validation | Retain as experimental. Irrelevant equalities trigger expensive work. |
-| [33](papers/LockLab-Note-33.pdf) | Equivalent encodings and clause order | Measure repair checks and splits separately. A larger budget helped the traced case without a reliable general gain. |
-| [34](papers/LockLab-Note-34.pdf) | External SATLIB evaluation, native packing and AIM diagnosis | Keep both flagship configurations available for comparison. |
-| [35](papers/LockLab-Note-35.pdf) | Fresh benchmark and dense follow-up | Replicate the 250-variable result on independently selected families. |
-| [36](papers/LockLab-Note-36.pdf) | Native variable ranking | Replicate the ranking effect beyond the 48 dense formulas. |
-| [39](papers/LockLab-Note-39.pdf) | Projection and prediction | Report measurement costs and performance on cases open after probing. |
-| [40](papers/LockLab-Note-40.pdf) | Count and model preservation | A single affine representation cannot guarantee logarithmic dimension under either requirement. |
-| [41](papers/LockLab-Note-41.pdf) | Decision-only rewriting | Seek external review of the [proofs and related work](papers/LockLab-Notes-40-41-Review.pdf). P versus NP remains open. |
-| [42](papers/LockLab-Note-42.pdf) | Exact rank for reusable answers | Seek independent review of the draft and its [affine lower bounds](papers/LockLab-Affine-Lower-Bounds.pdf). |
-| [43](papers/LockLab-Note-43.pdf) | Storage for follow-up questions | Check the exact storage claim against earlier counting results in the [originality shortlist](papers/LockLab-Originality-Shortlist.pdf). |
-| [44](papers/LockLab-Note-44.pdf) | Representation costs | Determine the exact number of additional rows at 103 pins. |
-| [45](papers/LockLab-Note-45.pdf) | Rank thresholds for ten blocks | Independently check the uniform extension in [Working paper 01](research-papers/01/). |
-| [46](papers/LockLab-Note-46.pdf) | The 108-pin case | Determine whether rank 501 suffices for arbitrary affine pieces. |
+| [32](research-notes/LockLab-Note-32.pdf) | Automatic rewrite selection and validation | Retain as experimental. Irrelevant equalities trigger expensive work. |
+| [33](research-notes/LockLab-Note-33.pdf) | Equivalent encodings and clause order | Measure repair checks and splits separately. A larger budget helped the traced case without a reliable general gain. |
+| [34](research-notes/LockLab-Note-34.pdf) | External SATLIB evaluation, native packing and AIM diagnosis | Keep both flagship configurations available for comparison. |
+| [35](research-notes/LockLab-Note-35.pdf) | Fresh benchmark and dense follow-up | Replicate the 250-variable result on independently selected families. |
+| [36](research-notes/LockLab-Note-36.pdf) | Native variable ranking | Replicate the ranking effect beyond the 48 dense formulas. |
+| [39](research-notes/LockLab-Note-39.pdf) | Projection and prediction | Report measurement costs and performance on cases open after probing. |
+| [40](research-notes/LockLab-Note-40.pdf) | Count and model preservation | A single affine representation cannot guarantee logarithmic dimension under either requirement. |
+| [41](research-notes/LockLab-Note-41.pdf) | Decision-only rewriting | Seek external review of the [proofs and related work](research-notes/LockLab-Notes-40-41-Review.pdf). P versus NP remains open. |
+| [42](research-notes/LockLab-Note-42.pdf) | Exact rank for reusable answers | Seek independent review of the draft and its [affine lower bounds](research-notes/LockLab-Affine-Lower-Bounds.pdf). |
+| [43](research-notes/LockLab-Note-43.pdf) | Storage for follow-up questions | Check the exact storage claim against earlier counting results in the [originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf). |
+| [44](research-notes/LockLab-Note-44.pdf) | Representation costs | Determine the exact number of additional rows at 103 pins. |
+| [45](research-notes/LockLab-Note-45.pdf) | Rank thresholds for ten blocks | Independently check the uniform extension in [Working paper 01](research-papers/01/). |
+| [46](research-notes/LockLab-Note-46.pdf) | The 108-pin case | Determine whether rank 501 suffices for arbitrary affine pieces. |
 
 The original plan proposed scaling for Note 34. The actual study examined performance within 256 variables. Larger instances remain open. Note 31 remains reserved for independent review of Notes 17–19 and 26.
 

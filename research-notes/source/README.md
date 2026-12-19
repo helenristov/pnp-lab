@@ -4,7 +4,7 @@ The [PDFs](../) are ready to read. [Notes 01–05](#notes-01-to-05), [Note 07](#
 
 ## Notes 01 to 05
 
-Use Python 3.12 and ReportLab 4.4.9. Install the following **static TrueType** fonts under `papers/fonts/`, or point the `PNP_FONTS` environment variable to their parent directory. The loader also searches `/usr/share/fonts/truetype`. The fonts are external dependencies and are unnecessary for the SAT experiments.
+Use Python 3.12 and ReportLab 4.4.9. Install the following **static TrueType** fonts under `research-notes/fonts/`, or point the `PNP_FONTS` environment variable to their parent directory. The loader also searches `/usr/share/fonts/truetype`. The fonts are external dependencies and are unnecessary for the SAT experiments.
 
 | Family | Faces |
 | --- | --- |
@@ -19,25 +19,25 @@ From the repository root, with your preferred virtual environment active, run
 
 ```sh
 python -m pip install reportlab==4.4.9
-python papers/source/orientation.py
-python papers/source/algebra.py
-python papers/source/safe_dial.py
-python papers/source/safe_groups.py
-python papers/source/hidden_links.py
+python research-notes/source/orientation.py
+python research-notes/source/algebra.py
+python research-notes/source/safe_dial.py
+python research-notes/source/safe_groups.py
+python research-notes/source/hidden_links.py
 ```
 
-The scripts write four, five, six, six and six pages respectively into `papers/build/`. They leave the published PDFs intact. PDF metadata, compression and file hashes can vary between builds.
+The scripts write four, five, six, six and six pages respectively into `research-notes/build/`. They leave the published PDFs intact. PDF metadata, compression and file hashes can vary between builds.
 
 ## Note 06
 
 [Finding Safe Choices in 3-SAT](../Branch-Repair.pdf) has a [LaTeX manuscript](branch-repair/Branch-Repair.tex) and an optional [finishing script](branch-repair/finish.py). Run these commands from the repository root with TeX Live installed. The first two LaTeX passes produce a readable PDF with bookmarks. The final command adds page headers and numbers.
 
 ```sh
-python -c "from pathlib import Path; Path('papers/build').mkdir(exist_ok=True)"
-pdflatex -halt-on-error -output-directory=papers/build -jobname=plain papers/source/branch-repair/Branch-Repair.tex
-pdflatex -halt-on-error -output-directory=papers/build -jobname=plain papers/source/branch-repair/Branch-Repair.tex
+python -c "from pathlib import Path; Path('research-notes/build').mkdir(exist_ok=True)"
+pdflatex -halt-on-error -output-directory=research-notes/build -jobname=plain research-notes/source/branch-repair/Branch-Repair.tex
+pdflatex -halt-on-error -output-directory=research-notes/build -jobname=plain research-notes/source/branch-repair/Branch-Repair.tex
 python -m pip install reportlab pymupdf
-python papers/source/branch-repair/finish.py papers/build/plain.pdf papers/build/Branch-Repair.pdf
+python research-notes/source/branch-repair/finish.py research-notes/build/plain.pdf research-notes/build/Branch-Repair.pdf
 ```
 
 These tools are optional. The [experiment](../../experiments/branch-repair/) runs with the Python standard library alone.
@@ -46,11 +46,11 @@ These tools are optional. The [experiment](../../experiments/branch-repair/) run
 
 [Where the 41 Locks Stalled](../Examining-41-Locks.pdf) uses [proof_gaps.py](proof_gaps.py) and the [41-key table](../../experiments/proof-gaps/results/41-Lock-Keys.csv). The script checks the 22 repair completions, the two call totals and the final pair in the worked example. It reads the printed key from the table. The other figures and narrative are part of the manuscript.
 
-Use Python 3.12 and ReportLab 4.4.9. Supply static Lato Regular and Bold, Lora Regular and Bold, DejaVu Sans Regular and DejaVu Sans Mono Regular in the font locations described above. These commands write `papers/build/Examining-41-Locks.pdf` without modifying the published copy.
+Use Python 3.12 and ReportLab 4.4.9. Supply static Lato Regular and Bold, Lora Regular and Bold, DejaVu Sans Regular and DejaVu Sans Mono Regular in the font locations described above. These commands write `research-notes/build/Examining-41-Locks.pdf` without modifying the published copy.
 
 ```sh
 python -m pip install reportlab==4.4.9
-python papers/source/proof_gaps.py
+python research-notes/source/proof_gaps.py
 ```
 
 
@@ -59,51 +59,51 @@ python papers/source/proof_gaps.py
 [One Safe Turn](../One-Safe-Turn.pdf) is a six-page illustrated report. The [renderer](one_safe_turn.py) contains the diagrams, certificate, results and text. From the repository root, use the ReportLab and static fonts described under [Notes 01 to 05](#notes-01-to-05).
 
 ```sh
-python papers/source/one_safe_turn.py
+python research-notes/source/one_safe_turn.py
 ```
 
-The output is `papers/build/One-Safe-Turn.pdf`. To verify the underlying data separately, run `python experiments/conditional-repairs/check.py`. See the [full audit instructions](../../experiments/conditional-repairs/) to regenerate the results.
+The output is `research-notes/build/One-Safe-Turn.pdf`. To verify the underlying data separately, run `python experiments/conditional-repairs/check.py`. See the [full audit instructions](../../experiments/conditional-repairs/) to regenerate the results.
 
 ## Note 09
 
 [The Information Cost of a Safe Turn](../Safe-Turn-Bounds.pdf) uses [safe_turn_bounds.py](safe_turn_bounds.py) for its nine pages, including the adaptive tree and core truth table. Use the ReportLab and font setup above. Render from the repository root.
 
 ```sh
-python papers/source/safe_turn_bounds.py
+python research-notes/source/safe_turn_bounds.py
 ```
 
-The renderer writes `papers/build/Safe-Turn-Bounds.pdf` and leaves the published copy unchanged. The figures and counts are part of the manuscript. Reproduce the evidence separately with `python experiments/safe-turns/check.py`.
+The renderer writes `research-notes/build/Safe-Turn-Bounds.pdf` and leaves the published copy unchanged. The figures and counts are part of the manuscript. Reproduce the evidence separately with `python experiments/safe-turns/check.py`.
 
 ## Notes 10 and 11
 
 The revised [compact repair paper](../Compact-Repairs.pdf) has 11 pages, including the 0101 example and the 130 missed turns. [The 130 Missed Repairs](../The-130-Missed-Repairs.pdf) follows up on those cases in five pages. Both renderers use the ReportLab and static font setup described above.
 
 ```sh
-python papers/source/compact_repairs.py
-python papers/source/missed_repairs.py
+python research-notes/source/compact_repairs.py
+python research-notes/source/missed_repairs.py
 ```
 
-The sources [compact_repairs.py](compact_repairs.py) and [missed_repairs.py](missed_repairs.py) write to `papers/build/`. Their tables are part of the manuscript. Use the [Note 10](../../RUNNING.md#run-compact-repairs) and [Note 11](../../RUNNING.md#run-the-130-missed-repairs) commands to regenerate the underlying data separately.
+The sources [compact_repairs.py](compact_repairs.py) and [missed_repairs.py](missed_repairs.py) write to `research-notes/build/`. Their tables are part of the manuscript. Use the [Note 10](../../RUNNING.md#run-compact-repairs) and [Note 11](../../RUNNING.md#run-the-130-missed-repairs) commands to regenerate the underlying data separately.
 
 ## Note 12
 
 [How Deep Is a Safe Turn?](../Safe-Turn-Depth.pdf) has eight pages. Its [renderer](safe_turn_depth.py) uses the same fonts and ReportLab version as the other Python renderers above. Run from the repository root.
 
 ```sh
-python papers/source/safe_turn_depth.py
+python research-notes/source/safe_turn_depth.py
 ```
 
-The output goes to `papers/build/Safe-Turn-Depth.pdf`. The proof outline and numbers form part of the manuscript. See the [full proof](../../experiments/depth/proofs.md) and [reproduction instructions](../../RUNNING.md#run-the-depth-experiment) to check the evidence separately. The standalone ZIP has a self-contained renderer that reads fonts from `FONT_ROOT`.
+The output goes to `research-notes/build/Safe-Turn-Depth.pdf`. The proof outline and numbers form part of the manuscript. See the [full proof](../../experiments/depth/proofs.md) and [reproduction instructions](../../RUNNING.md#run-the-depth-experiment) to check the evidence separately. The standalone ZIP has a self-contained renderer that reads fonts from `FONT_ROOT`.
 
 ## Note 13
 
 [How many choices remain?](../LockLab-Unified.pdf) uses the same fonts and ReportLab installation as Notes 01–05. The [renderer](unified.py) reads the archived study, ten-way ranking and stress results in [benchmarks/unified](../../benchmarks/unified/). Rebuild the six pages from the repository root.
 
 ```sh
-python -B papers/source/unified.py
+python -B research-notes/source/unified.py
 ```
 
-The output is `papers/build/LockLab-Unified.pdf`. The [mathematical supplement](../../benchmarks/unified/bound.md) gives the complete recurrence and the proposed bound.
+The output is `research-notes/build/LockLab-Unified.pdf`. The [mathematical supplement](../../benchmarks/unified/bound.md) gives the complete recurrence and the proposed bound.
 
 ## Notes 14 to 17
 

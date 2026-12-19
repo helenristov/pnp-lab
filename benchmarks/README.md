@@ -1,6 +1,6 @@
 # Solver benchmarks
 
-[Project overview](../README.md) · [Note 13](../papers/LockLab-Note-13.pdf) · [Unified code](unified/) · [Ten-way results](unified/competition/) · [Earlier nine-way benchmark](#earlier-comparison) · [Run guide](../RUNNING.md#solver-benchmark)
+[Project overview](../README.md) · [Note 13](../research-notes/LockLab-Note-13.pdf) · [Unified code](unified/) · [Ten-way results](unified/competition/) · [Earlier nine-way benchmark](#earlier-comparison) · [Run guide](../RUNNING.md#solver-benchmark)
 
 [Unified precision by round](../experiments/combined/precision.csv) · [Combined coverage of Notes 14–17](../experiments/combined/) · [Head-to-head pilot with Note 15](reuse/)
 

@@ -1,8 +1,8 @@
 # Boolean Lock Lab · The 130 missed repairs
 
-Read the [five-page research note](../../papers/LockLab-Note-11.pdf) or open the [130-case table](data/missed-130.csv). This is an exploratory follow-up to [Note 10](../compact-repairs/). All input formulas have three distinct variables in every clause. No program in this package enumerates the complete set of keys. The earlier counts in the Note 10 baseline came from a separate enumeration.
+Read the [five-page research note](../../research-notes/LockLab-Note-11.pdf) or open the [130-case table](data/missed-130.csv). This is an exploratory follow-up to [Note 10](../compact-repairs/). All input formulas have three distinct variables in every clause. No program in this package enumerates the complete set of keys. The earlier counts in the Note 10 baseline came from a separate enumeration.
 
-[Root commands](../../RUNNING.md#run-the-130-missed-repairs) · [Standalone ZIP](../../downloads/One-Dial-Experiments.zip) · [Paper source](../../papers/source/missed_repairs.py)
+[Root commands](../../RUNNING.md#run-the-130-missed-repairs) · [Standalone ZIP](../../downloads/One-Dial-Experiments.zip) · [Paper source](../../research-notes/source/missed_repairs.py)
 
 ## Run the experiment
 

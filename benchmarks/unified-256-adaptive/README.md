@@ -82,7 +82,7 @@ The next evaluation should separate two objectives. For cost, verify any selecti
 
 ## Check the published results
 
-[Scores](scores.csv) · [Three-round timings](times.csv) · [Dataset sources](../pair-testing/) · [Earlier experiments](../../papers/LockLab-Note-23.pdf)
+[Scores](scores.csv) · [Three-round timings](times.csv) · [Dataset sources](../pair-testing/) · [Earlier experiments](../../research-notes/LockLab-Note-23.pdf)
 
 From the repository root run `python -B benchmarks/unified-256-adaptive/check.py`. This standard-library check recomputes completions, timeouts and PAR-2 from 43,632 saved timings. It checks the arithmetic only. The public solver command still runs Unified-256.
 

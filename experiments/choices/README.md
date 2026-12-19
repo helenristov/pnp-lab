@@ -4,7 +4,7 @@
 
 **Research note 14 · 15 December 2026 · Exploratory draft for review**
 
-[Illustrated paper](../../papers/LockLab-Note-14.pdf) · [Full proofs and literature](PROOFS.md) · [Earlier Unified study](https://github.com/helenristov/pnp-lab/tree/a0ae5e7474a4bf48d20ac6577c2b7d2af68aa306)
+[Illustrated paper](../../research-notes/LockLab-Note-14.pdf) · [Full proofs and literature](PROOFS.md) · [Earlier Unified study](https://github.com/helenristov/pnp-lab/tree/a0ae5e7474a4bf48d20ac6577c2b7d2af68aa306)
 
 Can we decide every 3-SAT formula by searching only $O(\log N)$ bits, including the work of finding the reduction? In full generality, this question is equivalent to P = NP. This study proves a guarantee and a limitation for one concrete method. It leaves the general question open.
 

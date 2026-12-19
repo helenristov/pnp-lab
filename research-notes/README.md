@@ -1,4 +1,4 @@
-# LockLab · Revised SAT studies
+# LockLab · Research notes
 
 [Research papers](../research-papers/) · [Collected edition (324 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
 
@@ -119,7 +119,7 @@ Extract each ZIP to its own directory. Run the commands in a working copy after 
 
 ### Verify saved evidence
 
-From the repository root run `python -B papers/check.py` with Python 3.12. It checks the PDF and ZIP hashes, internal file manifests and flagship sources, then counts completions from both AIM passes and the initial, replay and confirmation logs. This checks consistency with the recorded labels. A separate RUP checker in the AIM package verifies the target contradiction.
+From the repository root run `python -B research-notes/check.py` with Python 3.12. It checks the PDF and ZIP hashes, internal file manifests and flagship sources, then counts completions from both AIM passes and the initial, replay and confirmation logs. This checks consistency with the recorded labels. A separate RUP checker in the AIM package verifies the target contradiction.
 
 ### Recompute the Note 35 tables
 
@@ -127,7 +127,7 @@ On Linux with Python 3.12, g++, Python headers and unzip, use a disposable direc
 
 ```sh
 work=$(mktemp -d)
-unzip -q papers/LockLab-Fresh-Benchmark.zip -d "$work"
+unzip -q research-notes/LockLab-Fresh-Benchmark.zip -d "$work"
 cd "$work"
 sha256sum -c SHA256SUMS
 python -m venv .venv

@@ -21,5 +21,5 @@ math[display="block"]{display:block;padding:.9em .6em;overflow-x:auto;background
 math{font-family:"Latin Modern Math","Cambria Math",math}
 @media print{body{border:0;font-size:11pt}main{padding:.5cm}h1,h2,h3{break-after:avoid}math[display="block"]{break-inside:avoid}}
 </style></head><body><main><header>BOOLEAN LOCK LAB &nbsp; / &nbsp; MATHEMATICAL APPENDIX FOR REVIEW</header>
-<nav><a href="../../papers/LockLab-Overlapping.pdf">Read the study</a> <a href="THEORY.md">Markdown source</a> <a href="README.md">Reproduction guide</a></nav>
+<nav><a href="../../research-notes/LockLab-Overlapping.pdf">Read the study</a> <a href="THEORY.md">Markdown source</a> <a href="README.md">Reproduction guide</a></nav>
 """+s+"</main></body></html>\n")
