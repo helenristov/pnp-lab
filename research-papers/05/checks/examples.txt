@@ -1,0 +1,8 @@
+8 variables: 173 and 176
+9 variables: 341 and 352
+10 variables: 677 and 704
+11 variables: 1349 and 1408
+12 variables: 2693 and 2816
+Disjoint triples: 343
+Fixed-face lower-endpoint unions: 34560
+PASS

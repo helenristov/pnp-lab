@@ -1,0 +1,577 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={Model Counts and Affine Compression in Connected 3-CNF},
+  pdfsubject={Working paper 05 pending review, 18 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Model counts and affine compression}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 05 pending review\enspace $\cdot$ \enspace 18 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sat}{\mathsf{SAT}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\numP}{\mathsf{\#P}}
+\newcommand{\vset}{\mathcal{V}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\cert}{\texttt{verify.py}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\on}{\mathbf 1}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\Row}{\mathcal R}
+\newcommand{\Good}{\mathcal G}
+\newcommand{\src}[2]{\href{https://github.com/helenristov/pnp-lab/blob/57ff118ea9e0327ba5309e9c088a2b511dd58041/#1}{#2}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\nuu}{\nu_2}
+\newcommand{\cube}[1]{\mathbb F_2^{#1}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\thispagestyle{opening}
+
+\pdfbookmark[1]{Model Counts and Affine Compression in Connected 3-CNF}{title}
+\begin{center}
+{\color{navy}\LARGE\bfseries Model Counts and Affine Compression\\[4pt]in Connected 3-CNF\par}
+\vspace{6pt}
+{\large A sharp gap and its implications for P versus NP\par}
+\vspace{9pt}
+{\large Helena Ristov\par}
+\vspace{3pt}
+{\small\itshape LockLab \enspace$\cdot$\enspace Working paper 05 \enspace$\cdot$\enspace Pending independent review\par}
+\end{center}
+
+\begin{quotation}\small\noindent
+\textbf{Abstract.}
+A connected strict 3-CNF on nine variables can have 341 or 352 satisfying assignments, yet none of the ten counts in between. We prove a sharp gap for every \(n\ge8\) and characterize the lower endpoint for \(n\ge9\). We also determine which affine residual dimensions can occur at a fixed cardinality, first for arbitrary Boolean relations and then for connected strict 3-CNF in the upper range. At the lower endpoint the minimum residual dimension is \(n\) for each exact preservation requirement, although one literal suffices to satisfy every clause of the construction. This separates two exact representation costs from the task of deciding whether a solution exists. The proofs give no lower bound on unrestricted SAT decision time.
+\end{quotation}
+\section{Which numbers of solutions are possible?}
+A \emph{strict 3-CNF} is a conjunction of clauses, each a disjunction of three literals on three distinct Boolean variables. Every one of the \(n\) variables must occur. The bipartite graph with one vertex per variable and per clause, joined by occurrence, must be connected. We count satisfying assignments on all \(n\) variables and write this count as \(M(F)\). Repeated clauses have no effect.
+
+\begin{theorem}[Sharp gap]\label{thm:gap}
+For every \(n\ge8\), put \(t=2^{n-5}\). The largest attainable model count strictly below \(22t\) is
+\[
+                 \boxed{21t+5=21\cdot 2^{n-5}+5}.
+\]
+Both endpoints are attainable. For \(n\ge9\), every formula attaining the lower endpoint has the two-star form in Section~\ref{sec:sharp}, up to variable permutation, complementation of coordinates and repetition or reordering of clauses.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}crcr@{}}
+\toprule
+Variables & Lower endpoint & Excluded counts & Upper endpoint\\
+\midrule
+8 & 173 & 174--175 & 176\\
+\textbf{9} & \textbf{341} & \textbf{342--351} & \textbf{352}\\
+10 & 677 & 678--703 & 704\\
+11 & 1,349 & 1,350--1,407 & 1,408\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Connectivity matters. Take three disjoint positive clauses on nine variables. Each triple admits seven assignments, so the product is \(7^3=343\). Every variable occurs, but the incidence graph has three components.
+\newpage
+\section{What this tells us about P versus NP}\label{sec:pnp}
+Consider the following nine-variable formula, with \(g\) a common literal.
+\[
+\begin{aligned}
+ &(g\vee u\vee a_1)\land(g\vee u\vee a_2)\\
+ &{}\land(g\vee v\vee b_1)\land(g\vee v\vee b_2)
+     \land(g\vee v\vee b_3)\land(g\vee v\vee b_4).
+\end{aligned}
+\]
+Setting \(g=1\) accepts every assignment to the other eight variables. With \(g=0\), the first group allows \(2^2+1\) assignments and the second allows \(2^4+1\). For each group the center (\(u\) or \(v\)) can be one with arbitrary remaining bits, or zero with each of those bits one. The groups are independent on that slice. Thus
+\[
+                   M=256+5\cdot17=341 .
+\]
+Once the common bit is set to one, the other eight can all be set to zero. Preserving the count or the entire model set puts a different requirement on a representation.
+
+\subsection{Why the two exact costs both equal nine}
+In the single affine model of LockLab Note 40, the domain is a nonempty affine space of dimension \(d\) over \(\F\). A predicate examines a linear projection of rank \(q\) on the direction space. This \(q\) is the residual dimension. Each accepted fiber has \(2^{d-q}\) points.
+
+\heading{Preserve the count}
+If accepted points must number exactly 341, then \(d\ge9\) since \(341>256\). Oddness forces \(2^{d-q}=1\), so \(q=d\ge9\).
+
+\heading{Preserve the set}
+Suppose an affine output map sends the accepted points onto precisely the 341 models, allowing repeated outputs. The models span the full nine-dimensional space, since a proper affine subspace has at most 256 points. Translating an accepted point along any hidden direction preserves acceptance. Its output shift must therefore preserve the entire model set. A nonzero shift would partition the set into pairs, contradicting odd cardinality. The linear part of the output map vanishes on every hidden direction, so its image dimension is at most \(q\). Thus \(q\ge9\) again. The identity representation attains both bounds.
+
+\subsection{Why decision remains a separate question}
+At every \(n\ge8\), the lower endpoint is odd and exceeds half the cube. The same argument gives minimum \(q=n\). Yet \(g=1\) immediately certifies satisfiability in this construction. This rules out universal logarithmic dimension for either exact requirement in this model. Even an exponential-time constructor could not achieve such a dimension here.
+
+The decision problem asks only whether \(M>0\). A polynomial-time decision procedure for \emph{all} 3-SAT inputs would settle \(\mathsf P=\mathsf{NP}\) \cite{sat}. The gap leaves that question open. Section~\ref{sec:synthesis} states the precise connection to logarithmic residual search.
+\newpage
+\section{Affine costs and translation periods}\label{sec:aff}
+Let \(S\subseteq\cube n\) be nonempty. We use the model from LockLab Note 40~\cite{notes}. A representation consists of a nonempty affine space \(u_0+V\), a linear map \(P\), and a Boolean predicate \(H\). Acceptance is defined by \(H(Pu)=1\). Its residual dimension is \(q=\dim P(V)\). For the count requirement, count every accepted point once, including distinct auxiliary extensions. For the set requirement, a fixed affine map \(T\) sends the accepted points onto exactly \(S\). Multiplicity then has no effect. The two minima \(a\) and \(b\) are taken separately. Neither charges for the length of the predicate or the time needed to construct it.
+
+\subsection{The two minima}
+Write \(M=|S|>0\), let \(D\) be the direction space of the affine hull of \(S\), and let \(U=\{v:S+v=S\}\). This is a subspace of \(D\). Write \(\nuu(M)\) for the exponent of two dividing \(M\). Then
+\begin{equation}\label{eq:minima}
+ a=\lceil\log_2 M\rceil-\nuu(M),\qquad b=\dim D-\dim U .
+\end{equation}
+
+\heading{Count}
+Let \(d=\dim V\). Every nonempty fiber of the projection on the affine space has size \(2^{d-q}\). Acceptance is constant on fibers, so \(d-q\le\nuu(M)\), and \(d\ge\lceil\log_2 M\rceil\). For equality let \(M=2^j m\) with \(m\) odd. Take \(j\) unrestricted hidden bits and accept exactly \(m\) patterns on \(\lceil\log_2 m\rceil\) visible bits. This only asserts existence for a specified count.
+
+\heading{Model set}
+Write \(T(u)=Bu+c\) and \(W=V\cap\ker P\). Adding \(w\in W\) to any accepted point preserves acceptance, so \(B(W)\subseteq U\). Differences of outputs give \(D\subseteq B(V)\). Hence
+\[
+ \dim D-\dim U\le \dim B(V)-\dim B(W)
+       \le \dim V-\dim W=q .
+\]
+For equality, use the affine hull itself and project its directions modulo \(U\). Membership in \(S\) is constant on each coset, so the resulting predicate is well defined. Linear coordinates on \(D/U\) extend to linear measurements of the ambient space, and a fixed offset can be absorbed into the predicate.
+
+\subsection{The geometric effect of a large count}
+Any proper affine subspace of \(\cube n\) has at most \(2^{n-1}\) points. Hence whenever \(M>2^{n-1}\) the relation spans the entire space and
+\[
+                   b=n-\dim U .
+\]
+A nonzero period pairs each point with a distinct partner. In particular, odd cardinality rules out every nonzero period. A set and its complement always have the same periods.
+
+\heading{Why a single extra point can matter}
+Consider the set where \(x_1\vee x_2\) holds, with the other \(n-2\) coordinates arbitrary. Its complement is a codimension-two affine subspace. Its period space has dimension \(n-2\), so \(b=2\). Adding any one point of the complement gives an odd count for \(n\ge3\). It destroys every nonzero period, forcing \(b=n\). Section~\ref{sec:high} realizes this change by removing one strict clause.
+\newpage
+\section{The exact criterion for arbitrary Boolean relations}
+Allow an arbitrary nonempty set of assignments, without imposing any clause structure. Fix \(n\ge1\) and \(1\le M\le2^n\). Formula~\eqref{eq:minima} determines \(a\), so only \(b\) remains to be classified.
+\begin{theorem}[Fixed cardinality]\label{thm:fixed}
+A relation of size \(M\) in \(\cube n\) can attain \(b=0\) precisely when \(M\) is a power of two. It can never attain \(b=1\). For \(2\le b\le n\), it can attain \(b\) precisely when there is an integer \(u\) such that
+\[
+ \boxed{\begin{gathered}
+ 0\le u\le\min\{\nuu(M),n-b\},\qquad m=M/2^u,\\
+ b+1\le m\le 2^b-1,\qquad m\ne2^b-2 .
+ \end{gathered}}
+\]
+\end{theorem}
+\begin{proof}
+Translate \(S\) by one of its points and divide the resulting subset of \(D\) by its period space \(U\) of dimension \(u\). It is a union of whole cosets. Its image \(R\) has \(m=M/2^u\) points, spans \(D/U\cong\cube b\) affinely, and has no nonzero period. Any period on the quotient would lift to one on the original set.
+
+Dimension zero gives a single coset, and affine subspaces realize all permitted powers of two. In dimension one the only spanning set is the full space, which has a nonzero period. In higher dimensions, spanning needs at least \(b+1\) points and the full space is again periodic. A two-point complement is impossible since translating by the difference of those points swaps them and preserves \(R\).
+
+For sufficiency, choose a hyperplane \(H\) through the origin. If \(m\le2^{b-1}\), put \(m-1\) points in \(H\) spanning it affinely and one point outside. The size condition permits this choice. A period in \(H\) must fix the isolated point, forcing it to be zero. A period outside \(H\) would interchange two slices of unequal sizes. The resulting \(R\) spans the full space.
+
+For \(m>2^{b-1}\), build the complement of size \(r=2^b-m\) by putting \(r-1\) arbitrary points in \(H\) and one outside. This works for \(r=1\) as well. The slice sizes are unequal since \(r\ne2\), so the same argument rules out nonzero periods. Now \(R\) spans by size. Finally take
+\[
+                  S=R\times\cube u\times\{0\}^{n-b-u}.
+\]
+Its affine dimension is \(b+u\), its period dimension is \(u\), and its size is \(M\).
+\end{proof}
+\heading{At density three-quarters}
+Here \(M=3\cdot2^{n-2}\). The quotient size has to be \(3\cdot2^{b-2}\), since any smaller \(u\) than \(n-b\) makes \(m>2^b\). This gives precisely \(b=2\) or \(4\le b\le n\). The missing \(b=3\) would leave exactly two points outside \(R\).
+\newpage
+\section{Counting the assignments excluded by clauses}\label{sec:lemmas}
+A clause excludes a face of the Boolean cube. That face fixes its three variables to their falsifying values. For a formula on \(d\) variables, write \(D\) for the union of all excluded faces in this proof, and put
+\[
+              H_d=2^{d-2},\qquad E_d=|D|-H_d .
+\]
+A \emph{pair face} \(P\) fixes two coordinates. All excluded faces lie in \(P\) exactly when every clause contains the corresponding two literals with matching signs. In that case the clauses reduce on \(P\) to unit requirements on all other variables. At most one point in \(P\) survives.
+
+\subsection{A connected ordering}
+Start with a single clause. Until every variable appears, choose a clause meeting the covered variables and introducing \(k=1\) or \(2\) new variables. Connectivity guarantees such a choice and keeps each chosen prefix connected. Defer all other clauses until the end. They can only increase the excluded set.
+
+Let \(T\) consist of the old assignments matching the new clause's \(3-k\) fixed old coordinates. Each excluded old assignment has \(2^k\) excluded extensions. Each point of \(T\setminus D\) contributes one further exclusion. Consequently
+\begin{equation}\label{eq:step}
+ \begin{aligned}
+ |D'|&=2^k|D|+|T\setminus D|,\\
+ E'_{d+k}&=\begin{cases}
+ E_d+|D\setminus T| & k=1,\\
+ H_d+3E_d+|D\setminus T| & k=2.
+ \end{cases}
+ \end{aligned}
+\end{equation}
+Here \(|T|\) equals \(H_d\) or \(2H_d\), respectively. Since \(E_3=-1\) and \(H_d\ge2\), induction gives \(E_d\ge-1\) throughout, including after deferred clauses.
+
+\subsection{Intersections with a fixed pair}
+If a clause face \(B\) is not contained in a pair face \(P\), the possibilities follow by counting the free coordinates in their intersection.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Relation to the fixed pair & \(|B\setminus P|\) in dimension \(d\) & At \(d=n\)\\
+\midrule
+One matching coordinate, other absent & \(2^{d-4}\) & \(2t\)\\
+Neither coordinate present & \(3\cdot2^{d-5}\) & \(3t\)\\
+A conflicting coordinate & \(2^{d-3}\) & \(4t\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We will use one more elementary bound. If a clause face contains any point outside \(P\cup B\), then it contains at least \(2^{n-5}=t\) such points. Fix its own three coordinates and one coordinate witnessing nonmembership in each of \(P\) and \(B\). The chosen point ensures consistency, and at most five coordinates have been fixed.
+\newpage
+\section{Reducing the problem to one final variable}
+We first bound the number of excluded assignments when the clauses have no common signed pair. We use this estimate twice, here and in Section~\ref{sec:high}.
+
+\begin{lemma}\label{lem:old}
+On \(d\ge5\) occurring variables, a connected strict 3-CNF without a common signed pair satisfies \(E_d\ge2^{d-4}-3\).
+\end{lemma}
+\begin{proof}
+At \(d=5\) this is \(E_5\ge-1\). For larger \(d\), consider the final introducing clause of Section~\ref{sec:lemmas}. If \(k=2\), equation~\eqref{eq:step} gives \(E_d\ge H_{d-2}-3\), as required.
+
+If \(k=1\), its old face \(T\) fixes a pair. If the preceding prefix lacks a common pair, induction gives \(E_{d-1}\ge2^{d-5}-3\). Some old face contributes at least \(2^{d-5}\) outside \(T\). Adding the two bounds proves the claim.
+
+If the old prefix has a pair face \(P\ne T\), at most half of \(P\) lies in \(T\). All but at most one point of \(P\) are excluded. Hence \(E_d\ge-1+2^{d-4}-1\). If \(P=T\), the prefix after the introducing clause still has that common pair. A deferred clause must extend outside it, adding at least \(2^{d-4}\) to an excess already at least \(-1\).
+\end{proof}
+
+\subsection{The narrow interval to analyze}
+To prove the upper bound and identify equality, suppose \(21t+5\le M<22t\). Since \(2^n=32t\), the equivalent conditions on the final excluded set are
+\begin{equation}\label{eq:budget}
+           10t<|D_{\rm final}|\le11t-5,\qquad 2t<E_n\le3t-5 .
+\end{equation}
+Consider the last introducing step. Write \(d=n-k\) and \(D\) for its old excluded set. When comparing faces on different cubes, extend the old ones by allowing both values of each new coordinate.
+
+\heading{If the old prefix has a common pair}
+The lifted pair face \(P\) has \(8t\) points, with at most \(2^k\le4\) still allowed. Some clause \(B\) must extend outside \(P\). It can add only \(2t\) outside, since \(8t-4+3t>11t-5\). Thus \(|P\cup B|=10t\), of which all but at most four points are excluded. To exceed \(10t\), a further clause must add points outside this union. It adds at least \(t\), contradicting~\eqref{eq:budget}.
+
+\heading{If two variables are introduced}
+Without a common pair, Lemma~\ref{lem:old} and~\eqref{eq:step} give
+\[
+ E_n\ge2t+3(t/2-3)=(3t-5)+(t/2-4).
+\]
+This is impossible for \(n\ge9\), and only equality can occur at \(n=8\).
+\newpage
+\section{The three slices outside the last pair}
+It remains to analyze \(k=1\) with no common pair in the old prefix. The old cube has \(d=n-1\) variables. Write \(P\) for the pair face fixed by the last introducing clause. Let
+\[
+             w=|D\setminus P|,\qquad m=|P\setminus D|.
+\]
+Inside the lifted \(P\), exactly one extension of each of these \(m\) old allowed points survives the new clause. Outside \(P\), each old exclusion doubles. Hence \(E'_n=2w-m\). Since \(E_d=w-m\), Lemma~\ref{lem:old} and the final budget imply
+\begin{equation}\label{eq:w}
+ w-m\ge t-3,\qquad 2w-m\le3t-5,\qquad w\le2t-2 .
+\end{equation}
+
+Flip coordinates so that \(P\) fixes the first two bits to \(00\). The remaining \(n-3\) old bits form a cube of size \(4t\). There are three slices outside \(P\), indexed by \(01,10,11\). An old clause with a conflicting fixed bit would exclude \(2t\) points outside \(P\), impossible. Therefore an old face not contained in \(P\) has just two possible forms.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.42\linewidth}ccc@{}}
+\toprule
+Old face & Slice \(01\) & Slice \(10\) & Slice \(11\)\\
+\midrule
+Matches the first bit only & \(t\) & 0 & 0\\
+Matches the second bit only & 0 & \(t\) & 0\\
+Avoids both bits & \(t/2\) & \(t/2\) & \(t/2\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subsection{A clause avoiding both bits}
+Two different faces of the last type would exclude at least \(3t/4\) per slice, since distinct equal-sized coordinate faces intersect in at most half their size. This would give \(w\ge9t/4\). One such face together with either of the first two types gives \(w\ge t+t/2+t/2=2t\). Thus if a clause avoids both bits, it is the only distinct old face outside \(P\), and \(w=3t/2\).
+
+Every remaining old bit outside that triple occurs in a clause containing the pair, so it is fixed within \(P\). At least one variable of the triple also occurs in such a clause by connectivity of the old prefix. At most two coordinates are then free, so \(m\le4\). This gives \(2w-m\ge3t-4\), contradicting~\eqref{eq:w}.
+
+\subsection{A graph on the remaining old bits}
+Only one of the first two types can occur, since they contribute in disjoint slices and \(w<2t\). At least one occurs, since the old prefix has no common pair. Interchange the first two coordinates if needed to use slice \(01\). Each contributing face fixes two of the remaining bits. The resulting pairs must have consistent signs wherever they share a coordinate, or two faces would be disjoint and contribute \(2t\). Flip these coordinates so that each pair forbids \(00\). We obtain a simple graph with the pairs as edges.
+\newpage
+\section{Graph cases and the sharp bound}\label{sec:star}
+In slice \(01\), \(w\) counts assignments whose zero-valued vertices contain an edge. Inside \(P\), the \(m\) surviving old assignments must avoid all such edges and satisfy the unit requirements from pair clauses. Every vertex outside the edges is fixed by such a unit because it occurs in the old prefix.
+
+\subsection{Two disjoint edges}
+Two disjoint edges exclude a fraction \(1-(3/4)^2=7/16\) of the slice, giving \(7t/4\) points. Any third distinct edge adds at least \(t/4\). Set its endpoints to zero and choose on each original edge one endpoint outside the third edge to be one. This fixes at most four bits and gives points missed by the first two edges. Thus no third edge can occur, by~\eqref{eq:w}.
+
+With exactly the two disjoint edges, \(m\le3^2=9\). Hence
+\[
+                   E'_n=2w-m\ge 7t/2-9=(3t-5)+(t/2-4).
+\]
+As before, only a tie at \(n=8\) remains possible.
+
+\subsection{Pairwise intersecting edges}
+A pairwise intersecting family of edges is either a star or a triangle. Indeed, given edges \(ab,ac\), an edge missing \(a\) must be \(bc\), and no fourth distinct edge meets all three. A triangle excludes half the slice by requiring at least two zeros among three vertices for exclusion. This gives \(w=2t\), impossible.
+
+A single edge gives \(w=t\), hence \(m\le3\) by~\eqref{eq:w}. Immediately after the final introducing clause the excluded set lies in \(P\cup B\), where \(B\) is the one exceptional face. The union has size \(10t\), with at most three points still allowed. Adding any point outside it costs at least \(t\) by Section~\ref{sec:lemmas}. This contradicts~\eqref{eq:budget}.
+
+\subsection{A star with at least two leaves}
+Let \(s\ge2\) be the number of leaves and put \(x=2^s\). Exclusion requires a zero center and at least one zero leaf. Thus \(w=2t-2t/x\). Inside \(P\), either the center is one with arbitrary leaves, or all leaves are one with a zero center. Therefore \(m\le x+1\). From \(w\le2t-2\) we get \(4\le x\le t\). Subtracting the target excess gives the key inequality
+\[
+ \boxed{E_n-(3t-5)\ \ge\ 4t-4t/x-(x+1)-(3t-5)
+                  =\frac{(x-4)(t-x)}{x}\ \ge\ 0 .}
+\]
+This proves the exclusion. In every possible case under~\eqref{eq:budget} we have \(E_n=3t-5\), so \(|D_{\rm final}|=11t-5\) and \(M=21t+5\). For \(n\ge9\) equality requires the star case, \(x=4\) or \(x=t\), and \(m=x+1\).
+
+\heading{Specializing the calculation to nine variables}
+Here \(t=16\) and \(H_9=128\). A count of 342 through 351 would exclude 161 through 170 points, giving \(33\le E_9\le42\). The bound above forces \(E_9\ge43\) once more than 160 points are excluded within the stated budget. The next possible excluded count is therefore at least \(128+43=171\).
+\newpage
+\section{Attainment and uniqueness of the lower endpoint}\label{sec:sharp}
+For a graph \(G\) on \(n-1\) vertices and a common variable \(g\), use the formula
+\[
+                 F_G=\bigwedge_{ij\in E(G)}(g\vee x_i\vee x_j).
+\]
+If every vertex is incident with an edge then all \(n\) variables occur, and \(g\) connects the incidence graph. The slice \(g=1\) contributes \(2^{n-1}\) models. For \(g=0\) the set of zero-valued vertices must be an independent set in \(G\). A star with \(r\) leaves has \(2^r+1\) independent sets, since either the center is omitted or it is chosen alone.
+
+\subsection{Lower endpoint}
+Take two disjoint stars with 2 and \(n-5\) leaves. Their vertex counts sum to \(n-1\), and their independent choices multiply. Thus
+\[
+             M(F_G)=2^{n-1}+(2^2+1)(2^{n-5}+1)=21t+5 .
+\]
+Section~\ref{sec:pnp} displays this formula at \(n=9\).
+
+\subsection{Why equality determines the formula from nine variables onward}
+In the star case the shared first bit acts as \(g\). There are \(s=2\) or \(s=n-5\) leaves in the graph of Section~\ref{sec:star}. Since \(m=2^s+1\), every one of the star's allowed assignments survives inside \(P\). Each star coordinate takes both values among these assignments, so no clause containing the pair can constrain such a coordinate.
+
+Every other old bit outside the pair is pinned to one consistent value by at least one pair clause. The last introducing clause adds a new bit with a single requirement on \(P\). After flipping these bits if necessary, all these clauses form a second star with the second pair bit as center. Its number of leaves is \(n-3-s\), the other member of \(\{2,n-5\}\).
+
+The prefix already has the final count. Every deferred clause must be implied by it. In the normalized positive formula, any implied strict triple duplicates an input clause. Indeed, set just the variables appearing positively in that triple to zero and all others to one. This falsifies the triple. A negative literal would leave fewer than three zeros and would satisfy every positive input triple. With three zeros, an input clause can fail only if its support is exactly those three positions. Hence the proposed triple coincides with that input.
+
+\subsection{Upper endpoint}
+Use all \(g\vee u\vee x_i\) over the \(n-2\) remaining variables and also \(g\vee u\vee\neg x_1\), choosing \(x_1\) among those variables. This enforces \(g\vee u\). Add \(g\vee v\vee w\) with two distinct remaining variables. There are \(2^{n-1}\) models with \(g=1\) and \(3\cdot2^{n-4}\) with \(g=0\), giving \(22t\). This proves Theorem~\ref{thm:gap}. \hfill\(\square\)
+\newpage
+\section{Exact dimensions at and above eleven sixteenths}\label{sec:high}
+We now classify the counts above the gap together with their affine costs. Let \(L=11\cdot 2^{n-4}\) and \(Q=3\cdot 2^{n-2}\). These are the counts at densities \(11/16\) and \(3/4\). The notation \(a,b\) is from Section~\ref{sec:aff}.
+
+\begin{theorem}[Upper range]\label{thm:high}
+For \(n\ge6\), the table lists exactly the attainable triples \((M,a,b)\) for connected strict 3-CNFs using all \(n\) variables and having \(M\ge L\). In the final row \(b=n\) is a second possibility only at \(n=6,7\).
+\end{theorem}
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lccrr@{}}
+\toprule
+Count \(M\) & Count cost \(a\) & Set cost \(b\) & \(M\) at \(n=9\) & \(M\) at \(n=10\)\\
+\midrule
+\(Q+1\) & \(n\) & \(n\) & 385 & 769\\
+\(Q\) & 2 & 2 & 384 & 768\\
+\(L+3\) & \(n\) & \(n\) & 355 & 707\\
+\(L+2\) & \(n-1\) & \(n\) & 354 & 706\\
+\(L+1\) & \(n\) & \(n\) & 353 & 705\\
+\(L\) & 4 & \(4\), also \(n\) if \(n=6,7\) & 352 & 704\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subsection{Why these counts exhaust the range}
+If the clauses have a common signed pair, all but at most one point of its pair face are excluded. This gives \(Q\) or \(Q+1\). Otherwise Lemma~\ref{lem:old} gives \(M\le L+3\). For \(n\ge6\) we have \(L+3<Q\).
+
+\subsection{Realizations of all the counts}
+For \(Q+1\) use \(\bigwedge_{i=3}^n(x_1\vee x_2\vee x_i)\). To get \(Q\) add \(x_1\vee x_2\vee\neg x_3\). For \(h=1,2,3\) start with
+\[
+ \bigwedge_{i=3}^{n-2}(x_1\vee x_2\vee x_i)
+ \quad\land\quad (x_1\vee x_{n-1}\vee x_n).
+\]
+Append \(x_1\vee x_2\vee x_i\) for the first \(3-h\) indices in \((n-1,n)\). The slice \(x_1=1\) gives \(2^{n-1}\) models, the slice \(x_1=0,x_2=1\) gives \(3\cdot2^{n-4}\), and \(x_1=x_2=0\) gives \(h\). This totals \(L+h\). Adding \(x_1\vee x_2\vee\neg x_3\) to the \(h=1\) formula gives \(L\). Every example is connected. The pair construction for \(Q+1\) is also a standard example in the study of satisfaction probabilities~\cite{tantau}.
+
+\heading{The change at three-quarters}
+At \(n=9\), deleting one clause from the example for 384 restores exactly one model. Both minima jump from 2 to 9. At 384, Theorem~\ref{thm:fixed} permits set costs \(2,4,5,\ldots,9\) for arbitrary relations. The common signed pair leaves only 2 for connected strict 3-CNF. The next two sections justify the remaining set costs.
+\newpage
+\section{What a nonzero period forces}\label{sec:per}
+To prove Theorem~\ref{thm:high}, assume \(M\ge L\). Thus the forbidden set \(\mathcal D\) has density at most \(5/16\). Write \(\rho(X)=|X|/2^n\). By Section~\ref{sec:aff} we have \(b=n\) unless there is a nonzero period \(v\).
+
+\begin{lemma}\label{lem:per}
+If \(v\ne0\) is a period, then either \(M=Q\) and \(b=2\), or \(M=L\) and \(b=4\).
+\end{lemma}
+\begin{proof}
+Take a clause whose forbidden face \(A\) fixes a coordinate changed by \(v\). Such a clause exists since every variable occurs. Then \(A\) and \(A+v\) are disjoint subsets of \(\mathcal D\), with union \(W\) of density \(1/4\).
+
+If \(v\) changes exactly one of the three fixed coordinates, \(W\) is a pair face. If \(\mathcal D=W\), its periods give \(b=2\). Otherwise some clause face \(B\) lies partly outside \(W\). By Section~\ref{sec:lemmas} it adds at least \(1/16\) in density, forcing equality and exactly one matching coordinate. Thus \(\mathcal D=W\cup B\). After coordinate flips and relabeling it is
+\[
+            x_1=0 \quad\land\quad
+            \bigl(x_2=0\ \lor\ (x_3=x_4=0)\bigr).
+\]
+The restriction on these four coordinates has five points, hence no nonzero period. Every other coordinate is free, so \(b=4\).
+
+Now suppose \(v\) changes at least two coordinates of \(A\). Choose a clause face \(B\) using some coordinate outside the three of \(A\). Then \(\rho(B\cap W)\ge1/16\). Disjoint supports give only \(1/32\). Sharing two coordinates lets \(B\) meet at most one of \(A,A+v\), since at least one shared value changes. If the overlap reaches \(1/16\), \(B\setminus W\) fixes all three coordinates of \(A\) and is nonempty. It must equal \(\mathcal D\setminus W\) by size. This contradicts invariance under \(v\), which changes its fixed values.
+
+Thus \(B\) shares exactly one coordinate. It must match both faces on that coordinate to reach \(1/16\). Equality again gives \(\mathcal D=W\cup B\). After relabeling and flips it is
+\[
+           x_1=0 \quad\land\quad
+           \bigl(x_2=x_3\ \lor\ (x_4=x_5=0)\bigr).
+\]
+The linear map to \((x_1,x_2\xor x_3,x_4,x_5)\) is onto. The forbidden set is the inverse image of the same five-point set as before. Its period space is exactly the kernel, so \(b=4\).
+\end{proof}
+
+For \(M>L\) this proves all entries for \(b\), since Lemma~\ref{lem:old} forces a common signed pair at \(M=Q\). In particular the even count \(L+2\) has no nonzero period. Parity of the count alone would have left \(b=n-1\) as a possibility.
+\newpage
+\section{The endpoint at eleven sixteenths}
+\begin{proposition}\label{prop:end}
+For connected strict 3-CNFs with \(M=L\) and \(n\ge8\), necessarily \(b=4\).
+\end{proposition}
+\begin{proof}
+Use the last introducing step of Section~\ref{sec:lemmas}, with \(d=n-k\) old coordinates. The target excess is \(E_n=2^{n-4}\). We show that the final forbidden set is a pair face \(P\) together with a clause face \(B\) sharing just one matching coordinate with \(P\). This union has density \(5/16\) and gives \(b=4\) as in Lemma~\ref{lem:per}. When comparing objects in different dimensions we lift the old faces by allowing all new coordinates.
+
+\heading{A containment observation}
+Suppose at some stage at most six points of such a union \(P\cup B\) are missing from the forbidden set on all \(n\) variables. Any clause face containing a point outside \(P\cup B\) adds at least \(2^{n-5}\) points outside this union. Indeed, fix its own three coordinates and, at that point, one coordinate witnessing nonmembership in each of \(P\) and \(B\). This fixes at most five coordinates. Since \(2^{n-5}\ge8\), such a face would exceed the final budget. Equality of sizes then forces the final forbidden set to be \(P\cup B\).
+
+\heading{Old prefix with a common pair}
+If \(k=2\), the recurrence gives \(E_n'\ge2^{n-4}+3E_d\), hence \(E_d\le0\). Since \(d\ge6\), Lemma~\ref{lem:old} forces a common signed pair. The following argument also covers \(k=1\) whenever the old prefix has a common signed pair.
+
+At most \(2^k\le4\) points are missing from its lifted pair face \(P\). Some clause \(B\) must extend outside \(P\) because the final forbidden set is larger. It must share exactly one matching coordinate. Otherwise it contributes at least \(3\cdot2^{n-5}\) points outside \(P\), exceeding \(2^{n-4}+4\). Now apply the containment observation.
+
+\heading{Old prefix without a common pair}
+Only \(k=1\) remains and \(d\ge7\). Let \(P\) be the pair face fixed on old coordinates by the last introducing clause. The recurrence and Lemma~\ref{lem:old} yield
+\[
+ |\mathcal D_{\rm old}\setminus P|\le 2^{n-4}-E_d\le 2^{d-4}+3 .
+\]
+At least one old clause escapes \(P\). Each such clause must contribute a codimension-four face outside \(P\), since \(3\cdot2^{d-5}>2^{d-4}+3\). Two distinct such faces have union of size at least \(3\cdot2^{d-5}\), again impossible. Thus for one escaping clause \(B\) we have \(\mathcal D_{\rm old}\subseteq P\cup B\). By Lemma~\ref{lem:old}, at most three points of this union are missing in the old cube, hence at most six in the full cube. The observation finishes the proof.
+\end{proof}
+\newpage
+\section{Small dimensions and completion of the proof}
+
+\subsection{Why six and seven variables are exceptional}
+For a graph on vertices \(2,\ldots,n\), take one clause \(x_1\vee x_i\vee x_j\) per edge \(ij\). In the slice \(x_1=0\), the zero-valued vertices must form an independent set. In the other slice all \(2^{n-1}\) assignments work. The following two connected formulas have \(M=L\).
+
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}clcc@{}}
+\toprule
+\(n\)& Edges & Independent sets & Models\\
+\midrule
+6 & \(23,34,45,52,26\) & \(7+5=12\) & \(32+12=44\)\\
+7 & \(23,24,25,36,37\) & \(16+4+4=24\) & \(64+24=88\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In the first graph, excluding vertex 6 leaves a four-cycle. Including it excludes vertex 2 and leaves a three-vertex path. In the second graph the adjacent centers 2 and 3 can both be absent, or exactly one can be present. This gives the stated counts.
+
+Both formulas are monotone and every variable is essential. To see essentiality, set the other two variables of an incident triple to zero and all remaining variables to one. Flipping the chosen variable changes truth. A period changing this coordinate would give a bijection between the two satisfying slices. Monotonicity nests the slices and essentiality makes the inclusion strict. This rules out such a period, so \(b=n\). For \(b=4\), the \(M=L\) construction in Section~\ref{sec:high} has exactly the four-coordinate description of Lemma~\ref{lem:per}.
+
+\begin{proof}[Completion of Theorem~\ref{thm:high}]
+Section~\ref{sec:high} gives all counts and constructions. Lemma~\ref{lem:per}, Proposition~\ref{prop:end} and the two graphs settle \(b\). All six counts exceed \(2^{n-1}\). For \(Q,L\) their odd parts are three and eleven, respectively. The count \(L+2\) has valuation one since \(n\ge6\), and the other three counts are odd. Formula~\eqref{eq:minima} gives precisely the stated \(a\)'s.
+\end{proof}
+
+\subsection{Why the hypotheses matter}
+At \(n=5\), the clauses \(x_1\vee x_2\vee x_3\) and \(\neg x_1\vee x_4\vee x_5\) have 24 models and \(b=5\). Their two disjoint forbidden squares have different direction spaces with trivial intersection. A period preserving the first coordinate must lie in both spaces. A period swapping the squares would require the spaces to agree. Thus the conclusion at \(Q\) needs a size restriction. Connectivity also matters at six variables. Two disjoint positive triples give 49 models and no common signed pair, violating the bound of Lemma~\ref{lem:old} if connectivity is dropped.
+\newpage
+\section{An independent nine-variable census}
+Each of the \(\binom93 2^3=672\) clause faces contains 64 of the 512 assignments. Fix the face \(x_1=x_2=x_3=0\). A permutation of variables and flips of coordinates carry any selected input face to it, preserving model count and connectivity. The normalization preserves all attainable counts but does not give one representative per symmetry class.
+
+\subsection{Exhaustive coverage}
+Start with just the fixed face as a union. For each of the 672 faces, keep every existing union and also its union with that face when the result contains at most 171 points. Merge equal sets by comparing all 512 bits. By induction this covers every union containing the fixed face with \(M\ge341\), since a partial union cannot exceed its final size.
+
+For each union \(D\), take all faces contained in \(D\). Together they still have union \(D\). This maximal family is connected on all nine variables if and only if some family representing \(D\) is. Adding faces to a family already connected on all variables preserves this property. Testing the maximal family therefore includes representations using redundant clauses.
+
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Models & Fixed-face unions & All nine occur & Connected on nine\\
+\midrule
+341 & 34,560 & 34,560 & 34,560\\
+342 & 167,040 & 0 & 0\\
+343 & 5,440 & 5,440 & 0\\
+344 & 902,400 & 0 & 0\\
+345 & 0 & 0 & 0\\
+346 & 92,160 & 0 & 0\\
+347 & 0 & 0 & 0\\
+348 & 103,680 & 0 & 0\\
+349 & 0 & 0 & 0\\
+350 & 16,320 & 0 & 0\\
+351 & 0 & 0 & 0\\
+352 & 190,458 & 540 & 540\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Over the entire range \(M\ge341\), the program generated 1,871,818 fixed-face unions. Exactly 85,983 admit a connected representation on all nine variables. The table reports distinct excluded sets, not numbers of formulas.
+
+\heading{A second check at 341}
+Choose the common variable, the two distinguishable centers, the two leaves of the smaller star, and the signs of all nine variables. Section~\ref{sec:sharp} ensures distinct labelled, signed two-star families give distinct unions before the first face is fixed. Each union contains exactly six clause faces. Counting incidences and using symmetry gives
+\[
+           9\cdot8\cdot7\cdot\binom62\cdot2^9\cdot\frac{6}{672}
+                   =34{,}560
+\]
+unions containing the chosen face, in agreement with the census.
+\newpage
+\section{Additional checks and reproducibility}
+\subsection{Arbitrary Boolean relations}
+The program \texttt{checks/verify.py} enumerates every nonempty labelled subset of \(\F^n\) in dimensions one through four. It constructs the affine direction space from differences and tests every translation for invariance. Across 65,808 sets it checks 30 pairs \((n,M)\) and all 128 corresponding candidate triples \((n,M,b)\). The criterion in Theorem~\ref{thm:fixed} predicts exactly the 39 observed triples and excludes the other 89.
+
+Among the 12,870 eight-point sets in four dimensions, 30 have \(b=0\), 840 have \(b=3\), and 12,000 have \(b=4\). All have \(a=0\). Thus a power-of-two count permits an affine set, but does not force it.
+
+\subsection{Connected clause families}
+The Python program \texttt{checks/face\_census.py} enumerates unions of excluded faces in dimensions six through eight by the same normalization as the nine-variable C++ program \texttt{checks/census.cpp}. It additionally tests all translations to compute \(b\). The following table restricts every row to the common cutoff \(M\ge L=11\cdot2^{n-4}\).
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrl@{}}
+\toprule
+\(n\) & Minimum \(M\) & Fixed-face unions & Connected & \(b\) at \(M=L\)\\
+\midrule
+6 & 44 & 13,972 & 8,037 & 4 and 6\\
+7 & 88 & 56,844 & 13,515 & 4 and 7\\
+8 & 176 & 184,134 & 18,729 & 4 only\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All 40,281 connected unions agree with Theorem~\ref{thm:high}. The eight-variable run separately extends down to 173 models. The extended totals are 236,774 unions and 34,089 connected unions. All 15,360 additional connected cases have exactly 173 models. None has 174 or 175.
+
+\subsection{How to reproduce the results}
+The source archive contains four programs, their reference transcripts and a guide to the counting conventions. The program \texttt{checks/examples.py} evaluates both endpoint families directly for \(8\le n\le12\), evaluates the disconnected example and checks the incidence count at 341. From the paper directory, run
+\begin{center}
+  \texttt{python3 -B verify.py}
+\end{center}
+with Python 3.10 or newer and a C++20 compiler. The wrapper compiles in a temporary directory, reruns each check and compares the full output with its transcript. The finite tests provide checks on the arguments. No theorem in this paper depends on extrapolation from a finite census.
+\newpage
+\section{The precise connection to P versus NP}\label{sec:synthesis}
+\(\mathsf P\) consists of decision problems solvable in deterministic polynomial time. In \(\mathsf{NP}\), a yes answer has a polynomial-length certificate verifiable in polynomial time. The question is whether those two classes coincide \cite{cook,clay}. For SAT a certificate is a satisfying assignment. Verifying one candidate, constructing an exact representation of the models, and deciding whether at least one model exists are different tasks.
+
+\subsection{Three preservation requirements}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.23\linewidth}p{.30\linewidth}p{.39\linewidth}@{}}
+\toprule
+Requirement & What must agree & Implication of the 341 example\\
+\midrule
+Model count & The number of accepted assignments & Every accepted fiber has equal size. Oddness forces singleton fibers.\\
+Exact model set & All and only the original models after affine readout & Full affine span and absence of nonzero periods force rank nine.\\
+Satisfiability & Whether any model exists & The common literal already gives a yes certificate. No count or set must be reconstructed.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the explicit lower-endpoint family of Section~\ref{sec:sharp}, a clause list has bit length \(N=O(n\log n)\) under ordinary indexed encoding. The exact affine costs are both \(n\), eventually larger than \(c\log_2 N\) for every fixed \(c\). The obstruction is structural. It would still hold if \(\mathsf P=\mathsf{NP}\).
+
+\subsection{Why the decision version is an equivalence}
+The following observation restates the decision criterion of Note 41 \cite{notes}. It follows directly from the NP-completeness of 3-SAT \cite{sat}, independently of the counting results.
+
+Let \(N\) denote the input length of an arbitrary 3-SAT instance \(F\), with \(N\ge2\). A single deterministic polynomial-time procedure that constructs a polynomial-size test \(R_F\) on \(q\le c\log_2 N\) bits, evaluable in polynomial time, with
+\[
+              F\text{ satisfiable}\quad\Longleftrightarrow\quad
+              \exists y\in\bits^q\quad R_F(y)=1
+\]
+would decide 3-SAT in polynomial time. There are at most \(N^c\) candidate words. Conversely, if \(\mathsf P=\mathsf{NP}\), a polynomial-time decision procedure could produce the constant true or false test on zero bits. Under these precise requirements the existence of such a procedure is equivalent to \(\mathsf P=\mathsf{NP}\) by 3-SAT completeness \cite{sat}. The equivalence by itself provides no procedure.
+
+\heading{What the equivalence assumes}
+The constructor and evaluator have uniform polynomial time bounds, and \(c\) is independent of the input. The test may discard every feature except the yes or no answer. Merely observing that a constant answer exists for each fixed instance does not say how to obtain it efficiently across all inputs.
+\newpage
+\section{What remains outstanding}
+\subsection{Decision complexity}
+The general \(\mathsf P\) versus \(\mathsf{NP}\) question remains unresolved \cite{clay}. This paper neither supplies a uniform decision-only reduction satisfying Section~\ref{sec:synthesis} nor proves that one cannot exist. A restriction on exact counts or exact models cannot be transferred to that weaker preservation requirement without a separate argument. In particular the counting gap gives no lower bound on the running time of unrestricted SAT solvers.
+
+\subsection{The scope of the counting results}
+Theorem~\ref{thm:fixed} covers arbitrary nonempty Boolean relations. Theorems~\ref{thm:gap} and~\ref{thm:high} impose a connected strict 3-CNF description and classify a specified upper range of model counts. A full fixed-count classification for connected strict 3-CNF below this range remains outside the results here. The equality characterization in Theorem~\ref{thm:gap} is stated from nine variables onward.
+
+An occurrence in a clause need not make a variable essential to the Boolean function. For example, the formula with \(Q\) models in Section~\ref{sec:high} depends semantically on just two variables. Requiring every variable to be essential would change the classification. Our statements use syntactic occurrence throughout.
+
+\subsection{Prior work and review}
+Tantau \cite{tantau} studies satisfaction probabilities for \(k\)-CNF and gives the common-pair example approaching \(3/4\) from above. The present paper fixes \(n\) and connectivity, and relates the attainable counts to two affine costs. The gap immediately below \(11/16\) has endpoint distance \(1/32-5/2^n\) in probability units.
+
+This paper consolidates the LockLab fixed-count and nine-variable research memos. It resolves the specific endpoint question posed in the former within the stated hypotheses. AI assistance was used in drafting, mathematical checks and computational verification. Independent proof review and a full assessment of priority are pending. No priority claim is made.
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{notes} H. Ristov. \src{research-notes/LockLab-Note-40.pdf}{Limits of residual projection in SAT} and \src{research-notes/LockLab-Note-41.pdf}{Satisfiability and logarithmic residual dimension}. LockLab Notes 40--41, 2026. See also the \src{research-notes/LockLab-Notes-40-41-Review.pdf}{proof and prior findings review}.
+\bibitem{tantau} T. Tantau. \href{https://doi.org/10.4230/LIPIcs.CCC.2022.2}{On the satisfaction probability of \(k\)-CNF formulas}. CCC 2022, article 2, Theorem 1.1 and p.~2:4.
+\bibitem{cook} S. A. Cook. \href{https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf}{The P versus NP problem}. Official problem description, Clay Mathematics Institute.
+\bibitem{sat} Stanford CS 154. \href{https://theory.stanford.edu/~trevisan/cs154-12/cook.pdf}{NP-Completeness and Cook's Theorem}. Lecture slides, p.~4.
+\bibitem{clay} Clay Mathematics Institute. \href{https://www.claymath.org/millennium/p-vs-np/}{P vs NP}. Millennium Prize Problems. Consulted 18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

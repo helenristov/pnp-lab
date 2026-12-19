@@ -26,4 +26,12 @@ How does a solver decide when it can safely keep just one branch? The paper trac
 
 **[Read the PDF](03/LockLab-Unified-and-Native.pdf)** · [Results and supporting notes](03/) · [LaTeX](03/LockLab-Unified-and-Native.tex) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/03/LockLab-Unified-and-Native-Source.zip)
 
-All three manuscripts are working papers pending independent review.
+## 05 · [Model Counts and Affine Compression in Connected 3-CNF](05/)
+
+**Helena Ristov** · Working paper · 18 December 2026 · 17 pages
+
+Why can a formula be easy to satisfy yet expensive to represent exactly? On nine variables, a connected strict 3-CNF can have 341 or 352 solutions and no count in between. The paper proves a general gap, gives exact affine dimensions, and explains which question about preserving satisfiability alone is equivalent to P = NP.
+
+**[Read the PDF](05/LockLab-Model-Counts-and-Affine-Compression.pdf)** · [Results and supporting notes](05/) · [LaTeX](05/LockLab-Model-Counts-and-Affine-Compression.tex) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/05/LockLab-Model-Counts-and-Affine-Compression-Source.zip)
+
+All manuscripts are working papers pending independent review.

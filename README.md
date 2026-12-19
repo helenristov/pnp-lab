@@ -49,6 +49,8 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 **Working paper 03** · [How LockLab Unified and Native were built (PDF)](research-papers/03/LockLab-Unified-and-Native.pdf) · [Notes and verification](research-papers/03/)
 
+**Working paper 05** · [Model counts, affine compression and P versus NP (PDF)](research-papers/05/LockLab-Model-Counts-and-Affine-Compression.pdf) · [Notes and verification](research-papers/05/)
+
 ### Potentially original contributions
 
 The [originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) compares these ten claims with earlier work. Their originality remains unconfirmed.
