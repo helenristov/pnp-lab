@@ -41,43 +41,59 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 ### Potentially original contributions
 
-These four claims lead our [originality shortlist](papers/LockLab-Originality-Shortlist.pdf), which compares ten mathematical claims and two experiments with earlier research. Originality remains unconfirmed.
+Our [originality shortlist](papers/LockLab-Originality-Shortlist.pdf) compares these ten claims and two experiments with earlier research. The ranking is provisional. Originality remains unconfirmed.
 
 <table>
 <tr>
 <td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-42.pdf"><img src="docs/note-42.svg" width="56" height="54" alt="Note 42"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-42.pdf">Exact rank for follow-up questions</a></strong> · <em>Working draft</em><br>
-In a 1,024-bit example with at most 1,024 affine pieces, raising the limit from 101 to 102 fixed bits lets a question set an entire block to zero. The optimal worst-case rank rises from <strong>500 to 501</strong>.</td>
+<td valign="middle"><strong><a href="papers/LockLab-Note-42.pdf">1. Exact residual-rank thresholds</a></strong> · <em>Working draft</em><br>
+Establishing the precise minimum rank required as the number of permitted follow-up constraints increases. In the 1,024-bit example, the optimal worst-case rank rises from <strong>500 to 501</strong> as the limit moves from 101 to 102 fixed bits.</td>
 </tr>
 <tr>
 <td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-03.pdf#page=6"><img src="docs/note-03.svg" width="56" height="54" alt="Note 03"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-03.pdf#page=6">Encoding 3-SAT through signs alone</a></strong> · <em>Proposed reduction</em><br>
-In a fixed projective geometry, each pair of variables appears in exactly one triple. The proposed reduction changes only the literal signs and gives each solution on the variables used in the input a unique extension.</td>
+<td valign="middle"><strong><a href="papers/LockLab-Note-03.pdf#page=6">2. Projective 3-SAT</a></strong> · <em>Proposed reduction</em><br>
+Encoding general 3-SAT using a fixed geometric structure where only literal signs change, while uniquely preserving solutions. Every pair of variables appears in exactly one triple.</td>
 </tr>
 <tr>
 <td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-17.pdf#page=9"><img src="docs/note-17.svg" width="56" height="54" alt="Note 17"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-17.pdf#page=9">An easy solution with a costly proof</a></strong> · <em>Preliminary proof</em><br>
-In the proposed family, linear algebra reveals the unique solution. Certifying any permitted first substitution of 1 through ⌊n/8⌋ variables would require an exponentially long resolution proof. <a href="papers/LockLab-Note-26.pdf">Read the audit</a>.</td>
+<td valign="middle"><strong><a href="papers/LockLab-Note-17.pdf#page=9">3. Separation between discovery and proof complexity</a></strong> · <em>Preliminary proof</em><br>
+A solution recoverable through linear algebra while every permitted small first substitution requires an exponentially long resolution proof. See Notes <a href="papers/LockLab-Note-17.pdf#page=9">17</a>, <a href="papers/LockLab-Note-18.pdf">18</a>, <a href="papers/LockLab-Note-19.pdf">19</a> and the <a href="papers/LockLab-Note-26.pdf">audit in Note 26</a>.</td>
 </tr>
 <tr>
 <td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-20.pdf#page=3"><img src="docs/note-20.svg" width="56" height="54" alt="Note 20"></a></td>
-<td valign="middle"><strong><a href="papers/LockLab-Note-20.pdf#page=3">Two switches, four outcomes</a></strong> · <em>Constructed example</em><br>
-On 81 variables, two switches each flip six signs. The four formulas have <strong>4, 2, 2 or 0 solutions</strong>. Every triple, each variable’s sign counts and each clause’s sign parity stay the same.</td>
+<td valign="middle"><strong><a href="papers/LockLab-Note-20.pdf#page=3">4. Balanced sign transformations</a></strong> · <em>Constructed example</em><br>
+Four formulas with identical structural and sign-frequency properties producing fundamentally different solution sets. On 81 variables, the four formulas have <strong>4, 2, 2 or 0 solutions</strong>.</td>
 </tr>
+</table>
+
+<table>
+<thead><tr><th>Rank</th><th>Research</th><th>Potentially original contribution</th></tr></thead>
+<tbody>
+<tr><td align="center"><strong>5</strong></td><td>Notes <a href="papers/LockLab-Note-08.pdf">08</a>–<a href="papers/LockLab-Note-09.pdf">09</a></td><td><strong>Exact repair complexity.</strong> Establishing precise worst-case and average information requirements for a constructed family of conditional repairs.</td></tr>
+<tr><td align="center"><strong>6</strong></td><td><a href="papers/LockLab-Note-10.pdf">Note 10</a></td><td><strong>Universal repair hardness.</strong> The proposed coNP-completeness of determining whether one fixed target can be reached from every solution within a fixed change budget.</td></tr>
+<tr><td align="center"><strong>7</strong></td><td><a href="papers/LockLab-Note-19.pdf">Note 19</a></td><td><strong>Parity information loss.</strong> Constructing exponentially many distinct unique solutions that share the same parity summary.</td></tr>
+<tr><td align="center"><strong>8</strong></td><td><a href="papers/LockLab-Affine-Lower-Bounds.pdf">Affine Lower Bounds draft</a></td><td><strong>An abrupt compression threshold.</strong> Allowing a third fixed variable increases the minimum representation rank from zero to the full dimension <i>n</i>.</td></tr>
+<tr><td align="center"><strong>9</strong></td><td>Notes <a href="papers/LockLab-Note-14.pdf">14</a>–<a href="papers/LockLab-Note-15.pdf">15</a></td><td><strong>Separation between representation measures.</strong> Constructing formulas where one structural complexity measure grows linearly while another remains constant.</td></tr>
+<tr><td align="center"><strong>10</strong></td><td><a href="papers/LockLab-Note-43.pdf">Note 43</a></td><td><strong>Exact information requirements.</strong> An entirely satisfiable family requiring the same fixed-length storage as general 3-CNF to preserve answers to three-variable questions.</td></tr>
+</tbody>
 </table>
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **New papers** &nbsp; [Affine lower bounds](papers/LockLab-Affine-Lower-Bounds.pdf) · [Note 42 — Exact rank](papers/LockLab-Note-42.pdf) · [Note 43 — Information bounds](papers/LockLab-Note-43.pdf)
 
 <details>
-<summary><strong>Six more mathematical claims and two experiments</strong></summary>
+<summary><strong>Scope of the claims and two controlled experiments</strong></summary>
 
 <ul>
-<li><strong>Exact repair costs.</strong> On a family with 5k + 1 variables, restricted XOR repairs need 2k reads in the worst case. For a fixed switch direction, the optimal adaptive mean is 1.5k on uniform source models that must change. Notes <a href="papers/LockLab-Note-08.pdf">08</a>–<a href="papers/LockLab-Note-09.pdf">09</a></li>
-<li><strong>One target for every solution.</strong> Can we choose one variable and value that every solution can reach within a fixed number of bit changes while satisfying the formula? The note claims coNP-completeness for every fixed positive budget. Note <a href="papers/LockLab-Note-10.pdf">10</a></li>
-<li><strong>What parity summaries lose.</strong> For n ≥ 4 with n not divisible by three, 2ⁿ formulas share one sorted parity summary. Each has a different unique solution. Note <a href="papers/LockLab-Note-19.pdf">19</a></li>
-<li><strong>A jump from zero to full rank.</strong> With one affine piece, the example needs rank zero for questions fixing up to two bits and rank n when three bits may be fixed. <a href="papers/LockLab-Affine-Lower-Bounds.pdf">Affine review</a></li>
-<li><strong>Two measures on the same grid.</strong> One method needs rank at least 4b² on a b × b grid. For the seven-variable example, the other method’s largest required block stays at seven. Notes <a href="papers/LockLab-Note-14.pdf">14</a>–<a href="papers/LockLab-Note-15.pdf">15</a></li>
-<li><strong>Exact storage for reusable answers.</strong> For sufficiently large n, a family of satisfiable formulas needs as many bits as general 3-CNF to answer every question fixing up to three variables under the shared-reader model. Note <a href="papers/LockLab-Note-43.pdf">43</a></li>
+<li><strong>Note 42.</strong> The rank example allows at most 1,024 fixed affine pieces. With 102 fixed bits, a question can require an entire block to be zero.</li>
+<li><strong>Note 03.</strong> The proposed 3-SAT reduction gives each solution on the variables used by the source formula a unique extension.</li>
+<li><strong>Notes 17–19 and 26.</strong> Note 17 covers the first substitution of 1 through ⌊n/8⌋ variables by constants or signed copies of remaining variables. The claim concerns ordinary resolution proofs for the resulting clauses. Independent verification is pending.</li>
+<li><strong>Note 20.</strong> Two switches each flip six signs while preserving the variable triples, each variable’s sign counts and each clause’s sign parity.</li>
+<li><strong>Notes 08–09.</strong> The repair must preserve the bits it reads. On 5k + 1 variables, the optimum is 2k reads in the worst case and 1.5k on average for adaptive repairs in a fixed direction under uniform sampling of solutions that must change.</li>
+<li><strong>Note 10.</strong> The claim applies to each fixed positive integer budget, even when every variable takes both values across solutions.</li>
+<li><strong>Note 19.</strong> In the cyclic family, 2ⁿ formulas share the same sorted parity summary, each with a different unique solution, for n ≥ 4 when three does not divide n.</li>
+<li><strong>Affine Lower Bounds draft.</strong> The jump from zero to <i>n</i> applies to one affine piece on the family in the draft.</li>
+<li><strong>Notes 14–15.</strong> The two measures apply to different procedures. On the same grid, one requires rank at least 4b² while the largest required block under the other stays at seven for the fixed seven-variable example.</li>
+<li><strong>Note 43.</strong> The storage result holds for sufficiently large <i>n</i> when a shared reader sees only the saved bits and the follow-up question.</li>
 </ul>
 
 <p><strong>Controlled experiments</strong></p>
