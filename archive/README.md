@@ -2,6 +2,10 @@
 
 [Current README](../README.md) · [Revised papers](../papers/)
 
+## Before Research & Findings
+
+[Markdown](README-before-research-findings-62fa6ac.md) · [Web Edition](LockLab-README-before-research-findings-62fa6ac.html) · [Original rendering with working links](https://github.com/helenristov/pnp-lab/blob/62fa6ac79482242f43a5cc4ff9bb9cd151fa9fb4/README.md)
+
 ## Before Notes 42–43 and the originality review
 
 [Markdown](README-before-originality-a37eeec.md) · [Web Edition](LockLab-README-before-originality-a37eeec.html) · [Original rendering with working links](https://github.com/helenristov/pnp-lab/blob/a37eeec9865700cfa476b40f33752831dfda9e45/README.md) · [307-page report](https://github.com/helenristov/pnp-lab/blob/a37eeec9865700cfa476b40f33752831dfda9e45/papers/LockLab-Full-Studies.pdf)
