@@ -26,6 +26,14 @@ How does a solver decide when it can safely keep just one branch? The paper trac
 
 **[Read the PDF](03/LockLab-Unified-and-Native.pdf)** · [Results and supporting notes](03/) · [LaTeX](03/LockLab-Unified-and-Native.tex) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/03/LockLab-Unified-and-Native-Source.zip)
 
+## 04 · [Easy model recovery and hard first substitutions in 3-CNF](04/)
+
+**Helena Ristov** · Working paper · 18 December 2026 · 15 pages
+
+Can finding the unique solution be easier than proving a first simplification is valid? The paper gives a family where linear algebra recovers the solution, yet every new clause from a valid first substitution in the stated range requires an exponentially long resolution proof.
+
+**[Read the PDF](04/LockLab-First-Substitutions.pdf)** · [Results and supporting notes](04/) · [LaTeX](04/LockLab-First-Substitutions.tex) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/04/LockLab-First-Substitutions-Source.zip)
+
 ## 05 · [Model Counts and Affine Compression in Connected 3-CNF](05/)
 
 **Helena Ristov** · Working paper · 18 December 2026 · 17 pages

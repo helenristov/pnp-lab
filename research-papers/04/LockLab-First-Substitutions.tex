@@ -1,0 +1,508 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={Easy Model Recovery and Hard First Substitutions in 3-CNF},
+  pdfsubject={Working paper 04 pending review, 18 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}First substitutions in 3-CNF}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 04 pending review\enspace $\cdot$ \enspace 18 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sat}{\mathsf{SAT}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\numP}{\mathsf{\#P}}
+\newcommand{\vset}{\mathcal{V}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\cert}{\texttt{verify.py}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\on}{\mathbf 1}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\Row}{\mathcal R}
+\newcommand{\Good}{\mathcal G}
+\newcommand{\src}[2]{\href{https://github.com/helenristov/pnp-lab/blob/57ff118ea9e0327ba5309e9c088a2b511dd58041/#1}{#2}}
+\begin{document}
+\thispagestyle{opening}
+
+\pdfbookmark[1]{Easy model recovery and hard first substitutions in 3-CNF}{title}
+\begin{center}
+{\color{navy}\LARGE\bfseries Easy model recovery and hard first\\[4pt] substitutions in 3-CNF\par}
+\vspace{8pt}
+{\large Helena Ristov\par}
+\vspace{3pt}
+{\small\itshape LockLab \enspace$\cdot$\enspace Working paper 04 \enspace$\cdot$\enspace Pending independent review\par}
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.}
+Consider a satisfiable formula with a unique model. Can we certify even one small simplification as easily as we can exhibit the model? We construct strict 3-CNFs with \(36n\) clauses whose unique model can be recovered by linear algebra. Every simultaneous replacement of \(s\) variables by constants or signed copies of surviving variables, with \(1\le s\le n/8\), creates more than \(21s/10\) distinct new image clauses. If the replacement preserves all extendible settings of the survivors, each new clause individually requires an exponential number of lines in ordinary resolution with weakening. Proof lines may be reused. We prove simultaneous existence by a probabilistic argument and give a variant that holds with high probability after removing a sublinear number of clauses.
+\end{quotation}
+
+\section{Introduction}
+A satisfying assignment can be checked by reading each clause once. A proof that a partial substitution preserves all projected models has a different task. It must account for every setting of the variables left untouched. We study the requirement in LockLab Note 17 \cite{note} that resolution derive each new clause produced by a substitution.
+
+\begin{theorem}[First substitutions]\label{thm:result}
+There are constants \(c>0\) and \(n_0\) such that for each \(n\ge n_0\) there is a strict 3-CNF \(F\) on \(n\) variables with \(36n\) distinct clauses and the following properties.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Its unique model is the unique solution of the linear system requiring odd literal parity in every clause.
+\item Every substitution of Section~\ref{sec:rule} with \(1\le s\le\floor{n/8}\) produces more than \(21s/10\) distinct new clauses, regardless of validity.
+\item Every non-tautological consequence of width at most three absent from \(F\) requires at least \(2^{cn}\) resolution lines from \(F\). This includes each new clause of every valid substitution and every forced unit.
+\end{enumerate}
+\end{theorem}
+
+A single formula works for all the choices in the theorem. In particular a choice made with full knowledge of its model is subject to the same bound. The claim concerns a particular certificate for a first step. It gives no lower bound for finding a satisfying assignment by other means.
+
+\newpage
+\section{The rule and the cost of its certificate}\label{sec:rule}
+A strict 3-CNF is a conjunction of disjunctions on exactly three distinct variables each. Clauses are sets of literals. The width of a clause is its number of literals. Let \(U\subseteq[n]\) have size \(s\) and write \(J=[n]\setminus U\). A substitution \(\sigma\) fixes \(J\) and simultaneously maps each \(x_i\), \(i\in U\), into
+\[
+                       \{0,1\}\ \cup\ \{x_j,\neg x_j:j\in J\}.
+\]
+In \(F[\sigma]\) delete true clauses and tautologies, erase false literals and merge equal literals and equal clauses. Keep the empty clause if it occurs. No further simplification, including subsumption or unit propagation, is performed. A clause in \(F[\sigma]\setminus F\) is \emph{new}.
+
+\subsection{Semantic validity}
+For an assignment \(z\) on \(J\), let \(\ell_\sigma(z)\) be its extension by the replacement expressions. Then \(F[\sigma](z)=F(\ell_\sigma(z))\). In particular \(F[\sigma]\models\exists U\, F\). Call the substitution valid when \(F\models F[\sigma]\). Since the image mentions only \(J\), this is equivalent to
+\[
+         \Sol(F[\sigma])=\{a|_J:a\in\Sol(F)\}.
+\]
+The requirement concerns the set of extendible survivor assignments. In general a deleted variable need not be forced. For instance \(x\vee y\) permits setting \(x=1\) for either choice of \(y\).
+
+For a unique model \(a\), validity says exactly \(\ell_\sigma(a|_J)=a\). For each removed coordinate there is one valid constant and exactly one valid sign for each source \(j\in J\). Consequently every permitted \(U\) admits exactly
+\[
+                              (n-s+1)^s
+\]
+valid syntactic maps. The lower bound will apply even when these choices are supplied in advance.
+
+\subsection{Ordinary resolution}
+A certificate is a sequence of clauses on the original variables. Each line is an axiom of \(F\), a weakening obtained by adding literals, or a resolvent \(A\vee B\) of earlier lines \(A\vee x\) and \(B\vee\neg x\). Its length counts lines, including used axioms. A line can serve any number of later steps, so the underlying proof is a directed acyclic graph (DAG). Every new clause must appear. No extension axioms or other redundancy rules are available.
+
+Soundness implies validity. Conversely, for each new consequence \(D\), fix its variables to falsify it. Each completion falsifies an input clause. Weaken this input to the full clause excluding that completion. Resolve pairs of completions differing in one free bit, successively eliminating all free bits, to obtain \(D\). Thus valid maps really admit certificates. An invalid map admits none.
+\newpage
+\section{The random formula}
+
+A row is an indexed clause on three distinct variables. For each \(i\in[n]\), sample eight rows of each of the following types, called rows owned by \(i\).
+\[
+ A_i=(x_i\vee\neg x_j\vee\neg x_k),\qquad
+ B_i=(\neg x_i\vee x_j\vee\neg x_k).
+\]
+For each row choose a fresh uniform ordered pair of distinct partners \(j,k\) from \([n]\setminus\{i\}\). Add \(20n\) extra rows, each on a uniform three-element subset of \([n]\), with an independent uniform choice among the four sign patterns having an odd number of positive literals. The \(36n\) row draws are independent. Different rows may initially have the same support. The all-ones word \(\on\) satisfies every row.
+
+The incidence graph has one vertex per row and one per variable, with edges recording membership. Let \(v(S)\) count the distinct variables in a row set \(S\). Call a row owned by \(i\in U\) \emph{external to \(U\) at \(i\)} if both its partners lie outside \(U\).
+
+\begin{theorem}\label{thm:main}
+Take \(\delta=2^{-56}\). With probability \(1-o(1)\), deleting one row on each simple cycle of length at most ten deletes at most \(\floor{\sqrt n}\) rows in total and leaves the four properties below, for every choice of those rows.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Every set \(S\) of \(1\le t\le\delta n\) retained rows has \(v(S)>7t/4\).
+\item The retained incidence graph has girth greater than ten.
+\item Each \(U\) with \(1\le |U|\le\floor{n/8}\) contains an owner \(i\) with at least two external rows of each type.
+\item The only satisfying assignment is \(\on\).
+\end{enumerate}
+For every sufficiently large \(n\), a sample also exists with all \(36n\) rows, all four properties, and at least three external rows of each type in property 3.
+\end{theorem}
+\noindent
+The same owner must witness both types. Its identity may depend on \(U\). Throughout, \(o(1)\) refers to \(n\to\infty\).
+
+\heading{Proof plan}
+Sections~\ref{sec:exp}--\ref{sec:lll} prove Theorem~\ref{thm:main}. To count image clauses, we also track how many of the owned rows hit a second variable of \(U\). Section~\ref{sec:count} proves a uniform estimate on these hits. Section~\ref{sec:images} converts the estimate to a count of distinct new clauses by using the absence of four- and six-cycles. The longer excluded cycles will be used for the resolution bound.
+\newpage
+\section{One counting estimate for expansion and short cycles}\label{sec:exp}
+
+Fix \(r\) variables and let \(X_r\) count rows supported entirely on them. Only the \(16r\) rows owned inside the set and the \(20n\) extra rows can contribute. Sampling without replacement within a row gives
+\[
+ \Ex X_r\le 16r(r/n)^2+20n(r/n)^3=36r^3/n^2.
+\]
+The hit indicators are independent across rows, though their probabilities need not be equal. Let \(N_{t,r}\) count pairs consisting of an \(r\)-set of variables and a \(t\)-set of rows supported there. Expanding the binomial moment over distinct rows gives
+\begin{equation}\label{eq:moment}
+ \Ex N_{t,r}=\binom nr\Ex\binom{X_r}{t}
+ \le \binom nr\frac{(36r^3/n^2)^t}{t!}.
+\end{equation}
+Indeed, in the \(t\)th power of the sum of hit probabilities every term from \(t\) distinct rows occurs \(t!\) times. Repeated labels add only nonnegative terms.
+
+\subsection{Expansion}
+A failure at size \(t\) implies \(N_{t,r}\ge1\) for \(r=\floor{7t/4}\), by padding the variable set. Using \(t\le r\le7t/4\) in \eqref{eq:moment} gives
+\begin{align*}
+ \Prob(N_{t,r}\ge1)&\le
+   (\e n/r)^r\left(\frac{36\e r^3}{tn^2}\right)^t\\
+ &\le\left[36\e^{11/4}(7/4)^3(t/n)^{1/4}\right]^t
+ \le\left[4096(t/n)^{1/4}\right]^t .
+\end{align*}
+For \(t\le\sqrt n\), the bracket is at most \(4096n^{-1/8}=o(1)\). For \(\sqrt n<t\le\delta n\), it is at most \(1/4\). The two geometric sums tend to zero. Once true, the assertion holds for every subset of the rows.
+
+\subsection{Short cycles are few and separated}
+For fixed \(t,r\), the bound in \eqref{eq:moment} is \(O(n^{r-2t})\). A cycle of length \(2t\), \(2\le t\le5\), uses \(t\) rows touching at most \(2t\) variables, since each row has only one incidence left outside the cycle. Given such a set of rows there are only boundedly many cycles on it. Thus \(\Ex N_{t,2t}=O(1)\) bounds the expected cycle count up to a fixed factor. Markov's inequality gives at most \(\floor{\sqrt n}\) short cycles with probability \(1-o(1)\).
+
+If two distinct short cycles have graph distance at most two, join them by a shortest path. Their union with the path uses \(t\le 5+5+1=11\) rows. Include all neighbors of these rows and all incident edges. The connected graph has \(t+v\) vertices, \(3t\) edges and at least two independent cycles, since their distinct edge sets give distinct nonzero vectors over \(\F\). Thus \(3t-(t+v)+1\ge2\), or \(v\le2t-1\). The probability of any such pair is at most \(\sum_{t=2}^{11}\Ex N_{t,2t-1}=O(n^{-1})\). This covers intersecting cycles as well.
+
+\newpage
+\section{Ruling out all alternative assignments at once}
+For \(U\subseteq[n]\), let \(a_U\) agree with \(\on\) except for zeros at the coordinates of \(U\). We establish two events on the original independent draws. Both are uniform over their full ranges of \(U\).
+
+\subsection{One owner works for both signs}
+Fix \(U\) of size \(1\le s\le\floor{n/8}\) and \(i\in U\). The chance one partner pair meets \(U\) is at most
+\[
+             \frac{2(s-1)}{n-1}\le\frac{2s}{n}.
+\]
+For \(i\) to lack three external rows in at least one type, six or more of the eight pairs of that type must meet \(U\). The probability is bounded by
+\[
+                 2\binom86(2s/n)^6=3584(s/n)^6 .
+\]
+For this fixed \(U\) the failures for different owners involve disjoint row draws. The probability of any nonempty \(U\) with no suitable owner is therefore at most
+\[
+ \sum_{s=1}^{\floor{n/8}}\binom ns[3584(s/n)^6]^s
+ \le\sum_{s=1}^{\floor{n/8}}[3584\e(s/n)^5]^s=o(1).
+\]
+The bracket is at most \(3584\e n^{-5/2}\) for \(s\le\sqrt n\), and at most \(7\e/64<0.30\) throughout. This proves the last limit by splitting at \(\sqrt n\). In particular, each small nonempty \(U\) has an owner with three external \(A_i\) rows, all false at \(a_U\). The two types put opposite signs on the same owner, as required in Note 17.
+
+\subsection{Distant assignments violate more rows than can be deleted}
+Now suppose \(s>n/8\) and put \(p=s/n\). In three independent draws with replacement, the probability of an odd number of hits on \(U\) is
+\[
+             3p(1-p)^2+p^3=\frac{1-(1-2p)^3}{2}\ge\frac{37}{128}.
+\]
+This expression is nondecreasing in \(p\). Conditioning on distinct draws changes the probability by at most the collision probability, at most \(3/n\). For \(n\ge100\) the result is at least \(1/4\). The unique signing false at \(a_U\) has positive literals precisely at the hits. It is among the four allowed signings exactly for an odd number of hits. Each extra row therefore fails with probability \(q\ge1/16\).
+
+Write \(Y_U\) for the number of failed extra rows. Independence and Markov's inequality give
+\[
+ \Prob(Y_U\le\sqrt n)\le4^{\sqrt n}\Ex[4^{-Y_U}]
+ =4^{\sqrt n}(1-3q/4)^{20n}
+ \le \exp\!\left((\log 4)\sqrt n-15n/16\right).
+\]
+The union bound over at most \(2^n\) choices of \(U\) still tends to zero because \(15/16>\log 2\). Here and below \(\log\) is natural. This bound tolerates any deletion of at most \(\floor{\sqrt n}\) rows.
+\newpage
+
+\section{A uniform count for simultaneous substitutions}\label{sec:count}
+A single surviving witness would force one proof obligation. To count many, we bound the losses for the whole substitution at once. Work on the independent draws before any deletions. Fix \(U\), put \(s=|U|\) and \(u=s/n\in(0,1/8]\). Call an owned row at \(i\in U\) internal if at least one partner belongs to \(U\). Each such event has probability at most \(2u\).
+
+Choose one of three modes for each owner in \(U\). For a constant, select the eight rows in which its literal becomes false. For a signed copy, select all sixteen rows. Let \(I_i\) count internal rows among those selected at \(i\). Define a loss
+\[
+ Z=\sum_{i\in U}Z_i,\qquad
+ Z_i=\begin{cases}
+       I_i &\text{for constant 0 or constant 1},\\
+       (1+I_i)/2 &\text{for a signed copy}.
+     \end{cases}
+\]
+A copy has a single mode, independent of its source and sign. The extra half allows for one external row hitting the source. The factor \(1/2\) also anticipates that two rows can give the same triple. Section~\ref{sec:images} proves both facts.
+
+\begin{lemma}\label{lem:loss}
+With probability \(1-o(1)\), simultaneously for all \(U\) in range and all mode choices, \(Z<59s/10\). In addition, \(Z<5s\) whenever \(s\le10\sqrt n\).
+\end{lemma}
+\begin{proof}
+For a single internal indicator \(X\) and \(t\ge1\), \(\Ex[t^X]\le1+2u(t-1)\). Take \(t=u^{-1}\) for constants and \(t=u^{-1/2}\) for copies. Independence gives
+\[
+ \Ex[u^{-Z_i}]\le
+ \begin{cases}
+ (3-2u)^8 &\text{for either constant},\\
+ u^{-1/2}(1+2\sqrt u-2u)^{16} &\text{for a copy}.
+ \end{cases}
+\]
+For fixed modes, Markov's inequality bounds the upper tail at \(\lambda s\) by \(u^{\lambda s}\prod_i\Ex[u^{-Z_i}]\). Summing these products over the three choices per owner, then over at most \((\e/u)^s\) sets, gives the bound \(B_\lambda(u)^s\), where
+\[
+ B_\lambda(u)=\e u^{\lambda-1}
+ \left[2(3-2u)^8+u^{-1/2}(1+2\sqrt u-2u)^{16}\right].
+\]
+At \(\lambda=59/10\) the first summand has positive logarithmic derivative \((\lambda-1)/u-16/(3-2u)\). The second increases since both \(u^{\lambda-3/2}\) and \(1+2\sqrt u-2u\) increase here. Hence \(B_{59/10}(u)\le B_{59/10}(1/8)<0.788\). For either threshold the bracket tends uniformly to zero on \(s\le10\sqrt n\), since \(B_\lambda(u)=O(u^{\lambda-3/2})\). Summing the resulting geometric bounds, using \(0.788^s\) above the split only for the first threshold, proves both assertions.
+\end{proof}
+\newpage
+\section{The simultaneous event after deletion}
+
+
+Let \(\Good\) be the conjunction of expansion, the three-row owner property, Lemma~\ref{lem:loss}'s two loss bounds, and the assertion \(Y_U>\sqrt n\) for every distant assignment. Let \(H\) assert that there are at most \(\floor{\sqrt n}\) short cycles and that their pairwise distances exceed two. The preceding estimates give
+\[
+   \Prob(\Good\cap H)\ \ge\
+       1-\Prob(\Good^{\mathrm c})-\Prob(H^{\mathrm c})=1-o(1).
+\]
+This calculation requires no independence between the two events. Fix any realization in their intersection. Delete one row from each short cycle. If two deleted rows shared a variable, the corresponding cycles would be connected by a path of length at most two, contradicting \(H\). In particular, every owner loses at most one row in total.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.21\linewidth}p{.34\linewidth}p{.36\linewidth}@{}}
+\toprule
+Property & Before deletion & Why it survives\\
+\midrule
+Expansion & Every small row set expands. & Retained sets were already tested.\\
+Short cycles & At most \(\floor{\sqrt n}\), pairwise separated. & Each loses a row. Erasing rows creates no cycle.\\
+Small changes & One owner has three external rows of each type. & At least two of each remain. An \(A_i\) row still fails.\\
+Large changes & More than \(\sqrt n\) extra rows fail for each assignment. & At least one failed row survives every allowed deletion.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Every row still accepts \(\on\). Every other word fails by one of the last two rows of the table. This proves the first assertion of Theorem~\ref{thm:main}, uniformly over the deletion choices.
+
+
+\subsection{Why the order of the argument matters}
+The row events used to bound \(Z\) were estimated on independent draws. Retaining only rows avoiding a short cycle can change that distribution. We keep the original \(Z\) as a record of the pre-deletion choices and account for deleted rows deterministically. For any \(U\), the number of selected rows deleted is bounded by
+\[
+                               \min\{s,\sqrt n\}.
+\]
+The first bound follows from separation of cycles and the second from their total number. These two bounds serve different ranges of \(s\).
+
+A subtler issue arises if all rows must be kept. A bounded expected number of short cycles does not by itself ensure a positive chance of seeing none. We next prove a uniform positive lower bound on that chance, which allows us to intersect it with \(\Good\) for every sufficiently large \(n\).
+\newpage
+\newpage
+\section{A stronger existence result without deletion}\label{sec:lll}
+
+The first proof works for a typical draw after removing short cycles. To keep exactly \(36n\) clauses it suffices to bound the probability of no short cycle below by a constant independent of \(n\). A bound tending to zero could be smaller than the failure probability of \(\Good\).
+
+\heading{Total probability of specified cycles}
+Index each potential undirected simple cycle of length \(2k\), \(2\le k\le5\), by its variable and row labels, counting up to rotation and reversal. Its event \(E_C\) requires just the indicated incidences. Write \(p_C=\Prob(E_C)\) and omit impossible events. For distinct variables \(u,v\), symmetry and counting the three pairs per row give
+\[
+ \sum_{r\in\Row}\Prob(\{u,v\}\subseteq\operatorname{supp}(r))
+       =\frac{3\cdot36n}{\binom n2}=\frac{216}{n-1},
+\]
+where \(\Row\) is the full set of row labels. For a fixed ordered list of \(k\) distinct variables, sum over distinct row labels connecting successive pairs cyclically. The summand factors by independence. Dropping the distinctness requirement \emph{in the sum of products} increases the bound. Thus
+\[
+ \Lambda=\sum_C p_C\le\sum_{k=2}^5 n^k\left(\frac{216}{n-1}\right)^k
+ \le K,\qquad K=\sum_{k=2}^5 432^k .
+\]
+
+\heading{Dependence at a row}
+Put \(w_r=\sum_{C\ni r}p_C\). Then \(\sum_r w_r\le5K\). For an owned row, permuting variable labels together with their owner labels carries its fixed type and draw position to the corresponding position at every other owner. The extra rows are exchangeable. Each \(w_r\) consequently occurs at least \(n\) times, so \(w_r\le5K/n\).
+
+Connect two events when their distinct cycles use a common row draw. An event is independent of the entire collection of its nonneighbors because those events collectively use disjoint draws from its own. Sharing a variable label alone costs no independence. For \(x_C=2p_C\) and \(n\ge100K\),
+\[
+ x_C\le 10K/n\le1/2,\qquad
+ \sum_{D\sim C}x_D\le 50K/n\le1/2 .
+\]
+Hence \(x_C\prod_{D\sim C}(1-x_D)\ge x_C/2=p_C\). The asymmetric Lov\'asz local lemma in its product form~\cite[Theorem 1]{feige} and \(\log(1-x)\ge-2x\) on \([0,1/2]\) give
+\[
+ \Prob\!\left(\bigcap_C E_C^{\mathrm c}\right)
+ \ge \prod_C(1-x_C)\ge \exp(-4\Lambda)\ge \exp(-4K).
+\]
+The joint probability with \(\Good\) is at least \(\exp(-4K)-\Prob(\Good^{\mathrm c})>0\) for all sufficiently large \(n\). All \(36n\) rows survive, proving the second assertion of Theorem~\ref{thm:main}. The condition \(n\ge100K\) applies to the local lemma estimate alone. This is an asymptotic existence proof.
+
+\newpage
+\section{Counting distinct new image clauses}\label{sec:images}
+Work on either outcome established above, including the bounds of Lemma~\ref{lem:loss}. The graph of retained clauses has no four-cycle, so no pair of variables occurs together in two different retained rows. In particular the retained clauses are all distinct. Fix a substitution and select its rows as in Section~\ref{sec:count}. Let \(d_i\) count deleted selected rows of owner \(i\), and write \(d=\sum_{i\in U}d_i\).
+
+\begin{lemma}[Multiplicity after merging]\label{lem:count}
+The number \(N_\sigma=|F[\sigma]\setminus F|\) of distinct new clauses satisfies \(N_\sigma\ge8s-Z-d\).
+\end{lemma}
+\begin{proof}
+For a constant, at least \(8-I_i-d_i\) selected external rows survive. In each, the owner literal is false and the other two literals remain untouched. This gives a binary clause. All input clauses are strict triples and no two of these binary clauses have the same support, since their old partner pairs are distinct.
+
+For a copy with source \(y\), consider the retained external rows at \(i\). At most one contains \(y\), since two such rows would share the pair \(\{x_i,y\}\). Discard this possible row. The other rows give at least \(16-I_i-d_i-1\) image triples on distinct variables, counted before merging. Each is new even as a support. An input clause with that triple would share both untouched partners with the old row, and the old row contains \(x_i\) in place of \(y\).
+
+Across all copy owners, every counted row records its untouched partner pair. No counted row can belong to two owners, and no partner pair repeats. If three counted rows produced the same triple on \(a,b,c\), the pairs would be \(ab,bc,ca\). The three original rows alternating with \(a,b,c\) give a six-cycle in the retained graph. This is impossible. Thus each triple support is counted at most twice, even when several owners copy the same source.
+
+Binary and ternary supports cannot coincide. Writing \(C\) and \(P\) for the constant and copy owners, respectively, gives
+\[
+ N_\sigma\ge \sum_{i\in C}(8-I_i-d_i)
+       +\tfrac12\sum_{i\in P}(15-I_i-d_i)
+       \ge 8s-Z-d . \qedhere
+\]
+\end{proof}
+
+With all rows kept, \(d=0\), so \(N_\sigma>(8-59/10)s=21s/10\). After deletion, for \(s\le10\sqrt n\) use \(Z<5s\) and \(d\le s\). Otherwise use \(Z<59s/10\) and \(d\le\sqrt n<s/10\). Both yield \(N_\sigma>2s\). The proof counts supports that survive duplicate merging. It would require a new argument under more aggressive simplification.
+\newpage
+\section{Every new short consequence needs a long proof}\label{sec:width}
+We use the boundary method of \cite{bsw,mn}. Only expansion, girth and strict input width enter the argument. A boundary variable occurs in exactly one row of a chosen set.
+\heading{Boundary estimate}
+For any \(t\) original clauses let \(v\) be the number of variables touched and \(b\) the number touched exactly once. Then \(3t\ge 2v-b\), so \(b>t/2\) for \(t\le\delta n\). For \(2\le t\le5\), the incident graph is a forest. Thus \(3t\le t+v-1\), giving \(b\ge t+2\). Combining the bounds gives \(b>3\) throughout \(2\le t\le\delta n\), including \(t=6\).
+
+\subsection{Adding the negation of the target}
+Fix any non-tautological clause \(D\) of width at most three absent from \(F\) with \(F\models D\). Let \(A_D\) consist of the unit clauses that falsify all its literals. The formula \(G=F\land A_D\) is unsatisfiable. For each clause \(C\) in a refutation of \(G\), measure only the original clauses needed in the presence of these fixed units,
+\[
+ \mu(C)=\min\bigl\{|S|: S\subseteq F,\quad S\land A_D\models C\bigr\}.
+\]
+The cost of an original axiom is at most one. Each added unit has cost zero. Weakening cannot increase cost, and the cost of a resolvent is at most the sum for its parents.
+
+\heading{The empty clause has large cost}
+The units are consistent, ruling out cost zero. A single original clause could contradict the units only if every one of its three literals occurred in \(D\). This would make \(D\) an original clause. For \(2\le t\le\delta n\), a smallest contradictory set of \(t\) rows would have more than three boundary variables. One occurs outside \(D\). Remove its only row. Minimality now gives an assignment satisfying all remaining rows and the units. Change that boundary variable to satisfy its removed row. No other row or unit changes truth. This contradiction proves \(\mu(\bot)>\delta n\).
+
+\heading{The first expensive line is wide}
+In any refutation take the first line \(C\) with \(\mu(C)>\delta n/2\). For large \(n\) this line is derived. Its parents have cost at most \(\delta n/2\), so a minimum supporting set has size \(t\in(\delta n/2,\delta n]\). Every boundary variable of this support outside \(D\) must occur in \(C\). Otherwise the preceding removal argument works while keeping \(C\) false, by minimality of the support for \(C\). Writing \(W(G)\) for the minimum refutation width, we obtain
+\[
+ |C|\ge b-|D|> \delta n/4-|D|,\qquad W(G)>\delta n/4-3 .
+\]
+
+\heading{Width gives length}
+The initial width is three and \(G\) has \(n\) variables. Ben-Sasson and Wigderson's general resolution bound \cite[Corollary 3.6]{bsw} gives, for sufficiently large \(n\),
+\[
+ S(G)\ \ge\ \exp\!\left(\Omega((W(G)-3)^2/n)\right)=2^{\Omega(n)} .
+\]
+Indeed, \(W(G)-3>\delta n/4-6\ge\delta n/8\) once \(\delta n\ge48\). The constants are uniform in \(D\). The proof system in \cite[Section 2.1]{bsw} includes weakening.
+
+A derivation of \(D\) from \(F\) with \(L\) lines gives a refutation of \(G\) with at most \(L+2|D|\le L+6\) lines. Append the units and resolve away the literals of \(D\). Hence \(L\ge S(G)-6=2^{\Omega(n)}\). A shared certificate contains a derivation of the selected \(D\). The same argument covers any forced unit. \hfill\(\square\)
+
+\newpage
+\section{Recovering the model and assembling the result}
+For the matrix \(A\) with row supports equal to the retained triples, let \(t_r\) be the number of negative literals in row \(r\). The parity of the true literals on that row is \((Ax)_r\xor(t_r\bmod 2)\). Thus asking for an odd number of true literals in each clause gives the system over \(\F\)
+\[
+                      Ax=b,\qquad b_r=1\xor(t_r\bmod 2).
+\]
+Every solution of this system satisfies the CNF, since at least one literal of each clause is true. Every row in the construction has an odd number of positive literals, so \(\on\) solves the system. Theorem~\ref{thm:main} gives uniqueness for the CNF, and therefore also for the system. A nonzero vector in \(\ker A\) would give a second solution. Consequently \(A\) has column rank \(n\).
+
+Gaussian elimination recovers the model in \(O(n^3)\) field operations on these matrices with at most \(36n\) rows. This description needs only the clauses. The owner labels and the sampled order of the rows can be discarded.
+
+\subsection{What the recovery claim requires}
+In the displayed signing one can already try \(\on\). The same conclusion holds after any permutation of variables and any independent complementation of coordinates, by changing every affected literal consistently. These operations preserve literal truth values under the corresponding transformation of assignments. The parity equations transform with them, and their unique solution is the transformed model.
+
+The graph is unchanged up to relabeling. Conjugating a substitution by the coordinate change still gives constants or signed copies of survivors. The simplifications commute with this conjugation. Renaming and complementing throughout a resolution derivation preserves its length. Thus the two bounds transfer as well. This symmetry makes no claim that a planted assignment is concealed.
+
+For a general clause, two true literals satisfy it and violate odd parity. The recovery argument needs the promise that the unique model satisfies every parity equation. Uniqueness of a CNF alone does not imply that promise.
+
+\begin{proof}[Proof of Theorem~\ref{thm:result}]
+For each sufficiently large \(n\), take a realization in \(\Good\) with no short cycles from Section~\ref{sec:lll}. All \(36n\) clauses are distinct and every variable occurs. The rank argument above proves the first assertion. Lemmas~\ref{lem:loss} and~\ref{lem:count} prove the second. Section~\ref{sec:width} proves the third with a common \(c>0\) after increasing \(n_0\) if necessary. In a valid certificate, the ancestors of any new target together with the target itself form a derivation from \(F\). The lower bound holds even with reuse. It does not add the individual bounds for different targets.
+\end{proof}
+
+\noindent The same proof gives the high-probability version after deletion, with \(36n-\floor{\sqrt n}\) to \(36n\) clauses and the weaker count \(N_\sigma>2s\).
+\newpage
+\section{Prior results and the scope of the claim}
+The proof combines a particular signed construction with established lower-bound methods. The following comparison separates these roles.
+
+\subsection{Earlier results already yield hardness of every forced bit}
+One can deduce a related unit-clause statement from earlier results. We record the deduction to delimit the contribution of Theorem~\ref{thm:result}. It is a consequence of the cited theorems, rather than a quotation of a theorem from any one source.
+
+Alekhnovich et al.\ \cite[Definition 6.6 and Lemma 6.7]{ab} give a family of nonsingular binary \(n\times n\) matrices with row weight at most three in which every \(t\le\epsilon n\) rows meet at least \(15t/8\) columns, for some \(\epsilon>0\). Use their lemma with expansion \(15/8<2\). Every row has weight at least two. Encode \(Ax=0\) by one clause for each forbidden local pattern in each equation. The unique model is zero.
+
+Set any variable to one, contrary to its forced value. Deleting that column and moving its contribution to the right gives an inconsistent system. For \(2\le t\le\epsilon n\), at least
+\[
+                 2(15/8)t-3t-1=3t/4-1\ge t/4
+\]
+columns occur exactly once among the \(t\) rows after this deletion. For \(t=1\) at least one remains. Lemma 8 of Alekhnovich, Hirsch and Itsykson \cite{ahi} now gives linear refutation width for the remaining system in its clausal encoding. The size--width relation \cite{bsw} gives exponential length.
+
+Restricting a derivation of the forced unit to the wrong bit yields a refutation no longer than that derivation. Discard satisfied lines and keep subclauses of the remaining restrictions. A fixed pivot leaves the unsatisfied side, and for an unset pivot one resolves surviving parents or reuses a parent that lost the pivot. This proves hardness for every forced unit. If strict triples are desired, replace a binary axiom \(C\) by \(C\vee z\) and \(C\vee\neg z\) for another existing variable \(z\). Each padded axiom is a weakening, so the lower bound transfers.
+
+\subsection{What is specific to the present construction}
+The parity encoding just discussed places several clauses on the same support. Its incidence graph has four-cycles. The argument above does not ensure hardness for all new binary and ternary consequences, or that every allowed substitution creates any such consequence.
+
+Here the proposed contribution is the combination of a single signed clause per support, a unique model with an odd-parity description, and a uniform count of hard new targets for every valid constant or signed-copy map in range. The count is stronger than the one-witness requirement in Note 17. The literature comparison is selective and does not establish priority.
+\newpage
+\section{Comparison with other proof and search models}
+
+\subsection{Why the width argument is familiar}
+Theorem 4.10 of Mik\v{s}a and Nordstr\"om \cite{mn} gives another route to the width estimate. In their notation, take the side formula \(Q=A_D\), put each original clause in a group by itself, and use singleton variable groups. A boundary variable outside \(D\) can satisfy its one clause while leaving \(Q\) unchanged. Thus the expansion parameter is \(1/2\), the additive loss is at most \(|D|\), and the overlap is one. Section~\ref{sec:width} checked that up to \(\floor{\delta n}\) original clauses are satisfiable together with \(Q\). Their theorem gives width greater than \(\floor{\delta n}/4-|D|\). We gave a direct proof to make the one-clause exception and the uniformity over \(D\) explicit.
+
+\subsection{What a different certificate could do}
+The exponential bound is sensitive to the rules. For example, in the propagation redundancy framework discussed by Buss and Thapen \cite{bt}, a full satisfying assignment that also satisfies a proposed clause makes the formula restricted by that witness empty. The requirement to establish the remaining clauses by propagation is then vacuous. Such a witness can certify redundancy for a purpose different from deriving a logical consequence by resolution. Our unique model satisfies every target of a valid substitution.
+
+Work on restricted DPLL algorithms \cite{ahi} and on PPSZ \cite{pst} likewise distinguishes what is true of a model from what a search procedure can infer. Those results address running time or success probability under specified rules. Here we allow the next substitution to be chosen with unrestricted information and measure the number of resolution lines required afterwards.
+
+\subsection{Why the first step and the range matter}
+Setting all \(n\) variables to their model values deletes every clause. It incurs no image-clause proof obligations in this model. Even setting only a few variables could be free under a different normalization convention. Our proof counts the exact image clauses retained in Section~\ref{sec:rule}. It gives no assertion for \(s>\floor{n/8}\), for preprocessing that changes the input, or for certificates with additional inference rules.
+
+The theorem also leaves a quantitative question. How large can the allowed fraction of substituted variables be while still forcing a positive linear number of new targets? The constant \(1/8\) is sufficient for the estimates here. We have no matching upper bound. Similarly, the target counts do not imply a direct sum theorem for proof length when lines can be shared.
+
+\heading{Scope}
+This separation concerns resolution proofs for one specified operation on one family of satisfiable inputs. It gives no separation of complexity classes and does not decide \(\mathsf P\) versus \(\NP\).
+\newpage
+\section{Finite checks and examples}\label{sec:checks}
+The accompanying \texttt{checks/verify.py} uses integer and rational arithmetic, fixed truth tables, and explicitly supplied resolution steps. In the source bundle, run
+\begin{center}
+\texttt{python3 -B checks/verify.py}
+\end{center}
+with Python 3.10 or later and assertions enabled. The complete transcript is \texttt{checks/expected.txt}. Details of the enclosures are in \texttt{checks/CHECKS.md}.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.34\linewidth}p{.59\linewidth}@{}}
+\toprule
+Quantity & Check\\
+\midrule
+Expansion factor & \(3018<36\e^{11/4}(7/4)^3<3019\).\\
+Three-mode bound & \(0.7873836<B_{59/10}(1/8)<0.7873837\).\\
+Support counts & 525 inequalities for \(3\le n\le32\) and \(1\le r\le n\).\\
+Local substitutions & Two constants and 16 signed copies on four disjoint partner pairs.\\
+Three pairs on one triple & Of 27 ordered choices, 21 repeat a pair and six form a six-cycle.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subsection{A shared pair can make a new target cheap}
+Consider the two clauses
+\[
+            x\vee y\vee z,\qquad x\vee\neg y\vee\neg w .
+\]
+Under \(y\gets\neg w\) the second becomes tautological. The first becomes \(x\vee z\vee\neg w\), the resolvent on \(y\) of the two original clauses. This valid replacement takes just one inference. The two clauses share \(x,y\), making a four-cycle. The example illustrates the role of the support condition.
+
+\subsection{Uniqueness alone also permits short proofs}
+Take all seven signings on \(x,y,z\) other than the all-negative one. The unique model is \(111\). From the four clauses with positive \(x\), resolve twice on \(z\) to obtain \(x\vee y\) and \(x\vee\neg y\), then resolve on \(y\) to obtain \(x\). Resolving that unit against the three negative-\(x\) clauses yields all three targets of \(x\gets1\). There are six inferences and seven used axioms. Three disjoint copies put this example at nine variables, where the one-variable substitution meets the one-eighth cutoff.
+
+\heading{Interpretation}
+These checks verify particular finite calculations, including failure examples for weaker hypotheses. They neither construct the asymptotic family at practical sizes nor prove the probability or resolution theorems. No computational experiment is needed as a premise of Theorem~\ref{thm:result}.
+\newpage
+\section*{Provenance and review status}
+This working paper develops Sections 2 and 3 of Note 17 and addresses the simultaneous-existence issue raised in Note 26 \cite{note}. Two preparatory LockLab memos, \emph{Simultaneous existence in Note 17} and \emph{The first substitution in Note 17}, give the underlying existence and unit-assumption arguments. The three-mode count and the comparison with earlier unit bounds are developed here. Claims concerning other constructions in Notes 18 and 19 are outside this manuscript.
+
+AI assistance was used for drafting, mathematical checks, literature searches and the companion verification. The proofs and the assessment of originality await independent review. The repository references below point to the version used in this study.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{6pt}
+\bibitem{ab}
+M. Alekhnovich, A. Borodin, J. Buresh-Oppenheim, R. Impagliazzo, A. Magen and T. Pitassi.
+\href{https://www.cs.utoronto.ca/~toni/Papers/backtracking-dp.pdf}{Toward a model for backtracking and dynamic programming}.
+\emph{Computational Complexity} 20 (2011), 679--740. \doi{10.1007/s00037-011-0028-y}.
+
+\bibitem{ahi}
+M. Alekhnovich, E. A. Hirsch and D. Itsykson.
+\href{https://edwardahirsch.github.io/edwardahirsch/papers/AHI.pdf}{Exponential lower bounds for the running time of DPLL algorithms on satisfiable formulas}.
+Author manuscript, Lemma 8 in the linked version.
+
+\bibitem{bsw}
+E. Ben-Sasson and A. Wigderson.
+\href{https://people.inf.ethz.ch/emo/SatSem05/Papers/BensassonWidgerson01.pdf}{Short proofs are narrow --- resolution made simple}.
+\emph{Journal of the ACM} 48 (2001), 149--169. Section 2.1 and Corollary 3.6.
+
+\bibitem{bt}
+S. Buss and N. Thapen.
+\href{https://lmcs.episciences.org/7400}{DRAT and propagation redundancy proofs without new variables}.
+\emph{Logical Methods in Computer Science} 17(2) (2021), article 12.
+
+\bibitem{feige}
+U. Feige.
+\href{https://www.wisdom.weizmann.ac.il/~feige/Algs2014/lecture10LocalLemma.pdf}{Algorithmic version of the local lemma}.
+Lecture 10, Weizmann Institute of Science, Theorem 1.
+
+\bibitem{mn}
+M. Mik\v{s}a and J. Nordstr\"om.
+\href{https://jakobnordstrom.se/docs/publications/GeneralizedMethodPCdegree_JACM.pdf}{A generalized method for proving polynomial calculus degree lower bounds}.
+\emph{Journal of the ACM} 71(6) (2024), article 37. \doi{10.1145/3675668}.
+
+\bibitem{pst}
+P. Pudl\'ak, D. Scheder and N. Talebanfard.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2017.85}{Tighter hard instances for PPSZ}.
+\emph{ICALP 2017}, LIPIcs 80, article 85.
+
+\bibitem{note}
+H. Ristov. \src{experiments/safe-moves/PROOFS.md}{LockLab Note 17, mathematical appendix} and
+\src{research-notes/LockLab-Note-26.pdf}{Note 26, proof audit}. LockLab project notes, 2026. Repository snapshot \texttt{57ff118}.
+\end{thebibliography}
+\endgroup
+\end{document}

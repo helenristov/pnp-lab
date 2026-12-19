@@ -6,7 +6,7 @@
 
 ## New research and reviews
 
-The library contains **43 numbered studies and three reviews**. [Working paper 01](../research-papers/01/) develops the residual-rank results from Notes 42 and 44–46. [Working paper 02](../research-papers/02/) extends the Projective 3-SAT construction in Note 03. [Working paper 03](../research-papers/03/) traces the construction of Unified and Native through Notes 13, 25 and 34–35. [Working paper 05](../research-papers/05/) builds on Notes 40–41 with a sharp gap in model counts and explains the connection between satisfiability and P versus NP.
+The library contains **43 numbered studies and three reviews**. [Working paper 01](../research-papers/01/) develops the residual-rank results from Notes 42 and 44–46. [Working paper 02](../research-papers/02/) extends the Projective 3-SAT construction in Note 03. [Working paper 03](../research-papers/03/) traces the construction of Unified and Native through Notes 13, 25 and 34–35. [Working paper 04](../research-papers/04/) develops Note 17 and its proof audit in Note 26, separating model recovery from the cost of certifying a first substitution. [Working paper 05](../research-papers/05/) builds on Notes 40–41 with a sharp gap in model counts and explains the connection between satisfiability and P versus NP.
 
 | Latest note | What it covers | Source and checks |
 |---|---|---|
