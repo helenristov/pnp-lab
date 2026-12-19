@@ -1,10 +1,25 @@
 # LockLab · Revised SAT studies
 
-[Collected edition (307 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
+[Collected edition (324 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
 
-[Original reports, source and results](#reproduction) · [Review addendum](REVIEW.md) · [Papers by focus area](../README.md#research-papers)
+[Originality shortlist](LockLab-Originality-Shortlist.pdf) · [Original reports, source and results](#reproduction) · [Review addendum](REVIEW.md) · [Papers by focus area](../README.md#research-papers)
 
-Each numbered PDF opens with a summary. Notes 23–25, 27 and 28 were typeset from Markdown. Notes 32–35 combine eight reports, available individually below. Note 31 is reserved for independent proof review.
+## New research and reviews
+
+The collection now includes **40 numbered studies and three reviews**. The new papers ask what a saved representation must remember when someone later fixes part of a Boolean assignment.
+
+| Paper | What it covers | Report pages |
+|---|---|---:|
+| [Affine lower bounds](LockLab-Affine-Lower-Bounds.pdf) | How the permitted questions affect the rank needed to answer them | 308–314 |
+| [Note 42 · Exact residual rank](LockLab-Note-42.pdf) | A matching lower bound and construction for a family of disjoint blocks | 315–317 |
+| [Note 43 · Information bounds](LockLab-Note-43.pdf) | Exact storage for reusable answers with a single shared reader | 318–321 |
+| [Originality shortlist](LockLab-Originality-Shortlist.pdf) | Ten mathematical claims and two experiments compared with prior work | 322–324 |
+
+The affine review and Notes 42–43 are working drafts. The review described as private in Note 42 is the [affine review](LockLab-Affine-Lower-Bounds.pdf) linked above. Independent review of the proofs and originality claims remains open.
+
+## All studies
+
+Notes 01–41 open with a summary. Notes 23–25, 27 and 28 were typeset from Markdown. Notes 32–35 combine eight reports, available individually below. Note 31 is reserved for independent proof review.
 
 | Note | Revised study | Pages |
 |---|---|---:|
@@ -46,9 +61,13 @@ Each numbered PDF opens with a summary. Notes 23–25, 27 and 28 were typeset fr
 | 39 | [What can structure tell us about SAT search?](LockLab-Note-39.pdf) | 23 |
 | 40 | [Limits of residual projection in SAT](LockLab-Note-40.pdf) | 7 |
 | 41 | [Satisfiability and logarithmic residual dimension](LockLab-Note-41.pdf) | 7 |
-| Review | [Notes 40 and 41 · Proofs and prior art](LockLab-Notes-40-41-Review.pdf) | 8 |
+| Review | [Notes 40 and 41 · Proof and prior findings review](LockLab-Notes-40-41-Review.pdf) | 8 |
+| Review | [Affine lower bounds for reusable answers](LockLab-Affine-Lower-Bounds.pdf) | 7 |
+| 42 | [Exact residual rank under partial assignments](LockLab-Note-42.pdf) | 3 |
+| 43 | [Information bounds for reusable answers](LockLab-Note-43.pdf) | 4 |
+| Review | [Potentially original contributions](LockLab-Originality-Shortlist.pdf) | 3 |
 
-The [proof and prior-art review](LockLab-Notes-40-41-Review.pdf) follows Note 41. The first 258 pages of the collected edition are unchanged. Use the PDF bookmarks for Note 36 (259–262), Note 39 (263–285), Note 40 (286–292), Note 41 (293–299) and the review (300–307). Notes 37 and 38 have no published paper here.
+**Use the PDF bookmarks for the complete contents.** Pages 1–307 retain the previous edition, including its printed contents through Note 35. Bookmarks lead to Note 36 (259–262), Note 39 (263–285), Note 40 (286–292), Note 41 (293–299), the [proof and prior findings review](LockLab-Notes-40-41-Review.pdf) (300–307) and the additions listed above. Notes 37 and 38 have no published paper here.
 
 Legacy filenames remain available for earlier citations and checksum verification. The numbered PDFs above are the current edition.
 

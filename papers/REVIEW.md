@@ -2,6 +2,8 @@
 
 The [original review](LockLab-Cross-Check.pdf) evaluates 126 claims across Notes 01–25 and 28–30. This addendum summarizes the other published studies. It is a project assessment, with independent review still pending.
 
+The [originality shortlist](LockLab-Originality-Shortlist.pdf) compares ten mathematical claims and two controlled experiments with earlier work. Its rankings reflect how distinctive and checkable each claim appears. The entries below describe the evidence for each study.
+
 | Study | Classification | Scope and limitation |
 |---|---|---|
 | [26](LockLab-Note-26.pdf) | Preliminary proof requiring independent review | Finite checks support intermediate steps. The proposed separation depends on graph and probabilistic hypotheses. Note 31 is reserved for this audit. |
@@ -15,7 +17,10 @@ The [original review](LockLab-Cross-Check.pdf) evaluates 126 claims across Notes
 | [39](LockLab-Note-39.pdf) | Projection identity and experiments | Residual image size is exact for the stated affine decomposition. A smaller dimension did not guarantee lower CPU cost. |
 | [40](LockLab-Note-40.pdf) | Restricted impossibility | Preserving the exact count or projected set in a single affine representation can require linear residual dimension. |
 | [41](LockLab-Note-41.pdf) | Conditional equivalence | A polynomial-time universal decision-only rewrite to logarithmic dimension under the explicit output conditions is equivalent to P = NP. |
+| [Affine review](LockLab-Affine-Lower-Bounds.pdf) | Representation bound in a working draft | On the one-piece example, allowing a third fixed bit raises the minimum rank from zero to the full dimension. The bound depends on which questions the representation must answer. |
+| [42](LockLab-Note-42.pdf) | Exact bound for a restricted family, working draft | In the 1,024-bit example the optimal worst-case rank increases from 500 to 501 when the question limit reaches 102 bits. The bound assumes at most 1,024 fixed affine pieces. |
+| [43](LockLab-Note-43.pdf) | Information bound in a working draft | For sufficiently large inputs, an entirely satisfiable family matches the storage cost of general 3-CNF for questions fixing up to three bits. The reader has no other access to the formula. This measures storage and places no limit on reading time. |
 
-[Read the eight-page proof and prior-art review](LockLab-Notes-40-41-Review.pdf) · [Verification package](LockLab-Notes-40-41-Review.zip). This is an AI-assisted assessment. External peer review and priority remain open.
+[Read the eight-page proof and prior findings review](LockLab-Notes-40-41-Review.pdf) · [Verification package](LockLab-Notes-40-41-Review.zip). This is an AI-assisted assessment. External peer review and priority remain open.
 
 The existence of an efficient reduction to logarithmically many residual choices for every input remains unresolved. Neither a fixed-size benchmark nor the restricted proof comparison establishes P = NP.

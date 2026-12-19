@@ -272,22 +272,44 @@ blockquote p{margin:0}summary{cursor:pointer}h3{font-size:1.2em;line-height:1.32
   .projection-equation{margin:1em 0;text-align:center;position:relative}
   .projection-equation img{display:inline-block;max-width:100%;height:auto;vertical-align:middle}
   .equation-text{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  .priority h3,.other{color:#11324b;font-size:1.32em;margin:1.2em 0 .55em;line-height:1.28}
+  .priority>p{margin:.5em 0 1.05em}
+  .candidates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95em}
+  .candidate{background:#f1f8f7;border:1px solid #bedcd7;border-top:3px solid #008478;border-radius:6px;padding:1.05em 1.12em;break-inside:avoid}
+  .candidate header{display:flex;align-items:center;gap:.85em}
+  .candidate .source{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;
+    background:white;color:#11324b;width:54px;height:50px;border-top:4px solid #008478;border-radius:4px;font:700 24px/1.1 Arial,sans-serif;text-decoration:none}
+  .candidate .source span,.candidate .status{font:700 10px/1.25 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#00675f}
+  .candidate .status{font-size:.7em;display:block}
+  .candidate h4{font-size:1.02em;line-height:1.3;margin:.16em 0 0;color:#11324b}
+  .candidate h4 a{color:inherit;text-decoration:none}
+  .candidate h4 a:hover,.candidate h4 a:focus-visible{text-decoration:underline}
+  .candidate .source:hover,.candidate .source:focus-visible{outline:2px solid teal}
+  .candidate p{font-size:.93em;line-height:1.5;margin:.72em 0 0}
+  .priority .recent{font-size:.94em;margin:1.1em 0}
+  .recent strong{border-left:4px solid #008478;padding-left:.55em;color:#11324b}
+  .shortlist li{margin:.7em 0}
+  .other{border-top:1px solid #a2c3c0;padding-top:1.2em;margin-top:1.65em}
+  .other + p + h3{margin-top:1.1em}
+  @media(max-width:810px){.candidates{grid-template-columns:1fr}.candidate{padding:.9em 1em}.candidate .source{width:47px;height:44px;font-size:21px}.candidate p{font-size:1em}.recent strong{display:block;margin-bottom:.35em}}
+  @media print{.candidates{display:block}.candidate{margin:.8em 0}}
 </style></head>
 <body id="top"><h1 id="locklab-structural-recognition-in-boolean-satisfiability">LockLab — Structural recognition in Boolean satisfiability</h1>
 <nav class="overview" aria-label="LockLab overview">
 <div><strong>Explore LockLab</strong>
-<ul><li><a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">Interactive lab</a></li><li><a href="#research">Research achievements</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-36.pdf">Benchmarks</a></li><li><a href="#run">Run the solvers</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/README.md">All 38 studies</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Roadmap</a></li></ul></div>
+<ul><li><a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">Interactive lab</a></li><li><a href="#research">Research achievements</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-36.pdf">Benchmarks</a></li><li><a href="#run">Run the solvers</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/README.md">All 40 studies</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Roadmap</a></li></ul></div>
 <div><strong>Research and verification</strong>
-<ul><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">Full research report · 307 pages</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/REVIEW.md">Evidence and open claims</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/README.md#reproduction">Reproduce the results</a></li></ul></div>
+<ul><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Originality-Shortlist.pdf">Originality shortlist</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Full-Studies.pdf">Full research report · 324 pages</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/REVIEW.md">Evidence and open claims</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/README.md#reproduction">Reproduce the results</a></li></ul></div>
 </nav>
-<p>I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 38 research notes.</p>
+<p>I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 40 research notes.</p>
 <p><strong>LockLab studies how much search a solver can avoid by recognizing mathematical structure.</strong> Our flagship solvers, <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Native and Native+</a>, combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.</p>
 <details id="lingo">
 <summary>
 <strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong>
 </summary>
 <p>
-Thirty-eight research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.
+Forty research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.
 </p>
 <table>
 <thead>
@@ -433,6 +455,54 @@ Still accepting applications.
 </details>
 <p><a id="research"></a> <a id="key-findings"></a> <a id="3-breakthroughs-and-key-insights"></a></p>
 <h2 id="research-achievements">Research achievements</h2>
+<section class="priority" aria-labelledby="potentially-original-contributions">
+<h3 id="potentially-original-contributions">Potentially original contributions</h3>
+<p>These four claims lead our <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Originality-Shortlist.pdf">originality shortlist</a>, which compares ten mathematical claims and two experiments with earlier research. Originality remains unconfirmed.</p>
+<div class="candidates">
+<article class="candidate">
+<header><a class="source" href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-42.pdf"><span>Note</span> 42</a>
+<div><span class="status">Working draft</span><h4><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-42.pdf">Exact rank for follow-up questions</a></h4></div></header>
+<p>In a 1,024-bit example with at most 1,024 affine pieces, raising the limit from 101 to 102 fixed bits lets a question set an entire block to zero. The optimal worst-case rank rises from <strong>500 to 501</strong>.</p>
+</article>
+<article class="candidate">
+<header><a class="source" href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-03.pdf#page=6"><span>Note</span> 03</a>
+<div><span class="status">Proposed reduction</span><h4><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-03.pdf#page=6">Encoding 3-SAT through signs alone</a></h4></div></header>
+<p>In a fixed projective geometry, each pair of variables appears in exactly one triple. The proposed reduction changes only the literal signs and gives each solution on the variables used in the input a unique extension.</p>
+</article>
+<article class="candidate">
+<header><a class="source" href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-17.pdf#page=9"><span>Note</span> 17</a>
+<div><span class="status">Preliminary proof</span><h4><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-17.pdf#page=9">An easy solution with a costly proof</a></h4></div></header>
+<p>In the proposed family, linear algebra reveals the unique solution. Certifying any permitted first substitution of 1 through ⌊n/8⌋ variables would require an exponentially long resolution proof. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-26.pdf">Read the audit</a>.</p>
+</article>
+<article class="candidate">
+<header><a class="source" href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-20.pdf#page=3"><span>Note</span> 20</a>
+<div><span class="status">Constructed example</span><h4><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-20.pdf#page=3">Two switches, four outcomes</a></h4></div></header>
+<p>On 81 variables, two switches each flip six signs. The four formulas have <strong>4, 2, 2 or 0 solutions</strong>. Every triple, each variable’s sign counts and each clause’s sign parity stay the same.</p>
+</article>
+</div>
+<p class="recent"><strong>New papers</strong> &nbsp; <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Affine-Lower-Bounds.pdf">Affine lower bounds</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-42.pdf">Note 42 — Exact rank</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-43.pdf">Note 43 — Information bounds</a></p>
+<details class="shortlist">
+<summary><strong>Six more mathematical claims and two experiments</strong></summary>
+
+<ul>
+<li><strong>Exact repair costs.</strong> On a family with 5k + 1 variables, restricted XOR repairs need 2k reads in the worst case. For a fixed switch direction, the optimal adaptive mean is 1.5k on uniform source models that must change. Notes <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-08.pdf">08</a>–<a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-09.pdf">09</a></li>
+<li><strong>One target for every solution.</strong> Can we choose one variable and value that every solution can reach within a fixed number of bit changes while satisfying the formula? The note claims coNP-completeness for every fixed positive budget. Note <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-10.pdf">10</a></li>
+<li><strong>What parity summaries lose.</strong> For n ≥ 4 with n not divisible by three, 2ⁿ formulas share one sorted parity summary. Each has a different unique solution. Note <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-19.pdf">19</a></li>
+<li><strong>A jump from zero to full rank.</strong> With one affine piece, the example needs rank zero for questions fixing up to two bits and rank n when three bits may be fixed. <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Affine-Lower-Bounds.pdf">Affine review</a></li>
+<li><strong>Two measures on the same grid.</strong> One method needs rank at least 4b² on a b × b grid. For the seven-variable example, the other method’s largest required block stays at seven. Notes <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-14.pdf">14</a>–<a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-15.pdf">15</a></li>
+<li><strong>Exact storage for reusable answers.</strong> For sufficiently large n, a family of satisfiable formulas needs as many bits as general 3-CNF to answer every question fixing up to three variables under the shared-reader model. Note <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-43.pdf">43</a></li>
+</ul>
+
+<p><strong>Controlled experiments</strong></p>
+
+<ul>
+<li><strong>Repair order.</strong> Changing the order of repair checks reproduced three search costs on one formula. Native’s first repair and remaining budget predicted the exact split count on 128 further shuffles of that input. Notes <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-33.pdf">33</a>, <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-39.pdf">39</a></li>
+<li><strong>Hidden parity.</strong> Changing four literal occurrences hid two equations and cut immediate decisions from 160 to 46. Rewriting increased completions from 1,054 to 1,120 on the controlled panel and added none on a separate 1,776-case panel. Notes <a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-29.pdf">29</a>–<a href="https://github.com/helenristov/pnp-lab/blob/main/papers/LockLab-Note-30.pdf">30</a></li>
+</ul>
+
+</details>
+</section>
+<h3 class="other" id="other-accomplishments">Other accomplishments</h3>
 <p><a id="benchmark-results"></a> <a id="2-solver-benchmark-results"></a></p>
 <h3 id="weighted-variable-selection-helped-native-solve-15-more-formulas">1. Weighted variable selection helped Native solve 15 more formulas</h3>
 <blockquote class="finding">
@@ -603,5 +673,5 @@ python -B papers/check.py</code></pre>
 <li><a href="https://www.nsa.gov/serve-from-netstorage/Portals/70/documents/news-features/press-room/press-releases/2012/nash-exhibit/nash_letters1.pdf">John Nash to the NSA, 1955</a> · How computational effort can grow with key length.</li>
 <li><a href="https://www.cs.cmu.edu/~sutner/CDM/resources/GoedelvonNeumann.pdf">Kurt Gödel to John von Neumann, 1956</a> · How quickly a machine might decide whether a proof of a given length exists.</li>
 </ul>
-<footer><strong>Web Edition</strong> · <a href="https://github.com/helenristov/pnp-lab#readme">GitHub README</a> · <a href="https://github.com/helenristov/pnp-lab/blob/8dd6507cd7bd35f502bd482555aeaf81f6f9f218/README.md">Previous README</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/archive/">Research archive</a> · <a href="#top">Back to top</a></footer>
+<footer><strong>Web Edition</strong> · <a href="https://github.com/helenristov/pnp-lab#readme">GitHub README</a> · <a href="https://github.com/helenristov/pnp-lab/blob/a37eeec9865700cfa476b40f33752831dfda9e45/README.md">Previous README</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/archive/">Research archive</a> · <a href="#top">Back to top</a></footer>
 </body></html>

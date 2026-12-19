@@ -3,19 +3,19 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research achievements](#research) · [Benchmarks](papers/LockLab-Note-36.pdf) · [Run the solvers](#run) · [All 38 studies](papers/README.md) · [Roadmap](ROADMAP.md)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research achievements](#research) · [Benchmarks](papers/LockLab-Note-36.pdf) · [Run the solvers](#run) · [All 40 studies](papers/README.md) · [Roadmap](ROADMAP.md)
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
-[Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf) · [Full research report · 307 pages](papers/LockLab-Full-Studies.pdf) · [Evidence and open claims](papers/REVIEW.md) · [Reproduce the results](papers/README.md#reproduction)
+[Originality shortlist](papers/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](papers/LockLab-Notes-40-41-Review.pdf) · [Full research report · 324 pages](papers/LockLab-Full-Studies.pdf) · [Evidence and open claims](papers/REVIEW.md) · [Reproduce the results](papers/README.md#reproduction)
 
-I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 38 research notes.
+I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 40 research notes.
 
 **LockLab studies how much search a solver can avoid by recognizing mathematical structure.** Our flagship solvers, [Native and Native+](solvers/), combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.
 
 <details>
 <summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
 
-<p>Thirty-eight research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.</p>
+<p>Forty research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.</p>
 
 <table><thead><tr><th>Original LockLab</th><th>Conventional SAT</th><th>What we actually meant</th></tr></thead><tbody><tr><td>Lock</td><td>Boolean formula</td><td>The problem.</td></tr>
 <tr><td>Dial</td><td>Boolean variable</td><td>Something we can change.</td></tr>
@@ -38,6 +38,60 @@ I started LockLab with a simple question. If checking a combination is easy, why
 <a name="3-breakthroughs-and-key-insights"></a>
 
 ## <img src="docs/section.svg" alt=""> Research achievements
+
+### Potentially original contributions
+
+These four claims lead our [originality shortlist](papers/LockLab-Originality-Shortlist.pdf), which compares ten mathematical claims and two experiments with earlier research. Originality remains unconfirmed.
+
+<table>
+<tr>
+<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-42.pdf"><img src="docs/note-42.svg" width="56" height="54" alt="Note 42"></a></td>
+<td valign="middle"><strong><a href="papers/LockLab-Note-42.pdf">Exact rank for follow-up questions</a></strong> · <em>Working draft</em><br>
+In a 1,024-bit example with at most 1,024 affine pieces, raising the limit from 101 to 102 fixed bits lets a question set an entire block to zero. The optimal worst-case rank rises from <strong>500 to 501</strong>.</td>
+</tr>
+<tr>
+<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-03.pdf#page=6"><img src="docs/note-03.svg" width="56" height="54" alt="Note 03"></a></td>
+<td valign="middle"><strong><a href="papers/LockLab-Note-03.pdf#page=6">Encoding 3-SAT through signs alone</a></strong> · <em>Proposed reduction</em><br>
+In a fixed projective geometry, each pair of variables appears in exactly one triple. The proposed reduction changes only the literal signs and gives each solution on the variables used in the input a unique extension.</td>
+</tr>
+<tr>
+<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-17.pdf#page=9"><img src="docs/note-17.svg" width="56" height="54" alt="Note 17"></a></td>
+<td valign="middle"><strong><a href="papers/LockLab-Note-17.pdf#page=9">An easy solution with a costly proof</a></strong> · <em>Preliminary proof</em><br>
+In the proposed family, linear algebra reveals the unique solution. Certifying any permitted first substitution of 1 through ⌊n/8⌋ variables would require an exponentially long resolution proof. <a href="papers/LockLab-Note-26.pdf">Read the audit</a>.</td>
+</tr>
+<tr>
+<td width="68" align="center" valign="middle"><a href="papers/LockLab-Note-20.pdf#page=3"><img src="docs/note-20.svg" width="56" height="54" alt="Note 20"></a></td>
+<td valign="middle"><strong><a href="papers/LockLab-Note-20.pdf#page=3">Two switches, four outcomes</a></strong> · <em>Constructed example</em><br>
+On 81 variables, two switches each flip six signs. The four formulas have <strong>4, 2, 2 or 0 solutions</strong>. Every triple, each variable’s sign counts and each clause’s sign parity stay the same.</td>
+</tr>
+</table>
+
+<img src="docs/section.svg" width="4" height="15" alt=""> **New papers** &nbsp; [Affine lower bounds](papers/LockLab-Affine-Lower-Bounds.pdf) · [Note 42 — Exact rank](papers/LockLab-Note-42.pdf) · [Note 43 — Information bounds](papers/LockLab-Note-43.pdf)
+
+<details>
+<summary><strong>Six more mathematical claims and two experiments</strong></summary>
+
+<ul>
+<li><strong>Exact repair costs.</strong> On a family with 5k + 1 variables, restricted XOR repairs need 2k reads in the worst case. For a fixed switch direction, the optimal adaptive mean is 1.5k on uniform source models that must change. Notes <a href="papers/LockLab-Note-08.pdf">08</a>–<a href="papers/LockLab-Note-09.pdf">09</a></li>
+<li><strong>One target for every solution.</strong> Can we choose one variable and value that every solution can reach within a fixed number of bit changes while satisfying the formula? The note claims coNP-completeness for every fixed positive budget. Note <a href="papers/LockLab-Note-10.pdf">10</a></li>
+<li><strong>What parity summaries lose.</strong> For n ≥ 4 with n not divisible by three, 2ⁿ formulas share one sorted parity summary. Each has a different unique solution. Note <a href="papers/LockLab-Note-19.pdf">19</a></li>
+<li><strong>A jump from zero to full rank.</strong> With one affine piece, the example needs rank zero for questions fixing up to two bits and rank n when three bits may be fixed. <a href="papers/LockLab-Affine-Lower-Bounds.pdf">Affine review</a></li>
+<li><strong>Two measures on the same grid.</strong> One method needs rank at least 4b² on a b × b grid. For the seven-variable example, the other method’s largest required block stays at seven. Notes <a href="papers/LockLab-Note-14.pdf">14</a>–<a href="papers/LockLab-Note-15.pdf">15</a></li>
+<li><strong>Exact storage for reusable answers.</strong> For sufficiently large n, a family of satisfiable formulas needs as many bits as general 3-CNF to answer every question fixing up to three variables under the shared-reader model. Note <a href="papers/LockLab-Note-43.pdf">43</a></li>
+</ul>
+
+<p><strong>Controlled experiments</strong></p>
+
+<ul>
+<li><strong>Repair order.</strong> Changing the order of repair checks reproduced three search costs on one formula. Native’s first repair and remaining budget predicted the exact split count on 128 further shuffles of that input. Notes <a href="papers/LockLab-Note-33.pdf">33</a>, <a href="papers/LockLab-Note-39.pdf">39</a></li>
+<li><strong>Hidden parity.</strong> Changing four literal occurrences hid two equations and cut immediate decisions from 160 to 46. Rewriting increased completions from 1,054 to 1,120 on the controlled panel and added none on a separate 1,776-case panel. Notes <a href="papers/LockLab-Note-29.pdf">29</a>–<a href="papers/LockLab-Note-30.pdf">30</a></li>
+</ul>
+
+</details>
+
+---
+
+### Other accomplishments
 
 <a name="benchmark-results"></a>
 <a name="2-solver-benchmark-results"></a>
@@ -208,4 +262,4 @@ python -B papers/check.py
 
 ---
 
-[Web Edition](docs/LockLab-README.html) (download and open in a browser) · [Previous README](https://github.com/helenristov/pnp-lab/blob/8dd6507cd7bd35f502bd482555aeaf81f6f9f218/README.md) · [Research archive](archive/) · [Back to top](#top)
+[Web Edition](docs/LockLab-README.html) (download and open in a browser) · [Previous README](https://github.com/helenristov/pnp-lab/blob/a37eeec9865700cfa476b40f33752831dfda9e45/README.md) · [Research archive](archive/) · [Back to top](#top)
