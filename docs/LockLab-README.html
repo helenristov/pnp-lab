@@ -336,21 +336,22 @@ blockquote p{margin:0}summary{cursor:pointer}h3{font-size:1.2em;line-height:1.32
 <ul><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Originality-Shortlist.pdf">Originality shortlist</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Full-Studies.pdf">324-page report · through Note 43</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/REVIEW.md">Evidence and open claims</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/README.md#reproduction">Reproduce the results</a></li></ul></div>
 </nav>
 <p>I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.</p>
-<p><strong>LockLab studies how much search a solver can avoid by recognizing mathematical structure.</strong> On one 118-variable 2-SAT formula, Unified and Native each visited 131,071 main search nodes. <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/unified_scc.py">Unified-SCC</a> and <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/native_scc.py">Native-SCC</a> found the contradiction before branching. <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">See the proof and replay</a>.</p>
+<p><strong>How much search can a solver avoid by recognizing structure?</strong> On a <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/examples/chain16-strict.cnf">69-variable example</a>, <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/unified_scc.py">Unified-SCC</a> and <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/native_scc.py">Native-SCC</a> each went from <strong>131,071 main search calls to zero</strong>. Both now prove that 200 binary clauses preserve every solution of the original 408 triples. <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">See the proof and tests</a>.</p>
 <h2 id="solver-guide">Solver guide</h2>
-<div class="solver-list"><table><thead><tr><th scope="col">Solver</th><th scope="col">2-SAT</th><th scope="col">3-SAT</th><th scope="col">3-SAT variable limit</th></tr></thead>
+<div class="solver-list"><table><thead><tr><th scope="col">Solver</th><th scope="col">2-SAT</th><th scope="col">3-SAT</th><th scope="col">Engine limit (variables)</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/unified_scc.py">Unified-SCC</a></th><td>Yes · SCC</td><td>Yes · Unified</td><td>128</td></tr>
-<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/native_scc.py">Native-SCC</a></th><td>Yes · SCC</td><td>Yes · Native</td><td>256</td></tr>
+<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/unified_scc.py">Unified-SCC</a></th><td>Yes · SCC</td><td>SCC or Unified</td><td>128</td></tr>
+<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/native_scc.py">Native-SCC</a></th><td>Yes · SCC</td><td>SCC or Native</td><td>256</td></tr>
 <tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified/">Unified</a></th><td>Yes · general search</td><td>Yes</td><td>128</td></tr>
 <tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256/">Unified-256</a></th><td>Yes · general search</td><td>Yes</td><td>256</td></tr>
 <tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256-adaptive/">Unified-256-Adaptive</a></th><td>Yes · general search</td><td>Yes</td><td>256</td></tr>
 <tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/fast.py">Native</a></th><td>Yes · general search</td><td>Yes</td><td>256</td></tr>
 <tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/candidate.py">Native+</a></th><td>Yes · general search</td><td>Yes</td><td>256</td></tr>
 </tbody></table></div>
-<p>For <strong>2-SAT</strong>, every clause has at most two literals. The SCC variants use strongly connected components to decide both SAT and UNSAT in polynomial time. The originals accept normalized 2-SAT inputs through their general engines.</p>
-<p>For <strong>3-SAT</strong> inputs containing a three-literal clause, the SCC variants call their original solvers. The variable limits above and the 100,000-clause cap apply to that path and to all original builds. The SCC path bypasses these caps for 2-SAT. No general 3-SAT polynomial-time guarantee is claimed.</p>
-<p><a href="#run">Run the solvers</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc/">Examples and certificates</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/before-after.csv">All 408 replays</a></p>
+<p><strong>2-SAT.</strong> The SCC solvers decide every formula with at most two literals per clause using strongly connected components. The original solvers use general search.</p>
+<p><strong>3-SAT.</strong> Unified-SCC and Native-SCC try <strong>direct coverage</strong> first. If a triple lacks a covering pair, they test <strong>logical implication</strong>. A successful check certifies that the binary formula has exactly the same solutions. Otherwise they pass the original input to Unified or Native.</p>
+<p>The variable limits in the table and the 100,000-clause cap apply to the original engines, including fallback. Pure 2-SAT and certified inputs bypass these caps. The polynomial guarantee covers those two cases. Arbitrary 3-SAT remains open.</p>
+<p><a href="#solver-timings">Solver timings</a> · <a href="#run">Run the solvers</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc/">Examples and certificates</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/coverage/checks.txt">3-SAT checks</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/before-after.csv">408 earlier 2-SAT replays</a></p>
 <details id="lingo">
 <summary>
 <strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong>
@@ -593,6 +594,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 <table class="highlights">
 <thead><tr><th scope="col">Achievement</th><th scope="col">Key result</th></tr></thead>
 <tbody>
+<tr><td><a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">Certified 3-SAT inputs</a></td><td><strong>10,927 strict inputs per solver</strong> solved without branching. Direct coverage certified 4,303 and logical implication certified 6,624. All 608 fallback controls reached the original engines.</td></tr>
 <tr><td><a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">2-SAT coverage</a></td><td><strong>2,691,127 → 0 main search calls</strong> across 408 replays, including controls. Unified-SCC and Native-SCC verified each contradiction before branching.</td></tr>
 <tr><td><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-36.pdf">Solver performance</a></td><td><strong>41/48</strong> dense random 3-SAT formulas solved by Native in the one-second benchmark.</td></tr>
 <tr><td><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-39.pdf#page=8">Search sensitivity</a></td><td><strong>0 to 65,535</strong> main search splits on one formula as clause order changed.</td></tr>
@@ -601,6 +603,28 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 <tr><td><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-41.pdf#page=3">Connection to P versus NP</a></td><td>Under the stated rules, a universal polynomial-time rewrite to logarithmic residual dimension exists <strong>if and only if P = NP</strong>.</td></tr>
 </tbody>
 </table>
+
+<details id="solver-timings" class="evidence">
+<summary><strong>How Unified-SCC and Native-SCC compare with the originals</strong></summary>
+<p>On the 69-variable contradiction, Unified-SCC was about <strong>152× faster</strong> than Unified and Native-SCC about <strong>118× faster</strong> than Native. On the matching satisfiable input, the originals needed only 17 main calls and finished sooner.</p>
+<p>Median milliseconds for one pass over each group, across eight trials. Lower is faster. Each timed call includes certification and any fallback. The solvers were already loaded and the inputs already parsed.</p>
+<table>
+<thead><tr><th>Input group</th><th>Cases</th><th>Unified</th><th>Unified-SCC</th><th>Native</th><th>Native-SCC</th></tr></thead>
+<tbody>
+<tr><td>2-SAT contradiction</td><td style="text-align:right">1</td><td style="text-align:right">424.79</td><td style="text-align:right">1.39</td><td style="text-align:right">368.14</td><td style="text-align:right">0.87</td></tr>
+<tr><td>69-variable 3-SAT · UNSAT</td><td style="text-align:right">1</td><td style="text-align:right">717.52</td><td style="text-align:right">4.71</td><td style="text-align:right">666.66</td><td style="text-align:right">5.64</td></tr>
+<tr><td>69-variable 3-SAT · SAT</td><td style="text-align:right">1</td><td style="text-align:right">1.11</td><td style="text-align:right">5.03</td><td style="text-align:right">0.43</td><td style="text-align:right">4.12</td></tr>
+<tr><td>Small direct cases</td><td style="text-align:right">4,095</td><td style="text-align:right">97.91</td><td style="text-align:right">486.43</td><td style="text-align:right">81.54</td><td style="text-align:right">519.55</td></tr>
+<tr><td>Equality paths</td><td style="text-align:right">72</td><td style="text-align:right">24.49</td><td style="text-align:right">112.28</td><td style="text-align:right">12.16</td><td style="text-align:right">118.90</td></tr>
+<tr><td>Other equality groups</td><td style="text-align:right">134</td><td style="text-align:right">691.03</td><td style="text-align:right">215.07</td><td style="text-align:right">651.04</td><td style="text-align:right">221.97</td></tr>
+<tr><td>Four-variable implication cases</td><td style="text-align:right">6,624</td><td style="text-align:right">161.72</td><td style="text-align:right">831.48</td><td style="text-align:right">167.21</td><td style="text-align:right">864.06</td></tr>
+<tr><td>Fallback controls</td><td style="text-align:right">608</td><td style="text-align:right">11.81</td><td style="text-align:right">75.78</td><td style="text-align:right">12.99</td><td style="text-align:right">80.00</td></tr>
+<tr><td>Seeded mixed cases</td><td style="text-align:right">512</td><td style="text-align:right">13.37</td><td style="text-align:right">81.85</td><td style="text-align:right">12.39</td><td style="text-align:right">82.15</td></tr>
+<tr><td>Repair study</td><td style="text-align:right">164</td><td style="text-align:right">10.92</td><td style="text-align:right">67.79</td><td style="text-align:right">8.49</td><td style="text-align:right">68.86</td></tr>
+</tbody></table>
+<p>The SCC versions were faster in three of ten groups. The originals were faster in seven. These selected cases do not estimate general 3-SAT performance.</p>
+<p><a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/LockLab-Repair-Verification.pdf#page=25">Paper 06, Section 25</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/coverage/runtime.csv">Raw timings</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/CHECKS.md#6-compare-elapsed-time">Reproduction guide</a></p>
+</details>
 
 <details id="weighted-variable-selection-helped-native-solve-15-more-formulas" class="evidence">
 <summary><strong>How Native compared with MiniSat and Glucose</strong></summary>
@@ -813,7 +837,10 @@ T(N)\leq\operatorname{poly}(N)\,2^q.
 cd pnp-lab
 python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
 python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json</code></pre>
-<p><strong>3-SAT · Original solvers.</strong> Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The same requirements apply when the SCC variants encounter a three-literal clause. The last command checks archived results.</p>
+<p><strong>Certified 3-SAT · Python only.</strong> Run the 408 triples through direct coverage, then try a five-clause input where one extra implication check is needed.</p>
+<pre class="sh"><code>python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --decision-only
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --json</code></pre>
+<p><strong>Original engines and fallback.</strong> Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The last command checks archived results.</p>
 <pre class="sh"><code>python3 -B solvers/solve.py --solver native solvers/examples/sat.cnf
 python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
 python3 -B research-notes/check.py</code></pre>

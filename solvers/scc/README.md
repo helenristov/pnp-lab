@@ -2,29 +2,45 @@
 
 [Solver guide](../../README.md#solver-guide) · [Paper 06](../../research-papers/06/) · [Verification](../../research-papers/06/CHECKS.md) · [Original solvers](../)
 
-Both solvers check the width of the input before starting the original search. If every clause contains at most two literals, they decide the formula using strongly connected components (SCCs) in the [implication graph](two_sat.py). A variable and its negation in the same component give a contradiction. Otherwise the order of the components gives a satisfying assignment.
+Both solvers use the same [strongly connected components routine](two_sat.py) for pure 2-SAT. When the input contains a triple, they first [check whether a binary formula preserves all its solutions](_binary_coverage.py). They only load the original C++ solver if that check fails.
 
-| Entry point | 2-SAT | 3-SAT with at least one three-literal clause |
+| Input | [Unified-SCC](unified_scc.py) | [Native-SCC](native_scc.py) |
 | --- | --- | --- |
-| [Unified-SCC](unified_scc.py) | SCC, no branching | [Original Unified](../../benchmarks/unified/), up to 128 variables |
-| [Native-SCC](native_scc.py) | SCC, no branching | [Original Native](../fast.py), up to 256 variables |
+| Clauses of width at most two | SCC | SCC |
+| Three-literal clauses certified by direct coverage or implication | SCC | SCC |
+| Uncertified, normalized 3-CNF | [Unified](../../benchmarks/unified/), up to 128 variables | [Native](../fast.py), up to 256 variables |
 
-The polynomial-time guarantee covers **all 2-SAT formulas**, including unsatisfiable ones. The original 3-SAT engines retain their existing limits and search behavior. The SCC method is classical. [Paper 06](../../research-papers/06/) identifies a family on which the old search grows exponentially and proves the bound for these two new entry points.
+The SCC paths need only Python. The polynomial bounds apply to these paths. Uncertified formulas retain the original search behavior.
 
-## Try it
+## Try both certificates
 
-From the repository root, use Python 3.10 or later. Neither 2-SAT example requires a compiler.
+Run from the repository root with Python 3.10 or later.
 
 ```sh
-python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
-python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --json
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --json
 ```
 
-The [first example](examples/forced.cnf) prints `s SATISFIABLE` and `v 1 2 -3 0`. Variables 1 and 2 are true and variable 3 is false. The final zero ends the assignment.
+- **Direct coverage.** In the [first example](examples/chain16-strict.cnf), 200 binary clauses cover all 408 triples. Both solvers return UNSAT with zero main search calls. Section 22 of Paper 06 traces the contradiction back to eight original triples.
+- **Logical implication.** In the [second example](examples/implication.cnf), four triples have covering pairs. The fifth follows from those pairs. One additional 2-SAT check certifies it. Both solvers return SAT.
+- **Fallback.** The [third example](examples/uncertified.cnf) has a different equivalent 2-CNF. The binary clauses found by these solvers are too weak. A full solve passes the original formula to the original engine. The decision-only interface declines to give a verdict.
 
-The [second example](examples/connected-w7-k16.cnf) has 118 variables and 568 clauses. The original Unified and Native each made 131,071 main search calls. Both new solvers answer **UNSAT with zero main search calls**. In the JSON certificate, follow clauses 4 and 3 from variable 1 to its negation, then clauses 2 and 1 back. Clause numbers start at 1 in input order. An empty clause is itself a certificate.
+Pure 2-SAT examples include [a forced assignment](examples/forced.cnf) and [a connected contradiction](examples/connected-w7-k16.cnf). Without options the programs print `s SATISFIABLE` with a signed model or `s UNSATISFIABLE`.
 
-Use `--decision-only` for a 2-SAT answer without a full assignment or certificate. Use `--json` for machine-readable results. Either flag works with both commands.
+## What is certified?
+
+The candidate keeps all original short clauses. Each pair of triples with two matching literals and an opposite third literal supplies a binary clause.
+
+$$
+(u\lor v\lor w)\land(u\lor v\lor\neg w)\equiv(u\lor v)
+$$
+
+The input therefore implies the candidate. The checker proves the reverse implication in two stages.
+
+1. A triple is directly covered if it contains both literals of a binary clause in the candidate.
+2. For each other triple, set all three literals false as temporary units in the candidate. An UNSAT result proves that the candidate forces the triple. A SAT result rejects this candidate and leaves the original input unchanged. If the candidate itself is inconsistent, no further tests are needed.
+
+On parsed inputs with $m$ clauses, put $M=m+1$. Direct coverage takes $O(M\log(2M))$ word operations. With $u$ uncovered triples, the implication test gives $O(M\log(2M)+uM)$ including candidate construction and the decision. A full key adds $O(n)$ work and storage. These bounds cover the particular candidate above. They leave general 3-SAT open.
 
 ## Python interface
 
@@ -32,24 +48,51 @@ Use `--decision-only` for a 2-SAT answer without a full assignment or certificat
 from solvers.scc.unified_scc import UnifiedSCC
 from solvers.scc.native_scc import NativeSCC
 
+rows = [(1, 3, 4), (1, 3, -4), (-3, 2, 4), (-3, 2, -4), (1, 2, 4)]
 for solver in (UnifiedSCC(), NativeSCC()):
-    answer = solver.solve(2, [(1,), (-1, 2)])
-    assert answer["status"] == "SAT" and answer["key"] == "11"
+    answer = solver.solve(4, rows)
+    assert answer["status"] == "SAT"
+    assert answer["coverage"]["method"] == "implication"
+    assert answer["coverage"]["checks"] == 1
+    assert solver.decide_certified(4, rows) == "SAT"
     assert solver.decide_2sat(1, [(1,), (-1,)]) == "UNSAT"
 ```
 
-- Supply a nonnegative variable count and a list or tuple of clauses. Each clause is a list or tuple of signed, nonzero integers with absolute values from 1 through the declared count. Omit DIMACS terminators in Python.
-- On 2-SAT, `solve` returns a bit string in variable order for SAT or `None` for UNSAT. The `two_sat` record contains the graph size and any contradiction certificate. Unified-SCC keeps the original search counters under `work`. Native-SCC keeps them at the top level.
-- The 2-SAT path accepts empty clauses, units, repeated literals and tautologies. It bypasses the fixed masks and clause cap. The full assignment takes one bit per declared variable. For very sparse declarations, `decide_2sat` avoids that output cost and rejects wider inputs.
-- For 3-SAT, `solve` accepts at most 100,000 clauses with distinct variables within each clause, subject to the limits in the table. The original engines require a C++17 build environment. Use Linux or WSL with CPython 3.12, development headers and `g++` to reproduce the published runs.
-- `NativeSCC(rewrite=True)` enables the original optional rewrite on wider formulas. Paper 06 includes this setting as a third test configuration. Both Native settings use the same 2-SAT check first.
+- `solve` automatically selects the route. On SAT, `key` is a bit string for variables 1 through $n$. It is checked against the original input. On UNSAT the key is `None`.
+- `decide_2sat` remains restricted to pure 2-CNF. `decide_certified` and the CLI flag `--decision-only` accept pure 2-CNF and certified triples. They avoid the full assignment and never invoke general search. An uncertified input raises `ValueError` in Python and causes a nonzero CLI exit. Use `solve` or omit the flag to enable fallback.
+- Supply a nonnegative variable count and a list or tuple of clauses. Each clause is a list or tuple of signed nonzero integers in range. Omit DIMACS terminators in Python. Pure 2-SAT also accepts empty clauses, units, repeated literals and tautologies.
+- If any clause contains three literals, every clause must contain at most three distinct variables with no variable repeated. The checker validates the entire input. Only fallback imposes the variable limits above and the 100,000-clause cap. For fallback use Linux or WSL, CPython 3.12 with development headers and a C++17-capable `g++`.
+- `NativeSCC(rewrite=True)` enables Native's original optional rewrite on fallback. All certificate checks precede rewriting.
 
-## Verify the results
+## Read the JSON evidence
+
+Use `--json` without `--decision-only` for the complete evidence. Pure 2-CNF results still use the original format. Certified results on inputs containing triples add a `coverage` record.
+
+| Field | Meaning |
+| --- | --- |
+| `coverage.method` | `direct` or `implication` |
+| `coverage.direct`, `coverage.uncovered` | Counts of triples with and without a covering binary |
+| `coverage.checks` | Additional implication queries, zero when the candidate already contradicts itself |
+| `coverage.clauses` | The deduplicated candidate in original variable labels |
+| `coverage.sources` | One source row for a copied clause, two for a derived binary, in candidate order |
+| `two_sat` | Graph counts and any contradiction certificate for the formula actually passed to SCC |
+
+For a certified input, certificate indices start at 1 in `coverage.clauses`. Binary row $i$ uses original input rows listed in `coverage.sources[i-1]`. For pure 2-SAT, certificate indices refer directly to original input rows. An empty input clause is sufficient evidence. Otherwise follow `to_negative` and `to_positive` to check the two paths.
+
+Unified-SCC reports original search counters under `work`. Native-SCC reports them at the top level. On fallback, Native's engine timings exclude the preceding certification attempt. Zero search calls still entail graph work.
+
+## Performance
+
+Avoiding search saves time on the two constructed contradictions in [Paper 06, Section 25](../../research-papers/06/LockLab-Repair-Verification.pdf#page=25). On the matching satisfiable 69-variable case and the four-variable implication and fallback cases, the originals finished sooner. [Compare all ten groups](../../research-papers/06/CHECKS.md#6-compare-elapsed-time) · [Trial data](tests/coverage/runtime.csv) · [Timing script](tests/compare_runtime.py)
+
+## Verify the release
 
 ```sh
+python3 -BS solvers/scc/tests/verify_coverage.py --certified-only
+python3 -BS solvers/scc/tests/verify_coverage.py
 python3 -BS solvers/scc/tests/verify.py
 ```
 
-The [test runner](tests/verify.py) checks both entry points, their certificates and the original 3-SAT paths. Add `--quick` to skip the exhaustive loop. Both modes exercise compiled code. Keep Python assertions enabled.
+The first command runs without a compiler. The second also runs the 608 fallback controls per solver. The last exercises the 2-SAT suite and mixed regression checks. Add `--quick` to that command to skip the exhaustive 2-SAT loop. Keep Python assertions enabled.
 
-[408 comparisons](tests/before-after.csv) · [Test transcript](tests/records/checks.txt) · [Reproduce the original runs](../../research-papers/06/CHECKS.md) · [Checksums](SHA256SUMS)
+[Coverage transcript](tests/coverage/checks.txt) · [Census](tests/coverage/census.csv) · [2-SAT and fallback checks](tests/records/checks.txt) · [408 comparisons](tests/before-after.csv) · [Checksums](SHA256SUMS)

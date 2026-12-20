@@ -1,0 +1,5 @@
+c The pair (1 or 2) alone cannot certify the third clause.
+p cnf 4 3
+1 2 3 0
+1 2 -3 0
+-1 2 4 0

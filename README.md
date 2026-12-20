@@ -10,27 +10,29 @@
 
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.
 
-**LockLab studies how much search a solver can avoid by recognizing mathematical structure.** On one 118-variable 2-SAT formula, Unified and Native each visited 131,071 main search nodes. [Unified-SCC](solvers/scc/unified_scc.py) and [Native-SCC](solvers/scc/native_scc.py) found the contradiction before branching. [See the proof and replay](research-papers/06/).
+**How much search can a solver avoid by recognizing structure?** On a [69-variable example](solvers/scc/examples/chain16-strict.cnf), [Unified-SCC](solvers/scc/unified_scc.py) and [Native-SCC](solvers/scc/native_scc.py) each went from **131,071 main search calls to zero**. Both now prove that 200 binary clauses preserve every solution of the original 408 triples. [See the proof and tests](research-papers/06/).
 
 <a name="solver-guide"></a>
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> Solver guide
 
-| Solver | 2-SAT | 3-SAT | 3-SAT variable limit |
+| Solver | 2-SAT | 3-SAT | Engine limit (variables) |
 |---|---|---|---:|
-| **[Unified-SCC](solvers/scc/unified_scc.py)** | Yes · SCC | Yes · Unified | 128 |
-| **[Native-SCC](solvers/scc/native_scc.py)** | Yes · SCC | Yes · Native | 256 |
+| **[Unified-SCC](solvers/scc/unified_scc.py)** | Yes · SCC | SCC or Unified | 128 |
+| **[Native-SCC](solvers/scc/native_scc.py)** | Yes · SCC | SCC or Native | 256 |
 | [Unified](benchmarks/unified/) | Yes · general search | Yes | 128 |
 | [Unified-256](benchmarks/unified-256/) | Yes · general search | Yes | 256 |
 | [Unified-256-Adaptive](benchmarks/unified-256-adaptive/) | Yes · general search | Yes | 256 |
 | [Native](solvers/fast.py) | Yes · general search | Yes | 256 |
 | [Native+](solvers/candidate.py) | Yes · general search | Yes | 256 |
 
-For **2-SAT**, every clause has at most two literals. The SCC variants use strongly connected components to decide both SAT and UNSAT in polynomial time. The originals accept normalized 2-SAT inputs through their general engines.
+**2-SAT.** The SCC solvers decide every formula with at most two literals per clause using strongly connected components. The original solvers use general search.
 
-For **3-SAT** inputs containing a three-literal clause, the SCC variants call their original solvers. The variable limits above and the 100,000-clause cap apply to that path and to all original builds. The SCC path bypasses these caps for 2-SAT. No general 3-SAT polynomial-time guarantee is claimed.
+**3-SAT.** Unified-SCC and Native-SCC try **direct coverage** first. If a triple lacks a covering pair, they test **logical implication**. A successful check certifies that the binary formula has exactly the same solutions. Otherwise they pass the original input to Unified or Native.
 
-[Run the solvers](#run) · [Examples and certificates](solvers/scc/) · [All 408 replays](solvers/scc/tests/before-after.csv)
+The variable limits in the table and the 100,000-clause cap apply to the original engines, including fallback. Pure 2-SAT and certified inputs bypass these caps. The polynomial guarantee covers those two cases. Arbitrary 3-SAT remains open.
+
+[Solver timings](#solver-timings) · [Run the solvers](#run) · [Examples and certificates](solvers/scc/) · [3-SAT checks](solvers/scc/tests/coverage/checks.txt) · [408 earlier 2-SAT replays](solvers/scc/tests/before-after.csv)
 
 <details>
 <summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
@@ -147,12 +149,41 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 
 | Achievement | Key result |
 |---|---|
+| [Certified 3-SAT inputs](research-papers/06/) | **10,927 strict inputs per solver** solved without branching. Direct coverage certified 4,303 and logical implication certified 6,624. All 608 fallback controls reached the original engines. |
 | [2-SAT coverage](research-papers/06/) | **2,691,127 → 0 main search calls** across 408 replays, including controls. Unified-SCC and Native-SCC verified each contradiction before branching. |
 | [Solver performance](research-notes/LockLab-Note-36.pdf) | **41/48** dense random 3-SAT formulas solved by Native in the one-second benchmark. |
 | [Search sensitivity](research-notes/LockLab-Note-39.pdf#page=8) | **0 to 65,535** main search splits on one formula as clause order changed. |
 | [Structural compression](research-notes/LockLab-Note-39.pdf#page=9) | **262,144 candidates → 16 patterns** on the 64-variable example. |
 | [Compression limits](research-notes/LockLab-Note-40.pdf#page=2) | **Exact minimum residual dimension** for preserving a positive solution count in one affine representation. |
 | [Connection to P versus NP](research-notes/LockLab-Note-41.pdf#page=3) | Under the stated rules, a universal polynomial-time rewrite to logarithmic residual dimension exists **if and only if P = NP**. |
+
+<a name="solver-timings"></a>
+
+<details>
+<summary><strong>How Unified-SCC and Native-SCC compare with the originals</strong></summary>
+
+On the 69-variable contradiction, Unified-SCC was about <strong>152× faster</strong> than Unified and Native-SCC about <strong>118× faster</strong> than Native. On the matching satisfiable input, the originals needed only 17 main calls and finished sooner.
+
+Median milliseconds for one pass over each group, across eight trials. Lower is faster. Each timed call includes certification and any fallback. The solvers were already loaded and the inputs already parsed.
+
+| Input group | Cases | Unified | Unified-SCC | Native | Native-SCC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2-SAT contradiction | 1 | 424.79 | 1.39 | 368.14 | 0.87 |
+| 69-variable 3-SAT · UNSAT | 1 | 717.52 | 4.71 | 666.66 | 5.64 |
+| 69-variable 3-SAT · SAT | 1 | 1.11 | 5.03 | 0.43 | 4.12 |
+| Small direct cases | 4,095 | 97.91 | 486.43 | 81.54 | 519.55 |
+| Equality paths | 72 | 24.49 | 112.28 | 12.16 | 118.90 |
+| Other equality groups | 134 | 691.03 | 215.07 | 651.04 | 221.97 |
+| Four-variable implication cases | 6,624 | 161.72 | 831.48 | 167.21 | 864.06 |
+| Fallback controls | 608 | 11.81 | 75.78 | 12.99 | 80.00 |
+| Seeded mixed cases | 512 | 13.37 | 81.85 | 12.39 | 82.15 |
+| Repair study | 164 | 10.92 | 67.79 | 8.49 | 68.86 |
+
+The SCC versions were faster in three of ten groups. The originals were faster in seven. These selected cases do not estimate general 3-SAT performance.
+
+[Paper 06, Section 25](research-papers/06/LockLab-Repair-Verification.pdf#page=25) · [Raw timings](solvers/scc/tests/coverage/runtime.csv) · [Reproduction guide](research-papers/06/CHECKS.md#6-compare-elapsed-time)
+
+</details>
 
 <a name="1-weighted-variable-selection-helped-native-solve-15-more-formulas"></a> <a name="weighted-variable-selection-helped-native-solve-15-more-formulas"></a>
 
@@ -343,7 +374,14 @@ python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
 python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json
 ```
 
-**3-SAT · Original solvers.** Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The same requirements apply when the SCC variants encounter a three-literal clause. The last command checks archived results.
+**Certified 3-SAT · Python only.** Run the 408 triples through direct coverage, then try a five-clause input where one extra implication check is needed.
+
+```sh
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --decision-only
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --json
+```
+
+**Original engines and fallback.** Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The last command checks archived results.
 
 ```sh
 python3 -B solvers/solve.py --solver native solvers/examples/sat.cnf

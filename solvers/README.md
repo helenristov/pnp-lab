@@ -2,19 +2,21 @@
 
 [Run Unified-SCC and Native-SCC](scc/) · [Paper 06](../research-papers/06/) · [Full run guide](../RUNNING.md)
 
-| Solver | 2-SAT | 3-SAT | 3-SAT variable limit |
+| Solver | 2-SAT | 3-SAT | Engine limit (variables) |
 |---|---|---|---:|
-| **[Unified-SCC](../solvers/scc/unified_scc.py)** | Yes · SCC | Yes · Unified | 128 |
-| **[Native-SCC](../solvers/scc/native_scc.py)** | Yes · SCC | Yes · Native | 256 |
+| **[Unified-SCC](../solvers/scc/unified_scc.py)** | Yes · SCC | SCC or Unified | 128 |
+| **[Native-SCC](../solvers/scc/native_scc.py)** | Yes · SCC | SCC or Native | 256 |
 | [Unified](../benchmarks/unified/) | Yes · general search | Yes | 128 |
 | [Unified-256](../benchmarks/unified-256/) | Yes · general search | Yes | 256 |
 | [Unified-256-Adaptive](../benchmarks/unified-256-adaptive/) | Yes · general search | Yes | 256 |
 | [Native](../solvers/fast.py) | Yes · general search | Yes | 256 |
 | [Native+](../solvers/candidate.py) | Yes · general search | Yes | 256 |
 
-For **2-SAT**, every clause has at most two literals. The SCC variants use strongly connected components to decide both SAT and UNSAT in polynomial time. The originals accept normalized 2-SAT inputs through their general engines.
+**2-SAT.** The SCC solvers decide every formula with at most two literals per clause using strongly connected components. The original solvers use general search.
 
-For **3-SAT** inputs containing a three-literal clause, the SCC variants call their original solvers. The variable limits above and the 100,000-clause cap apply to that path and to all original builds. The SCC path bypasses these caps for 2-SAT. No general 3-SAT polynomial-time guarantee is claimed.
+**3-SAT.** Unified-SCC and Native-SCC try **direct coverage** first. If a triple lacks a covering pair, they test **logical implication**. A successful check certifies that the binary formula has exactly the same solutions. Otherwise they pass the original input to Unified or Native.
+
+The variable limits in the table and the 100,000-clause cap apply to the original engines, including fallback. Pure 2-SAT and certified inputs bypass these caps. The polynomial guarantee covers those two cases. Arbitrary 3-SAT remains open.
 
 The commands and sources below reproduce the Native and Native+ benchmarks. The SCC solvers have [separate commands and examples](scc/).
 

@@ -141,6 +141,16 @@ def cli_checks():
             else:
                 n, rows = build_case(7, 16, True)
                 check_answer(result, n, rows, False)
+        for file, method, status in [("chain16-strict.cnf", "direct", "UNSAT"),
+                                     ("implication.cnf", "implication", "SAT")]:
+            path = HERE.parent / "examples" / file
+            result = json.loads(subprocess.check_output([*cmd, path, "--json"], text=True))
+            assert result["coverage"]["method"] == method and result["status"] == status
+            decision = subprocess.check_output([*cmd, path, "--decision-only", "--json"], text=True)
+            assert json.loads(decision) == {"status": status}
+        path = HERE.parent / "examples" / "uncertified.cnf"
+        run = subprocess.run([*cmd, path, "--decision-only"], text=True, capture_output=True)
+        assert run.returncode and not run.stdout and "certif" in run.stderr.lower()
     print("Both import orders and both CLIs passed.", flush=True)
 
 
@@ -158,7 +168,7 @@ def boundaries(solvers):
     for label, solver in solvers.items():
         for n, rows in [(-1, []), (True, []), (1, [(False,)]), (1, [(0,)]), (0, [(1,)]),
                         (3, [(), (4,)]), (1, [(1,), (-1,), (0,)]), (1, [(1.0,)]), (1, OneShot())]:
-            for fn in (solver.solve, solver.decide_2sat):
+            for fn in (solver.solve, solver.decide_2sat, solver.decide_certified):
                 try:
                     fn(n, rows)
                 except ValueError:
@@ -168,6 +178,9 @@ def boundaries(solvers):
         high = 10**100
         assert solver.decide_2sat(high, [(high,), (-high, 1)]) == "SAT"
         assert solver.decide_2sat(high, [(high,), (-high, 1), (-1,)]) == "UNSAT"
+        assert solver.decide_certified(high, [(high, 1, 2), (high, 1, -2)]) == "SAT"
+        assert solver.decide_certified(high, [(high, 1, 2), (high,)]) == "SAT"
+        assert solver.decide_certified(high, [(high, 1, 2), (high,), (-high,)]) == "UNSAT"
         rows = [(high,), (-high,)]
         check_answer(solver.solve(high, rows), high, rows, False)
         for n, rows, sat in [
@@ -178,13 +191,37 @@ def boundaries(solvers):
         for n, rows, sat in [(3, [(1, 2, 3), (-1,), (-2,)], True),
                              (3, [(1, 2, 3), (-1,), (-2,), (-3,)], False)]:
             a = solver.solve(n, rows)
-            assert "two_sat" not in a and a["status"] == ("SAT" if sat else "UNSAT")
+            assert "coverage" not in a and "two_sat" not in a
+            assert a["status"] == ("SAT" if sat else "UNSAT")
             try:
                 solver.decide_2sat(n, rows)
             except ValueError:
                 continue
-            raise AssertionError("Wider input accepted by decision-only method")
-    print("Sparse declarations, long inputs, invalid literals and wider fallback passed.",
+            raise AssertionError("Wider input accepted by decide_2sat")
+
+        # A certified input bypasses the original limits. An uncertified one
+        # still needs to fit the corresponding original engine.
+        limit = 128 if label == "Unified" else 256
+        x = limit + 1
+        pair = [(1, 2, x), (1, 2, -x)]
+        for n, rows in [(x, pair + [(-1,)]), (3, [(1, 2, 3)] * 100000 + [(1, 2, -3)])]:
+            a = solver.solve(n, rows)
+            assert a["coverage"]["method"] == "direct" and a["status"] == "SAT"
+            assert len(a["key"]) == n and "1" in a["key"][:2]
+            if n == x:
+                assert a["key"][:2] == "01"
+        # Even a contradictory prefix cannot bypass full input validation.
+        prefix = [(1, 2, 3), (1, 2, -3), (-1,), (-2,)]
+        invalid = [(4, prefix + [row]) for row in
+                   [(0,), (False,), (5,), (1, -1), (1, 2, 2), (1, 2, 3, 4), None]]
+        invalid += [(x, [(1, 2, x)]), (3, [(1, 2, 3)] * 100001)]
+        for n, rows in invalid:
+            try:
+                solver.solve(n, rows)
+            except ValueError:
+                continue
+            raise AssertionError((label, n, len(rows), "invalid wider input accepted"))
+    print("Sparse declarations, size boundaries, invalid literals and wider fallback passed.",
           flush=True)
 
 

@@ -17,16 +17,20 @@ Use `python3.12` on systems where `python` selects a different version, or `py -
 
 ## Unified-SCC and Native-SCC
 
-[Solver comparison](README.md#solver-guide) · [SCC source and examples](solvers/scc/) · [Paper 06](research-papers/06/)
+[Solver comparison](README.md#solver-guide) · [SCC examples and certificates](solvers/scc/) · [Paper 06](research-papers/06/)
 
-For pure 2-SAT, use the Python standard library. With no option both solvers print the decision and, when satisfiable, a signed assignment. Use `--json` for the graph counts and contradiction certificate, or `--decision-only` when the declared variable range is much larger than the used part.
+For 2-SAT and certified 3-SAT, use the Python standard library. Both solvers check the original clauses. The first two examples exercise pure 2-SAT. The next two demonstrate direct coverage and logical implication on three-literal inputs.
 
 ```sh
 python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
 python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --decision-only
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --json
 ```
 
-A formula containing a three-literal clause uses original Unified (128 variables) or Native (256 variables). Install the compiler and development headers described in [the SCC run guide](solvers/scc/) for these inputs and for the full verification suite. Each original entry point remains available.
+Use `--json` to inspect the method, binary clauses and numbered source rows. Use `--decision-only` to avoid a full assignment and require the SCC path. If certification fails, this option exits with an error. Rerun without it to allow fallback.
+
+Uncertified formulas need the original C++17 build environment. The fallback accepts up to 128 variables for Unified and 256 for Native, with at most 100,000 clauses. See the [solver guide](solvers/scc/) for input requirements.
 
 ## unified-256
 

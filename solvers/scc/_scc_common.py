@@ -7,7 +7,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 
 # These are the existing public counters, in their original order. Zero counts
-# on 2-CNF describe the skipped search. Graph work has its own two_sat record.
+# on SCC inputs describe the skipped search. Graph work has its own two_sat record.
 FIELDS = (
     "nodes splits probes failed_trials common_units binary_clauses signed_links "
     "parity_equations initial_rank reductions algebra_units algebra_conflicts "
@@ -17,17 +17,10 @@ FIELDS = (
 ).split()
 
 
-def validate_wider(n, rows, limit):
-    """Apply the original normalized input limits before optional rewriting."""
+def validate_fallback(n, rows, limit):
+    """Row validity was checked before certification. Only CPU engine caps remain."""
     if not 1 <= n <= limit or len(rows) > 100_000:
-        raise ValueError(f"Wider inputs require 1 to {limit} variables and at most 100000 clauses")
-    for row in rows:
-        if not isinstance(row, (tuple, list)) or len(row) > 3:
-            raise ValueError("Expected a list or tuple of at most three literals")
-        if any(type(x) is not int or not 1 <= abs(x) <= n for x in row):
-            raise ValueError("Invalid literal")
-        if len(set(map(abs, row))) != len(row):
-            raise ValueError("Wider inputs require distinct variables in each clause")
+        raise ValueError(f"Uncertified inputs require 1 to {limit} variables and at most 100000 clauses")
 
 
 def read_dimacs(path):
@@ -62,14 +55,14 @@ def main(name, solver):
     parser = argparse.ArgumentParser(description=f"{name} on a DIMACS CNF file")
     parser.add_argument("file", type=Path)
     parser.add_argument("--decision-only", action="store_true",
-                        help="Decide 2-CNF without building a full assignment")
+                        help="Decide 2-CNF or certified triples without search or a full assignment")
     parser.add_argument("--json", action="store_true",
                         help="Print the result as JSON, including available evidence")
     args = parser.parse_args()
     try:
         n, rows = read_dimacs(args.file)
         if args.decision_only:
-            answer = {"status": solver.decide_2sat(n, rows)}
+            answer = {"status": solver.decide_certified(n, rows)}
         else:
             answer = solver.solve(n, rows)
     except (ValueError, OSError, OverflowError, RuntimeError, subprocess.CalledProcessError) as exc:

@@ -1,15 +1,17 @@
-"""Native-SCC. Route pure 2-CNF to the graph check before loading Native."""
+"""Native-SCC. Certify 2-CNF equivalence before loading Native."""
 import importlib.util
 import sys
 from threading import Lock
 from time import perf_counter_ns
 
 if __package__:
-    from ._scc_common import ROOT, FIELDS, main, validate_wider
-    from .two_sat import decide_2sat, solve_if_2cnf
+    from ._scc_common import ROOT, FIELDS, main, validate_fallback
+    from .two_sat import decide_2sat
+    from ._binary_coverage import solve_certified, decide_certified
 else:
-    from _scc_common import ROOT, FIELDS, main, validate_wider
-    from two_sat import decide_2sat, solve_if_2cnf
+    from _scc_common import ROOT, FIELDS, main, validate_fallback
+    from two_sat import decide_2sat
+    from _binary_coverage import solve_certified, decide_certified
 
 
 _IMPORT_LOCK = Lock()
@@ -40,6 +42,7 @@ class NativeSCC:
     """Use Native's original Fast path, or Adapter with its optional rewrite."""
 
     decide_2sat = staticmethod(decide_2sat)
+    decide_certified = staticmethod(decide_certified)
 
     def __init__(self, rewrite=False):
         self._rewrite = rewrite
@@ -47,9 +50,9 @@ class NativeSCC:
 
     def solve(self, n, rows):
         start = perf_counter_ns()
-        answer = solve_if_2cnf(n, rows)
+        answer = solve_certified(n, rows)
         if answer is None:
-            validate_wider(n, rows, 256)
+            validate_fallback(n, rows, 256)
             if self._original is None:
                 self._original = _original_native(self._rewrite)
             return self._original.solve(n, rows)

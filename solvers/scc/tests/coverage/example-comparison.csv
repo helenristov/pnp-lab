@@ -1,0 +1,13 @@
+solver,input,version,status,nodes,splits,probes,coverage
+unified,chain16-strict,76b555e,UNSAT,131071,65535,655364,fallback
+unified,chain16-strict,certification,UNSAT,0,0,0,direct
+unified,implication,76b555e,SAT,1,0,1,fallback
+unified,implication,certification,SAT,0,0,0,implication
+unified,uncertified,76b555e,SAT,1,0,1,fallback
+unified,uncertified,certification,SAT,1,0,1,fallback
+native,chain16-strict,76b555e,UNSAT,131071,65535,262160,fallback
+native,chain16-strict,certification,UNSAT,0,0,0,direct
+native,implication,76b555e,SAT,1,0,1,fallback
+native,implication,certification,SAT,0,0,0,implication
+native,uncertified,76b555e,SAT,1,0,1,fallback
+native,uncertified,certification,SAT,1,0,1,fallback

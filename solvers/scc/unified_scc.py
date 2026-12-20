@@ -1,12 +1,14 @@
-"""Unified-SCC. Route pure 2-CNF to the graph check before loading Unified."""
+"""Unified-SCC. Certify 2-CNF equivalence before loading Unified."""
 import importlib.util
 
 if __package__:
-    from ._scc_common import ROOT, FIELDS, main, validate_wider
-    from .two_sat import decide_2sat, solve_if_2cnf
+    from ._scc_common import ROOT, FIELDS, main, validate_fallback
+    from .two_sat import decide_2sat
+    from ._binary_coverage import solve_certified, decide_certified
 else:
-    from _scc_common import ROOT, FIELDS, main, validate_wider
-    from two_sat import decide_2sat, solve_if_2cnf
+    from _scc_common import ROOT, FIELDS, main, validate_fallback
+    from two_sat import decide_2sat
+    from _binary_coverage import solve_certified, decide_certified
 
 
 def _original_unified():
@@ -20,17 +22,18 @@ def _original_unified():
 
 
 class UnifiedSCC:
-    """Use the original Unified combined policy on wider inputs."""
+    """Use the original Unified combined policy on uncertified inputs."""
 
     decide_2sat = staticmethod(decide_2sat)
+    decide_certified = staticmethod(decide_certified)
 
     def __init__(self):
         self._original = None
 
     def solve(self, n, rows, *, trace=False):
-        answer = solve_if_2cnf(n, rows)
+        answer = solve_certified(n, rows)
         if answer is None:
-            validate_wider(n, rows, 128)
+            validate_fallback(n, rows, 128)
             if self._original is None:
                 self._original = _original_unified()
             return self._original.solve(n, rows, trace=trace)
@@ -42,6 +45,8 @@ class UnifiedSCC:
                 msg = "Empty clause in 2-CNF"
             else:
                 msg = f"2-SAT implication graph with {info['components']} components"
+            if "coverage" in answer:
+                msg = f"Certified by {answer['coverage']['method']} coverage. " + msg
             answer["trace"] = [msg + ". No search required."]
         return answer
 

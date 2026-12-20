@@ -47,9 +47,67 @@ The [suite](../../solvers/scc/tests/verify.py) exercises both solvers and the Na
 
 - The 408 paired runs used zero main search calls. Graph processing still takes time. These counts do not measure elapsed speed.
 - Each configuration passed 532 additional cases and 262,144 subsets of the three-variable clause set. The exhaustive set contains 26,365 SAT and 235,779 UNSAT formulas.
-- For 512 seeded inputs containing a three-literal clause per configuration, the runner compares all non-timing fields against the [original fingerprints](../../solvers/scc/tests/records/wider-base.txt). These are regression checks of the original dispatch behavior.
+- For 512 seeded inputs with triples, each configuration agreed with the original decisions and independent truth tables. The 49 direct and 280 implication outcomes have SCC evidence. All 183 fallbacks preserved every non-timing field. Separate calls to the original engines reproduce the [archived fingerprints](../../solvers/scc/tests/records/wider-base.txt).
 
 Use `--quick` to omit the exhaustive subset loop. Both modes need the build tools. [Full expected output](../../solvers/scc/tests/records/checks.txt)
+
+## 4. Verify the integrated certificates on original triples
+
+```sh
+python3 -BS solvers/scc/tests/verify_coverage.py --certified-only
+python3 -BS solvers/scc/tests/verify_coverage.py
+```
+
+The first command runs on Python alone and checks that the decision-only API rejects the fallback controls. The second repeats those checks and exercises the general engines. Both methods use the same [shared checker](../../solvers/scc/_binary_coverage.py). The [verification program](../../solvers/scc/tests/verify_coverage.py) reconstructs candidate clauses independently and checks every source index, SAT assignment, implication path and empty-clause reference.
+
+| Test pool per default solver | Cases | Expected outcome |
+| --- | ---: | --- |
+| Direct coverage | 4,303 | 2,500 SAT and 1,803 UNSAT, zero search calls |
+| Logical implication | 6,624 | All SAT, 6,720 implication queries, zero search calls |
+| Fallback controls | 608 | All rejected by decision-only, full decisions agree with independent truth tables |
+| Additional mixed inputs | 6 | Copied short clauses, units, a contradiction and an empty clause |
+
+The census enumerates clause sets on three labels and sets of up to six triples on four labels. It uses truth tables to distinguish exact coverage from the existence of a different representation. The CSV includes the empty conjunction. Omit the row with zero triples for each label count to reproduce the nonempty totals in Section 23. From the last two columns, the controls take at most 64 cases per nonempty cell on four variables in combination order. The full runner compares the tables and tests both default solvers on the selected original formulas.
+
+[Coverage transcript](../../solvers/scc/tests/coverage/checks.txt) · [Census](../../solvers/scc/tests/coverage/census.csv) · [Example comparisons](../../solvers/scc/tests/coverage/example-comparison.csv)
+
+## 5. Check the 69-variable example
+
+```sh
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --json
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/chain16-strict.cnf --json
+```
+
+Both runs report direct coverage of all 408 triples by 200 candidate rows. In the certificate the path from 1 to −1 cites binary rows 100 and 97, and the return path cites 104 and 101. Use the corresponding `coverage.sources` entries to find input pairs (5, 7), (6, 8), (1, 3) and (2, 4). These are clause numbers starting at one, excluding the header and comments.
+
+To repeat the historical comparison, run the same commands using the scripts from a separate [checkout of 76b555e](https://github.com/helenristov/pnp-lab/tree/76b555e0324bdb485bb42875f58109fabfca521b) with the input file from this release. The older solvers require the C++ toolchain on triples. Each visits 131,071 main nodes. The [implication example](../../solvers/scc/examples/implication.cnf) and [fallback example](../../solvers/scc/examples/uncertified.cnf) exercise the two other outcomes.
+
+## 6. Compare elapsed time
+
+Run the [comparison](../../solvers/scc/tests/compare_runtime.py) with the same compiler setup as the full checks. Save fresh measurements separately.
+
+```sh
+python3 -BS solvers/scc/tests/compare_runtime.py > local-runtime.csv
+```
+
+The [published measurements](../../solvers/scc/tests/coverage/runtime.csv) contain 160 paired observations. For each group and engine, take the median of the eight `original_ns` totals and separately the median of the eight `scc_ns` totals. Divide each by one million to get the milliseconds in Section 25. The reported speed ratio divides the first median by the second. Use unrounded figures to compute ratios.
+
+| Input group | Cases | Unified | Unified-SCC | Native | Native-SCC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2-SAT contradiction | 1 | 424.79 | 1.39 | 368.14 | 0.87 |
+| 69-variable 3-SAT · UNSAT | 1 | 717.52 | 4.71 | 666.66 | 5.64 |
+| 69-variable 3-SAT · SAT | 1 | 1.11 | 5.03 | 0.43 | 4.12 |
+| Small direct cases | 4,095 | 97.91 | 486.43 | 81.54 | 519.55 |
+| Equality paths | 72 | 24.49 | 112.28 | 12.16 | 118.90 |
+| Other equality groups | 134 | 691.03 | 215.07 | 651.04 | 221.97 |
+| Four-variable implication cases | 6,624 | 161.72 | 831.48 | 167.21 | 864.06 |
+| Fallback controls | 608 | 11.81 | 75.78 | 12.99 | 80.00 |
+| Seeded mixed cases | 512 | 13.37 | 81.85 | 12.39 | 82.15 |
+| Repair study | 164 | 10.92 | 67.79 | 8.49 | 68.86 |
+
+Every trial sums the monotonic wall-clock intervals around the public `solve` calls on the same parsed inputs. Both original engines and lazy fallback loaders are warmed first. Each version runs first in four trials. The clock includes returning the result, certification and any fallback. It excludes file I/O, parsing, compilation and external checks. Every trial checks decisions, returned assignments, main call counts and route totals. The baseline is the original Unified or Native default. The first row uses the existing pure 2-SAT path.
+
+The two 69-variable rows are the last pair of the 136 equality-group cases. The other 134 have their own row. These and the small direct cases and equality paths account for all 4,303 direct inputs. The comparison also includes every implication and fallback fixture, the 512 seeded inputs and the original 164 repair cases. Inputs can overlap between studies. The cases were chosen to test mechanisms. Relative times depend on input mix, environment and system load. The measurements used Linux, CPython 3.12.16 and GCC 14.2.0 on a virtualized Intel Xeon Platinum 8573C host.
 
 ## Integrity
 

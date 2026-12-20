@@ -61,12 +61,12 @@
 
 \begin{center}
 {\LARGE\bfseries\color{navy}Model repairs and 2-SAT without branching}\\[7pt]
-{\large From Unified and Native to Unified-SCC and Native-SCC}\\[8pt]
+{\large Certifying binary representations in Unified-SCC and Native-SCC}\\[8pt]
 Helena Ristov\\[4pt]
 {\small\itshape LockLab\enspace $\cdot$ \enspace Working paper 06\enspace $\cdot$ \enspace Pending independent review}
 \end{center}
 \begin{quotation}\small
-\textbf{Abstract.} Can a solver safely discard a branch containing solutions? Across 164 formulas, original Unified and Native accepted 77 repairs. All 921 discarded assignments we replayed mapped to a retained solution. Yet a formula with a three-step refutation can make these same policies visit \(2^{k+1}-1\) main search nodes for \(k\) groups of variables. We give the exact count and explain why the repair test does not prevent it. Two new variants, Unified-SCC and Native-SCC, use a classical implication-graph algorithm to decide every 2-SAT input before branching. Across 408 replays of the original cases and controls, the main call count fell from 2,691,127 to zero. The polynomial-time guarantee covers 2-SAT. Formulas with three-literal clauses retain the original search policies.
+\textbf{Abstract.} Across 164 formulas, Unified and Native accepted 77 repairs. All 921 discarded assignments checked mapped to retained solutions. Yet a formula with a three-step refutation can make both policies visit \(2^{k+1}-1\) main search nodes. On 408 replays, the SCC variants reduced 2,691,127 main calls to zero. We extend these variants to certify exact binary representations of certain three-literal inputs by direct coverage or logical implication. For \(m\) clauses the decision bounds are \(O(m\log(m+2))\) and \(O(m^2)\) on parsed inputs with triples. Each solver certified 10,927 selected strict inputs before branching. Uncertified formulas retain the original search policies. Timings show large savings on two constructed contradictions and overhead on small, easy inputs.
 \end{quotation}
 
 \section{What did the solvers actually discard?}
@@ -304,7 +304,7 @@ The final control cleared an aggregate repair counter while leaving all model tr
 \section{What the repair checks establish}
 The study verifies recorded repair behavior on a finite set of inputs. A particularly useful check is that the retained set was \emph{exactly} the set of current models already having the chosen target bit. No additional model on that side disappeared during propagation.
 
-The experiment uses at most 12 variables. It does not exercise a machine-word boundary, verify every proof search, test the text parser, or certify all possible executions of the compiled program. Shared code and repeated fixtures limit the independence of measurements. No timing or comparative speed claim is made.
+The experiment uses at most 12 variables. It does not exercise a machine-word boundary, verify every proof search, test the text parser, or certify all possible executions of the compiled program. Shared code and repeated fixtures limit the independence of measurements. Section~25 measures elapsed time separately.
 
 \subsection{Correctness, completeness and polynomial time}
 A repair can preserve satisfiability without preserving the number or identities of solutions. Section 7 supplies an observed example. This is the distinction in \five, Sections 16--17. The paper's logarithmic residual condition concerns a uniform guarantee across all inputs. An individual successful commitment supplies no such guarantee.
@@ -321,8 +321,10 @@ A repair preserves at least one solution if a solution exists. On an unsatisfiab
 \midrule
 1--9 & Did the recorded repairs work? Two external checks replay the observed assignments.\\
 10--15 & Can the original policies take exponential time on 2-SAT? A constructed family yields an exact node count.\\
-16--19 & Can separate variants avoid branching on every 2-SAT input? A correctness proof and paired replays test the new path.\\
-20 & How can the claims be reproduced? The archive provides code, recorded evidence and source checksums.\\
+16--19 & Why can the two SCC solvers decide every 2-SAT input before branching?\\
+20--24 & Which inputs with triples have a certified binary representation?\\
+25 & How does elapsed time compare with the original engines?\\
+26 & How can readers reproduce the results?\\
 \tabend
 \newpage
 \fancyhead[L]{\small\scshape\color{slate}Exponential search on unsatisfiable 2-SAT}
@@ -492,7 +494,7 @@ Every predicted tree matched its node count, split count and maximum depth. All 
 \fancyhead[L]{\small\scshape\color{slate}Unified-SCC and Native-SCC}
 \section{Unified-SCC and Native-SCC}
 
-We add two separately named entry points. Both first check the width of the entire input. If every clause has at most two literals, a shared routine uses the strongly connected components (SCCs) of the implication graph [1,2]. Otherwise the selected solver delegates the original formula to its existing backend. The original source files and commands remain available.
+Both entry points use strongly connected components (SCCs) of the implication graph [1,2] for formulas of width at most two. For formulas containing triples, the shared checker first tries to certify an equivalent binary representation. Only uncertified inputs need the original engine. Sections~16--19 treat pure 2-SAT. Sections~20--24 cover the extension.
 
 \subsection{A guarantee for every 2-SAT formula}
 
@@ -514,7 +516,7 @@ Native-SCC & 131,071 & 0 & \uns\\
 Native-SCC with rewrite & 131,071 & 0 & \uns\\
 \tabend
 
-\lead{Boundary.} A clause of width three leaves the formula on the existing general path. The two new command-line programs support both input classes. The decision-only option accepts just 2-CNF. The archived algorithms, their lower bounds, and the general P versus NP question are unchanged.
+\lead{Boundary.} The \texttt{decide\_2sat} method accepts only clauses of width at most two. The command-line option \texttt{--decision-only} uses \texttt{decide\_certified}, which also handles the certified family of Section~20. It reports an error if certification fails.
 \newpage
 \section{Proof of correctness}
 
@@ -547,7 +549,7 @@ These cases exhaust the possibilities, including the empty conjunction. The call
 \newpage
 \section{Time, space and the cost of output}
 
-\lead{Machine model.} For parsed inputs, one word holds a variable label or a graph index, using \(O(\log(n+m+2))\) bits. Charge constant time for comparison, indexing and elementary word operations. Dynamic-array appends have linear total cost. Count all validation, indexing, graph construction, traversals, certificate generation and checking of SAT witnesses. The new entry points load the original C++ backends only for wider formulas. No pure 2-SAT input requires a compiler.
+\lead{Machine model.} For parsed inputs, one word holds a variable label or a graph index, using \(O(\log(n+m+2))\) bits. Charge constant time for comparison, indexing and elementary word operations. Dynamic-array appends have linear total cost. Count all validation, indexing, graph construction, traversals, certificate generation and checking of SAT witnesses. Only the general fallback requires a C++ build.
 
 \subsection{Indexing dense and sparse identifiers}
 
@@ -569,7 +571,7 @@ Printing a full \(n\)-bit assignment can itself take \(\Omega(n)\) time. The ful
 \newpage
 \section{Implementation and verification}
 
-The new files \sccsrc{unified_scc.py}{\texttt{unified\_scc.py}} and \sccsrc{native_scc.py}{\texttt{native\_scc.py}} call \sccsrc{two_sat.py}{\texttt{two\_sat.py}} before packing or rewriting. The 2-SAT path bypasses the 128- and 256-variable limits and the 100,000-clause cap. Wider inputs retain those limits. We also exercised Native-SCC with its optional rewrite setting enabled. On 2-SAT inputs the decision precedes any rewrite.
+The \sccsrc{unified_scc.py}{Unified-SCC} and \sccsrc{native_scc.py}{Native-SCC} entry points share a \sccsrc{two_sat.py}{2-SAT routine} and a \sccsrc{_binary_coverage.py}{coverage checker}. Both precede packing and any optional rewrite. Only the original fallback engines impose the limits of 128 or 256 variables and 100,000 clauses. We also exercised Native-SCC with the optional rewrite enabled.
 
 \subsection{Replaying the earlier counterexamples}
 
@@ -599,24 +601,197 @@ Native-SCC with rewrite &136&538,256&0\\
 
 Each configuration passed all 262,144 subsets of the six units and twelve distinct-variable binary clauses on three variables. Independent truth tables gave 26,365 satisfiable and 235,779 unsatisfiable cases. Each returned model or contradiction was verified. Another 532 tests per configuration included 4,097-variable implication chains. Boundary tests covered 100,001 clauses, empty inputs, malformed literals and a sparse decision with label \(10^{100}\).
 
-For 512 seeded width-three inputs per configuration, all non-timing fields matched the original outputs. The tests support the implementation. The proof in Sections~17 and~18 covers all input sizes under the stated assumptions.
+The proof in Sections~17 and~18 covers all input sizes under the stated assumptions. Section~24 reports separate regression checks on formulas containing a triple. A certified result can change the returned model and counters while preserving the entire set of valid assignments.
+
+\newpage
+\fancyhead[L]{\small\scshape\color{slate}Certifying binary representations}
+\section{Two certificates for formulas containing triples}
+
+Let \(F\) have \(m\) clauses of width at most three, at least one triple and distinct variables within each clause. Put \(M=m+1\). Keep all input clauses of width at most two and add the binaries below to form \(B\). Both formulas use the same declared variables. We use Section~18's word model.
+
+\subsection{Direct coverage}
+For signed literals $u,v,w$ on three different variables, the identity
+\[
+ (u\lor v\lor w)\land(u\lor v\lor\neg w)\ \equiv\ (u\lor v)
+\]
+justifies the binary consequence used by \uengine{71}{Unified} and \engine{64}{Native}. A triple can contain a binary obtained from other triples, as the connectors in Section~22 illustrate.
+
+\lead{Proposition 1.} If every triple of $F$ contains a binary clause of $B$, then $F$ and $B$ have identical model sets. Recognizing that condition and deciding a covered input take $O(M\log(2M))$ word operations, with zero general search calls.
+
+\emph{Proof.} All retained and derived clauses follow from \(F\). Conversely, any model of \(B\) satisfies the retained clauses and at least one literal in every triple. Thus \(B\) implies \(F\), including when \(B\) is inconsistent.
+
+Each triple gives three records with a retained signed pair, the omitted variable and sign, and the original row number. Sorting by pair and omitted variable groups the two signs. Keep one justification per distinct clause. Sorting these \(O(M)\) records and testing the three pairs of every triple by binary search take \(O(M\log(2M))\) work. The SCC decision then takes linear work on the compact graph [1]. \sproof
+
+\subsection{A stronger test of the same candidate}
+\lead{Proposition 2.} Let $u$ now denote the number of triples without a direct covering pair. Testing $B\equiv F$ and deciding an accepted input take $O(M\log(2M)+uM)$ word operations.
+
+\emph{Proof.} We already have $F\Rightarrow B$. For each uncovered triple $C=(a\lor b\lor c)$, the missing implication $B\Rightarrow C$ is equivalent to unsatisfiability of
+\[
+                 B\land(\neg a)\land(\neg b)\land(\neg c).
+\]
+This is a 2-CNF with three additional units. Each check costs $O(M)$ using compact indices. If one check is satisfiable, its witness satisfies $B$ and violates $F$. If all succeed, every model of $B$ satisfies the original input. An inconsistent $B$ establishes inconsistency of $F$ immediately. \sproof
+
+\lead{Costs.} Compact up to \(3m\) labels once by sorting. Each test uses \(O(M)\) clauses and indices, so Section~18 gives \(O(M)\) work per query, with reusable \(O(M)\) space. Parsing and wide indices still cost polynomial time in encoded length. Returning a full key adds \(O(n)\) time and space. Both certified paths make zero main calls.
+
+\newpage
+\section{Where the two certificates stop}
+\subsection{A successful implication check}
+Define $P(s,t;d)=(s\lor t\lor d)\land(s\lor t\lor\neg d)$. With four variables consider
+\[
+     F_1=P(a,x;d)\land P(\neg x,b;d)\land(a\lor b\lor d).
+\]
+The extracted formula is $B_1=(a\lor x)\land(\neg x\lor b)$. Neither pair sits inside the last triple, so direct coverage fails. But $B_1$ implies $a\lor b$ by resolution on $x$. The last triple is redundant, and Proposition 2 certifies equality. Both formulas have eight models.
+
+\subsection{A three-clause example the two tests miss}
+With four variables consider
+\[
+     F_2=P(a,b;c)\land(\neg a\lor b\lor d).
+\]
+The only extracted binary is $a\lor b$. The assignment $(a,b,c,d)=(1,0,0,0)$ satisfies that candidate and violates $F_2$. Nevertheless
+\[
+     F_2\ \equiv\ (a\lor b)\land(b\lor d).
+\]
+If $b=1$ all clauses hold. If $b=0$ both descriptions require $a=d=1$. Variable $c$ is free in either case. The exact model count is ten, while the extracted candidate admits twelve assignments. The checker returns \emph{uncertified}. The full solver then passes the original input to its existing engine. See \sccsrc{examples/implication.cnf}{the first example} and \sccsrc{examples/uncertified.cnf}{the second example}.
+
+\subsection{Why recognizing all equivalents is different}
+A Boolean relation has a 2-CNF description exactly when it is closed under coordinatewise majority [4]. Nonclosure has a concise witness consisting of three satisfying assignments whose majority violates the input. For example, $100,010,001$ satisfy $x\lor y\lor z$ and their majority $000$ fails it. A 2-CNF cannot exhibit this behavior. If the majority falsifies a binary clause, at least two input assignments falsify each literal, and these two sets intersect.
+
+\lead{Complexity boundary.} Creignou [5] gives the coNP-completeness result for CNF. The restriction to strict triples also follows directly. For a strict 3-CNF $G$ take $G\land(x\lor y\lor z)$ on three fresh variables. If $G$ is unsatisfiable, the result is equivalent to contradictory units. If $G$ has a model, append the three words above to that same model. Their majority fails the new clause. Thus recognition is coNP-hard by strict 3-CNF unsatisfiability, and the three-model witness gives membership in coNP.
+
+\lead{Implication.} A polynomial-time exact recognizer for the unrestricted semantic class would imply $\mathsf{P}=\mathsf{NP}$. Even a polynomial decision guarantee covering every equivalent instance would cover every unsatisfiable formula. A correct procedure with a fixed polynomial deadline on that side would decide general satisfiability by that deadline. Neither conclusion follows from Propositions 1 and 2.
+
+\newpage
+\section{A connected example with 408 triples}
+
+The \href{https://github.com/helenristov/pnp-lab/tree/76b555e0324bdb485bb42875f58109fabfca521b}{previous SCC revision} recognized 2-SAT from input width alone. We tested it and the revised code on the same connected \sccsrc{examples/chain16-strict.cnf}{strict 3-CNF}. Here every input clause has three distinct variables. For different outcomes we also used a satisfiable control.
+
+\subsection{Constructing the input}
+Take five variables \(a,b,c,d,e\). With signs \(s,t\) indicating the choice of each literal, put
+\[
+ Q(\ell,u,v)=\bigwedge_{s,t\in\{+,-\}}(\ell\lor su\lor tv),
+ \qquad C=Q(a,b,d)\land Q(\neg a,c,e).
+\]
+The four clauses in \(Q\) force \(\ell\). The core \(C\) therefore contradicts itself. The control replaces \(\neg a\) by \(a\) in the second half.
+
+For each \(i=1,\ldots,16\), take four new variables \(x_{i1},\ldots,x_{i4}\). On each of the four triple supports take all six clauses with both signs present. Each group permits just two constant assignments. Link the groups to their neighbors and finally to the core with
+\[
+  (\neg x_{i1}\lor x_{i2}\lor y_i),\qquad
+   y_i=x_{i+1,1}\ \ (i<16),\qquad y_{16}=b.
+\]
+Each connector contains the group implication \(\neg x_{i1}\lor x_{i2}\). Eight distinct binary consequences come from the core and twelve from each group. Thus 200 binary clauses directly cover all 408 triples on 69 variables. The contradiction involves only the first eight original rows.
+
+\subsection{A checkable contradiction}
+Both revised solvers produced the paths \(1\to5\to-1\) and \(-1\to4\to1\), with negative numbers denoting negation. Binary rows index the reported candidate. Each pair of original rows supplies that binary by the identity on page 20.
+
+\tabstart{lrrr}
+\headcell{Implication}&\headcell{Binary row}&\headcell{First input row}&\headcell{Second input row}\\\midrule
+$1\to5$ &100&5&7\\
+$5\to-1$ &97&6&8\\
+$-1\to4$ &104&1&3\\
+$4\to1$ &101&2&4\\
+\tabend
+
+\lead{Observed main calls per solver.} On the contradiction the count fell from 131,071 to zero. On the satisfiable control it fell from 17 to zero. Both comparisons use the original triples as input. These counts exclude the work of certification and do not give a wall-clock speed ratio.
+
+\newpage
+\section{A finite census of the gap}
+
+We considered all nonempty sets of distinct strict clauses on three labeled variables and all such sets of up to six clauses on four labeled variables. Variable names may be unused. Orders and duplicates do not count as distinct inputs. There are eight possible clauses in the first experiment and $4\cdot8=32$ in the second.
+
+For each domain we built an independent catalogue of all truth tables representable by a conjunction of units and binaries. Starting with the full table, each clause can be omitted or intersected with the current table. There are 166 representable relations on three variables and 4,170 on four. The independent census uses these catalogues to test exact representability. The small-table CSV also records the empty conjunction separately.
+
+\subsection{Four variables, one through six triples}
+\tabstart{rrrrrr}
+\headcell{Triples}&\headcell{Inputs}&\headcell{Direct}&\headcell{Indirect only}&\headcell{Other 2-CNF}&\headcell{No 2-CNF}\\\midrule
+1&32&0&0&0&32\\
+2&496&48&0&0&448\\
+3&4,960&192&0&192&4,576\\
+4&35,960&1,424&0&2,688&31,848\\
+5&201,376&7,584&768&27,648&165,376\\
+6&906,192&36,784&5,856&207,520&656,032\\\midrule
+\textbf{Total}&\textbf{1,149,016}&\textbf{46,032}&\textbf{6,624}&\textbf{238,048}&\textbf{858,312}\\
+\tabend
+
+\textbf{Direct} means Proposition 1 succeeds. \textbf{Indirect only} means the candidate is exact but at least one triple has no covering pair. \textbf{Other 2-CNF} means some equivalent 2-CNF exists while this candidate is too weak. The last column has no equivalent 2-CNF. Thus there were 290,704 representable inputs, of which 52,656 were certified by the fixed candidate. This is an exhaustive count for a specified small domain. It gives no expected detection rate on other datasets.
+
+\lead{Solver cross-check.} Both public \texttt{solve} methods received all 6,624 indirect successes and 608 selected negative controls as original triples. The controls include up to 64 cases in each nonempty negative column at each clause count. All verdicts agreed with the independent tables. The methods share an SCC implementation, so these are two interface checks of the same routine.
+
+\subsection{Why a three-variable experiment alone would mislead}
+Among 255 nonempty inputs, all 165 representable cases passed direct coverage. Each triple forbids one vertex of the three-dimensional Boolean cube. If a forbidden vertex has no forbidden neighbor, its three neighbors satisfy the formula and their majority is that forbidden vertex. Conversely, a forbidden neighbor supplies an opposite-sign partner for the corresponding triple. Thus direct coverage is exact on this special domain. Section~21 shows the failure with just one more variable.
+
+\newpage
+\section{Verification of the integrated solvers}
+
+The earlier feasibility replay passed the binary clauses separately. The \sccsrc{tests/verify_coverage.py}{integration suite} supplies the original triples directly to both default entry points. It checks the selected route, the clauses returned in \(B\), each justification, every SAT key against the original rows, and both contradiction paths or the empty-clause reference for each certified UNSAT. The two solvers share the same certification code.
+
+\subsection{Results on strict inputs}
+\tabstart{lrrr}
+\headcell{Selected inputs per solver}&\headcell{Cases}&\headcell{SAT}&\headcell{UNSAT}\\\midrule
+Direct coverage &4,303&2,500&1,803\\
+Logical implication only &6,624&6,624&0\\\midrule
+\textbf{Certified}&\textbf{10,927}&\textbf{9,124}&\textbf{1,803}\\
+\tabend
+
+Every certified case used zero main calls, branch splits and trial probes. The direct cases comprise 4,095 nonempty subsets of twelve possible binary clauses on three variables expanded to triples, 72 equality-path cases and 136 equality-group cases and controls. The implication cases from Section~23 required 6,720 clause checks per solver. These are deliberately chosen pools, including transformed copies.
+
+Each solver also passed 608 fallback controls. Of these, 256 had another equivalent 2-CNF and 352 had none. The selected candidate failed for every control. Six additional mixed-width checks per solver exercised copied short clauses, units, contradiction and empty-clause evidence.
+
+\subsection{Comparison with the original engines}
+For each default entry point and the optional Native rewrite control, a \sccsrc{tests/wider.py}{separate run} tested 512 seeded formulas containing triples. Independent truth tables enumerated the original model sets and those of the fixed candidates on at most nine variables. Each configuration used direct coverage 49 times, implication 280 times and the original engine 183 times.
+
+All decisions agreed with the truth tables and the original engines. Returned keys were checked for membership. Every non-timing field on the 183 fallbacks per configuration matched the corresponding original output. Direct runs of the original engines also reproduced the archived fingerprints across all 512 cases per configuration.
+
+\lead{What the counters measure.} The \texttt{coverage} record lists the selected method, directly covered triples, remaining triples, actual implication checks, candidate clauses and source rows. An inconsistent candidate needs zero extra checks even if some triples lack direct coverage. The search counters measure the original engines. Native fallback timings omit the earlier certificate attempt.
+
+\newpage
+\section{When does avoiding search save time?}
+
+On the 69-variable contradiction, direct coverage removed 131,071 main calls. The ratio of original to updated median time was about \(152\times\) for Unified and \(118\times\) for Native. On the matching satisfiable input, removing 17 calls saved less time than certification cost. Both original engines finished sooner.
+
+\subsection{Elapsed time by input group}
+Each cell is the median total in milliseconds for one pass over the indicated inputs, across eight trials. The two SCC columns give the updated default solvers. Lower is faster. The first row uses the earlier 2-SAT path. The next five rows partition all 4,303 direct cases.
+
+{\setlength{\tabcolsep}{2pt}
+\tabstart{lrrrrr}
+\headcell{Inputs} & \headcell{Cases} & \headcell{Unified} & \headcell{Unified-SCC} & \headcell{Native} & \headcell{Native-SCC}\\\midrule
+2-SAT, 118 variables, UNSAT & 1 & 424.79 & 1.39 & 368.14 & 0.87\\
+3-SAT, 69 variables, UNSAT & 1 & 717.52 & 4.71 & 666.66 & 5.64\\
+3-SAT, 69 variables, SAT & 1 & 1.11 & 5.03 & 0.43 & 4.12\\
+Small direct cases & 4,095 & 97.91 & 486.43 & 81.54 & 519.55\\
+Equality paths & 72 & 24.49 & 112.28 & 12.16 & 118.90\\
+Other equality groups & 134 & 691.03 & 215.07 & 651.04 & 221.97\\
+Implication only & 6,624 & 161.72 & 831.48 & 167.21 & 864.06\\
+Fallback controls & 608 & 11.81 & 75.78 & 12.99 & 80.00\\
+Seeded mixed inputs & 512 & 13.37 & 81.85 & 12.39 & 82.15\\
+Repair study inputs & 164 & 10.92 & 67.79 & 8.49 & 68.86\\
+\tabend}
+
+\lead{The cost of checking.} On the four-variable implication cases the original engines already needed little work. On the 608 controls the checks added cost before the same underlying search. Groups differ in size, construction and difficulty. A few expensive contradictions can dominate a total. These samples provide no estimate of general 3-SAT performance.
+
+\subsection{What the comparison includes}
+We timed the default \texttt{solve} calls with \texttt{perf\_counter\_ns} on identical parsed inputs. We summed the call times for each trial. This includes packing, certification, fallback and returning the result where applicable. Compilation, initialization, parsing and independent answer checks were outside the clock. We warmed the engines and alternated which version ran first. Each decision and each returned model was checked.
+
+We used Linux, CPython 3.12.16 and GCC 14.2.0 on a virtualized Intel Xeon Platinum 8573C host. Timing varies with system load, especially for individual short calls. Both SCC solvers share the same certification code. Differences between their certified times can reflect measurement noise.
+
+\lead{Replication.} Run the \sccsrc{tests/compare_runtime.py}{comparison script} from the repository root. The \sccsrc{tests/coverage/runtime.csv}{trial records} include route counts, search calls and nanoseconds for each pair.
+
+{\small\texttt{python3 -BS solvers/scc/tests/compare\_runtime.py}}
 
 \newpage
 \section{Reproduction and review}
 
-The \paperhome{} directory contains the paper, LaTeX, source package and checksums. Run the following commands from the repository root or the extracted source archive. Use CPython 3.12, development headers and a C++17 compiler on Linux or WSL for the compiled checks. Keep assertions enabled.
+Run from the repository root or the extracted \paperhome{} source archive. Keep Python assertions enabled. Full replication uses CPython 3.12, development headers and a C++17 compiler on Linux or WSL.
 
-\lead{Check a contradiction without a compiler.} Run either named solver on the connected example. The JSON output includes the paths in Section~19, using one-based clause numbers, and zero main search calls.
-
+\lead{No compiler required.} The first command exhibits the contradiction in Section~22. The second uses the single implication check in Section~21. The decision-only interface avoids writing a full assignment. It never invokes general search.
 {\footnotesize
 \begin{verbatim}
 cd solvers/scc
-python3 -BS unified_scc.py examples/connected-w7-k16.cnf --json
-python3 -BS native_scc.py examples/connected-w7-k16.cnf --json
+python3 -BS unified_scc.py examples/chain16-strict.cnf --json
+python3 -BS native_scc.py examples/implication.cnf --json
 cd ../..
 \end{verbatim}
 }
-\lead{Verify the three experiments.} The first command replays the recorded repairs with both external checkers. Adding \texttt{--repo .} rebuilds the observations using the 16 original files identified by the source manifest. The three baseline runs compare the original policies with their predicted search trees. The final command checks the named variants, including the wider-input comparisons.
+\lead{Full verification.} The first command replays the recorded repairs. The second rebuilds the measurements from 16 pinned files. The next three reconstruct the original search counts. The final two exercise the SCC solvers on pure 2-SAT, mixed inputs, strict triples and fallback controls.
 
 {\footnotesize
 \begin{verbatim}
@@ -626,10 +801,11 @@ python3 -B research-papers/06/baseline/verify.py . Unified
 python3 -B research-papers/06/baseline/verify.py . Native
 python3 -B research-papers/06/baseline/verify.py . Rewrite
 python3 -BS solvers/scc/tests/verify.py
+python3 -BS solvers/scc/tests/verify_coverage.py
 \end{verbatim}
 }
 
-\lead{Reading the evidence.} The archived builds are pinned at \edition{}. Comparisons count main search calls. A zero count still includes graph construction, traversal and any witness work. These data establish no wall-clock speed ratio. The SCC method is classical. The results here concern the exact behavior of these solvers and the change in their coverage.
+\lead{Scope.} The original engines are pinned at \edition{}. The \sccsrc{_binary_coverage.py}{shared checker} implements both certificates. For context on binary implication graphs in preprocessing, see [6]. The guarantee covers all 2-SAT inputs and every normalized input for which this fixed candidate is exact. Polynomial time on arbitrary 3-SAT remains open.
 
 \subsection{References}
 {\small
@@ -637,7 +813,13 @@ python3 -BS solvers/scc/tests/verify.py
 
 [2] \href{https://www.cis.upenn.edu/~cis1210/current/lectures/notes.pdf}{University of Pennsylvania, CIS 1210, Section 19.2}, Kosaraju's algorithm.
 
-[3] \ancite{}, \emph{Measuring the Hardness of SAT Instances}, AAAI 2008, Lemma~5, for related work on short refutations of unsatisfiable \two{}.
+[3] \ancite{}, \emph{Measuring the Hardness of SAT Instances}, AAAI 2008, Lemma~5.
+
+[4] Gopalan, Kolaitis, Maneva and Papadimitriou, \href{https://users.soe.ucsc.edu/~kolaitis/bio11/papers11/icalp06.pdf}{The Connectivity of Boolean Satisfiability}, 2006.
+
+[5] N. Creignou, \href{https://doi.org/10.1016/S0020-0190(98)00163-X}{Complexity versus stability for classes of propositional formulas}, 1998.
+
+[6] Heule, J\"arvisalo and Biere, \href{https://fmv.jku.at/papers/HeuleJarvisaloBiere-SAT11.pdf}{Efficient CNF Simplification Based on Binary Implication Graphs}, 2011.
 
 \color{slate}AI assistance was used in drafting, implementation, fixture selection, instrumentation and verification. Independent human review and replication remain pending.}
 \end{document}
