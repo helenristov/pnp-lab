@@ -337,6 +337,7 @@ blockquote p{margin:0}summary{cursor:pointer}h3{font-size:1.2em;line-height:1.32
 </nav>
 <p>I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.</p>
 <p><strong>How much search can a solver avoid by recognizing structure?</strong> On a <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/examples/chain16-strict.cnf">69-variable example</a>, <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/unified_scc.py">Unified-SCC</a> and <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/native_scc.py">Native-SCC</a> each went from <strong>131,071 main search calls to zero</strong>. Both now prove that 200 binary clauses preserve every solution of the original 408 triples. <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">See the proof and tests</a>.</p>
+<p><strong>What happens when certification fails?</strong> <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/07/">Working paper 07</a> shows how a solver can discard a branch and still retain a solution whenever one exists. <em>Pending independent review.</em></p>
 <h2 id="solver-guide">Solver guide</h2>
 <div class="solver-list"><table><thead><tr><th scope="col">Solver</th><th scope="col">2-SAT</th><th scope="col">3-SAT</th><th scope="col">Engine limit (variables)</th></tr></thead>
 <tbody>
@@ -522,6 +523,8 @@ Still accepting applications.
 
 <p><strong>Working paper 06</strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/LockLab-Repair-Verification.pdf">Model repairs and 2-SAT without branching (PDF)</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">Notes and verification</a></p>
 
+<p><strong>Working paper 07</strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/07/LockLab-07-Formal-Verification.pdf">Formal verification of Unified-SCC and Native-SCC (PDF)</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/07/">Notes and verification</a> · <em>Pending independent review</em></p>
+
 <h3 id="potentially-original-contributions">Potentially original contributions</h3>
 
 <p>The <a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Originality-Shortlist.pdf">originality shortlist</a> compares these ten claims with earlier work. Their originality remains unconfirmed.</p>
@@ -595,6 +598,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 <table class="highlights">
 <thead><tr><th scope="col">Achievement</th><th scope="col">Key result</th></tr></thead>
 <tbody>
+<tr><td><a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/07/">Fallback correctness</a></td><td>In the verified model, whenever fallback search returns UNSAT, the original formula has no solution. Separately, <strong>all 9,438 solver decisions</strong> matched <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/07/checks/combined.json">reference checks</a>.</td></tr>
 <tr><td><a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">Certified 3-SAT inputs</a></td><td><strong>10,927 strict inputs per solver</strong> solved without branching. Direct coverage certified 4,303 and logical implication certified 6,624. All 608 fallback controls reached the original engines.</td></tr>
 <tr><td><a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">2-SAT coverage</a></td><td><strong>2,691,127 → 0 main search calls</strong> across 408 replays, including controls. Unified-SCC and Native-SCC verified each contradiction before branching.</td></tr>
 <tr><td><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-36.pdf">Solver performance</a></td><td><strong>41/48</strong> dense random 3-SAT formulas solved by Native in the one-second benchmark.</td></tr>
@@ -825,6 +829,7 @@ T(N)\leq\operatorname{poly}(N)\,2^q.
 
 <ul class="questions">
 <li><strong>The 108-pin case.</strong> Can rank 501 still answer every question that fixes up to 108 bits in the ten-block example? <a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-46.pdf">Note 46</a></li>
+<li><strong>Solver correctness.</strong> Does every actual Python and C++ execution that returns UNSAT after certification fails follow the verified model? <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/07/LockLab-07-Formal-Verification.pdf#page=20">Paper 07, Section 20</a></li>
 <li><strong>Independent verification.</strong> Can independent reviewers confirm the proposed reductions and the assumptions behind the <a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-26.pdf">resolution proof</a>?</li>
 <li><strong>Representation and decision time.</strong> When does a limit on what a representation can preserve also constrain the time needed to decide satisfiability? The current bounds apply to specific representations. P versus NP remains open.</li>
 <li><strong>Replication.</strong> Does Native’s advantage on the 48 dense formulas persist on independently selected benchmarks and different time limits?</li>
@@ -850,7 +855,7 @@ python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --bac
 <pre class="sh"><code>python3 -B solvers/solve.py --solver native solvers/examples/sat.cnf
 python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
 python3 -B research-notes/check.py</code></pre>
-<p><a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Original solvers</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc/">SCC solver guide</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/CHECKS.md">Reproduce Paper 06</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/RUNNING.md">Run guide</a></p>
+<p><a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Original solvers</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc/">SCC solver guide</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/CHECKS.md">Reproduce Paper 06</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/07/CHECKS.md">Reproduce Paper 07</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/RUNNING.md">Run guide</a></p>
 <p><a id="research-references"></a> <a id="7-research-references"></a> <a id="research-papers"></a> <a id="4-research-papers-by-focus-area"></a> <a id="roadmap"></a></p>
 <h2 id="research-references-and-historical-letters">Research references</h2>
 <p><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/README.md">Research library</a> · <a href="https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-papers">Papers by focus area</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Research roadmap</a> · <a href="https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-references">Full bibliography</a> · <a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">Cook’s statement of P versus NP</a></p>

@@ -1,0 +1,372 @@
+{
+  "code": "97007c006a000000000000000000000000000000000000006a030000000000000000000000000000000000007c017c02ab020000000000007d047c048046740500000000000000007c017c026401ab0300000000000001007c006a06000000000000000000000000000000000000800f74090000000000000000ab000000000000007c005f0300000000000000007c006a060000000000000000000000000000000000006a0b0000000000000000000000000000000000007c017c027c03ac02ab030000000000005300740c00000000000000006a0f000000000000000000000000000000000000741000000000000000006403ab020000000000007c0464043c0000007c0372417c046405190000007d0564067c056a1300000000000000000000000000000000000064076900ab020000000000007600720364087d066e0964097c05640a190000009b00640b9d037d06640c7c047600720f640d7c04640c19000000640e190000009b00640f9d037c067a0000007d067c0664107a00000067017c0464113c0000007c045300",
+  "decoded": [
+    {
+      "offset": 0,
+      "op": "RESUME",
+      "arg": 0,
+      "meaning": "",
+      "word": "Resume",
+      "before": 0,
+      "after": 0,
+      "caches": 0
+    },
+    {
+      "offset": 2,
+      "op": "LOAD_FAST",
+      "arg": 0,
+      "meaning": "self",
+      "word": "Read SelfVar",
+      "before": 0,
+      "after": 1,
+      "caches": 0
+    },
+    {
+      "offset": 4,
+      "op": "LOAD_ATTR",
+      "arg": 0,
+      "meaning": "_checker",
+      "word": "Field ToChecker",
+      "before": 1,
+      "after": 1,
+      "caches": 9
+    },
+    {
+      "offset": 24,
+      "op": "LOAD_ATTR",
+      "arg": 3,
+      "meaning": "NULL|self + solve_certified",
+      "word": "Field ToCertified",
+      "before": 1,
+      "after": 2,
+      "caches": 9
+    },
+    {
+      "offset": 44,
+      "op": "LOAD_FAST",
+      "arg": 1,
+      "meaning": "n",
+      "word": "Read CountVar",
+      "before": 2,
+      "after": 3,
+      "caches": 0
+    },
+    {
+      "offset": 46,
+      "op": "LOAD_FAST",
+      "arg": 2,
+      "meaning": "rows",
+      "word": "Read RowsVar",
+      "before": 3,
+      "after": 4,
+      "caches": 0
+    },
+    {
+      "offset": 48,
+      "op": "CALL",
+      "arg": 2,
+      "meaning": "",
+      "word": "Call 2",
+      "before": 4,
+      "after": 1,
+      "caches": 3
+    },
+    {
+      "offset": 56,
+      "op": "STORE_FAST",
+      "arg": 4,
+      "meaning": "answer",
+      "word": "Save AnswerVar",
+      "before": 1,
+      "after": 0,
+      "caches": 0
+    },
+    {
+      "offset": 58,
+      "op": "LOAD_FAST",
+      "arg": 4,
+      "meaning": "answer",
+      "word": "Read AnswerVar",
+      "before": 0,
+      "after": 1,
+      "caches": 0
+    },
+    {
+      "offset": 60,
+      "op": "POP_JUMP_IF_NOT_NONE",
+      "arg": 70,
+      "meaning": "to 202",
+      "word": "IfPresent 22",
+      "before": 1,
+      "after": 0,
+      "caches": 0
+    },
+    {
+      "offset": 62,
+      "op": "LOAD_GLOBAL",
+      "arg": 5,
+      "meaning": "NULL + validate_fallback",
+      "word": "Global Verify",
+      "before": 0,
+      "after": 2,
+      "caches": 4
+    },
+    {
+      "offset": 72,
+      "op": "LOAD_FAST",
+      "arg": 1,
+      "meaning": "n",
+      "word": "Read CountVar",
+      "before": 2,
+      "after": 3,
+      "caches": 0
+    },
+    {
+      "offset": 74,
+      "op": "LOAD_FAST",
+      "arg": 2,
+      "meaning": "rows",
+      "word": "Read RowsVar",
+      "before": 3,
+      "after": 4,
+      "caches": 0
+    },
+    {
+      "offset": 76,
+      "op": "LOAD_CONST",
+      "arg": 1,
+      "meaning": "128",
+      "word": "Constant 128",
+      "before": 4,
+      "after": 5,
+      "caches": 0
+    },
+    {
+      "offset": 78,
+      "op": "CALL",
+      "arg": 3,
+      "meaning": "",
+      "word": "Call 3",
+      "before": 5,
+      "after": 1,
+      "caches": 3
+    },
+    {
+      "offset": 86,
+      "op": "POP_TOP",
+      "arg": null,
+      "meaning": "",
+      "word": "Drop",
+      "before": 1,
+      "after": 0,
+      "caches": 0
+    },
+    {
+      "offset": 88,
+      "op": "LOAD_FAST",
+      "arg": 0,
+      "meaning": "self",
+      "word": "Read SelfVar",
+      "before": 0,
+      "after": 1,
+      "caches": 0
+    },
+    {
+      "offset": 90,
+      "op": "LOAD_ATTR",
+      "arg": 6,
+      "meaning": "_original",
+      "word": "Field ToOriginal",
+      "before": 1,
+      "after": 1,
+      "caches": 9
+    },
+    {
+      "offset": 110,
+      "op": "POP_JUMP_IF_NOT_NONE",
+      "arg": 15,
+      "meaning": "to 142",
+      "word": "IfPresent 4",
+      "before": 1,
+      "after": 0,
+      "caches": 0
+    },
+    {
+      "offset": 112,
+      "op": "LOAD_GLOBAL",
+      "arg": 9,
+      "meaning": "NULL + _original_unified",
+      "word": "Global NewUnified",
+      "before": 0,
+      "after": 2,
+      "caches": 4
+    },
+    {
+      "offset": 122,
+      "op": "CALL",
+      "arg": 0,
+      "meaning": "",
+      "word": "Call 0",
+      "before": 2,
+      "after": 1,
+      "caches": 3
+    },
+    {
+      "offset": 130,
+      "op": "LOAD_FAST",
+      "arg": 0,
+      "meaning": "self",
+      "word": "Read SelfVar",
+      "before": 1,
+      "after": 2,
+      "caches": 0
+    },
+    {
+      "offset": 132,
+      "op": "STORE_ATTR",
+      "arg": 3,
+      "meaning": "_original",
+      "word": "WriteOriginal",
+      "before": 2,
+      "after": 0,
+      "caches": 4
+    },
+    {
+      "offset": 142,
+      "op": "LOAD_FAST",
+      "arg": 0,
+      "meaning": "self",
+      "word": "Read SelfVar",
+      "before": 0,
+      "after": 1,
+      "caches": 0
+    },
+    {
+      "offset": 144,
+      "op": "LOAD_ATTR",
+      "arg": 6,
+      "meaning": "_original",
+      "word": "Field ToOriginal",
+      "before": 1,
+      "after": 1,
+      "caches": 9
+    },
+    {
+      "offset": 164,
+      "op": "LOAD_ATTR",
+      "arg": 11,
+      "meaning": "NULL|self + solve",
+      "word": "Field ToSolve",
+      "before": 1,
+      "after": 2,
+      "caches": 9
+    },
+    {
+      "offset": 184,
+      "op": "LOAD_FAST",
+      "arg": 1,
+      "meaning": "n",
+      "word": "Read CountVar",
+      "before": 2,
+      "after": 3,
+      "caches": 0
+    },
+    {
+      "offset": 186,
+      "op": "LOAD_FAST",
+      "arg": 2,
+      "meaning": "rows",
+      "word": "Read RowsVar",
+      "before": 3,
+      "after": 4,
+      "caches": 0
+    },
+    {
+      "offset": 188,
+      "op": "LOAD_FAST",
+      "arg": 3,
+      "meaning": "trace",
+      "word": "Read TraceVar",
+      "before": 4,
+      "after": 5,
+      "caches": 0
+    },
+    {
+      "offset": 190,
+      "op": "KW_NAMES",
+      "arg": 2,
+      "meaning": "('trace',)",
+      "word": "TraceKeyword",
+      "before": 5,
+      "after": 5,
+      "caches": 0
+    },
+    {
+      "offset": 192,
+      "op": "CALL",
+      "arg": 3,
+      "meaning": "",
+      "word": "Call 3",
+      "before": 5,
+      "after": 1,
+      "caches": 3
+    },
+    {
+      "offset": 200,
+      "op": "RETURN_VALUE",
+      "arg": null,
+      "meaning": "",
+      "word": "Return",
+      "before": 1,
+      "after": 0,
+      "caches": 0
+    }
+  ],
+  "mutations": [
+    [
+      "self._checker.solve_certified(n, rows)",
+      "self._checker.solve_certified(rows, n)",
+      "changed"
+    ],
+    [
+      "self._original.solve(n, rows",
+      "self._original.solve(rows, n",
+      "changed"
+    ],
+    [
+      "if answer is None:",
+      "if answer is not None:",
+      "rejected"
+    ],
+    [
+      "if self._original is None:",
+      "if self._original is not None:",
+      "rejected"
+    ],
+    [
+      "validate_fallback(n, rows,",
+      "validate_fallback(rows, n,",
+      "changed"
+    ],
+    [
+      "return self._original.solve(n, rows",
+      "return self._original.solve(n, ()",
+      "rejected"
+    ],
+    [
+      "self._checker.solve_certified(n, rows)",
+      "self._checker.solve_certified(n, ())",
+      "rejected"
+    ],
+    [
+      "trace=trace)",
+      "trace=False)",
+      "rejected"
+    ],
+    [
+      "validate_fallback(n, rows, 128)",
+      "validate_fallback(n, rows, 256)",
+      "changed"
+    ]
+  ]
+}

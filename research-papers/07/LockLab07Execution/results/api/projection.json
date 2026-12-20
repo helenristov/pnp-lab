@@ -1,0 +1,50 @@
+{
+  "Adapter": {
+    "file": "solvers/engine/adapter.py",
+    "lines": [
+      9,
+      19
+    ],
+    "statements": 8
+  },
+  "NativeAdapter": {
+    "file": "solvers/engine/solver/locklab.py",
+    "lines": [
+      95,
+      111
+    ],
+    "statements": 11
+  },
+  "NativeFast": {
+    "file": "solvers/fast.py",
+    "lines": [
+      22,
+      31
+    ],
+    "statements": 7
+  },
+  "Nentry": {
+    "file": "solvers/scc/native_scc.py",
+    "lines": [
+      59,
+      73
+    ],
+    "statements": 8
+  },
+  "Uentry": {
+    "file": "solvers/scc/unified_scc.py",
+    "lines": [
+      41,
+      59
+    ],
+    "statements": 5
+  },
+  "Unified": {
+    "file": "benchmarks/unified/locklab.py",
+    "lines": [
+      94,
+      112
+    ],
+    "statements": 12
+  }
+}

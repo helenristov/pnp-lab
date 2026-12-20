@@ -50,4 +50,12 @@ Why can a formula be easy to satisfy yet expensive to represent exactly? On nine
 
 **[Read the PDF](06/LockLab-Repair-Verification.pdf)** · [Results and supporting notes](06/) · [LaTeX](06/LockLab-Repair-Verification.tex) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/06/LockLab-Repair-Verification-Source.zip)
 
+## 07 · [Formal verification of Unified-SCC and Native-SCC](07/)
+
+**Helena Ristov** · Working paper pending independent review · 20 December 2026 · 22 pages
+
+What happens when binary certification fails? The paper proves correctness and termination for the specified procedures. A separate [Coq proof](07/LockLab07Execution/Bridge.v) shows that a modeled fallback returning UNSAT excludes every solution of the original formula. All [9,438 solver decisions](07/checks/combined.json) agreed with the reference checks. Establishing that every actual Python and C++ execution returning UNSAT after a decline fits the model remains open.
+
+**[Read the PDF](07/LockLab-07-Formal-Verification.pdf)** · [Results and supporting notes](07/) · [LaTeX](07/LockLab-07-Formal-Verification.tex) · [Full verification package (ZIP)](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/07/LockLab-07-Review-Package.zip)
+
 All manuscripts are working papers pending independent review.

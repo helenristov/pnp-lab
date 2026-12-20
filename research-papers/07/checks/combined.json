@@ -1,0 +1,43 @@
+{
+  "all_runs": {
+    "calls": 9438,
+    "fallback_SAT": 8060,
+    "fallback_UNSAT": 274,
+    "runs_with_main_splits": 82,
+    "scc_SAT": 1050,
+    "scc_UNSAT": 54
+  },
+  "configurations": {
+    "Native-SCC": {
+      "calls": 3154,
+      "fallback_SAT": 2692,
+      "fallback_UNSAT": 94,
+      "runs_with_main_splits": 38,
+      "scc_SAT": 350,
+      "scc_UNSAT": 18
+    },
+    "Native-SCC+rewrite": {
+      "calls": 3154,
+      "fallback_SAT": 2692,
+      "fallback_UNSAT": 94,
+      "runs_with_main_splits": 6,
+      "scc_SAT": 350,
+      "scc_UNSAT": 18
+    },
+    "Unified-SCC": {
+      "calls": 3130,
+      "fallback_SAT": 2676,
+      "fallback_UNSAT": 86,
+      "runs_with_main_splits": 38,
+      "scc_SAT": 350,
+      "scc_UNSAT": 18
+    }
+  },
+  "primary_calls": 9342,
+  "supplementary_calls": 96,
+  "truth_table_repairs": {
+    "block_repairs": 24,
+    "guarded_repairs": 46,
+    "single_repairs": 816
+  }
+}

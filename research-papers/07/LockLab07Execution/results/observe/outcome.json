@@ -1,0 +1,56 @@
+{
+  "checker_declines": 24,
+  "loaded_code": {
+    "benchmarks/unified/locklab.py": [
+      "Solver.solve",
+      "4dbc423bb2db3e5cfeaf0778f864bb03e47890932b6ceb478e0eb7c37e64afe2"
+    ],
+    "solvers/engine/adapter.py": [
+      "Adapter.solve",
+      "662231a566a5acdeddb5ee3714cecefb164fdd4f7fdff16e550e0cde0449a2b6"
+    ],
+    "solvers/engine/solver/locklab.py": [
+      "Solver.solve",
+      "447f8018698f94e70fe5747cb0eaef409e4d4700009c0b276a295f3eddf1bfb4"
+    ],
+    "solvers/fast.py": [
+      "Fast.solve",
+      "4592172f49a31d3605c9a10529bb13a6b3d7874b3ff98ab9d1a28b34748291c9"
+    ],
+    "solvers/scc/_backend.py": [
+      "Checker.solve_certified",
+      "be5409f891dd0d19b5f962927feed37a171dd6d727d5b9b2ee860cc61e59461a"
+    ],
+    "solvers/scc/native_scc.py": [
+      "NativeSCC.solve",
+      "d31974c7f082d9fbb1b2e6281b52dce744359210f0f2af6aeb8d9c978d74dbeb"
+    ],
+    "solvers/scc/unified_scc.py": [
+      "UnifiedSCC.solve",
+      "26b1af37a00d289573d08ad85df845d5cd6ff78fa657cb220052813240dd744d"
+    ]
+  },
+  "observation_sha256": "3dc7d735cef01b4bcfa6e6a95a0231881800fa3789f10e9662cd68f54b7bb269",
+  "observed_rows": 96,
+  "opcode_events": 712,
+  "pins": {
+    "benchmarks/unified/locklab.cpp": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b",
+    "benchmarks/unified/locklab.py": "cbe054849f9c222546c5282cd7bf9152d47986b2cc22b5663cf035d19668683a",
+    "solvers/engine/adapter.py": "ffccd0ab83b8dc9e653d13ee6da65cef215863ec6ace031da852ff19056446d0",
+    "solvers/engine/legacy/pairpass.py": "1537599a167a4612318398861731d9fd32d6244db61407c93154781ada59e6aa",
+    "solvers/engine/solver/locklab.cpp": "ff9b3f60cbe86560585db3106ab73d7d9c1a2f68381db75e3d23cfa4ec607325",
+    "solvers/engine/solver/locklab.py": "237e4d2f491c6e9ba2b808359a92a27998d3356e3894ce4f8db47716a1158861",
+    "solvers/engine/variants.py": "c103345f703fc6ebc8e45b0dc61e3b5e345ea47eadb6574aef22a9202ddfaf86",
+    "solvers/fast.py": "9dc87ec43b6cc7abcb5f4ec9c6a7974035c63b437d3cf349042e844448a511e1",
+    "solvers/pack.cpp": "e728048c8df34d9166ddbdbb66028800a470fd3a190fc950c3cc13df3e4ee4dc",
+    "solvers/scc/_backend.py": "3f72a5437fe9123db30f81c369d9abc7bb2958b4be56d50ff6ce2d810d6e5ea3",
+    "solvers/scc/_binary_coverage.py": "d861aec28f9b39be230744cfede0cdcdc5833594bdc1a104c46c982082a4e68c",
+    "solvers/scc/build_backend.py": "929fe7eceecfb7937db3d1499319cfee4201d9ce21e9c8800a20a91b093306c1",
+    "solvers/scc/certfast.cpp": "6f230e13f39ab92a7ddb7f668da2b16b9aa3ff5e0e3a34b4eb14a34d2dd29f7b",
+    "solvers/scc/native_scc.py": "22a4cf02fdc747bb09dd24545d24d927032d4429dc7bad5cbe1ffb88cbaf7d09",
+    "solvers/scc/unified_scc.py": "4d01d842dac1f1387439bdce3b00ebefd02dbddf0afc4aa011194c4171c8e51a"
+  },
+  "traced": 24,
+  "untraced": 12,
+  "words_each_snapshot": 448
+}

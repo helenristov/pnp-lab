@@ -1,0 +1,14 @@
+Definition index (p:I.Pattern) := let '(x,y,z):=p in
+  weight x + 2 * weight y + 4 * weight z.
+Definition constant (z:option nat) (rhs:bool) :=
+  match z with
+  | Some _ => if rhs then 105 else 150
+  | None => if rhs then 9 else 6
+  end.
+Definition locations := [0;1;2;3;4;5;6;7].
+Inductive Lane := First | Second | Third.
+Definition shift (d:Lane) := match d with First=>1 | Second=>2 | Third=>4 end.
+Definition expand (i j k w:nat) : E.Word :=
+  fun t => (Nat.testbit w 0 && Nat.eqb t i) ||
+           (Nat.testbit w 1 && Nat.eqb t j) ||
+           (Nat.testbit w 2 && Nat.eqb t k).

@@ -1,0 +1,27 @@
+{
+  "changed_expressions": 9,
+  "coq_source_sha256": "fee090b8552bf932a801b788614ec1ca7204236c203b69c0c6c107211b79bfaf",
+  "matched_sha256": "b7fae9d7d189f62185d297da02c849f9f06a7886d0fc80ad8d9c1428af828bce",
+  "normalized_body_sha256": "b8d002a28d1636e6143e6caeb9585bb43ca17cdc557a7c6251009a1f09ed3740",
+  "transcript_sha256": "b1609247af60c0a70fb817378b5b3829b5e6d46862fee5f19a42cf6887b74ce7",
+  "widths": {
+    "128": {
+      "appended_pairs": 2410,
+      "cases": 400,
+      "driver_sha256": "cf4e5d6fab1dacdfb67d98a6a8863a8995b6737f76a2eea328e61dc60074eb5b",
+      "equations": 931
+    },
+    "256": {
+      "appended_pairs": 2410,
+      "cases": 400,
+      "driver_sha256": "b8da0d4d02ba3da9019fc396d5eac88f062fb3d4c23b308b215ccaa989f081c3",
+      "equations": 931
+    },
+    "64": {
+      "appended_pairs": 2410,
+      "cases": 400,
+      "driver_sha256": "cf4e5d6fab1dacdfb67d98a6a8863a8995b6737f76a2eea328e61dc60074eb5b",
+      "equations": 931
+    }
+  }
+}

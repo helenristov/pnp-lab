@@ -1,0 +1,872 @@
+{
+ "arcs": [
+  [
+   0,
+   "Silent",
+   1
+  ],
+  [
+   1,
+   "Collect",
+   2
+  ],
+  [
+   2,
+   "Silent",
+   3
+  ],
+  [
+   2,
+   "Silent",
+   4
+  ],
+  [
+   3,
+   "Silent",
+   4
+  ],
+  [
+   4,
+   "Silent",
+   15
+  ],
+  [
+   5,
+   "UnitZero",
+   6
+  ],
+  [
+   5,
+   "Silent",
+   8
+  ],
+  [
+   6,
+   "Zero",
+   7
+  ],
+  [
+   8,
+   "Silent",
+   9
+  ],
+  [
+   8,
+   "Multi",
+   15
+  ],
+  [
+   9,
+   "Hit",
+   10
+  ],
+  [
+   9,
+   "Silent",
+   11
+  ],
+  [
+   10,
+   "Silent",
+   15
+  ],
+  [
+   11,
+   "Taken",
+   12
+  ],
+  [
+   11,
+   "Assign",
+   14
+  ],
+  [
+   12,
+   "Zero",
+   13
+  ],
+  [
+   14,
+   "Silent",
+   15
+  ],
+  [
+   15,
+   "Silent",
+   5
+  ],
+  [
+   15,
+   "ScanDone",
+   16
+  ],
+  [
+   16,
+   "Silent",
+   17
+  ],
+  [
+   16,
+   "NoEq",
+   34
+  ],
+  [
+   17,
+   "FailEq",
+   18
+  ],
+  [
+   17,
+   "LiveEq",
+   22
+  ],
+  [
+   18,
+   "Silent",
+   19
+  ],
+  [
+   18,
+   "Silent",
+   20
+  ],
+  [
+   19,
+   "Silent",
+   20
+  ],
+  [
+   20,
+   "Zero",
+   21
+  ],
+  [
+   22,
+   "Win",
+   23
+  ],
+  [
+   22,
+   "Silent",
+   27
+  ],
+  [
+   23,
+   "Silent",
+   24
+  ],
+  [
+   23,
+   "Silent",
+   25
+  ],
+  [
+   24,
+   "Silent",
+   25
+  ],
+  [
+   25,
+   "One",
+   26
+  ],
+  [
+   27,
+   "Silent",
+   28
+  ],
+  [
+   27,
+   "Silent",
+   29
+  ],
+  [
+   28,
+   "Silent",
+   29
+  ],
+  [
+   29,
+   "Silent",
+   30
+  ],
+  [
+   29,
+   "Silent",
+   33
+  ],
+  [
+   30,
+   "Silent",
+   31
+  ],
+  [
+   30,
+   "Silent",
+   32
+  ],
+  [
+   31,
+   "Silent",
+   32
+  ],
+  [
+   32,
+   "Silent",
+   33
+  ],
+  [
+   33,
+   "Silent",
+   34
+  ],
+  [
+   34,
+   "FailInit",
+   35
+  ],
+  [
+   34,
+   "NativeInit",
+   37
+  ],
+  [
+   35,
+   "Zero",
+   36
+  ],
+  [
+   37,
+   "Silent",
+   38
+  ],
+  [
+   37,
+   "Silent",
+   41
+  ],
+  [
+   38,
+   "Silent",
+   39
+  ],
+  [
+   38,
+   "Silent",
+   41
+  ],
+  [
+   39,
+   "Silent",
+   40
+  ],
+  [
+   39,
+   "Silent",
+   41
+  ],
+  [
+   40,
+   "Silent",
+   41
+  ],
+  [
+   41,
+   "Enter",
+   42
+  ],
+  [
+   41,
+   "Skip",
+   82
+  ],
+  [
+   42,
+   "Silent",
+   80
+  ],
+  [
+   43,
+   "Silent",
+   75
+  ],
+  [
+   44,
+   "Silent",
+   45
+  ],
+  [
+   44,
+   "Silent",
+   46
+  ],
+  [
+   45,
+   "Silent",
+   75
+  ],
+  [
+   46,
+   "Silent",
+   74
+  ],
+  [
+   47,
+   "FirstLost",
+   48
+  ],
+  [
+   47,
+   "FirstOK",
+   55
+  ],
+  [
+   48,
+   "ForceLost",
+   49
+  ],
+  [
+   48,
+   "Forced",
+   51
+  ],
+  [
+   49,
+   "Zero",
+   50
+  ],
+  [
+   51,
+   "Win",
+   52
+  ],
+  [
+   51,
+   "Silent",
+   54
+  ],
+  [
+   52,
+   "One",
+   53
+  ],
+  [
+   54,
+   "Silent",
+   75
+  ],
+  [
+   55,
+   "Silent",
+   69
+  ],
+  [
+   56,
+   "DoublyLost",
+   57
+  ],
+  [
+   56,
+   "Silent",
+   64
+  ],
+  [
+   57,
+   "ForceLost",
+   58
+  ],
+  [
+   57,
+   "Forced",
+   60
+  ],
+  [
+   58,
+   "Zero",
+   59
+  ],
+  [
+   60,
+   "Win",
+   61
+  ],
+  [
+   60,
+   "Silent",
+   63
+  ],
+  [
+   61,
+   "One",
+   62
+  ],
+  [
+   63,
+   "Silent",
+   73
+  ],
+  [
+   64,
+   "Silent",
+   65
+  ],
+  [
+   64,
+   "Silent",
+   69
+  ],
+  [
+   65,
+   "Silent",
+   66
+  ],
+  [
+   65,
+   "Silent",
+   67
+  ],
+  [
+   66,
+   "Silent",
+   67
+  ],
+  [
+   67,
+   "Learn",
+   68
+  ],
+  [
+   68,
+   "Silent",
+   69
+  ],
+  [
+   69,
+   "Silent",
+   70
+  ],
+  [
+   69,
+   "Silent",
+   72
+  ],
+  [
+   70,
+   "Silent",
+   71
+  ],
+  [
+   70,
+   "Silent",
+   72
+  ],
+  [
+   71,
+   "Silent",
+   72
+  ],
+  [
+   72,
+   "Silent",
+   56
+  ],
+  [
+   72,
+   "Drop",
+   73
+  ],
+  [
+   73,
+   "Silent",
+   75
+  ],
+  [
+   73,
+   "Silent",
+   74
+  ],
+  [
+   74,
+   "Silent",
+   47
+  ],
+  [
+   74,
+   "Silent",
+   75
+  ],
+  [
+   75,
+   "Silent",
+   76
+  ],
+  [
+   75,
+   "Silent",
+   78
+  ],
+  [
+   76,
+   "Silent",
+   77
+  ],
+  [
+   76,
+   "Silent",
+   78
+  ],
+  [
+   77,
+   "Silent",
+   78
+  ],
+  [
+   78,
+   "Silent",
+   44
+  ],
+  [
+   78,
+   "Silent",
+   79
+  ],
+  [
+   79,
+   "Silent",
+   81
+  ],
+  [
+   79,
+   "Silent",
+   80
+  ],
+  [
+   80,
+   "Silent",
+   43
+  ],
+  [
+   80,
+   "Silent",
+   81
+  ],
+  [
+   81,
+   "Leave",
+   82
+  ],
+  [
+   82,
+   "Search",
+   83
+  ]
+ ],
+ "events": {
+  "183": [
+   "if (retval.31 != 0) goto <D.82403>; else goto <D.82404>;",
+   "UnitZero _"
+  ],
+  "185": [
+   "D.82405 = 0;",
+   "Zero"
+  ],
+  "192": [
+   "if (retval.32 != 0) goto <D.82407>; else goto <D.82408>;",
+   "_ Multi"
+  ],
+  "207": [
+   "if (retval.33 != 0) goto <D.82412>; else goto <D.82413>;",
+   "Hit _"
+  ],
+  "222": [
+   "if (retval.34 != 0) goto <D.82415>; else goto <D.82416>;",
+   "Taken Assign"
+  ],
+  "224": [
+   "D.82405 = 0;",
+   "Zero"
+  ],
+  "254": [
+   "if (retval.35 != 0) goto <D.71093>; else goto <D.71091>;",
+   "_ ScanDone"
+  ],
+  "267": [
+   "if (retval.36 != 0) goto <D.82420>; else goto <D.82421>;",
+   "_ NoEq"
+  ],
+  "289": [
+   "if (retval.37 != 0) goto <D.82423>; else goto <D.82424>;",
+   "FailEq LiveEq"
+  ],
+  "329": [
+   "D.82405 = 0;",
+   "Zero"
+  ],
+  "334": [
+   "if (retval.38 != 0) goto <D.82429>; else goto <D.82430>;",
+   "Win _"
+  ],
+  "374": [
+   "D.82405 = 1;",
+   "One"
+  ],
+  "452": [
+   "if (retval.40 != 0) goto <D.82446>; else goto <D.82447>;",
+   "FailInit NativeInit"
+  ],
+  "454": [
+   "D.82405 = 0;",
+   "Zero"
+  ],
+  "482": [
+   "if (retval.41 != 0) goto <D.82455>; else goto <D.82456>;",
+   "Enter Skip"
+  ],
+  "565": [
+   "if (retval.44 != 0) goto <D.82461>; else goto <D.82462>;",
+   "FirstLost FirstOK"
+  ],
+  "570": [
+   "if (retval.45 != 0) goto <D.82465>; else goto <D.82466>;",
+   "ForceLost Forced"
+  ],
+  "572": [
+   "D.82405 = 0;",
+   "Zero"
+  ],
+  "577": [
+   "if (_35 != 0) goto <D.82467>; else goto <D.82468>;",
+   "Win _"
+  ],
+  "579": [
+   "D.82405 = 1;",
+   "One"
+  ],
+  "58": [
+   "{anonymous}::Engine::extract (this);",
+   "Collect"
+  ],
+  "628": [
+   "if (_38 != 0) goto <D.82470>; else goto <D.82471>;",
+   "DoublyLost _"
+  ],
+  "633": [
+   "if (retval.46 != 0) goto <D.82474>; else goto <D.82475>;",
+   "ForceLost Forced"
+  ],
+  "635": [
+   "D.82405 = 0;",
+   "Zero"
+  ],
+  "640": [
+   "if (_40 != 0) goto <D.82476>; else goto <D.82477>;",
+   "Win _"
+  ],
+  "642": [
+   "D.82405 = 1;",
+   "One"
+  ],
+  "662": [
+   "{anonymous}::Engine::add (this, D.82480);",
+   "Learn"
+  ],
+  "693": [
+   "if (retval.47 != 0) goto <D.71103>; else goto <D.71101>;",
+   "_ Drop"
+  ],
+  "773": [
+   "goto <D.82500>;",
+   "Leave"
+  ],
+  "780": [
+   "D.82405 = {anonymous}::Engine::search (this, initial, 0);",
+   "Search"
+  ]
+ },
+ "original_lines": 765,
+ "reachable_lines": 758,
+ "returns": [
+  7,
+  13,
+  21,
+  26,
+  36,
+  50,
+  53,
+  59,
+  62,
+  83
+ ],
+ "sites": [
+  1,
+  58,
+  60,
+  155,
+  177,
+  183,
+  185,
+  187,
+  192,
+  207,
+  210,
+  222,
+  224,
+  226,
+  247,
+  254,
+  267,
+  289,
+  292,
+  325,
+  329,
+  331,
+  334,
+  337,
+  370,
+  374,
+  376,
+  379,
+  383,
+  387,
+  397,
+  400,
+  428,
+  438,
+  452,
+  454,
+  456,
+  460,
+  464,
+  474,
+  477,
+  482,
+  492,
+  514,
+  531,
+  534,
+  554,
+  565,
+  570,
+  572,
+  574,
+  577,
+  579,
+  581,
+  584,
+  601,
+  628,
+  633,
+  635,
+  637,
+  640,
+  642,
+  644,
+  647,
+  649,
+  654,
+  657,
+  662,
+  669,
+  683,
+  685,
+  688,
+  693,
+  710,
+  720,
+  740,
+  742,
+  745,
+  750,
+  761,
+  769,
+  773,
+  780,
+  781
+ ],
+ "stages": [
+  "Inlet",
+  "Inlet",
+  "Units",
+  "Units",
+  "Units",
+  "Units",
+  "Fail",
+  "Done",
+  "Units",
+  "Units",
+  "Units",
+  "Units",
+  "Fail",
+  "Done",
+  "Units",
+  "Units",
+  "Algebra",
+  "Algebra",
+  "Fail",
+  "Fail",
+  "Fail",
+  "Done",
+  "Prepare",
+  "Success",
+  "Success",
+  "Success",
+  "Done",
+  "Prepare",
+  "Prepare",
+  "Prepare",
+  "Prepare",
+  "Prepare",
+  "Prepare",
+  "Prepare",
+  "Prepare",
+  "Fail",
+  "Done",
+  "Gate",
+  "Gate",
+  "Gate",
+  "Gate",
+  "Gate",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Fail",
+  "Done",
+  "Pairs",
+  "Success",
+  "Done",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Fail",
+  "Done",
+  "Pairs",
+  "Success",
+  "Done",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Pairs",
+  "Tail",
+  "Done"
+ ]
+}

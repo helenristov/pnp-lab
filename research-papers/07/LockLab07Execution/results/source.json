@@ -1,0 +1,466 @@
+{
+  "api": {
+    "builds": {
+      "128": {
+        "arcs": 245,
+        "backs": 1,
+        "cpp_sha256": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b",
+        "live_histories": 300,
+        "return_sites": 5,
+        "vertices": 237
+      },
+      "256": {
+        "arcs": 269,
+        "backs": 1,
+        "cpp_sha256": "b7fae9d7d189f62185d297da02c849f9f06a7886d0fc80ad8d9c1428af828bce",
+        "live_histories": 316,
+        "return_sites": 5,
+        "vertices": 260
+      },
+      "64": {
+        "arcs": 221,
+        "backs": 1,
+        "cpp_sha256": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b",
+        "live_histories": 272,
+        "return_sites": 5,
+        "vertices": 213
+      }
+    },
+    "decoder_mutations": 6,
+    "gimple_mutations": 6,
+    "pinned_files": 14,
+    "proof_sha256": "ab6c36ddb0b59f2c35a2cb46a15fe2b2233d6c958ca9e3354ba2babb39bf0fe6"
+  },
+  "commit": "476670a17efd81ee4e2e1e8d944432db8da66141",
+  "extract": {
+    "changed_expressions": 9,
+    "coq_source_sha256": "fee090b8552bf932a801b788614ec1ca7204236c203b69c0c6c107211b79bfaf",
+    "matched_sha256": "b7fae9d7d189f62185d297da02c849f9f06a7886d0fc80ad8d9c1428af828bce",
+    "normalized_body_sha256": "b8d002a28d1636e6143e6caeb9585bb43ca17cdc557a7c6251009a1f09ed3740",
+    "transcript_sha256": "b1609247af60c0a70fb817378b5b3829b5e6d46862fee5f19a42cf6887b74ce7",
+    "widths": {
+      "128": {
+        "appended_pairs": 2410,
+        "cases": 400,
+        "driver_sha256": "cf4e5d6fab1dacdfb67d98a6a8863a8995b6737f76a2eea328e61dc60074eb5b",
+        "equations": 931
+      },
+      "256": {
+        "appended_pairs": 2410,
+        "cases": 400,
+        "driver_sha256": "b8da0d4d02ba3da9019fc396d5eac88f062fb3d4c23b308b215ccaa989f081c3",
+        "equations": 931
+      },
+      "64": {
+        "appended_pairs": 2410,
+        "cases": 400,
+        "driver_sha256": "cf4e5d6fab1dacdfb67d98a6a8863a8995b6737f76a2eea328e61dc60074eb5b",
+        "equations": 931
+      }
+    }
+  },
+  "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+  "input_sha256": "d3c34562b0e00f7309e036b250a384f2bc5bbdc177446845a2276565016e25b0",
+  "loader": {
+    "builds": {
+      "128": {
+        "addresses": {
+          "bytes_per_row": 32,
+          "mask": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          "sign": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              64
+            ]
+          ],
+          "steps": 31
+        },
+        "arcs": 245,
+        "controls": 7,
+        "epilogue": 32,
+        "events": [
+          [
+            43,
+            44,
+            "Reset"
+          ],
+          [
+            79,
+            80,
+            "Fetch"
+          ],
+          [
+            105,
+            106,
+            "Append"
+          ],
+          [
+            107,
+            108,
+            "Increment"
+          ],
+          [
+            109,
+            45,
+            "Enter"
+          ],
+          [
+            109,
+            110,
+            "Leave"
+          ],
+          [
+            112,
+            113,
+            "Invoke"
+          ]
+        ],
+        "guard_pc": 109,
+        "iteration": 51,
+        "prologue": 43
+      },
+      "256": {
+        "addresses": {
+          "bytes_per_row": 64,
+          "mask": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              64
+            ],
+            [
+              2,
+              128
+            ],
+            [
+              3,
+              192
+            ]
+          ],
+          "sign": [
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              64
+            ],
+            [
+              6,
+              128
+            ],
+            [
+              7,
+              192
+            ]
+          ],
+          "steps": 11
+        },
+        "arcs": 269,
+        "controls": 7,
+        "epilogue": 43,
+        "events": [
+          [
+            49,
+            50,
+            "Reset"
+          ],
+          [
+            67,
+            68,
+            "Fetch"
+          ],
+          [
+            109,
+            110,
+            "Append"
+          ],
+          [
+            117,
+            118,
+            "Increment"
+          ],
+          [
+            119,
+            51,
+            "Enter"
+          ],
+          [
+            119,
+            120,
+            "Leave"
+          ],
+          [
+            123,
+            124,
+            "Invoke"
+          ]
+        ],
+        "guard_pc": 119,
+        "iteration": 53,
+        "prologue": 49
+      },
+      "64": {
+        "addresses": {
+          "bytes_per_row": 16,
+          "mask": [
+            [
+              0,
+              0
+            ]
+          ],
+          "sign": [
+            [
+              1,
+              0
+            ]
+          ],
+          "steps": 11
+        },
+        "arcs": 221,
+        "controls": 7,
+        "epilogue": 28,
+        "events": [
+          [
+            43,
+            44,
+            "Reset"
+          ],
+          [
+            59,
+            60,
+            "Fetch"
+          ],
+          [
+            85,
+            86,
+            "Append"
+          ],
+          [
+            87,
+            88,
+            "Increment"
+          ],
+          [
+            89,
+            45,
+            "Enter"
+          ],
+          [
+            89,
+            90,
+            "Leave"
+          ],
+          [
+            92,
+            93,
+            "Invoke"
+          ]
+        ],
+        "guard_pc": 89,
+        "iteration": 31,
+        "prologue": 43
+      }
+    },
+    "sha256": "8f3c617505133f93c6b17f394369628607b6bc818bf5759c245389d700b621cd"
+  },
+  "observe": {
+    "checker_declines": 24,
+    "loaded_code": {
+      "benchmarks/unified/locklab.py": [
+        "Solver.solve",
+        "4dbc423bb2db3e5cfeaf0778f864bb03e47890932b6ceb478e0eb7c37e64afe2"
+      ],
+      "solvers/engine/adapter.py": [
+        "Adapter.solve",
+        "662231a566a5acdeddb5ee3714cecefb164fdd4f7fdff16e550e0cde0449a2b6"
+      ],
+      "solvers/engine/solver/locklab.py": [
+        "Solver.solve",
+        "447f8018698f94e70fe5747cb0eaef409e4d4700009c0b276a295f3eddf1bfb4"
+      ],
+      "solvers/fast.py": [
+        "Fast.solve",
+        "4592172f49a31d3605c9a10529bb13a6b3d7874b3ff98ab9d1a28b34748291c9"
+      ],
+      "solvers/scc/_backend.py": [
+        "Checker.solve_certified",
+        "be5409f891dd0d19b5f962927feed37a171dd6d727d5b9b2ee860cc61e59461a"
+      ],
+      "solvers/scc/native_scc.py": [
+        "NativeSCC.solve",
+        "d31974c7f082d9fbb1b2e6281b52dce744359210f0f2af6aeb8d9c978d74dbeb"
+      ],
+      "solvers/scc/unified_scc.py": [
+        "UnifiedSCC.solve",
+        "26b1af37a00d289573d08ad85df845d5cd6ff78fa657cb220052813240dd744d"
+      ]
+    },
+    "observation_sha256": "3dc7d735cef01b4bcfa6e6a95a0231881800fa3789f10e9662cd68f54b7bb269",
+    "observed_rows": 96,
+    "opcode_events": 712,
+    "pins": {
+      "benchmarks/unified/locklab.cpp": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b",
+      "benchmarks/unified/locklab.py": "cbe054849f9c222546c5282cd7bf9152d47986b2cc22b5663cf035d19668683a",
+      "solvers/engine/adapter.py": "ffccd0ab83b8dc9e653d13ee6da65cef215863ec6ace031da852ff19056446d0",
+      "solvers/engine/legacy/pairpass.py": "1537599a167a4612318398861731d9fd32d6244db61407c93154781ada59e6aa",
+      "solvers/engine/solver/locklab.cpp": "ff9b3f60cbe86560585db3106ab73d7d9c1a2f68381db75e3d23cfa4ec607325",
+      "solvers/engine/solver/locklab.py": "237e4d2f491c6e9ba2b808359a92a27998d3356e3894ce4f8db47716a1158861",
+      "solvers/engine/variants.py": "c103345f703fc6ebc8e45b0dc61e3b5e345ea47eadb6574aef22a9202ddfaf86",
+      "solvers/fast.py": "9dc87ec43b6cc7abcb5f4ec9c6a7974035c63b437d3cf349042e844448a511e1",
+      "solvers/pack.cpp": "e728048c8df34d9166ddbdbb66028800a470fd3a190fc950c3cc13df3e4ee4dc",
+      "solvers/scc/_backend.py": "3f72a5437fe9123db30f81c369d9abc7bb2958b4be56d50ff6ce2d810d6e5ea3",
+      "solvers/scc/_binary_coverage.py": "d861aec28f9b39be230744cfede0cdcdc5833594bdc1a104c46c982082a4e68c",
+      "solvers/scc/build_backend.py": "929fe7eceecfb7937db3d1499319cfee4201d9ce21e9c8800a20a91b093306c1",
+      "solvers/scc/certfast.cpp": "6f230e13f39ab92a7ddb7f668da2b16b9aa3ff5e0e3a34b4eb14a34d2dd29f7b",
+      "solvers/scc/native_scc.py": "22a4cf02fdc747bb09dd24545d24d927032d4429dc7bad5cbe1ffb88cbaf7d09",
+      "solvers/scc/unified_scc.py": "4d01d842dac1f1387439bdce3b00ebefd02dbddf0afc4aa011194c4171c8e51a"
+    },
+    "traced": 24,
+    "untraced": 12,
+    "words_each_snapshot": 448
+  },
+  "proof_sources": {
+    "Bridge.v": "ac768e013fc975a28e37c8f099e457e7279cc3589b9690b55000b0a21c8890e7",
+    "LockLab07Correspondence.v": "9c2b6c70c4765fffe3159713d0b8a76d2b64b123c4614a533c127dec5f00aabe",
+    "adapter/Adapter.v": "bd39909988a6fd10df790518ba8d10d6e8068ee7aeea4c6cf16c4dba25cb3cd8",
+    "extract/Extract.v": "fee090b8552bf932a801b788614ec1ca7204236c203b69c0c6c107211b79bfaf",
+    "loader/Loader.v": "8f3c617505133f93c6b17f394369628607b6bc818bf5759c245389d700b621cd",
+    "python/Python.v": "b219eb1fc583ff563a5a2802eb6737deecff4fe7962b62a2f911af628a3a1384",
+    "rank/Rank.v": "9becaad3a113606d9b08c1255a5d8303d5851d2bd4c9d8f4d1060ce44df24874",
+    "repair/Repair.v": "4b13c7a32954a68f875aee4b0159028da728f34c1997a93c2cf79fd6cea7ef7d",
+    "solve/Solve.v": "d0df1a1363310bd1f05c41662fee288ab9bf7d1c98505c029cacf33d9e49afa5",
+    "stack/Stack.v": "7c729a377c41ebac103b34d0ef4171eef8d41891257e6297ce4a4d60466d60f8"
+  },
+  "python": {
+    "pins": {
+      "benchmarks/unified/locklab.py": "cbe054849f9c222546c5282cd7bf9152d47986b2cc22b5663cf035d19668683a",
+      "solvers/scc/_scc_common.py": "c0ac241b8ffe5507880ecb3fe7ec17f113518accd3d88d199d4841940f699fbb",
+      "solvers/scc/native_scc.py": "22a4cf02fdc747bb09dd24545d24d927032d4429dc7bad5cbe1ffb88cbaf7d09",
+      "solvers/scc/unified_scc.py": "4d01d842dac1f1387439bdce3b00ebefd02dbddf0afc4aa011194c4171c8e51a"
+    },
+    "prefixes": {
+      "NativeSCC": {
+        "cache_words": 85,
+        "code_sha256": "d31974c7f082d9fbb1b2e6281b52dce744359210f0f2af6aeb8d9c978d74dbeb",
+        "controls": 9,
+        "opcodes": 35,
+        "return_offset": 238
+      },
+      "UnifiedSCC": {
+        "cache_words": 69,
+        "code_sha256": "26b1af37a00d289573d08ad85df845d5cd6ff78fa657cb220052813240dd744d",
+        "controls": 9,
+        "opcodes": 32,
+        "return_offset": 200
+      }
+    },
+    "proof_sha256": "b219eb1fc583ff563a5a2802eb6737deecff4fe7962b62a2f911af628a3a1384"
+  },
+  "rank": {
+    "builds": {
+      "matched": "b7fae9d7d189f62185d297da02c849f9f06a7886d0fc80ad8d9c1428af828bce",
+      "unified": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b"
+    },
+    "expressions_sha256": "697f59c99f47e5ddacec28130b3f4af43a31653d88eae37f58586c752a18ebfb",
+    "mutations": 18,
+    "projected_definitions": 5,
+    "queries": {
+      "128": {
+        "enumerate": "unsat",
+        "mutant_enumerate": "sat",
+        "mutant_row": "sat",
+        "row": "unsat"
+      },
+      "256": {
+        "enumerate": "unsat",
+        "mutant_enumerate": "sat",
+        "mutant_row": "sat",
+        "row": "unsat"
+      },
+      "64": {
+        "enumerate": "unsat",
+        "mutant_enumerate": "sat",
+        "mutant_row": "sat",
+        "row": "unsat"
+      }
+    }
+  },
+  "repair": {
+    "MatchedNative": {
+      "changes_detected": 82,
+      "compiled_operands": 11,
+      "methods": 4,
+      "operand_hash": "2a387f140742a08f8333f08afff8684079cb5a1373a054354c2b7105f8c38b19",
+      "sha256": "b7fae9d7d189f62185d297da02c849f9f06a7886d0fc80ad8d9c1428af828bce",
+      "tree_nodes": 82
+    },
+    "Unified": {
+      "changes_detected": 82,
+      "compiled_operands": 11,
+      "methods": 4,
+      "operand_hash": "2a387f140742a08f8333f08afff8684079cb5a1373a054354c2b7105f8c38b19",
+      "sha256": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b",
+      "tree_nodes": 82
+    }
+  },
+  "solve": {
+    "128": {
+      "back_edges": 1,
+      "dump_sha256": "f6b5c656fff10aa8898da464fb6cfe89f8d3ec3979de7a5069bf8928ed557e1d",
+      "edges": 48,
+      "nodes": 39,
+      "returns": 6
+    },
+    "256": {
+      "back_edges": 5,
+      "dump_sha256": "adab75eb51c5a3eafa847dd61bd09b811ea92cf8eb00bd3fc24b90dad6c1d5ff",
+      "edges": 112,
+      "nodes": 84,
+      "returns": 10
+    },
+    "64": {
+      "back_edges": 1,
+      "dump_sha256": "98ef8d42228c66aa94e4ec1d18b4ca8a515180870be27cc8ce565926fb9d31b8",
+      "edges": 48,
+      "nodes": 39,
+      "returns": 6
+    }
+  },
+  "stack": {
+    "NativeMatched": {
+      "calls": 216,
+      "driver_sha256": "384359f13e61ec9b11e1faab3b16551ce36fd95c6f9f3589228f895a764baabd",
+      "events_sha256": "eeea26f9180b4b1bf66c8ded7101a59f32b516f6e2392eb8b21a79f8724df87a",
+      "rejections": 19,
+      "source_sha256": "b7fae9d7d189f62185d297da02c849f9f06a7886d0fc80ad8d9c1428af828bce",
+      "statement_count": 76
+    },
+    "Unified": {
+      "calls": 216,
+      "driver_sha256": "d3faeb8f7555ce6ea44cebe918a5c3b48031d2480013633fcfe3cad98aa3c85a",
+      "events_sha256": "42ec478a626e921f6b6a8184c1aaa36af016d885edc636bbbe1fee313baede97",
+      "rejections": 19,
+      "source_sha256": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b",
+      "statement_count": 76
+    }
+  },
+  "z3": "4.13.3.0"
+}

@@ -1,0 +1,22 @@
+Definition overlap (c:W.Packed) (m:E.Word) : E.Word :=
+  fun i => andb (fst c i) (m i).
+Definition overwrite (v:E.Word) (c:W.Packed) (m:E.Word) : E.Word :=
+  fun i => andb (andb (xorb (v i) (snd c i)) (m i)) (fst c i).
+Definition test (c:W.Packed) (m:E.Word) (flip:bool) : E.Word :=
+  fun i => if flip then fst c i else andb (fst c i) (negb (m i)).
+Definition bad (c:W.Packed) (m:E.Word) (flip:bool) : E.Word :=
+  fun i => if flip then xorb (snd c i) (m i) else snd c i.
+Definition clash (s:E.State) (b k:E.Word) : E.Word :=
+  fun i => andb (andb (xorb (E.Stored s i) (b i)) (X.K s i)) (k i).
+Definition block (d:E.State) (k:E.Word) : E.Word :=
+  fun i => andb (X.K d i) (negb (k i)).
+Definition toggle (s d:E.State) (k:E.Word) : E.Word :=
+  fun i => andb (xorb (E.Stored s i) (E.Stored d i)) (negb (k i)).
+Definition occupied (s d:E.State) (k:E.Word) (g:nat) : E.Word :=
+  fun i => andb (bit g i) (orb (orb (X.K d i) (X.K s i)) (k i)).
+Definition protect (k:E.Word) (g:nat) : E.Word :=
+  fun i => orb (k i) (bit g i).
+Definition preferred (up down t:nat) : E.Word :=
+  if Nat.leb down up then bit t else zero.
+Definition other (t:nat) (v:E.Word) : E.Word :=
+  fun i => xorb (bit t i) (v i).

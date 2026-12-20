@@ -1,0 +1,26 @@
+{
+  "NativeAdapter": [
+    [
+      0,
+      1
+    ],
+    "SAT",
+    "UNSAT"
+  ],
+  "NativeFast": [
+    [
+      0,
+      1
+    ],
+    "SAT",
+    "UNSAT"
+  ],
+  "Unified": [
+    [
+      0,
+      1
+    ],
+    "SAT",
+    "UNSAT"
+  ]
+}

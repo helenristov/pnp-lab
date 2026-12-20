@@ -1,0 +1,396 @@
+bool {anonymous}::Engine::solve (struct Engine * const this)
+{
+  struct basic_string D.65541;
+  struct basic_string D.65540;
+  struct string D.65539;
+  struct basic_string D.65538;
+  struct basic_string D.65537;
+  struct string D.65536;
+  bool D.74725;
+  bool retval.15;
+  bool retval.16;
+  bool retval.17;
+  bool retval.18;
+  const struct string D.65556;
+  struct allocator D.65555;
+  bool retval.19;
+  const struct string D.65558;
+  struct allocator D.65557;
+  const struct string D.65560;
+  struct allocator D.65559;
+  const char * iftmp.21;
+  bool retval.22;
+  struct State s;
+  struct State initial;
+
+  try
+    {
+      {anonymous}::Engine::extract (this);
+      _1 = this->tracing;
+      if (_1 != 0) goto <D.74720>; else goto <D.74721>;
+      <D.74720>:
+      try
+        {
+          try
+            {
+              try
+                {
+                  _2 = this->stats[5];
+                  D.65539 = std::__cxx11::to_string (_2); [return slot optimization]
+                  try
+                    {
+                      try
+                        {
+                          try
+                            {
+                              try
+                                {
+                                  _3 = this->stats[7];
+                                  D.65536 = std::__cxx11::to_string (_3); [return slot optimization]
+                                  try
+                                    {
+                                      D.65537 = std::operator+<char, std::char_traits<char>, std::allocator<char> > ("Extracted ", &D.65536); [return slot optimization]
+                                      try
+                                        {
+                                          D.65538 = std::operator+<char, std::char_traits<char>, std::allocator<char> > (&D.65537, " triple parity equations and "); [return slot optimization]
+                                          try
+                                            {
+                                              D.65540 = std::operator+<char, std::char_traits<char>, std::allocator<char> > (&D.65538, &D.65539); [return slot optimization]
+                                              try
+                                                {
+                                                  D.65541 = std::operator+<char, std::char_traits<char>, std::allocator<char> > (&D.65540, " binary consequences."); [return slot optimization]
+                                                  try
+                                                    {
+                                                      {anonymous}::Engine::log (this, &D.65541);
+                                                    }
+                                                  finally
+                                                    {
+                                                      std::__cxx11::basic_string<char>::~basic_string (&D.65541);
+                                                    }
+                                                }
+                                              finally
+                                                {
+                                                  std::__cxx11::basic_string<char>::~basic_string (&D.65540);
+                                                }
+                                            }
+                                          finally
+                                            {
+                                              std::__cxx11::basic_string<char>::~basic_string (&D.65538);
+                                            }
+                                        }
+                                      finally
+                                        {
+                                          std::__cxx11::basic_string<char>::~basic_string (&D.65537);
+                                        }
+                                    }
+                                  finally
+                                    {
+                                      std::__cxx11::basic_string<char>::~basic_string (&D.65536);
+                                    }
+                                }
+                              finally
+                                {
+                                  D.65536 = {CLOBBER(eos)};
+                                }
+                            }
+                          finally
+                            {
+                              D.65537 = {CLOBBER(eos)};
+                            }
+                        }
+                      finally
+                        {
+                          D.65538 = {CLOBBER(eos)};
+                        }
+                    }
+                  finally
+                    {
+                      std::__cxx11::basic_string<char>::~basic_string (&D.65539);
+                    }
+                }
+              finally
+                {
+                  D.65539 = {CLOBBER(eos)};
+                }
+            }
+          finally
+            {
+              D.65540 = {CLOBBER(eos)};
+            }
+        }
+      finally
+        {
+          D.65541 = {CLOBBER(eos)};
+        }
+      goto <D.74722>;
+      <D.74721>:
+      <D.74722>:
+      s.k = 0;
+      s.v = 0;
+      {
+        struct Clause c;
+        struct vector & __for_range;
+        struct iterator __for_begin;
+        struct iterator __for_end;
+
+        try
+          {
+            __for_range = &this->f;
+            __for_begin = std::vector<{anonymous}::Clause>::begin (__for_range);
+            __for_end = std::vector<{anonymous}::Clause>::end (__for_range);
+            goto <D.65566>;
+            <D.65565>:
+            _4 = __gnu_cxx::__normal_iterator<{anonymous}::Clause*, std::vector<{anonymous}::Clause> >::operator* (&__for_begin);
+            c = MEM[(const struct Clause &)_4];
+            _5 = c.m;
+            if (_5 == 0) goto <D.74723>; else goto <D.74724>;
+            <D.74723>:
+            D.74725 = 0;
+            // predicted unlikely by early return (on trees) predictor.
+            return D.74725;
+            <D.74724>:
+            _6 = c.m;
+            _7 = {anonymous}::pop (_6);
+            retval.15 = _7 == 1;
+            if (retval.15 != 0) goto <D.74727>; else goto <D.74728>;
+            <D.74727>:
+            _8 = s.v;
+            _9 = c.bad;
+            _10 = _8 ^ _9;
+            _11 = s.k;
+            _12 = _10 & _11;
+            _13 = c.m;
+            _14 = _12 & _13;
+            if (_14 != 0) goto <D.74729>; else goto <D.74730>;
+            <D.74729>:
+            // predicted unlikely by continue predictor.
+            goto <D.65564>;
+            <D.74730>:
+            _15 = s.k;
+            _16 = c.m;
+            _17 = _15 & _16;
+            if (_17 != 0) goto <D.74731>; else goto <D.74732>;
+            <D.74731>:
+            D.74725 = 0;
+            // predicted unlikely by early return (on trees) predictor.
+            return D.74725;
+            <D.74732>:
+            _18 = s.k;
+            _19 = c.m;
+            _20 = _18 | _19;
+            s.k = _20;
+            _21 = s.v;
+            _22 = c.m;
+            _23 = c.bad;
+            _24 = ~_23;
+            _25 = _22 & _24;
+            _26 = _21 | _25;
+            s.v = _26;
+            goto <D.74733>;
+            <D.74728>:
+            <D.74733>:
+            <D.65564>:
+            __gnu_cxx::__normal_iterator<{anonymous}::Clause*, std::vector<{anonymous}::Clause> >::operator++ (&__for_begin);
+            <D.65566>:
+            retval.16 = __gnu_cxx::operator!=<{anonymous}::Clause*, std::vector<{anonymous}::Clause> > (&__for_begin, &__for_end);
+            if (retval.16 != 0) goto <D.65565>; else goto <D.65563>;
+            <D.65563>:
+          }
+        finally
+          {
+            c = {CLOBBER(eos)};
+            __for_begin = {CLOBBER(eos)};
+            __for_end = {CLOBBER(eos)};
+          }
+      }
+      {
+        _27 = &this->eq;
+        _28 = std::vector<{anonymous}::Eq>::empty (_27);
+        retval.17 = ~_28;
+        if (retval.17 != 0) goto <D.74736>; else goto <D.74737>;
+        <D.74736>:
+        {
+          struct State forced;
+          B key;
+
+          try
+            {
+              forced.k = 0;
+              forced.v = 0;
+              _29 = {anonymous}::Engine::reduce (this, s, &forced, &key);
+              retval.18 = ~_29;
+              if (retval.18 != 0) goto <D.74739>; else goto <D.74740>;
+              <D.74739>:
+              _30 = this->tracing;
+              if (_30 != 0) goto <D.74741>; else goto <D.74742>;
+              <D.74741>:
+              try
+                {
+                  try
+                    {
+                      std::allocator<char>::allocator (&D.65555);
+                      try
+                        {
+                          std::__cxx11::basic_string<char>::basic_string<> (&D.65556, "Elimination derived 0 = 1. No key exists.", &D.65555);
+                          try
+                            {
+                              {anonymous}::Engine::log (this, &D.65556);
+                            }
+                          finally
+                            {
+                              std::__cxx11::basic_string<char>::~basic_string (&D.65556);
+                            }
+                        }
+                      finally
+                        {
+                          std::allocator<char>::~allocator (&D.65555);
+                        }
+                    }
+                  finally
+                    {
+                      D.65555 = {CLOBBER(eos)};
+                    }
+                }
+              finally
+                {
+                  D.65556 = {CLOBBER(eos)};
+                }
+              goto <D.74743>;
+              <D.74742>:
+              <D.74743>:
+              this->stats[19] = 1;
+              D.74725 = 0;
+              // predicted unlikely by early return (on trees) predictor.
+              return D.74725;
+              <D.74740>:
+              key.20_31 = key;
+              retval.19 = {anonymous}::Engine::accept (this, key.20_31, 0);
+              if (retval.19 != 0) goto <D.74745>; else goto <D.74746>;
+              <D.74745>:
+              _32 = this->tracing;
+              if (_32 != 0) goto <D.74747>; else goto <D.74748>;
+              <D.74747>:
+              try
+                {
+                  try
+                    {
+                      std::allocator<char>::allocator (&D.65557);
+                      try
+                        {
+                          std::__cxx11::basic_string<char>::basic_string<> (&D.65558, "Algebra produced a complete key. All original clauses passed.", &D.65557);
+                          try
+                            {
+                              {anonymous}::Engine::log (this, &D.65558);
+                            }
+                          finally
+                            {
+                              std::__cxx11::basic_string<char>::~basic_string (&D.65558);
+                            }
+                        }
+                      finally
+                        {
+                          std::allocator<char>::~allocator (&D.65557);
+                        }
+                    }
+                  finally
+                    {
+                      D.65557 = {CLOBBER(eos)};
+                    }
+                }
+              finally
+                {
+                  D.65558 = {CLOBBER(eos)};
+                }
+              goto <D.74749>;
+              <D.74748>:
+              <D.74749>:
+              this->stats[19] = 1;
+              D.74725 = 1;
+              // predicted unlikely by early return (on trees) predictor.
+              return D.74725;
+              <D.74746>:
+              _33 = this->mode;
+              if (_33 == 0) goto <D.74750>; else goto <D.74751>;
+              <D.74750>:
+              _34 = &this->eq;
+              std::vector<{anonymous}::Eq>::clear (_34);
+              goto <D.74752>;
+              <D.74751>:
+              <D.74752>:
+              _35 = this->tracing;
+              if (_35 != 0) goto <D.74753>; else goto <D.74754>;
+              <D.74753>:
+              try
+                {
+                  try
+                    {
+                      std::allocator<char>::allocator (&D.65559);
+                      try
+                        {
+                          _36 = this->mode;
+                          if (_36 == 0) goto <D.74756>; else goto <D.74757>;
+                          <D.74756>:
+                          iftmp.21 = "Parity candidate failed. Discard equations.";
+                          goto <D.74758>;
+                          <D.74757>:
+                          iftmp.21 = "Parity candidate failed. Keep equations active through search.";
+                          <D.74758>:
+                          std::__cxx11::basic_string<char>::basic_string<> (&D.65560, iftmp.21, &D.65559);
+                          try
+                            {
+                              {anonymous}::Engine::log (this, &D.65560);
+                            }
+                          finally
+                            {
+                              std::__cxx11::basic_string<char>::~basic_string (&D.65560);
+                            }
+                        }
+                      finally
+                        {
+                          std::allocator<char>::~allocator (&D.65559);
+                        }
+                    }
+                  finally
+                    {
+                      D.65559 = {CLOBBER(eos)};
+                    }
+                }
+              finally
+                {
+                  D.65560 = {CLOBBER(eos)};
+                }
+              goto <D.74759>;
+              <D.74754>:
+              <D.74759>:
+            }
+          finally
+            {
+              forced = {CLOBBER(eos)};
+              key = {CLOBBER(eos)};
+            }
+        }
+        goto <D.74760>;
+        <D.74737>:
+        <D.74760>:
+      }
+      initial.k = 0;
+      initial.v = 0;
+      _37 = s.v;
+      _38 = s.k;
+      _39 = {anonymous}::Engine::extend (this, &initial, _38, _37, 0);
+      retval.22 = ~_39;
+      if (retval.22 != 0) goto <D.74762>; else goto <D.74763>;
+      <D.74762>:
+      D.74725 = 0;
+      // predicted unlikely by early return (on trees) predictor.
+      return D.74725;
+      <D.74763>:
+      D.74725 = {anonymous}::Engine::search (this, initial, 0);
+      return D.74725;
+    }
+  finally
+    {
+      s = {CLOBBER(eos)};
+      initial = {CLOBBER(eos)};
+    }
+}

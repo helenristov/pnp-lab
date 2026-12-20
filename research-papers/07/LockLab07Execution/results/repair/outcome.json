@@ -1,0 +1,18 @@
+{
+  "MatchedNative": {
+    "changes_detected": 82,
+    "compiled_operands": 11,
+    "methods": 4,
+    "operand_hash": "2a387f140742a08f8333f08afff8684079cb5a1373a054354c2b7105f8c38b19",
+    "sha256": "b7fae9d7d189f62185d297da02c849f9f06a7886d0fc80ad8d9c1428af828bce",
+    "tree_nodes": 82
+  },
+  "Unified": {
+    "changes_detected": 82,
+    "compiled_operands": 11,
+    "methods": 4,
+    "operand_hash": "2a387f140742a08f8333f08afff8684079cb5a1373a054354c2b7105f8c38b19",
+    "sha256": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b",
+    "tree_nodes": 82
+  }
+}

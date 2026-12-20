@@ -1,0 +1,25 @@
+{
+  "pins": {
+    "benchmarks/unified/locklab.py": "cbe054849f9c222546c5282cd7bf9152d47986b2cc22b5663cf035d19668683a",
+    "solvers/scc/_scc_common.py": "c0ac241b8ffe5507880ecb3fe7ec17f113518accd3d88d199d4841940f699fbb",
+    "solvers/scc/native_scc.py": "22a4cf02fdc747bb09dd24545d24d927032d4429dc7bad5cbe1ffb88cbaf7d09",
+    "solvers/scc/unified_scc.py": "4d01d842dac1f1387439bdce3b00ebefd02dbddf0afc4aa011194c4171c8e51a"
+  },
+  "prefixes": {
+    "NativeSCC": {
+      "cache_words": 85,
+      "code_sha256": "d31974c7f082d9fbb1b2e6281b52dce744359210f0f2af6aeb8d9c978d74dbeb",
+      "controls": 9,
+      "opcodes": 35,
+      "return_offset": 238
+    },
+    "UnifiedSCC": {
+      "cache_words": 69,
+      "code_sha256": "26b1af37a00d289573d08ad85df845d5cd6ff78fa657cb220052813240dd744d",
+      "controls": 9,
+      "opcodes": 32,
+      "return_offset": 200
+    }
+  },
+  "proof_sha256": "b219eb1fc583ff563a5a2802eb6737deecff4fe7962b62a2f911af628a3a1384"
+}

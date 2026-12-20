@@ -1,0 +1,245 @@
+int locklab (int n, int mode, int size, const uint64_t * packed, uint64_t * result, char * trace, int capacity)
+{
+  int D.74577;
+  bool retval.2;
+  bool iftmp.3;
+  struct Clause D.74588;
+  bool retval.4;
+  bool iftmp.5;
+  const long unsigned int D.65789;
+  const long unsigned int D.65788;
+  int iftmp.6;
+
+  n.0_1 = (unsigned int) n;
+  _2 = n.0_1 + 4294967295;
+  if (_2 > 127) goto <D.74573>; else goto <D.74575>;
+  <D.74575>:
+  size.1_3 = (unsigned int) size;
+  _4 = size.1_3 > 100000;
+  _5 = mode < 0;
+  _6 = _4 | _5;
+  if (_6 != 0) goto <D.74573>; else goto <D.74576>;
+  <D.74576>:
+  if (mode > 4) goto <D.74573>; else goto <D.74574>;
+  <D.74573>:
+  D.74577 = -1;
+  // predicted unlikely by early return (on trees) predictor.
+  return D.74577;
+  <D.74574>:
+  try
+    {
+      {
+        struct Engine e;
+        bool sat;
+
+        try
+          {
+            {anonymous}::Engine::Engine (&e);
+            try
+              {
+                e.mode = mode;
+                _7 = trace != 0B;
+                _8 = capacity > 0;
+                _9 = _7 & _8;
+                e.tracing = _9;
+                {
+                  int i;
+
+                  i = 0;
+                  goto <D.65793>;
+                  <D.65792>:
+                  {
+                    B m;
+                    B bad;
+
+                    _10 = i * 4;
+                    _11 = (long unsigned int) _10;
+                    _12 = _11 * 8;
+                    _13 = packed + _12;
+                    _14 = *_13;
+                    _15 = (__int128 unsigned) _14;
+                    _16 = i * 4;
+                    _17 = (sizetype) _16;
+                    _18 = _17 + 1;
+                    _19 = _18 * 8;
+                    _20 = packed + _19;
+                    _21 = *_20;
+                    _22 = (__int128 unsigned) _21;
+                    _23 = _22 << 64;
+                    m = _15 | _23;
+                    _24 = i * 4;
+                    _25 = (sizetype) _24;
+                    _26 = _25 + 2;
+                    _27 = _26 * 8;
+                    _28 = packed + _27;
+                    _29 = *_28;
+                    _30 = (__int128 unsigned) _29;
+                    _31 = i * 4;
+                    _32 = (sizetype) _31;
+                    _33 = _32 + 3;
+                    _34 = _33 * 8;
+                    _35 = packed + _34;
+                    _36 = *_35;
+                    _37 = (__int128 unsigned) _36;
+                    _38 = _37 << 64;
+                    bad = _30 | _38;
+                    _39 = {anonymous}::pop (m);
+                    if (_39 > 3) goto <D.74580>; else goto <D.74583>;
+                    <D.74583>:
+                    _40 = ~m;
+                    _41 = bad & _40;
+                    if (_41 != 0) goto <D.74580>; else goto <D.74584>;
+                    <D.74584>:
+                    if (n <= 127) goto <D.74585>; else goto <D.74581>;
+                    <D.74585>:
+                    _42 = m >> n;
+                    if (_42 != 0) goto <D.74580>; else goto <D.74581>;
+                    <D.74580>:
+                    iftmp.3 = 1;
+                    goto <D.74582>;
+                    <D.74581>:
+                    iftmp.3 = 0;
+                    <D.74582>:
+                    retval.2 = iftmp.3;
+                    if (retval.2 != 0) goto <D.74586>; else goto <D.74587>;
+                    <D.74586>:
+                    D.74577 = -1;
+                    // predicted unlikely by early return (on trees) predictor.
+                    return D.74577;
+                    <D.74587>:
+                    D.74588.m = m;
+                    D.74588.bad = bad;
+                    {anonymous}::Engine::add (&e, D.74588);
+                  }
+                  i = i + 1;
+                  <D.65793>:
+                  if (i < size) goto <D.65792>; else goto <D.65790>;
+                  <D.65790>:
+                }
+                sat = {anonymous}::Engine::solve (&e);
+                if (sat != 0) goto <D.74594>; else goto <D.74591>;
+                <D.74594>:
+                _43 = e.found;
+                _44 = ~_43;
+                if (_44 != 0) goto <D.74592>; else goto <D.74595>;
+                <D.74595>:
+                _45 = e.answer;
+                _46 = {anonymous}::Engine::valid (&e, _45);
+                _47 = ~_46;
+                if (_47 != 0) goto <D.74592>; else goto <D.74591>;
+                <D.74592>:
+                iftmp.5 = 1;
+                goto <D.74593>;
+                <D.74591>:
+                iftmp.5 = 0;
+                <D.74593>:
+                retval.4 = iftmp.5;
+                if (retval.4 != 0) goto <D.74596>; else goto <D.74597>;
+                <D.74596>:
+                D.74577 = -1;
+                // predicted unlikely by early return (on trees) predictor.
+                return D.74577;
+                <D.74597>:
+                _48 = e.answer;
+                _49 = (long unsigned int) _48;
+                *result = _49;
+                _50 = e.answer;
+                _51 = _50 >> 64;
+                _52 = result + 8;
+                _53 = (long unsigned int) _51;
+                *_52 = _53;
+                _54 = result + 16;
+                std::copy_n<long unsigned int*, {anonymous}::Stat, long unsigned int*> (&e.stats, 23, _54);
+                {
+                  _55 = e.tracing;
+                  if (_55 != 0) goto <D.74598>; else goto <D.74599>;
+                  <D.74598>:
+                  {
+                    struct string text;
+                    size_t len;
+
+                    try
+                      {
+                        text = std::__cxx11::basic_ostringstream<char>::str (&e.out); [return slot optimization]
+                        try
+                          {
+                            try
+                              {
+                                _56 = capacity + -1;
+                                _57 = (long unsigned int) _56;
+                                D.65789 = _57;
+                                try
+                                  {
+                                    _58 = std::__cxx11::basic_string<char>::size (&text);
+                                    D.65788 = _58;
+                                    _59 = std::min<long unsigned int> (&D.65788, &D.65789);
+                                    len = *_59;
+                                  }
+                                finally
+                                  {
+                                    D.65788 = {CLOBBER(eos)};
+                                  }
+                              }
+                            finally
+                              {
+                                D.65789 = {CLOBBER(eos)};
+                              }
+                            _60 = std::__cxx11::basic_string<char>::data (&text);
+                            memcpy (trace, _60, len);
+                            _61 = trace + len;
+                            *_61 = 0;
+                          }
+                        finally
+                          {
+                            std::__cxx11::basic_string<char>::~basic_string (&text);
+                          }
+                      }
+                    finally
+                      {
+                        text = {CLOBBER(eos)};
+                      }
+                  }
+                  goto <D.74600>;
+                  <D.74599>:
+                  <D.74600>:
+                }
+                if (sat != 0) goto <D.74602>; else goto <D.74603>;
+                <D.74602>:
+                iftmp.6 = 1;
+                goto <D.74604>;
+                <D.74603>:
+                iftmp.6 = 0;
+                <D.74604>:
+                D.74577 = iftmp.6;
+                return D.74577;
+              }
+            finally
+              {
+                {anonymous}::Engine::~Engine (&e);
+              }
+          }
+        finally
+          {
+            e = {CLOBBER(eos)};
+          }
+      }
+    }
+  catch
+    {
+      catch (NULL)
+        {
+          try
+            {
+              _62 = __builtin_eh_pointer (0);
+              __cxa_begin_catch (_62);
+              D.74577 = -1;
+              return D.74577;
+            }
+          finally
+            {
+              __cxa_end_catch ();
+            }
+        }
+    }
+  __builtin_unreachable ();
+}

@@ -1,0 +1,9 @@
+Built and checked _certfast.cpython-312-x86_64-linux-gnu.so. New solver instances use it in a fresh process.
+Unified-SCC python 1549 cumulative calls passed
+Unified-SCC cpp 3098 cumulative calls passed
+Native-SCC python 4659 cumulative calls passed
+Native-SCC cpp 6220 cumulative calls passed
+Native-SCC+rewrite python 7781 cumulative calls passed
+Native-SCC+rewrite cpp 9342 cumulative calls passed
+All statuses, SAT witnesses, expected declines and input checks passed.
+The instrumented and ordinary runs agree on every recorded field.
