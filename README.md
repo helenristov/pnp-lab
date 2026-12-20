@@ -14,6 +14,8 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 **What happens when certification fails?** [Working paper 07](research-papers/07/) shows how a solver can discard a branch and still retain a solution whenever one exists. *Pending independent review.*
 
+**How much search can one repair save?** On a 126-variable UNSAT example with no pure literals, both solvers visited **131,075 main nodes** with repair off. Allowing the first repair left **three**. Standard repair left **one**. [Working paper 08](research-papers/08/) explains the result and its limits. *Pending independent review.*
+
 <a name="solver-guide"></a>
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> Solver guide
@@ -82,6 +84,8 @@ The variable limits in the table and the 100,000-clause cap apply to the origina
 **Working paper 06** · [Model repairs and 2-SAT without branching (PDF)](research-papers/06/LockLab-Repair-Verification.pdf) · [Notes and verification](research-papers/06/)
 
 **Working paper 07** · [Formal verification of Unified-SCC and Native-SCC (PDF)](research-papers/07/LockLab-07-Formal-Verification.pdf) · [Notes and verification](research-papers/07/) · *Pending independent review*
+
+**Working paper 08** · [When model repair reduces search (PDF)](research-papers/08/LockLab-08-Model-Repair-and-Search.pdf) · [Notes and verification](research-papers/08/) · *Pending independent review*
 
 ### Potentially original contributions
 
@@ -155,6 +159,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 
 | Achievement | Key result |
 |---|---|
+| [Search with model repair](research-papers/08/) | On a constructed UNSAT family, both solvers visit exactly $4\cdot 2^k+3$ main nodes with repair off or limited to pure variables, for $k$ blocks. One proof-backed repair leaves **three**. The five-variable core stays fixed. [Recorded results](research-papers/08/study-2/results.csv) |
 | [Fallback correctness](research-papers/07/) | In the verified model, whenever fallback search returns UNSAT, the original formula has no solution. Separately, **all 9,438 solver decisions** matched [reference checks](research-papers/07/checks/combined.json). |
 | [Certified 3-SAT inputs](research-papers/06/) | **10,927 strict inputs per solver** solved without branching. Direct coverage certified 4,303 and logical implication certified 6,624. All 608 fallback controls reached the original engines. |
 | [2-SAT coverage](research-papers/06/) | **2,691,127 → 0 main search calls** across 408 replays, including controls. Unified-SCC and Native-SCC verified each contradiction before branching. |
@@ -358,7 +363,7 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 ### Open research questions
 
 - **The 108-pin case.** Can rank 501 still answer every question that fixes up to 108 bits in the ten-block example? [Note 46](research-notes/LockLab-Note-46.pdf)
-- **Solver correctness.** Does every actual Python and C++ execution that returns UNSAT after certification fails follow the verified model? [Paper 07, Section 20](research-papers/07/LockLab-07-Formal-Verification.pdf#page=20)
+- **Solver correctness.** Does every actual Python and C++ execution that returns UNSAT after certification fails follow the verified model? [Paper 07, Section 20](research-papers/07/LockLab-07-Formal-Verification.pdf#page=20) · [Verification follow-up](research-papers/07/follow-up/)
 - **Independent verification.** Can independent reviewers confirm the proposed reductions and the assumptions behind the [resolution proof](research-notes/LockLab-Note-26.pdf)?
 - **Representation and decision time.** When does a limit on what a representation can preserve also constrain the time needed to decide satisfiability? The current bounds apply to specific representations. P versus NP remains open.
 - **Replication.** Does Native’s advantage on the 48 dense formulas persist on independently selected benchmarks and different time limits?
@@ -405,7 +410,7 @@ python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
 python3 -B research-notes/check.py
 ```
 
-[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Run guide](RUNNING.md)
+[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Reproduce Paper 08](research-papers/08/CHECKS.md) · [Run guide](RUNNING.md)
 
 <a name="research-references"></a>
 <a name="7-research-references"></a>

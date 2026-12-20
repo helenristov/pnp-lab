@@ -1,0 +1,14 @@
+Built and checked _certfast.cpython-312-x86_64-linux-gnu.so. New solver instances use it in a fresh process.
+standard cpp UnifiedSCC passed through k = 15
+standard python UnifiedSCC passed through k = 15
+standard cpp NativeSCC passed through k = 31
+standard python NativeSCC passed through k = 31
+inspected cpp UnifiedSCC passed through k = 15
+inspected cpp NativeSCC passed through k = 31
+first-only cpp UnifiedSCC passed through k = 15
+first-only cpp NativeSCC passed through k = 31
+pure-only cpp UnifiedSCC passed through k = 15
+pure-only cpp NativeSCC passed through k = 15
+off cpp UnifiedSCC passed through k = 15
+off cpp NativeSCC passed through k = 15
+Recorded 488 decisions.

@@ -9,7 +9,7 @@
 \definecolor{slate}{HTML}{455F70}
 \definecolor{ice}{HTML}{EDF6F5}
 \usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
- pdfauthor={Helena Ristov},pdftitle={Formal verification of Unified-SCC and Native-SCC},
+ pdfauthor={Helena Ristov},pdftitle={Formal verification of Unified-SCC and Native-SCC (revised)},
  pdfsubject={LockLab working paper 07, pending independent review}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\scshape\color{slate}Correctness of Unified-SCC and Native-SCC}
@@ -63,7 +63,7 @@
 {\LARGE\bfseries\color{navy}Formal verification of Unified-SCC and Native-SCC}\\[7pt]
 {\large Model repair and UNSAT soundness after binary certification declines}\\[8pt]
 Helena Ristov\\[4pt]
-{\small\itshape LockLab\enspace $\cdot$ \enspace Working paper 07\enspace $\cdot$ \enspace Pending independent review}
+{\small\itshape LockLab\enspace $\cdot$ \enspace Working paper 07\enspace $\cdot$ \enspace Revised\enspace $\cdot$ \enspace Pending independent review}
 \end{center}
 
 \begin{quotation}\small
@@ -543,8 +543,12 @@ The left side still needs a formal semantics of the supported deployment. The ri
 
 \lead{4. Full API behavior.} A proof about all public results must also connect positive words to returned strings, discharge the certification contracts for both implementations and establish deployment-level termination under explicit resource assumptions. It must account for cold and warm invocation as well as the chosen checker.
 
+\lead{Follow-up evidence.} The \href{https://github.com/helenristov/pnp-lab/tree/main/research-papers/07/follow-up}{companion study} \emph{From public UNSAT returns to the engine} characterizes when the model admits a matching rejection. It also proves a stronger watch-list registration property and rechecks 274 prior fallback calls. These results leave the displayed implication open.
+
 \subsection{Correctness and complexity}
-Even a complete proof of the displayed implication would address the validity of negative results. It would leave the total cost of search unbounded by that proof. Section~\ref{termination} gives a decreasing measure on a path, while both subtrees may be visited. These results give no polynomial-time guarantee for arbitrary 3-SAT and no resolution of \(\mathsf P\) versus \(\mathsf{NP}\).
+Lemma~8 explains why a repair can discard one branch safely. Section~\ref{termination} gives a decreasing measure along a path. Neither result bounds the total number of paths visited.
+
+\href{https://github.com/helenristov/pnp-lab/tree/main/research-papers/08}{Working paper~08}, \emph{When model repair reduces search}, compares two restricted families. The first isolates the effect of pure literals. In the second, both signs occur for every variable and one proof-backed repair removes an exponential subtree. These policy-specific bounds leave the correspondence question above and the complexity of arbitrary 3-SAT open.
 
 \newpage
 \section{Relation to earlier work and references}\label{refs}

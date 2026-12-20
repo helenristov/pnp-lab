@@ -54,8 +54,16 @@ Why can a formula be easy to satisfy yet expensive to represent exactly? On nine
 
 **Helena Ristov** · Working paper pending independent review · 20 December 2026 · 22 pages
 
-What happens when binary certification fails? The paper proves correctness and termination for the specified procedures. A separate [Coq proof](07/LockLab07Execution/Bridge.v) shows that a modeled fallback returning UNSAT excludes every solution of the original formula. All [9,438 solver decisions](07/checks/combined.json) agreed with the reference checks. Establishing that every actual Python and C++ execution returning UNSAT after a decline fits the model remains open.
+What happens when binary certification fails? The paper proves correctness and termination for the specified procedures. A separate [Coq proof](07/LockLab07Execution/Bridge.v) shows that a modeled fallback returning UNSAT excludes every solution of the original formula. All [9,438 solver decisions](07/checks/combined.json) agreed with the reference checks. The [Section 20 follow-up](07/follow-up/) checks 274 earlier negative returns and refines the watch-list model. Establishing that every actual Python and C++ execution returning UNSAT after a decline fits the model remains open.
 
 **[Read the PDF](07/LockLab-07-Formal-Verification.pdf)** · [Results and supporting notes](07/) · [LaTeX](07/LockLab-07-Formal-Verification.tex) · [Full verification package (ZIP)](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/07/LockLab-07-Review-Package.zip)
+
+## 08 · [When model repair reduces search](08/)
+
+**Helena Ristov** · Working paper pending independent review · 20 December 2026 · 10 pages
+
+How much work does a safe repair save? [Study I](08/study-1/) isolates the effect of pure literals. In [Study II](08/study-2/), every variable occurs with both signs. On a 126-variable UNSAT input, each solver visits 131,075 main nodes with repair disabled or limited to pure targets. The first proof-backed repair leaves three nodes and the second leaves one. The proof concerns a constructed family with a fixed core and a redundant clause.
+
+**[Read the PDF](08/LockLab-08-Model-Repair-and-Search.pdf)** · [Results and supporting notes](08/) · [LaTeX](08/LockLab-08-Model-Repair-and-Search.tex) · [Full review package (ZIP)](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/08/LockLab-08-Review-Package.zip)
 
 All manuscripts are working papers pending independent review.

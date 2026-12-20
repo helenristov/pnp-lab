@@ -1,0 +1,126 @@
+{
+  "archive_sha256": "d3c34562b0e00f7309e036b250a384f2bc5bbdc177446845a2276565016e25b0",
+  "builds": {
+    "128": {
+      "appends": 34223,
+      "appends_by_width": [
+        2,
+        263,
+        32513,
+        1445
+      ],
+      "bucket_comparisons": 8852992,
+      "cold_engines": 359,
+      "distinct_addresses": 256,
+      "distinct_signed_pairs": 32512,
+      "distinct_signed_triples": 1440,
+      "example": {
+        "engine_return": false,
+        "main_nodes": 0,
+        "registrations": 6,
+        "watch_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "flags": [
+        "-std=c++17",
+        "-O3",
+        "-fPIC",
+        "-DCHECK_WIDTH=128",
+        "-DWIDE"
+      ],
+      "panel_sha256": "c01707685182e723cbbb0e79901de66cc824d16e64215a46d4fd00b086dc978c",
+      "registrations": 69624,
+      "snapshots": 34582,
+      "source_sha256": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b",
+      "watch_element_comparisons": 3370607
+    },
+    "256": {
+      "appends": 137551,
+      "appends_by_width": [
+        2,
+        519,
+        130561,
+        6469
+      ],
+      "bits_sha256": "f0dc15ad4a78d5c57185ee50a3471b099f0f8fe0b3bd1d9030fcd3901f4d191b",
+      "bucket_comparisons": 71160832,
+      "cold_engines": 1435,
+      "distinct_addresses": 512,
+      "distinct_signed_pairs": 130560,
+      "distinct_signed_triples": 6464,
+      "example": {
+        "engine_return": false,
+        "main_nodes": 0,
+        "registrations": 6,
+        "watch_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "flags": [
+        "-std=c++17",
+        "-O3",
+        "-fPIC",
+        "-DCHECK_WIDTH=256",
+        "-march=native",
+        "-DIMPROVED=1",
+        "-DCHECK_NATIVE"
+      ],
+      "panel_sha256": "caf82be30ee0984967ccf13eef9f46d00c9a4b0e18740263d04d5cf13cf143a8",
+      "registrations": 281048,
+      "snapshots": 138986,
+      "source_sha256": "b7fae9d7d189f62185d297da02c849f9f06a7886d0fc80ad8d9c1428af828bce",
+      "watch_element_comparisons": 13624671
+    },
+    "64": {
+      "appends": 8735,
+      "appends_by_width": [
+        2,
+        135,
+        8065,
+        533
+      ],
+      "bucket_comparisons": 1129984,
+      "cold_engines": 93,
+      "distinct_addresses": 128,
+      "distinct_signed_pairs": 8064,
+      "distinct_signed_triples": 528,
+      "example": {
+        "engine_return": false,
+        "main_nodes": 0,
+        "registrations": 6,
+        "watch_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "flags": [
+        "-std=c++17",
+        "-O3",
+        "-fPIC",
+        "-DCHECK_WIDTH=64"
+      ],
+      "panel_sha256": "e34cc59698273c6e0dd60dff23d826b404bc2131ffdd449ff2be36b751367af3",
+      "registrations": 17864,
+      "snapshots": 8828,
+      "source_sha256": "c6eea0fc3e2159e989cbefd6258c74bf14f62bff61553117bdf9d14655f3179b",
+      "watch_element_comparisons": 861399
+    }
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "status": "pass"
+}

@@ -1,6 +1,6 @@
 # Formal verification of Unified-SCC and Native-SCC
 
-**Helena Ristov** · LockLab working paper 07 · 20 December 2026 · 22 pages
+**Helena Ristov** · LockLab working paper 07 · Revised 20 December 2026 · 22 pages
 
 *Pending independent review*
 
@@ -11,6 +11,14 @@ What happens when [Unified-SCC](../../solvers/scc/unified_scc.py) or [Native-SCC
 **The central result** · The [Coq proof](LockLab07Execution/Bridge.v) shows that if a finite fallback execution in the operational model returns UNSAT, the original formula has no satisfying assignment. This holds even when Native rewrites the input before search.
 
 **What remains open** · Section 20 asks whether every such return from the actual Python and compiled C++ implementations satisfies the assumptions of that model. The proof covers the model. The implementation checks give evidence on specific runs. The paper makes no polynomial-time claim for arbitrary 3-SAT.
+
+## What changed in Section 20?
+
+The [verification follow-up](follow-up/) characterizes when the model admits a matching rejection and proves a stronger property of watch-list registration. It rechecks **274 negative returns** from the existing panel. These calls are already part of the 9,438 decisions. The universal connection to compiled executions remains open.
+
+[Two-page reading guide](follow-up/LockLab-07-Reading-Guide.pdf) · [Follow-up evidence](follow-up/evidence/summary.json) · [Replay instructions](follow-up/REPLAY.md) · [Original Paper 07](https://github.com/helenristov/pnp-lab/tree/edcab0763b8526be68042b25bc86f5247a5d9efe/research-papers/07)
+
+Section 20.2 connects the repair guarantee in Lemma 8 to [Paper 08](../08/), which measures how much search the two solvers avoid on restricted families. The statements of both main theorems remain unchanged.
 
 ## What the paper establishes
 
@@ -34,7 +42,7 @@ What happens when [Unified-SCC](../../solvers/scc/unified_scc.py) or [Native-SCC
 
 ## Reproduce the checks
 
-[Follow the verification guide](CHECKS.md) for instructions to build the PDF, replay Coq and repeat the implementation checks. The [ZIP](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/07/LockLab-07-Review-Package.zip) includes the paper, proofs, scripts, recorded results and the exact solver snapshot from [revision 476670a](https://github.com/helenristov/pnp-lab/tree/476670a17efd81ee4e2e1e8d944432db8da66141). The proof replay works independently of the solver installation.
+[Follow the verification guide](CHECKS.md) for instructions to build the PDF, replay Coq and repeat the implementation checks. The [ZIP](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/07/LockLab-07-Review-Package.zip) includes the revised paper, proofs, follow-up, scripts, recorded results and the exact solver snapshot from [revision 476670a](https://github.com/helenristov/pnp-lab/tree/476670a17efd81ee4e2e1e8d944432db8da66141). The proof replay works independently of the solver installation.
 
 From a repository checkout, verify the files with the following commands.
 
@@ -47,4 +55,4 @@ sha256sum -c SHA256SUMS
 
 Ristov, Helena. “Formal verification of Unified-SCC and Native-SCC.” *LockLab Working Paper 07*, 20 December 2026. Pending independent review. <https://github.com/helenristov/pnp-lab/tree/main/research-papers/07>
 
-[Paper 03 · Solver construction](../03/) · [Paper 06 · Repairs and certification](../06/) · [All research papers](../) · [Checksums](SHA256SUMS) · [LockLab](../../README.md)
+[Paper 03 · Solver construction](../03/) · [Paper 06 · Repairs and certification](../06/) · [Paper 08 · Model repair and search](../08/) · [All research papers](../) · [Checksums](SHA256SUMS) · [LockLab](../../README.md)

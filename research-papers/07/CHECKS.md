@@ -29,14 +29,15 @@ Start with Sections 1, 17 and 20 for the claim and its limits. For the proof, fo
 
 ## Check the files and build the paper
 
-From a repository checkout start in `research-papers/07/`. For the [original review package](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/07/LockLab-07-Review-Package.zip), extract the ZIP and start in `LockLab07/`. Use a fresh directory for each replay. The original Paper 06 source archive is included in both layouts. Leave it zipped.
+From a checkout, start in `research-papers/07/`. For the [revised review package](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/07/LockLab-07-Review-Package.zip), extract the ZIP and start in `LockLab07/`. Each copy has a manifest for its own contents. Leave the supplied solver archive zipped.
 
-The ZIP preserves the files prepared for review. In that snapshot, “Unpublished verification supplement” records the status before posting, and the old Section 8 reference in the checks guide corresponds to Section 18 of this paper. The repository has updated navigation, status labels and manifests. The paper, proofs, scripts and recorded results are identical in both copies. Use the checksums supplied with the copy you are checking.
+The revision updates Section 20 and retains the original proofs and decision data. The [follow-up](follow-up/) has its own [replay guide](follow-up/REPLAY.md) and includes the original Paper 07 ZIP under `follow-up/`. Its replay verifies the digest of that specific earlier version. Leave the nested ZIP in place.
 
 ```sh
 sha256sum -c SHA256SUMS
 (cd LockLab07Execution && sha256sum -c SHA256SUMS)
 (cd checks && sha256sum -c SHA256SUMS)
+(cd follow-up && sha256sum -c SHA256SUMS && python3 -IBS replay.py inspect)
 ```
 
 The manuscript is standalone. For a fresh build with pdfLaTeX, Latin Modern and the standard LaTeX packages listed in the preamble, use a separate output folder to keep the supplied PDF intact.

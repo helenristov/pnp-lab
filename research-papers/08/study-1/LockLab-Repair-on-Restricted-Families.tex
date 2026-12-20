@@ -1,0 +1,168 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=1.03in,bottom=1.04in,
+ headheight=23pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\definecolor{ice}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfauthor={LockLab},pdftitle={When model repair removes branching},
+ pdfsubject={LockLab research note, pending independent review}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Model repair on restricted 3-CNF}
+\fancyhead[R]{\small\scshape\color{slate}LockLab}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Research note pending independent review\enspace $\cdot$ \enspace 20 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\newcommand{\lead}[1]{\par\smallskip\textbf{\color{accent}#1}\enspace}
+\newcommand{\site}[2]{\href{https://github.com/helenristov/pnp-lab/blob/476670a17efd81ee4e2e1e8d944432db8da66141/#1}{#2}}
+\newcommand{\src}[3]{\site{#1\#L#2}{#3}}
+\newcommand{\ueng}[2]{\src{benchmarks/unified/locklab.cpp}{#1}{Unified #2}}
+\newcommand{\neng}[2]{\src{solvers/engine/solver/locklab.cpp}{#1}{Native #2}}
+\newcommand{\three}{\site{research-papers/03/LockLab-Unified-and-Native.pdf}{Paper 03}}
+\newcommand{\six}{\site{research-papers/06/LockLab-Repair-Verification.pdf}{Paper 06}}
+\newcommand{\edition}{\href{https://github.com/helenristov/pnp-lab/tree/476670a17efd81ee4e2e1e8d944432db8da66141}{\texttt{476670a}}}
+\newcommand{\qedmark}{\hfill\(\square\)}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\UNSAT}{\mathsf{UNSAT}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\source}[1]{\par\medskip{\footnotesize\sffamily\color{slate}Source at \edition\enspace$\cdot$\enspace #1\par}}
+\newcommand{\boxnote}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.19}
+\linespread{1.02}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newcommand{\tabstart}[1]{\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\tabend}{\bottomrule\end{tabular*}\end{center}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\hypersetup{bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true}
+\newcommand{\coq}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\where}[1]{\par\medskip{\footnotesize\raggedright\sffamily\color{slate}\textbf{Proof file}\enspace$\cdot$\enspace #1\par}}
+\newcommand{\named}[2]{\hyperref[#1]{#2}}
+\newcommand{\prf}{\par\textit{Proof.}\enspace}
+\newcommand{\refitem}[2]{\par\begingroup\hangindent=2em\hangafter=1\noindent\makebox[2em][l]{\textbf{\color{accent}[#1]}}#2\par\endgroup}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cnf}{3-CNF}
+\newcommand{\thm}[2]{\textbf{\color{navy}Theorem #1 (#2).}\enspace}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries\color{navy}When model repair removes branching}\\[6pt]
+{\large A restricted-family analysis of Unified-SCC and Native-SCC}\\[7pt]
+{\small\itshape LockLab\enspace $\cdot$ \enspace Research note\enspace $\cdot$ \enspace Pending independent review}
+\end{center}
+
+\boxnote{\textbf{\color{navy}Main result.} On a connected family of strict 3-CNF formulas with no duplicate clauses, both LockLab policies decide satisfiable and unsatisfiable inputs in one main search node. With the root repair call disabled, each policy visits at least $2^k$ leaves on the unsatisfiable member with $40k+7$ variables. The gap comes from repairs that satisfy a pure literal.}
+
+A main node counts one invocation of the recursive search. Within it the solver can scan the input, test choices and commit repairs repeatedly. We bound all of that work on page 4. The asymptotic claims concern the published rules with scalable storage and exact arithmetic. Page 5 reports separate tests of the finite implementations.
+
+\lead{What counts as repair.} Suppose both values of a bit survive probing. The solver may keep one value if it can map every model on the discarded side to a model on the kept side. Here the map changes just that bit. A clause already made true by the change needs no proof search. The limit of 32 applies to speculative proof calls, so more than 32 repairs are possible.
+
+\section{A family where every variable has one sign}
+A strict clause has three distinct variables. A formula is \emph{unate} when each variable always has the same sign across its occurrences. Different variables may have different signs. For example, $(x\vee\neg y\vee z)\land(w\vee\neg y\vee t)$ is unate.
+
+\thm{1}{Unate inputs} On a nonempty unate strict 3-CNF with $m$ clauses and $u$ occurring variables, both policies return $\SAT$ in one main node with no splits and no speculative proof checks. They record at most $\min(m-1,u-3)$ single repairs.
+
+\prf No support has two different sign patterns. The binary candidate is empty and fails to imply the first triple. No equation or binary clause is extracted. Native may test pairs, but any assignment to two bits extends to a model by setting every remaining literal to its satisfying value. No such test fails or adds information.
+
+Initially all clauses are untouched. After fixing only satisfying polarities, each clause is either satisfied by a fixed literal or still entirely free. A one-bit probe cannot conflict or force another bit. If no model is captured, repair chooses a variable with zero votes on one side and commits its satisfying value. Every clause it touches becomes true. The safety check therefore skips every speculative proof and the invariant repeats.
+
+Each recorded repair satisfies at least one new clause and fixes one new bit. It must leave an untouched triple, since the destination is tested for a model before the repair is recorded. This gives both bounds. For $k$ disjoint positive triples the count is exactly $k-1$. A single probe can satisfy the last triple, but cannot cover two disjoint triples.\qedmark
+
+\source{\ueng{287}{repair and search} \enspace $\cdot$ \enspace \neng{317}{repair and search} \enspace $\cdot$ \enspace \site{solvers/engine/legacy/pairpass.py}{Native pair trials}}
+\newpage
+\section{A family with both answers}
+Let $C^-$ contain both $(x_i\vee x_j\vee x_\ell)$ and $(\neg x_i\vee\neg x_j\vee\neg x_\ell)$ for each triple of distinct indices $1\le i<j<\ell\le5$. Let $C^+$ delete the positive clause on $\{1,2,3\}$.
+
+\tabstart{lll}
+Core & Answer & Reason\\\midrule
+$C^-$ & $\UNSAT$ & Among five bits at least three agree.\\
+$C^+$ & $\SAT$ & The only allowed three zeros are $1,2,3$, giving $00011$.\\
+\tabend
+Why does $C^+$ have only one model? The negative triples allow at most two ones. Three zeros require the deleted clause's support, and four zeros violate an undeleted positive clause.
+
+Both cores reject every completion with at most one true bit. Attach any collection $P$ of all-positive strict triples, each containing at least one variable outside the core. Let $r$ count the new variables, $u=5+r$, and $m$ count all clauses. Assume $2m>5u$ so Native skips its initial pair pass. The extra clauses can overlap and can share core variables.
+
+\thm{2}{A fixed core with positive clauses} For $C^\pm\land P$, each policy returns the core's answer at the root. It records at most $r+1$ single repairs, no splits and exactly six proof checks on $C^-$ or five on $C^+$.
+
+\prf The only two-pattern supports have opposite signs in all three positions. As in Theorem 1 there is no binary certificate, extracted pair or equation. The new variables are pure. The five core variables have both signs. While any extra clause remains, all unresolved clauses are untouched triples. A one-bit trial neither propagates nor solves the core. The repair rule minimizes the smaller of the two sign votes, so it chooses a new variable and sets it true. No proof budget is spent. Within $r$ such steps every extra clause has a fixed true literal. These literals also protect the extra clauses during all later checks.
+
+\lead{Safety test.} For a clause that could turn false, the engine tests the opposite target value together with the unique settings that falsify the other literals. A propagation conflict rules out this possible loss of a model.
+
+\lead{Negative core.} Each bit has six votes per sign. The tie rule proposes true for some bit $x$. In each of its six negative clauses, a possible failure after the overwrite requires the other two bits true. Before the overwrite, $x$ is false. The two true bits force the two remaining bits false, contradicting a positive triple with $x$. All six checks succeed. After committing $x$, a second true bit forces three zeros and fails. The surviving second bit is false. Either value of a third bit now forces a monochromatic triple, closing the root.
+
+\lead{Positive core.} A target in $\{1,2,3\}$ has five positive and six negative votes. It is preferred false. Each of its five positive clauses requires a check with the target true and the other two bits false. This zero pair includes 4 or 5, so the last two bits are forced true, a contradiction. After the repair, probing another of $1,2,3$ false forces $00011$. Probing 4 or 5 false first fails, fixing it true. A subsequent probe in the first group or setting the other of 4 and 5 true finds the same model.\qedmark
+\newpage
+\section{A connected example with an exponential gap}
+For $k\ge1$ take fresh bits $z,h$ and $k$ disjoint sets $X_i$ of 40 fresh bits each. Write $K(S)$ for every all-positive triple on $S$, conjoined. Define
+\[
+ F_k^\pm=C^\pm\ \land\ (x_1\vee z\vee h)\ \land\ \bigwedge_{i=1}^k K(\{z\}\cup X_i).
+\]
+The clause on $x_1,z,h$ connects the core to all blocks. No clause repeats. There are $40k+7$ variables and $10{,}660k+21$ clauses for $F_k^-$, one fewer for $F_k^+$.
+
+\thm{3}{Effect of removing repair} Both policies take $38k+2$ single repairs and zero splits. With just the root repair call disabled, each visits at least $2^k$ leaves on $F_k^-$.
+
+\prf Theorem 2 applies. Among pure targets, $z$ wins by degree $780k+1$ versus 780 on a private bit and 1 on $h$. Fixing it true leaves $k$ positive blocks of size 40. Each needs 38 positive commitments to leave fewer than three free bits. The final core repair gives $1+38k+1$.
+
+\lead{Why the control splits on $z$.} Without repair, the initial probes have no effect. Unified ranks by $(1+v_+)(1+v_-)$ for sign votes $v_\pm$. At the root $z$ scores $780k+2$, private bits 781, and core bits at most 56. Native uses a different product. Put
+\[
+ \mu=1+\lfloor M/(2U)\rfloor,\qquad A=\mu^2,
+\]
+where $U$ counts all unfixed occurring variables and $M$ counts live literal occurrences, weighted 1 in triples and 8 in pairs. Each sign starts at $A$. A triple adds the product of one plus the opposite-sign degree of each of the other two literals. The sign scores are multiplied. Here $\mu\ge341$ since $M\ge3\cdot10{,}660k$ and $U\le47k$. The score of $z$ is $A(A+780k+7)$, versus $A(A+780)$ for a private bit and $A(A+7)$ for $h$. A core score is at most $(A+295)(A+384)$, since $295=6\cdot7^2+1$ and $384=6\cdot8^2$. Thus $z$ wins. Both policies try true first.
+
+\lead{A full binary subtree.} In that child, suppose $d<k$ splits have all been in private blocks. At least one block is untouched. At least half the blocks have received at most one split and retain at least $\binom{39}{3}=9{,}139$ triples each. Live clauses exceed twice the active variables, so the sparse separator rule cannot intervene here or at the root. Also $U\le47k$, so $\mu\ge146$. An untouched bit beats every core bit in both rankings,
+\[
+ 742>49,\qquad A(A+741)>(A+294)^2,\qquad 294=6\cdot7^2.
+\]
+A true probe in a positive block forces nothing. A false probe can force only true bits there. Neither fails. Core probes still have no effect. The next split therefore stays private. The one-bit probes cannot change the current state or learn a relation because no further bit is fixed on both sides. Both children must be explored because $C^-$ is impossible. Induction gives $2^k$ distinct nodes at depth $k$ below that child, each with a leaf descendant.\qedmark
+\newpage
+\section{Bounding the whole computation}
+\lead{Model.} Let $N$ be the bit length of an explicit formula with $n$ declared variables and $m$ rows. Put $L=1+N+n$. We analyze the default combined policies with Native's matched ranking, no optional rewrite and no tracing. Widen masks, indices and counters as needed, preserving the choices, loop conditions and budgets. Use exact arithmetic on a word RAM with sufficiently large $O(\log L)$-bit words. Scores here are polynomially bounded. Charge up to $O(L)$ word operations for an operation on a variable mask. A fixed program build is independent of the instance.
+
+\thm{4}{Total cost} With ordinary repair, both policies use $O(L^4)$ word operations on the families of Theorems 1 and 2, including Theorem 3. For $n=O(N)$ this is $O((N+1)^4)$. This conservative bound includes the following work.
+
+\lead{Preprocessing.} Input validation, packing, grouping triples by support and building the watch lists use at most $O(L^3)$ operations, allowing a mask cost on each comparison. The binary candidate is empty. The implication check stops on the first triple because its three falsifying literals are consistent. The graph work and output validation fit the same bound.
+
+\lead{Propagation and pair trials.} In one propagation call each newly fixed bit wakes its watch list at most once. Together the lists have $3m$ entries here. Without equations, a call and a possible model scan cost $O(L^2)$. On unate inputs Native tests at most $O(n^2)$ pairs in one pass and learns nothing. The density test excludes that pass in Theorem 2. This gives at most $O(L^4)$ preprocessing work in all.
+
+\lead{Root iterations.} Each ranking uses row scans, sorting and at most one graph traversal per active bit for the sparse separator rule. Each traversal visits at most $n$ vertices with a constant number of mask operations per visit. Thus ranking costs at most $O(L^3)$. At most ten variables receive two probes each. One pure repair needs two more extensions and a row scan. At most $n$ such commitments are possible, followed by a constant number of iterations on five core bits. The proof checks there have depth zero. State copies, score calculations and the final model check fit the same bound. Summing these charges gives the stated bound.\qedmark
+
+\boxnote{\textbf{\color{navy}Why the gap is asymptotic.} Theorem 3 has $N=\Theta(k\log(k+1))$ under ordinary explicit indexed encoding. Thus $2^k$ leaves grow faster than every polynomial in $N$. The lower bound is exponential in the number of blocks and variables. No exponential lower bound in $N$ is claimed.}
+
+\source{\ueng{202}{ranking} \enspace $\cdot$ \enspace \neng{197}{weighted ranking} \enspace $\cdot$ \enspace \site{solvers/engine/variants.py}{Native generation} \enspace $\cdot$ \enspace \site{solvers/scc/_binary_coverage.py}{binary coverage}}
+\newpage
+\section{What the implementation tests show}
+The companion replays 124 solver decisions, including controls and repeated runs through different certificate checkers. It uses the source archive accompanying \six{} at revision \edition{}. The standard runs use the published engines. Each control changes one condition per engine in an isolated temporary copy.
+
+\lead{Connected, distinct clauses.} The table gives main nodes for $F^-_1$, with 47 variables and 10,681 clauses. The last two columns are the same for both solvers.
+
+\tabstart{lrrrr}
+Repair policy & Unified-SCC & Native-SCC & Repairs & Proof checks\\\midrule
+Standard & \textbf{1} & \textbf{1} & 40 & 6\\
+Pure targets only & 3 & 3 & 39 & 0\\
+Disabled & 2,335 & 785 & 0 & 0\\
+\tabend
+
+The first 39 repairs make positive literals true. The last repair checks six possible clause failures. On the satisfiable companion $F^+_1$, the standard solvers also visit one node and make 40 repairs, using five proof checks. With only pure targets they visit two nodes.
+
+\lead{Finite range.} Unified-SCC accepts at most 128 fallback variables and Native-SCC accepts 256. Both allow 100,000 rows. Standard runs covered both outcomes at every fitting connected size, $k=1,2,3$ for Unified and $k=1,\ldots,6$ for Native. Both the Python and C++ certificate paths declined and produced matching fallback counters and keys. The largest Native run used 247 variables and 230 repairs. The two controls on this connected family used $k=1$.
+
+\lead{Additional stress test.} To vary the number of blocks with fewer variables, we also added $k$ disjoint positive triples to $C^-$, repeating each triple 640 times. At $k=8$ both engines visited 26,243 nodes with repair off, three with pure targets and one with standard repair. Duplicate rows affect ranking. Theorem 3 uses entirely distinct clauses.
+
+\lead{Checks and limits.} The replay enumerates all 32 core assignments and checks every returned key against all original rows. These are source-level arguments and finite tests. The Coq development in \href{https://github.com/helenristov/pnp-lab/tree/edcab0763b8526be68042b25bc86f5247a5d9efe/research-papers/07}{Paper 07} does not certify this runtime analysis.
+
+\boxnote{\textbf{\color{navy}Interpretation.} The main gain is an instance of \href{https://users.aalto.fi/~tjunttil/2023-DP-AUT/notes-sat/preprocessing.html}{classical pure literal elimination}. The contribution under review is the comparison for these specific policies. The five-variable core is fixed. The experiment leaves open how much the more involved repair tests contribute when the mixed-sign part grows.}
+\end{document}
