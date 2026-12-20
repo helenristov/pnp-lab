@@ -282,8 +282,9 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--certified-only", action="store_true",
                      help="Check rejections but skip compiled fallback runs")
+    cli.add_argument("--backend", choices=("auto", "python", "cpp"), default="auto")
     args = cli.parse_args()
-    solvers = [UnifiedSCC(), NativeSCC()]
+    solvers = [UnifiedSCC(backend=args.backend), NativeSCC(backend=args.backend)]
     direct_checks(solvers)
     mixed_checks(solvers)
     assert all(s._original is None for s in solvers), "Unexpected original engine load"

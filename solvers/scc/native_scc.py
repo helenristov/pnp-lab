@@ -7,11 +7,11 @@ from time import perf_counter_ns
 if __package__:
     from ._scc_common import ROOT, FIELDS, main, validate_fallback
     from .two_sat import decide_2sat
-    from ._binary_coverage import solve_certified, decide_certified
+    from ._backend import Checker, decide_certified
 else:
     from _scc_common import ROOT, FIELDS, main, validate_fallback
     from two_sat import decide_2sat
-    from _binary_coverage import solve_certified, decide_certified
+    from _backend import Checker, decide_certified
 
 
 _IMPORT_LOCK = Lock()
@@ -44,13 +44,21 @@ class NativeSCC:
     decide_2sat = staticmethod(decide_2sat)
     decide_certified = staticmethod(decide_certified)
 
-    def __init__(self, rewrite=False):
+    def __init__(self, rewrite=False, *, backend="auto"):
         self._rewrite = rewrite
         self._original = None
+        self._checker = Checker(backend)
+        # Instance calls use this solver's backend. The static method above
+        # also preserves the original Class.decide_certified(n, rows) API.
+        self.decide_certified = self._checker.decide_certified
+
+    @property
+    def backend(self):
+        return self._checker.backend
 
     def solve(self, n, rows):
         start = perf_counter_ns()
-        answer = solve_certified(n, rows)
+        answer = self._checker.solve_certified(n, rows)
         if answer is None:
             validate_fallback(n, rows, 256)
             if self._original is None:
@@ -66,4 +74,4 @@ class NativeSCC:
 
 
 if __name__ == "__main__":
-    main("Native-SCC", NativeSCC())
+    main("Native-SCC", NativeSCC)

@@ -1,4 +1,4 @@
-"""Time the existing Paper 06 inputs through the four default solve() methods.
+"""Time the existing Paper 06 inputs through the original engines and Python SCC backends.
 
 Run from the repo root with python3 -BS solvers/scc/tests/compare_runtime.py.
 The CSV on stdout contains individual trial totals. Progress goes to stderr.
@@ -39,7 +39,7 @@ def panels():
 
     # Collect the exact same controls as the correctness test, off the clock.
     with redirect_stdout(sys.stderr):
-        list(census(4, 6, [UnifiedSCC()], True, on_selected=save))
+        list(census(4, 6, [UnifiedSCC(backend="python")], True, on_selected=save))
     assert [len(x) for x in (repairs, wider, direct, implied, rejected)] == [
         164, 512, 4303, 6624, 608]
     examples = HERE.parent / "examples"
@@ -87,8 +87,8 @@ def main():
     if not __debug__:
         raise SystemExit("Checks require assertions")
     pools = panels()
-    engines = {"Unified": (_original_unified(), UnifiedSCC()),
-               "Native": (_original_native(False), NativeSCC())}
+    engines = {"Unified": (_original_unified(), UnifiedSCC(backend="python")),
+               "Native": (_original_native(False), NativeSCC(backend="python"))}
     # Warm both original widths, the delayed fallback loaders and the SCC route.
     for pair in engines.values():
         for solver in pair:

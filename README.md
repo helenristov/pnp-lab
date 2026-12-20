@@ -32,6 +32,8 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 The variable limits in the table and the 100,000-clause cap apply to the original engines, including fallback. Pure 2-SAT and certified inputs bypass these caps. The polynomial guarantee covers those two cases. Arbitrary 3-SAT remains open.
 
+**New in both SCC solvers** · The [optional C++ checker](solvers/scc/#optional-c-backend) cut the time for 4,095 small direct cases from **513 to 22 ms** in Unified-SCC and **482 to 28 ms** in Native-SCC, compared with the Python checker. Both compiled versions beat their original engines in eight of ten groups. [Compare all ten](#solver-timings)
+
 [Solver timings](#solver-timings) · [Run the solvers](#run) · [Examples and certificates](solvers/scc/) · [3-SAT checks](solvers/scc/tests/coverage/checks.txt) · [408 earlier 2-SAT replays](solvers/scc/tests/before-after.csv)
 
 <details>
@@ -160,28 +162,28 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 <a name="solver-timings"></a>
 
 <details>
-<summary><strong>How Unified-SCC and Native-SCC compare with the originals</strong></summary>
+<summary><strong>How fast are Unified-SCC and Native-SCC with C++?</strong></summary>
 
-On the 69-variable contradiction, Unified-SCC was about <strong>152× faster</strong> than Unified and Native-SCC about <strong>118× faster</strong> than Native. On the matching satisfiable input, the originals needed only 17 main calls and finished sooner.
+On 4,095 small direct cases, compiled Unified-SCC was **4.45×** as fast as Unified and compiled Native-SCC was **2.81×** as fast as Native. On 6,624 implication cases the ratios were **3.18×** and **3.10×**. The original engines finished sooner on the fallback and repair groups in this run.
 
-Median milliseconds for one pass over each group, across eight trials. Lower is faster. Each timed call includes certification and any fallback. The solvers were already loaded and the inputs already parsed.
+Median milliseconds per pass across six trials, one for each ordering of the original engine, SCC with Python and SCC with C++. Lower is faster. Timings cover warmed calls on parsed inputs, including certification and any fallback. The first row uses Python for pure 2-SAT in both SCC modes.
 
-| Input group | Cases | Unified | Unified-SCC | Native | Native-SCC |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2-SAT contradiction | 1 | 424.79 | 1.39 | 368.14 | 0.87 |
-| 69-variable 3-SAT · UNSAT | 1 | 717.52 | 4.71 | 666.66 | 5.64 |
-| 69-variable 3-SAT · SAT | 1 | 1.11 | 5.03 | 0.43 | 4.12 |
-| Small direct cases | 4,095 | 97.91 | 486.43 | 81.54 | 519.55 |
-| Equality paths | 72 | 24.49 | 112.28 | 12.16 | 118.90 |
-| Other equality groups | 134 | 691.03 | 215.07 | 651.04 | 221.97 |
-| Four-variable implication cases | 6,624 | 161.72 | 831.48 | 167.21 | 864.06 |
-| Fallback controls | 608 | 11.81 | 75.78 | 12.99 | 80.00 |
-| Seeded mixed cases | 512 | 13.37 | 81.85 | 12.39 | 82.15 |
-| Repair study | 164 | 10.92 | 67.79 | 8.49 | 68.86 |
+| Group | Cases | Unified | SCC Python | SCC C++ | Native | SCC Python | SCC C++ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2-SAT · 118 variables · UNSAT | 1 | 468.48 | 1.34 | 1.40 | 365.29 | 0.745 | 0.765 |
+| 3-SAT · 69 variables · UNSAT | 1 | 591.75 | 4.29 | 0.168 | 556.25 | 3.62 | 0.315 |
+| 3-SAT · 69 variables · SAT | 1 | 1.17 | 3.26 | 0.162 | 0.636 | 4.65 | 0.113 |
+| Small direct cases | 4,095 | 96.68 | 512.65 | 21.72 | 78.58 | 482.23 | 27.98 |
+| Equality paths | 72 | 18.68 | 80.56 | 3.93 | 6.93 | 83.74 | 3.95 |
+| Other equality groups | 134 | 804.95 | 279.09 | 11.14 | 805.98 | 276.04 | 9.01 |
+| Implication only | 6,624 | 136.53 | 879.56 | 42.96 | 136.22 | 687.07 | 43.95 |
+| Fallback controls | 608 | 8.64 | 55.25 | 8.97 | 11.13 | 62.56 | 12.59 |
+| Mixed widths | 512 | 9.19 | 60.25 | 7.86 | 8.99 | 62.23 | 7.17 |
+| Repair cases | 164 | 7.38 | 47.27 | 9.06 | 5.51 | 48.85 | 7.19 |
 
-The SCC versions were faster in three of ten groups. The originals were faster in seven. These selected cases do not estimate general 3-SAT performance.
+A separate 20-pass comparison found a median extra **4.12 µs** per call for Unified-SCC and **4.93 µs** for Native-SCC on the 608 fallback controls. The Native repair result changed direction in that follow-up. These selected groups do not estimate general 3-SAT performance.
 
-[Paper 06, Section 25](research-papers/06/LockLab-Repair-Verification.pdf#page=25) · [Raw timings](solvers/scc/tests/coverage/runtime.csv) · [Reproduction guide](research-papers/06/CHECKS.md#6-compare-elapsed-time)
+[Paper 06, Section 27](research-papers/06/LockLab-Repair-Verification.pdf#page=27) · [Summary](solvers/scc/tests/backends/summary.csv) · [Trial data](solvers/scc/tests/backends/trials.csv) · [Paired runs](solvers/scc/tests/backends/paired.csv) · [Reproduce](research-papers/06/CHECKS.md#7-compare-the-python-and-c-backends)
 
 </details>
 
@@ -365,7 +367,7 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 
 ## <img src="docs/section.svg" alt=""> Run the solvers
 
-**2-SAT · Python 3.12 only.** The first example returns a satisfying assignment. The second returns the two implication paths that prove the contradiction on 118 variables.
+**2-SAT · No build required.** The first example returns a satisfying assignment. The second returns the two implication paths that prove the contradiction on 118 variables.
 
 ```sh
 git clone https://github.com/helenristov/pnp-lab.git
@@ -374,11 +376,19 @@ python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
 python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json
 ```
 
-**Certified 3-SAT · Python only.** Run the 408 triples through direct coverage, then try a five-clause input where one extra implication check is needed.
+**Certified 3-SAT · No build required.** Run the 408 triples through direct coverage, then try a five-clause input where one extra implication check is needed.
 
 ```sh
 python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --decision-only
 python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --json
+```
+
+**Optional C++ checker.** Build once with CPython 3.12, development headers and `g++` on Linux. Both solvers automatically use the local build when available. Choose `--backend python` to force the reference checker or `--backend cpp` to require the extension. [Backend guide](solvers/scc/#optional-c-backend)
+
+```sh
+python3 -BS solvers/scc/build_backend.py
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --backend cpp --json
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --backend cpp --decision-only
 ```
 
 **Original engines and fallback.** Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The last command checks archived results.

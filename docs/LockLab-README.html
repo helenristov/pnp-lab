@@ -351,6 +351,7 @@ blockquote p{margin:0}summary{cursor:pointer}h3{font-size:1.2em;line-height:1.32
 <p><strong>2-SAT.</strong> The SCC solvers decide every formula with at most two literals per clause using strongly connected components. The original solvers use general search.</p>
 <p><strong>3-SAT.</strong> Unified-SCC and Native-SCC try <strong>direct coverage</strong> first. If a triple lacks a covering pair, they test <strong>logical implication</strong>. A successful check certifies that the binary formula has exactly the same solutions. Otherwise they pass the original input to Unified or Native.</p>
 <p>The variable limits in the table and the 100,000-clause cap apply to the original engines, including fallback. Pure 2-SAT and certified inputs bypass these caps. The polynomial guarantee covers those two cases. Arbitrary 3-SAT remains open.</p>
+<p><strong>New in both SCC solvers</strong> · The <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc/#optional-c-backend">optional C++ checker</a> cut the time for 4,095 small direct cases from <strong>513 to 22 ms</strong> in Unified-SCC and <strong>482 to 28 ms</strong> in Native-SCC, compared with the Python checker. Both compiled versions beat their original engines in eight of ten groups. <a href="#solver-timings">Compare all ten</a></p>
 <p><a href="#solver-timings">Solver timings</a> · <a href="#run">Run the solvers</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc/">Examples and certificates</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/coverage/checks.txt">3-SAT checks</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/before-after.csv">408 earlier 2-SAT replays</a></p>
 <details id="lingo">
 <summary>
@@ -605,25 +606,26 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 </table>
 
 <details id="solver-timings" class="evidence">
-<summary><strong>How Unified-SCC and Native-SCC compare with the originals</strong></summary>
-<p>On the 69-variable contradiction, Unified-SCC was about <strong>152× faster</strong> than Unified and Native-SCC about <strong>118× faster</strong> than Native. On the matching satisfiable input, the originals needed only 17 main calls and finished sooner.</p>
-<p>Median milliseconds for one pass over each group, across eight trials. Lower is faster. Each timed call includes certification and any fallback. The solvers were already loaded and the inputs already parsed.</p>
+<summary><strong>How fast are Unified-SCC and Native-SCC with C++?</strong></summary>
+<p>On 4,095 small direct cases, compiled Unified-SCC was <strong>4.45×</strong> as fast as Unified and compiled Native-SCC was <strong>2.81×</strong> as fast as Native. On 6,624 implication cases the ratios were <strong>3.18×</strong> and <strong>3.10×</strong>. The original engines finished sooner on the fallback and repair groups in this run.</p>
+<p>Median milliseconds per pass across six trials, one for each ordering of the original engine, SCC with Python and SCC with C++. Lower is faster. Timings cover warmed calls on parsed inputs, including certification and any fallback. The first row uses Python for pure 2-SAT in both SCC modes.</p>
 <table>
-<thead><tr><th>Input group</th><th>Cases</th><th>Unified</th><th>Unified-SCC</th><th>Native</th><th>Native-SCC</th></tr></thead>
+<thead><tr><th rowspan="2">Group</th><th rowspan="2">Cases</th><th colspan="3">Unified</th><th colspan="3">Native</th></tr>
+<tr><th>Original</th><th>SCC Python</th><th>SCC C++</th><th>Original</th><th>SCC Python</th><th>SCC C++</th></tr></thead>
 <tbody>
-<tr><td>2-SAT contradiction</td><td style="text-align:right">1</td><td style="text-align:right">424.79</td><td style="text-align:right">1.39</td><td style="text-align:right">368.14</td><td style="text-align:right">0.87</td></tr>
-<tr><td>69-variable 3-SAT · UNSAT</td><td style="text-align:right">1</td><td style="text-align:right">717.52</td><td style="text-align:right">4.71</td><td style="text-align:right">666.66</td><td style="text-align:right">5.64</td></tr>
-<tr><td>69-variable 3-SAT · SAT</td><td style="text-align:right">1</td><td style="text-align:right">1.11</td><td style="text-align:right">5.03</td><td style="text-align:right">0.43</td><td style="text-align:right">4.12</td></tr>
-<tr><td>Small direct cases</td><td style="text-align:right">4,095</td><td style="text-align:right">97.91</td><td style="text-align:right">486.43</td><td style="text-align:right">81.54</td><td style="text-align:right">519.55</td></tr>
-<tr><td>Equality paths</td><td style="text-align:right">72</td><td style="text-align:right">24.49</td><td style="text-align:right">112.28</td><td style="text-align:right">12.16</td><td style="text-align:right">118.90</td></tr>
-<tr><td>Other equality groups</td><td style="text-align:right">134</td><td style="text-align:right">691.03</td><td style="text-align:right">215.07</td><td style="text-align:right">651.04</td><td style="text-align:right">221.97</td></tr>
-<tr><td>Four-variable implication cases</td><td style="text-align:right">6,624</td><td style="text-align:right">161.72</td><td style="text-align:right">831.48</td><td style="text-align:right">167.21</td><td style="text-align:right">864.06</td></tr>
-<tr><td>Fallback controls</td><td style="text-align:right">608</td><td style="text-align:right">11.81</td><td style="text-align:right">75.78</td><td style="text-align:right">12.99</td><td style="text-align:right">80.00</td></tr>
-<tr><td>Seeded mixed cases</td><td style="text-align:right">512</td><td style="text-align:right">13.37</td><td style="text-align:right">81.85</td><td style="text-align:right">12.39</td><td style="text-align:right">82.15</td></tr>
-<tr><td>Repair study</td><td style="text-align:right">164</td><td style="text-align:right">10.92</td><td style="text-align:right">67.79</td><td style="text-align:right">8.49</td><td style="text-align:right">68.86</td></tr>
+<tr><td>2-SAT · 118 variables · UNSAT</td><td style="text-align:right">1</td><td style="text-align:right">468.48</td><td style="text-align:right">1.34</td><td style="text-align:right">1.40</td><td style="text-align:right">365.29</td><td style="text-align:right">0.745</td><td style="text-align:right">0.765</td></tr>
+<tr><td>3-SAT · 69 variables · UNSAT</td><td style="text-align:right">1</td><td style="text-align:right">591.75</td><td style="text-align:right">4.29</td><td style="text-align:right">0.168</td><td style="text-align:right">556.25</td><td style="text-align:right">3.62</td><td style="text-align:right">0.315</td></tr>
+<tr><td>3-SAT · 69 variables · SAT</td><td style="text-align:right">1</td><td style="text-align:right">1.17</td><td style="text-align:right">3.26</td><td style="text-align:right">0.162</td><td style="text-align:right">0.636</td><td style="text-align:right">4.65</td><td style="text-align:right">0.113</td></tr>
+<tr><td>Small direct cases</td><td style="text-align:right">4,095</td><td style="text-align:right">96.68</td><td style="text-align:right">512.65</td><td style="text-align:right">21.72</td><td style="text-align:right">78.58</td><td style="text-align:right">482.23</td><td style="text-align:right">27.98</td></tr>
+<tr><td>Equality paths</td><td style="text-align:right">72</td><td style="text-align:right">18.68</td><td style="text-align:right">80.56</td><td style="text-align:right">3.93</td><td style="text-align:right">6.93</td><td style="text-align:right">83.74</td><td style="text-align:right">3.95</td></tr>
+<tr><td>Other equality groups</td><td style="text-align:right">134</td><td style="text-align:right">804.95</td><td style="text-align:right">279.09</td><td style="text-align:right">11.14</td><td style="text-align:right">805.98</td><td style="text-align:right">276.04</td><td style="text-align:right">9.01</td></tr>
+<tr><td>Implication only</td><td style="text-align:right">6,624</td><td style="text-align:right">136.53</td><td style="text-align:right">879.56</td><td style="text-align:right">42.96</td><td style="text-align:right">136.22</td><td style="text-align:right">687.07</td><td style="text-align:right">43.95</td></tr>
+<tr><td>Fallback controls</td><td style="text-align:right">608</td><td style="text-align:right">8.64</td><td style="text-align:right">55.25</td><td style="text-align:right">8.97</td><td style="text-align:right">11.13</td><td style="text-align:right">62.56</td><td style="text-align:right">12.59</td></tr>
+<tr><td>Mixed widths</td><td style="text-align:right">512</td><td style="text-align:right">9.19</td><td style="text-align:right">60.25</td><td style="text-align:right">7.86</td><td style="text-align:right">8.99</td><td style="text-align:right">62.23</td><td style="text-align:right">7.17</td></tr>
+<tr><td>Repair cases</td><td style="text-align:right">164</td><td style="text-align:right">7.38</td><td style="text-align:right">47.27</td><td style="text-align:right">9.06</td><td style="text-align:right">5.51</td><td style="text-align:right">48.85</td><td style="text-align:right">7.19</td></tr>
 </tbody></table>
-<p>The SCC versions were faster in three of ten groups. The originals were faster in seven. These selected cases do not estimate general 3-SAT performance.</p>
-<p><a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/LockLab-Repair-Verification.pdf#page=25">Paper 06, Section 25</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/coverage/runtime.csv">Raw timings</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/CHECKS.md#6-compare-elapsed-time">Reproduction guide</a></p>
+<p>A separate 20-pass comparison found a median extra <strong>4.12 µs</strong> per call for Unified-SCC and <strong>4.93 µs</strong> for Native-SCC on the 608 fallback controls. The Native repair result changed direction in that follow-up. These selected groups do not estimate general 3-SAT performance.</p>
+<p><a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/LockLab-Repair-Verification.pdf#page=27">Paper 06, Section 27</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/backends/summary.csv">Summary</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/backends/trials.csv">Trial data</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/backends/paired.csv">Paired runs</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/CHECKS.md#7-compare-the-python-and-c-backends">Reproduce</a></p>
 </details>
 
 <details id="weighted-variable-selection-helped-native-solve-15-more-formulas" class="evidence">
@@ -832,14 +834,18 @@ T(N)\leq\operatorname{poly}(N)\,2^q.
 
 <p><a id="how-unified-works"></a> <a id="5-how-the-unified-solver-works"></a> <a id="reproduce-the-work"></a> <a id="run"></a> <a id="6-code-to-reproduce-the-work"></a></p>
 <h2 id="run-the-solvers">Run the solvers</h2>
-<p><strong>2-SAT · Python 3.12 only.</strong> The first example returns a satisfying assignment. The second returns the two implication paths that prove the contradiction on 118 variables.</p>
+<p><strong>2-SAT · No build required.</strong> The first example returns a satisfying assignment. The second returns the two implication paths that prove the contradiction on 118 variables.</p>
 <pre class="sh"><code>git clone https://github.com/helenristov/pnp-lab.git
 cd pnp-lab
 python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
 python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json</code></pre>
-<p><strong>Certified 3-SAT · Python only.</strong> Run the 408 triples through direct coverage, then try a five-clause input where one extra implication check is needed.</p>
+<p><strong>Certified 3-SAT · No build required.</strong> Run the 408 triples through direct coverage, then try a five-clause input where one extra implication check is needed.</p>
 <pre class="sh"><code>python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --decision-only
 python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --json</code></pre>
+<p><strong>Optional C++ checker.</strong> Build once with CPython 3.12, development headers and <code>g++</code> on Linux. Both solvers automatically use the local build when available. Choose <code>--backend python</code> to force the reference checker or <code>--backend cpp</code> to require the extension. <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc/#optional-c-backend">Backend guide</a></p>
+<pre class="sh"><code>python3 -BS solvers/scc/build_backend.py
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --backend cpp --json
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --backend cpp --decision-only</code></pre>
 <p><strong>Original engines and fallback.</strong> Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The last command checks archived results.</p>
 <pre class="sh"><code>python3 -B solvers/solve.py --solver native solvers/examples/sat.cnf
 python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf

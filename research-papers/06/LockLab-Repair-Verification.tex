@@ -66,7 +66,7 @@ Helena Ristov\\[4pt]
 {\small\itshape LockLab\enspace $\cdot$ \enspace Working paper 06\enspace $\cdot$ \enspace Pending independent review}
 \end{center}
 \begin{quotation}\small
-\textbf{Abstract.} Across 164 formulas, Unified and Native accepted 77 repairs. All 921 discarded assignments checked mapped to retained solutions. Yet a formula with a three-step refutation can make both policies visit \(2^{k+1}-1\) main search nodes. On 408 replays, the SCC variants reduced 2,691,127 main calls to zero. We extend these variants to certify exact binary representations of certain three-literal inputs by direct coverage or logical implication. For \(m\) clauses the decision bounds are \(O(m\log(m+2))\) and \(O(m^2)\) on parsed inputs with triples. Each solver certified 10,927 selected strict inputs before branching. Uncertified formulas retain the original search policies. Timings show large savings on two constructed contradictions and overhead on small, easy inputs.
+\textbf{Abstract.} Across 164 formulas, Unified and Native accepted 77 repairs. All 921 discarded assignments checked mapped to retained solutions. Yet a formula with a three-step refutation can make both policies visit \(2^{k+1}-1\) main search nodes. On 408 replays, the SCC variants reduced 2,691,127 main calls to zero. We extend these variants to certify exact binary representations of certain three-literal inputs by direct coverage or logical implication. For \(m\) clauses the decision bounds are \(O(m\log(m+2))\) and \(O(m^2)\) on parsed inputs with triples. Each solver certified 10,927 selected strict inputs before branching. Uncertified formulas retain the original search policies. The optional C++ checker beat the original engines on eight of ten selected timing groups. Fallback and repair cases retained overhead.
 \end{quotation}
 
 \section{What did the solvers actually discard?}
@@ -324,7 +324,8 @@ A repair preserves at least one solution if a solution exists. On an unsatisfiab
 16--19 & Why can the two SCC solvers decide every 2-SAT input before branching?\\
 20--24 & Which inputs with triples have a certified binary representation?\\
 25 & How does elapsed time compare with the original engines?\\
-26 & How can readers reproduce the results?\\
+26--28 & Can a compiled checker reduce the cost of certification?\\
+29 & How can readers reproduce the results?\\
 \tabend
 \newpage
 \fancyhead[L]{\small\scshape\color{slate}Exponential search on unsatisfiable 2-SAT}
@@ -494,7 +495,7 @@ Every predicted tree matched its node count, split count and maximum depth. All 
 \fancyhead[L]{\small\scshape\color{slate}Unified-SCC and Native-SCC}
 \section{Unified-SCC and Native-SCC}
 
-Both entry points use strongly connected components (SCCs) of the implication graph [1,2] for formulas of width at most two. For formulas containing triples, the shared checker first tries to certify an equivalent binary representation. Only uncertified inputs need the original engine. Sections~16--19 treat pure 2-SAT. Sections~20--24 cover the extension.
+Both entry points use strongly connected components (SCCs) of the implication graph [1,2] for formulas of width at most two. For formulas containing triples, the shared checker first tries to certify an equivalent binary representation. Only uncertified inputs need the original engine. Sections~16--19 treat pure 2-SAT. Sections~20--24 cover the extension. Sections~25--28 compare the implementations.
 
 \subsection{A guarantee for every 2-SAT formula}
 
@@ -571,7 +572,7 @@ Printing a full \(n\)-bit assignment can itself take \(\Omega(n)\) time. The ful
 \newpage
 \section{Implementation and verification}
 
-The \sccsrc{unified_scc.py}{Unified-SCC} and \sccsrc{native_scc.py}{Native-SCC} entry points share a \sccsrc{two_sat.py}{2-SAT routine} and a \sccsrc{_binary_coverage.py}{coverage checker}. Both precede packing and any optional rewrite. Only the original fallback engines impose the limits of 128 or 256 variables and 100,000 clauses. We also exercised Native-SCC with the optional rewrite enabled.
+The \sccsrc{unified_scc.py}{Unified-SCC} and \sccsrc{native_scc.py}{Native-SCC} entry points share a \sccsrc{two_sat.py}{2-SAT routine} and a \sccsrc{_backend.py}{checker interface}. Both precede packing and any optional rewrite. Only the original fallback engines impose the limits of 128 or 256 variables and 100,000 clauses. We also exercised Native-SCC with the optional rewrite enabled.
 
 \subsection{Replaying the earlier counterexamples}
 
@@ -744,12 +745,12 @@ All decisions agreed with the truth tables and the original engines. Returned ke
 \lead{What the counters measure.} The \texttt{coverage} record lists the selected method, directly covered triples, remaining triples, actual implication checks, candidate clauses and source rows. An inconsistent candidate needs zero extra checks even if some triples lack direct coverage. The search counters measure the original engines. Native fallback timings omit the earlier certificate attempt.
 
 \newpage
-\section{When does avoiding search save time?}
+\section{Historical comparison with the Python checker}
 
 On the 69-variable contradiction, direct coverage removed 131,071 main calls. The ratio of original to updated median time was about \(152\times\) for Unified and \(118\times\) for Native. On the matching satisfiable input, removing 17 calls saved less time than certification cost. Both original engines finished sooner.
 
 \subsection{Elapsed time by input group}
-Each cell is the median total in milliseconds for one pass over the indicated inputs, across eight trials. The two SCC columns give the updated default solvers. Lower is faster. The first row uses the earlier 2-SAT path. The next five rows partition all 4,303 direct cases.
+Each cell is the median total in milliseconds for one pass over the indicated inputs, across eight trials. The SCC columns use Python at \href{https://github.com/helenristov/pnp-lab/tree/4436239da44a4c71dbe44f4b1d41ea62b0228597}{4436239}. Section~27 repeats the comparison with C++ included. Lower is faster. The first row uses the earlier 2-SAT path. The next five rows partition all 4,303 direct cases.
 
 {\setlength{\tabcolsep}{2pt}
 \tabstart{lrrrrr}
@@ -773,10 +774,91 @@ We timed the default \texttt{solve} calls with \texttt{perf\_counter\_ns} on ide
 
 We used Linux, CPython 3.12.16 and GCC 14.2.0 on a virtualized Intel Xeon Platinum 8573C host. Timing varies with system load, especially for individual short calls. Both SCC solvers share the same certification code. Differences between their certified times can reflect measurement noise.
 
-\lead{Replication.} Run the \sccsrc{tests/compare_runtime.py}{comparison script} from the repository root. The \sccsrc{tests/coverage/runtime.csv}{trial records} include route counts, search calls and nanoseconds for each pair.
+\lead{Replication.} Run the \sccsrc{tests/compare_runtime.py}{Python comparison} from the repository root. The \sccsrc{tests/coverage/runtime.csv}{trial records} include route counts, search calls and nanoseconds for each pair.
 
 {\small\texttt{python3 -BS solvers/scc/tests/compare\_runtime.py}}
 
+\newpage
+\fancyhead[L]{\small\scshape\color{slate}Compiled binary certification}
+\section{An optional C++ backend for both solvers}
+
+The Python checker avoided search on the small direct and implication cases but took longer than the original engines in Section~25. We kept both certificate rules and changed how the program constructs the binary candidate and executes the checks.
+
+\subsection{Matching triples with one record per clause}
+The \sccsrc{_binary_coverage.py}{Python checker} sorts three records per triple, one for each pair of retained literals. The \sccsrc{certfast.cpp}{compiled checker} orders each triple by variable label and stores one 64-bit word. Three 9-bit fields hold the labels, three bits hold their signs and 17 bits hold the one-based row number. These fields suffice for the implementation limits of 256 variables and 100,000 clauses.
+
+\lead{Why the same pairs appear.} Two normalized triples yield a binary by Section~20 exactly when they use the same three labels and differ in one sign. Sorting by labels, signs and row number places each set of labels together. For each of the eight sign patterns, keep the earliest input row. For each pair differing in one sign, visit the pair from the positive side of the differing position. This enumerates every eligible pair of patterns once. Duplicates cannot change the retained literals or supply an earlier justification.
+
+Both implementations copy the original short clauses, sort and deduplicate the candidate, prefer a copied clause, and break remaining ties by source row numbers. They therefore agree on the ordered candidate and its sources. If this candidate has no clauses, the three distinct variables of the first triple can falsify it together. The first implication test would fail. The compiled checker then rejects the candidate immediately.
+
+\subsection{Preserving the scope of the guarantee}
+A constant number of sign patterns per group gives linear work after sorting. The direct tests and implication queries of Section~20 are unchanged. With \(M=m+1\) and \(u\) uncovered triples, the decision bounds on parsed inputs remain \(O(M\log(2M))\) for direct coverage and \(O(M\log(2M)+uM)\) including implication. A full key adds \(O(n)\). The fixed label arrays have bounded size. No unbounded label is truncated.
+
+The \sccsrc{_backend.py}{selector} sends pure 2-SAT, unsupported shapes and sizes outside the compiled limits to Python for validation and certification. Pure 2-SAT retains Section~16's bound. Only failure of the certificate allows a full solve to enter the original general engine. Decision-only calls decline uncertified inputs. The polynomial guarantee still covers the same families.
+
+\newpage
+\section{Performance of the integrated backends}
+
+We reran the ten groups from Section~25 through the original engines and the public SCC interfaces, selecting each backend explicitly. Each pass contained 12,212 input entries per configuration. The groups test particular mechanisms and can overlap.
+
+\subsection{Six orders on the same inputs}
+Each cell gives the median total elapsed milliseconds per pass over the indicated group. Lower values are faster. Within each solver family, the three columns show the original engine, SCC with Python, and SCC with the C++ option. Pure 2-SAT still uses Python in both SCC columns.
+
+{\setlength{\tabcolsep}{2pt}
+\tabstart{lrrrrrrr}
+ & & \multicolumn{3}{c}{\headcell{Unified}} & \multicolumn{3}{c}{\headcell{Native}}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\headcell{Group}&\headcell{Cases}&Original&Python&C++&Original&Python&C++\\\midrule
+2-SAT, 118, UNSAT & 1 & 468.48 & 1.34 & 1.40 & 365.29 & 0.745 & 0.765\\
+69, UNSAT & 1 & 591.75 & 4.29 & 0.168 & 556.25 & 3.62 & 0.315\\
+69, SAT & 1 & 1.17 & 3.26 & 0.162 & 0.636 & 4.65 & 0.113\\
+Small direct & 4,095 & 96.68 & 512.65 & 21.72 & 78.58 & 482.23 & 27.98\\
+Equality paths & 72 & 18.68 & 80.56 & 3.93 & 6.93 & 83.74 & 3.95\\
+Other groups & 134 & 804.95 & 279.09 & 11.14 & 805.98 & 276.04 & 9.01\\
+Implication & 6,624 & 136.53 & 879.56 & 42.96 & 136.22 & 687.07 & 43.95\\
+Fallback & 608 & 8.64 & 55.25 & 8.97 & 11.13 & 62.56 & 12.59\\
+Mixed widths & 512 & 9.19 & 60.25 & 7.86 & 8.99 & 62.23 & 7.17\\
+Repair cases & 164 & 7.38 & 47.27 & 9.06 & 5.51 & 48.85 & 7.19\\
+\tabend}
+
+\lead{Small certified cases.} Relative to their original engines, the compiled SCC solvers achieved speed ratios of \(4.45\times\) and \(2.81\times\) on the small direct group, for Unified and Native respectively. The corresponding ratios on implication cases were \(3.18\times\) and \(3.10\times\). Ratios divide unrounded medians. Both compiled configurations finished sooner than their originals in eight groups. The originals finished sooner on the fallback and repair groups.
+
+\lead{Procedure.} For each group and engine, six trials used all six orders of the three implementations. We timed warmed \texttt{solve} calls on identical parsed inputs. The clock includes certification, evidence construction, any original search and returning the result. Compilation, file I/O, parsing and independent verification were outside the clock. We checked each decision, each returned model and the per-group route and search totals.
+
+The \sccsrc{tests/backends/trials.csv}{trial data} and \sccsrc{tests/backends/summary.csv}{summary} come from the integrated solvers. The host environment matched Section~25. Compare columns within this run. Load and short-call variability limit comparisons across separate experiments. These group medians do not predict the frequency of speedups on other workloads.
+
+\newpage
+\section{Remaining overhead and verification}
+
+\subsection{Interleaving short calls}
+For three groups we compared the compiled SCC solver and its own warmed original engine on each input, alternating which ran first across inputs and passes. For each pass we divided the difference in total time by the case count. The table gives the median of those differences across 20 passes, in microseconds per call. Positive values mean extra time for SCC.
+
+{\setlength{\tabcolsep}{3pt}
+\tabstart{lrrrr}
+\headcell{Input group} & \headcell{Cases} & \headcell{Fallbacks} & \headcell{Unified-SCC} & \headcell{Native-SCC}\\\midrule
+Fallback controls & 608 & 608 & +4.12 & +4.93\\
+Mixed widths & 512 & 183 & -10.96 & -2.52\\
+Repair cases & 164 & 155 & +0.55 & -9.34\\
+\tabend}
+
+On all 608 controls the checker ran before the same original search. Of the 164 repair cases, 155 also needed fallback. On mixed widths, 329 of 512 inputs were certified. The \sccsrc{tests/backends/paired.csv}{paired experiment} changed the order and statistic. The Native repair result changed sign relative to Section~27. We cannot infer a consistent winner on that group.
+
+\subsection{Agreement and boundary tests}
+The \sccsrc{tests/verify_backend.py}{comparison} matched 30,521 results per backend against the Python reference, including models, ordered clause sources, contradiction paths, 3,863 failed certifications and 44 validation errors. We also checked six boundary inputs in both modes, including a 512-vertex graph and declarations at and above both size limits. Direct extension calls distinguished actual C++ execution from delegation.
+
+Of 12,212 entries in the full-mode check, the extension certified 4,354 directly and 6,904 by implication, rejected 946 candidates and returned eight pure binary inputs to Python. The \sccsrc{tests/verify_selection.py}{interface tests} covered automatic selection, explicit choices and a source-only installation. The checks give finite evidence of implementation agreement. They do not constitute an independent proof of each executable.
+
+\subsection{Rebuilding the extension}
+Use the same CPython interpreter to build and run. The default \texttt{auto} uses a local build when available. Choose \texttt{--backend python} or \texttt{--backend cpp} explicitly for comparison.
+{\footnotesize
+\begin{verbatim}
+python3 -BS solvers/scc/build_backend.py
+python3 -BS solvers/scc/tests/verify_selection.py
+python3 -BS solvers/scc/tests/verify_backend.py
+python3 -BS solvers/scc/tests/compare_backends.py > local-trials.csv
+python3 -BS solvers/scc/tests/paired_backends.py > local-paired.csv
+\end{verbatim}
+}
 \newpage
 \section{Reproduction and review}
 
@@ -805,7 +887,7 @@ python3 -BS solvers/scc/tests/verify_coverage.py
 \end{verbatim}
 }
 
-\lead{Scope.} The original engines are pinned at \edition{}. The \sccsrc{_binary_coverage.py}{shared checker} implements both certificates. For context on binary implication graphs in preprocessing, see [6]. The guarantee covers all 2-SAT inputs and every normalized input for which this fixed candidate is exact. Polynomial time on arbitrary 3-SAT remains open.
+\lead{Scope.} The original engines are pinned at \edition{}. Section~28 gives the C++ commands. Both backends implement the same tests. For context on binary implication graphs in preprocessing, see [6]. The guarantee covers all 2-SAT inputs and every normalized input for which this fixed candidate is exact. Polynomial time on arbitrary 3-SAT remains open.
 
 \subsection{References}
 {\small

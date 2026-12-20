@@ -44,9 +44,9 @@ Why can a formula be easy to satisfy yet expensive to represent exactly? On nine
 
 ## 06 · [Model repairs and 2-SAT without branching](06/)
 
-**Helena Ristov** · Working paper · 19 December 2026 · 26 pages
+**Helena Ristov** · Working paper · 19 December 2026 · 29 pages
 
-[Unified-SCC and Native-SCC](../solvers/scc/) solve all 2-SAT inputs before branching. They now certify exact binary representations of selected 3-SAT inputs. Both methods, the limits of detection and the integrated tests appear in Sections 20–24. On 408 three-literal clauses, each solver went from 131,071 main calls to zero. Section 25 compares elapsed time on ten groups, including cases where the originals were faster.
+[Unified-SCC and Native-SCC](../solvers/scc/) solve all 2-SAT inputs before branching. They now certify exact binary representations of selected 3-SAT inputs. Both methods, the limits of detection and the integrated tests appear in Sections 20–24. On 408 three-literal clauses, each solver went from 131,071 main calls to zero. Section 25 retains the first Python comparison. Sections 26–28 cover the optional C++ checker, its agreement with Python and the [three-way timing results](../solvers/scc/tests/backends/summary.csv).
 
 **[Read the PDF](06/LockLab-Repair-Verification.pdf)** · [Results and supporting notes](06/) · [LaTeX](06/LockLab-Repair-Verification.tex) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/06/LockLab-Repair-Verification-Source.zip)
 

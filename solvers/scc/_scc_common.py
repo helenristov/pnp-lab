@@ -51,15 +51,18 @@ def read_dimacs(path):
     return n, rows
 
 
-def main(name, solver):
+def main(name, solver_type):
     parser = argparse.ArgumentParser(description=f"{name} on a DIMACS CNF file")
     parser.add_argument("file", type=Path)
+    parser.add_argument("--backend", choices=("auto", "python", "cpp"), default="auto",
+                        help="Binary certification backend. Auto uses a local C++ build when available.")
     parser.add_argument("--decision-only", action="store_true",
                         help="Decide 2-CNF or certified triples without search or a full assignment")
     parser.add_argument("--json", action="store_true",
                         help="Print the result as JSON, including available evidence")
     args = parser.parse_args()
     try:
+        solver = solver_type(backend=args.backend)
         n, rows = read_dimacs(args.file)
         if args.decision_only:
             answer = {"status": solver.decide_certified(n, rows)}

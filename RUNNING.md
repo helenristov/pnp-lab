@@ -30,6 +30,18 @@ python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --jso
 
 Use `--json` to inspect the method, binary clauses and numbered source rows. Use `--decision-only` to avoid a full assignment and require the SCC path. If certification fails, this option exits with an error. Rerun without it to allow fallback.
 
+For the [optional C++ checker](solvers/scc/#optional-c-backend), use CPython 3.12 with development headers and `g++` on Linux. Build once per interpreter. Later runs automatically select the local extension if available. Use `--backend python` for a reference run or `--backend cpp` to require the extension.
+
+```sh
+python3 -BS solvers/scc/build_backend.py
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --backend cpp --json
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --backend cpp --decision-only
+python3 -BS solvers/scc/tests/verify_selection.py
+python3 -BS solvers/scc/tests/verify_backend.py
+```
+
+Pure 2-SAT and inputs beyond the extension limits still pass through Python. [Compare Python and C++ timings](research-papers/06/CHECKS.md#7-compare-the-python-and-c-backends).
+
 Uncertified formulas need the original C++17 build environment. The fallback accepts up to 128 variables for Unified and 256 for Native, with at most 100,000 clauses. See the [solver guide](solvers/scc/) for input requirements.
 
 ## unified-256

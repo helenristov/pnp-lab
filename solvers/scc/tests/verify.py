@@ -122,7 +122,7 @@ def exhaustive(solvers):
           "235,779 UNSAT. All models and proofs checked.", flush=True)
 
 
-def cli_checks():
+def cli_checks(backend):
     for order in ("native_scc, unified_scc", "unified_scc, native_scc"):
         code = (f"from solvers.scc import {order}\n"
                 "assert native_scc.NativeSCC().decide_2sat(1, [(1,)]) == 'SAT'\n"
@@ -130,7 +130,7 @@ def cli_checks():
         subprocess.run([sys.executable, "-BS", "-c", code], cwd=ROOT, check=True)
 
     for module in ("unified_scc", "native_scc"):
-        cmd = [sys.executable, "-BS", HERE.parent / (module + ".py")]
+        cmd = [sys.executable, "-BS", HERE.parent / (module + ".py"), "--backend", backend]
         for file, status in (("forced.cnf", "SAT"), ("connected-w7-k16.cnf", "UNSAT")):
             path = HERE.parent / "examples" / file
             answer = subprocess.check_output([*cmd, path, "--decision-only"], text=True)
@@ -230,9 +230,12 @@ def main():
         raise SystemExit("Keep Python assertions enabled")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--quick", action="store_true", help="Skip the 262,144-subset loop")
+    cli.add_argument("--backend", choices=("auto", "python", "cpp"), default="auto")
     args = cli.parse_args()
-    solvers = {"Unified": UnifiedSCC(), "Native": NativeSCC(), "Rewrite": NativeSCC(rewrite=True)}
-    cli_checks()
+    solvers = {"Unified": UnifiedSCC(backend=args.backend),
+               "Native": NativeSCC(backend=args.backend),
+               "Rewrite": NativeSCC(rewrite=True, backend=args.backend)}
+    cli_checks(args.backend)
     replay(solvers)
     counts = independent.check({name: Checked(s) for name, s in solvers.items()})
     assert all(totals == {"SAT": 261, "UNSAT": 271} for totals in counts.values())

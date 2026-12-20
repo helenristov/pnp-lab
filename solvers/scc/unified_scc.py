@@ -4,11 +4,11 @@ import importlib.util
 if __package__:
     from ._scc_common import ROOT, FIELDS, main, validate_fallback
     from .two_sat import decide_2sat
-    from ._binary_coverage import solve_certified, decide_certified
+    from ._backend import Checker, decide_certified
 else:
     from _scc_common import ROOT, FIELDS, main, validate_fallback
     from two_sat import decide_2sat
-    from _binary_coverage import solve_certified, decide_certified
+    from _backend import Checker, decide_certified
 
 
 def _original_unified():
@@ -27,11 +27,19 @@ class UnifiedSCC:
     decide_2sat = staticmethod(decide_2sat)
     decide_certified = staticmethod(decide_certified)
 
-    def __init__(self):
+    def __init__(self, *, backend="auto"):
         self._original = None
+        self._checker = Checker(backend)
+        # Instance calls use this solver's backend. The static method above
+        # also preserves the original Class.decide_certified(n, rows) API.
+        self.decide_certified = self._checker.decide_certified
+
+    @property
+    def backend(self):
+        return self._checker.backend
 
     def solve(self, n, rows, *, trace=False):
-        answer = solve_certified(n, rows)
+        answer = self._checker.solve_certified(n, rows)
         if answer is None:
             validate_fallback(n, rows, 128)
             if self._original is None:
@@ -52,4 +60,4 @@ class UnifiedSCC:
 
 
 if __name__ == "__main__":
-    main("Unified-SCC", UnifiedSCC())
+    main("Unified-SCC", UnifiedSCC)

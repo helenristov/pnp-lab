@@ -58,7 +58,7 @@ python3 -BS solvers/scc/tests/verify_coverage.py --certified-only
 python3 -BS solvers/scc/tests/verify_coverage.py
 ```
 
-The first command runs on Python alone and checks that the decision-only API rejects the fallback controls. The second repeats those checks and exercises the general engines. Both methods use the same [shared checker](../../solvers/scc/_binary_coverage.py). The [verification program](../../solvers/scc/tests/verify_coverage.py) reconstructs candidate clauses independently and checks every source index, SAT assignment, implication path and empty-clause reference.
+The first command runs on Python alone and checks that the decision-only API rejects the fallback controls. The second repeats those checks and exercises the general engines. Both methods use the same [backend selection](../../solvers/scc/_backend.py). The [verification program](../../solvers/scc/tests/verify_coverage.py) reconstructs candidate clauses independently and checks every source index, SAT assignment, implication path and empty-clause reference.
 
 | Test pool per default solver | Cases | Expected outcome |
 | --- | ---: | --- |
@@ -84,6 +84,8 @@ To repeat the historical comparison, run the same commands using the scripts fro
 
 ## 6. Compare elapsed time
 
+Section 25 retains the historical measurements with the Python checker. The driver explicitly selects Python so it works the same way after a local C++ build. Section 7 below covers the new three-way comparisons.
+
 Run the [comparison](../../solvers/scc/tests/compare_runtime.py) with the same compiler setup as the full checks. Save fresh measurements separately.
 
 ```sh
@@ -108,6 +110,43 @@ The [published measurements](../../solvers/scc/tests/coverage/runtime.csv) conta
 Every trial sums the monotonic wall-clock intervals around the public `solve` calls on the same parsed inputs. Both original engines and lazy fallback loaders are warmed first. Each version runs first in four trials. The clock includes returning the result, certification and any fallback. It excludes file I/O, parsing, compilation and external checks. Every trial checks decisions, returned assignments, main call counts and route totals. The baseline is the original Unified or Native default. The first row uses the existing pure 2-SAT path.
 
 The two 69-variable rows are the last pair of the 136 equality-group cases. The other 134 have their own row. These and the small direct cases and equality paths account for all 4,303 direct inputs. The comparison also includes every implication and fallback fixture, the 512 seeded inputs and the original 164 repair cases. Inputs can overlap between studies. The cases were chosen to test mechanisms. Relative times depend on input mix, environment and system load. The measurements used Linux, CPython 3.12.16 and GCC 14.2.0 on a virtualized Intel Xeon Platinum 8573C host.
+
+## 7. Compare the Python and C++ backends
+
+Build the optional checker once using the same CPython interpreter as the tests. The reference run works without building this extension. Full fallback controls require the original C++ engines.
+
+```sh
+python3 -BS solvers/scc/tests/verify_coverage.py --backend python --certified-only
+python3 -BS solvers/scc/build_backend.py
+python3 -BS solvers/scc/tests/verify_selection.py
+python3 -BS solvers/scc/tests/verify_backend.py
+python3 -BS solvers/scc/tests/verify_coverage.py --backend cpp
+python3 -BS solvers/scc/tests/verify.py --backend cpp
+```
+
+The [selection check](../../solvers/scc/tests/verify_selection.py) tests the installed extension and a source-only copy. The [differential test](../../solvers/scc/tests/verify_backend.py) compares both modes of each backend with the reference and separately calls the extension to distinguish successful dispatch, rejection and delegation. It compares all 30,521 results per backend, then six more boundary inputs in both modes. The counts include validation errors and uncertified inputs. The separate coverage and regression checks verify returned models, source rows, proof paths, fallback behavior and 2-SAT decisions.
+
+[Selection log](../../solvers/scc/tests/backends/selection.txt) · [Differential checks](../../solvers/scc/tests/backends/verification.txt) · [Coverage](../../solvers/scc/tests/backends/coverage-cpp.txt) · [Regression checks](../../solvers/scc/tests/backends/regression-cpp.txt)
+
+Run the [six-order comparison](../../solvers/scc/tests/compare_backends.py) and [paired follow-up](../../solvers/scc/tests/paired_backends.py) sequentially from the root. Leave assertions enabled. The [summary script](../../solvers/scc/tests/summarize_backends.py) checks the trial structure before calculating the table.
+
+```sh
+python3 -BS solvers/scc/tests/compare_backends.py > local-trials.csv
+python3 -BS solvers/scc/tests/paired_backends.py > local-paired.csv
+python3 -BS solvers/scc/tests/summarize_backends.py local-trials.csv local-paired.csv > local-summary.csv
+```
+
+- [Three-way trials](../../solvers/scc/tests/backends/trials.csv) contain 120 rows. Each engine ran each group in all six orders of original, Python SCC and compiled SCC. Times cover warmed `solve` calls on parsed inputs. They include certificate construction and any fallback. They exclude startup, compilation, file I/O and independent verification.
+- [Paired trials](../../solvers/scc/tests/backends/paired.csv) contain 120 rows for three short groups. Each pair uses one warmed engine instance, with order alternating by input and pass. Divide the difference of the two totals by the number of cases. Section 28 reports the median of these per-pass differences across 20 passes.
+- [Summary](../../solvers/scc/tests/backends/summary.csv) uses `original` for the original solver, `scc` for the Python checker and `fast` for the C++ option. The first three times are median milliseconds per group. The speed ratios divide original or Python time by compiled time. A positive `paired_delta_us` means the SCC solver took longer per call. The final column divides compiled time by original time in each follow-up pass before taking the median.
+
+To verify the published calculations without repeating the timing runs, set `D=solvers/scc/tests/backends` and run the following commands.
+
+```sh
+D=solvers/scc/tests/backends
+python3 -BS solvers/scc/tests/summarize_backends.py "$D/trials.csv" "$D/paired.csv" > local-summary.csv
+cmp "$D/summary.csv" local-summary.csv
+```
 
 ## Integrity
 

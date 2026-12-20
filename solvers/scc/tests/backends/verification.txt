@@ -1,0 +1,25 @@
+edge  22 inputs x 2 modes
+invalid  22 inputs x 2 modes
+sparse-32  3 inputs x 1 modes
+sparse-64  3 inputs x 1 modes
+sparse-101  3 inputs x 1 modes
+randomized  3,000 inputs x 2 modes
+binary118  1 inputs x 2 modes
+strict69_unsat  1 inputs x 2 modes
+strict69_sat  1 inputs x 2 modes
+direct_small  4,095 inputs x 2 modes
+direct_paths  72 inputs x 2 modes
+direct_groups_other  134 inputs x 2 modes
+implication  6,624 inputs x 2 modes
+fallback  608 inputs x 2 modes
+mixed  512 inputs x 2 modes
+repairs  164 inputs x 2 modes
+Panel dispatch in full mode {'reference': 8, 'direct': 4354, 'implication': 6904, 'rejected': 946}
+Matched 30,521 results per backend {'SAT': 20477, 'UNSAT': 6137, 'uncertified': 3863, 'invalid': 44}
+full graph SAT compiled SAT
+full graph UNSAT compiled UNSAT
+variable limit compiled SAT
+above variable limit Python SAT
+clause limit compiled SAT
+above clause limit Python SAT
+Six additional boundary inputs matched in both modes.

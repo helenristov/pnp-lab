@@ -10,7 +10,29 @@ Both solvers use the same [strongly connected components routine](two_sat.py) fo
 | Three-literal clauses certified by direct coverage or implication | SCC | SCC |
 | Uncertified, normalized 3-CNF | [Unified](../../benchmarks/unified/), up to 128 variables | [Native](../fast.py), up to 256 variables |
 
-The SCC paths need only Python. The polynomial bounds apply to these paths. Uncertified formulas retain the original search behavior.
+Both certificate methods have a Python implementation and an optional C++ backend. The polynomial bounds apply to these paths. Uncertified formulas retain the original search behavior.
+
+## Optional C++ backend
+
+From the repository root, build the [CPython extension](certfast.cpp) once for the interpreter you will use. The tested environment is Linux with CPython 3.12, development headers and a C++17 compiler. The [build script](build_backend.py) uses `g++` by default. Set `CXX` to a different compiler executable if needed. It checks the new binary before installing it alongside these scripts. Rebuild after changing the C++ source or interpreter, then start a fresh process.
+
+```sh
+python3 -BS solvers/scc/build_backend.py
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --backend cpp --json
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --backend cpp --decision-only
+```
+
+| CLI option | Python constructor | Behavior |
+| --- | --- | --- |
+| `--backend auto` (default) | `UnifiedSCC()` or `NativeSCC()` | Use a compatible local build when available. Otherwise keep the Python checker. |
+| `--backend python` | `UnifiedSCC(backend="python")` | Force the reference checker, even with the extension installed. |
+| `--backend cpp` | `NativeSCC(backend="cpp")` | Require a loadable extension. A missing build produces an explicit error. |
+
+Both solvers accept all three choices. The [selector](_backend.py) is local to each solver instance. No compilation occurs on import. `solver.backend` reports the selected checker, either `python` or `cpp`. A selected C++ checker can still delegate a particular input to Python.
+
+The compiled checker accepts normalized formulas containing triples with at most **256 variables and 100,000 clauses** in built-in lists or tuples of ordinary integers. It groups triples by their three variable labels and uses one sortable record per triple. The source indices, returned assignment and contradiction paths use the same conventions as the Python version. The extension retains the interpreter lock.
+
+Pure 2-SAT, larger inputs and unsupported input types go through Python for validation and certification. Only a failed certificate allows a full solve to call the original general engine. Its existing size limits apply. Explicit `cpp` mode requires the extension but still uses Python for inputs outside its scope. Both `solve` and `decide_certified` on an instance honor its selection. The earlier class-level call to `decide_certified` continues to use automatic selection.
 
 ## Try both certificates
 
@@ -50,6 +72,7 @@ from solvers.scc.native_scc import NativeSCC
 
 rows = [(1, 3, 4), (1, 3, -4), (-3, 2, 4), (-3, 2, -4), (1, 2, 4)]
 for solver in (UnifiedSCC(), NativeSCC()):
+    print(solver.backend)
     answer = solver.solve(4, rows)
     assert answer["status"] == "SAT"
     assert answer["coverage"]["method"] == "implication"
@@ -83,7 +106,7 @@ Unified-SCC reports original search counters under `work`. Native-SCC reports th
 
 ## Performance
 
-Avoiding search saves time on the two constructed contradictions in [Paper 06, Section 25](../../research-papers/06/LockLab-Repair-Verification.pdf#page=25). On the matching satisfiable 69-variable case and the four-variable implication and fallback cases, the originals finished sooner. [Compare all ten groups](../../research-papers/06/CHECKS.md#6-compare-elapsed-time) · [Trial data](tests/coverage/runtime.csv) · [Timing script](tests/compare_runtime.py)
+[Paper 06, Section 27](../../research-papers/06/LockLab-Repair-Verification.pdf#page=27) compares the original engines and both backends on the same ten groups. The small direct and implication groups show the benefit of compiled certification. The paired measurements in Section 28 quantify the cost when the original engine must still run. [All timings](tests/backends/summary.csv) · [Reproduction guide](../../research-papers/06/CHECKS.md#7-compare-the-python-and-c-backends)
 
 ## Verify the release
 
@@ -93,6 +116,17 @@ python3 -BS solvers/scc/tests/verify_coverage.py
 python3 -BS solvers/scc/tests/verify.py
 ```
 
-The first command runs without a compiler. The second also runs the 608 fallback controls per solver. The last exercises the 2-SAT suite and mixed regression checks. Add `--quick` to that command to skip the exhaustive 2-SAT loop. Keep Python assertions enabled.
+The first command can run without a compiler. The second also runs the 608 fallback controls per solver. The last exercises the 2-SAT suite and mixed regression checks. Add `--quick` to that command to skip the exhaustive 2-SAT loop. Keep Python assertions enabled.
+
+After building the extension, compare both backends, exercise CLI selection, and force the full coverage run through C++.
+
+```sh
+python3 -BS solvers/scc/tests/verify_selection.py
+python3 -BS solvers/scc/tests/verify_backend.py
+python3 -BS solvers/scc/tests/verify_coverage.py --backend cpp
+python3 -BS solvers/scc/tests/verify.py --backend cpp
+```
+
+The last two commands also accept `--backend python`. [Backend comparison](tests/backends/verification.txt) · [CLI checks](tests/backends/selection.txt) · [C++ coverage](tests/backends/coverage-cpp.txt) · [C++ regression tests](tests/backends/regression-cpp.txt)
 
 [Coverage transcript](tests/coverage/checks.txt) · [Census](tests/coverage/census.csv) · [2-SAT and fallback checks](tests/records/checks.txt) · [408 comparisons](tests/before-after.csv) · [Checksums](SHA256SUMS)
