@@ -1,0 +1,643 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=1.03in,bottom=1.04in,
+ headheight=23pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfauthor={Helena Ristov},pdftitle={Model repairs and 2-SAT without branching},
+ pdfsubject={LockLab working paper 06, pending independent review}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Model repairs in Unified and Native}
+\fancyhead[R]{\small\scshape\color{slate}LockLab}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 06 pending review\enspace $\cdot$ \enspace 19 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{navy}#1\par}\nobreak}
+\newcommand{\lead}[1]{\par\smallskip\textbf{\color{accent}#1}\enspace}
+\newcommand{\site}[2]{\href{https://github.com/helenristov/pnp-lab/blob/d0a599789878b8085b9a8573b3c15b550d3a9d47/#1}{#2}}
+\newcommand{\three}{\site{research-papers/03/LockLab-Unified-and-Native.pdf}{Paper 03}}
+\newcommand{\five}{\site{research-papers/05/LockLab-Model-Counts-and-Affine-Compression.pdf}{Paper 05}}
+\newcommand{\pnp}{\(\mathsf{P}=\mathsf{NP}\)}
+\newcommand{\satisfy}{\operatorname{SAT}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.19}
+\linespread{1.04}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newcommand{\case}[1]{\texttt{#1}}
+\newcommand{\stat}[1]{\texttt{#1}}
+\newcommand{\headcell}[1]{\textbf{\color{navy}#1}}
+\newcommand{\tabstart}[1]{\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\tabend}{\bottomrule\end{tabular*}\end{center}}
+\newcommand{\ol}[1]{\overline{x}_{#1}}
+\newcommand{\modset}{\mathcal M}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\engine}[2]{\href{https://github.com/helenristov/pnp-lab/blob/d0a599789878b8085b9a8573b3c15b550d3a9d47/solvers/engine/solver/locklab.cpp\#L#1}{#2}}
+\newcommand{\sproof}{\hfill\(\square\)}
+\newcommand{\uns}{\textsc{unsat}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\uengine}[2]{\href{https://github.com/helenristov/pnp-lab/blob/d0a599789878b8085b9a8573b3c15b550d3a9d47/benchmarks/unified/locklab.cpp\#L#1}{#2}}
+\newcommand{\acite}{\href{https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2007WS/2SAT.pdf}{Aspvall, Plass and Tarjan}}
+\newcommand{\two}{2-CNF}
+\newcommand{\ancite}{\href{https://cdn.aaai.org/AAAI/2008/AAAI08-035.pdf}{Ans\'otegui, Bonet, Levy and Many\`a}}
+\newcommand{\Hub}{\widehat{F}_{w,k}}
+\newcommand{\Base}{F_{w,k}}
+\newcommand{\edition}{\href{https://github.com/helenristov/pnp-lab/tree/d0a599789878b8085b9a8573b3c15b550d3a9d47}{\texttt{d0a5997}}}
+\newcommand{\sccsrc}[2]{\href{https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/#1}{#2}}
+\newcommand{\paperhome}{\href{https://github.com/helenristov/pnp-lab/tree/main/research-papers/06}{Paper 06}}
+\begin{document}
+\thispagestyle{opening}
+
+\begin{center}
+{\LARGE\bfseries\color{navy}Model repairs and 2-SAT without branching}\\[7pt]
+{\large From Unified and Native to Unified-SCC and Native-SCC}\\[8pt]
+Helena Ristov\\[4pt]
+{\small\itshape LockLab\enspace $\cdot$ \enspace Working paper 06\enspace $\cdot$ \enspace Pending independent review}
+\end{center}
+\begin{quotation}\small
+\textbf{Abstract.} Can a solver safely discard a branch containing solutions? Across 164 formulas, original Unified and Native accepted 77 repairs. All 921 discarded assignments we replayed mapped to a retained solution. Yet a formula with a three-step refutation can make these same policies visit \(2^{k+1}-1\) main search nodes for \(k\) groups of variables. We give the exact count and explain why the repair test does not prevent it. Two new variants, Unified-SCC and Native-SCC, use a classical implication-graph algorithm to decide every 2-SAT input before branching. Across 408 replays of the original cases and controls, the main call count fell from 2,691,127 to zero. The polynomial-time guarantee covers 2-SAT. Formulas with three-literal clauses retain the original search policies.
+\end{quotation}
+
+\section{What did the solvers actually discard?}
+A correct final answer can conceal a faulty intermediate step. For example, a solver could return a valid assignment even if its justification for ignoring the opposite branch fails on one of that branch's solutions. Our primary test checks the proposed transformation on \emph{each} discarded solution.
+
+\tabstart{lrrrr}
+\headcell{Primary build} & Runs & Accepted & With sources & Images checked\\
+\midrule
+Unified & 164 & 41 & 35 & 455\\
+Native & 164 & 36 & 32 & 466\\
+\midrule
+\textbf{Combined} & \textbf{328} & \textbf{77} & \textbf{67} & \textbf{921}\\
+\tabend
+
+The column \emph{With sources} counts accepted repairs that removed actual solutions. Repeated images count separately because each source assignment requires a check. After deduplication across both builds there were 528 distinct triples of case, source and image.
+
+\lead{A demanding example.} On a 12-variable case, both solvers reduced 390 solutions to 258 in one guarded step. The two guard decisions routed 82 solutions to a flip, 10 to a single overwrite and 40 to a block overwrite. Section 7 accounts for all 132.
+
+\newpage
+\section{The contract checked at each repair}
+An input formula \(F\) is a conjunction of clauses. A clause is satisfied when at least one literal is true. We use the original ordered lists of signed integers throughout. A negative integer denotes a negated variable. Position \(i\) of a printed word is \(x_i\), starting at the left.
+
+A state \(s\) records fixed values and leaves other coordinates free. Write
+\[
+  \modset(s)=\{x\in\{0,1\}^n : x\text{ satisfies }F\text{ and agrees with }s\}.
+\]
+Suppose a top-level repair proposes to keep \(x_i=v\). Before that step let \(B=\modset(s)\). The two subsets are
+\[
+ K=\{x\in B:x_i=v\},\qquad D=B\setminus K .
+\]
+We call \(K\) the retained set and \(D\) the source set. The post-state \(s'\) may include further assignments made by propagation.
+
+\subsection{Checks on the state and the witness}
+First, the checker requires \(\modset(s')=K\). This catches an unintended additional restriction even when the final decision remains correct. It also checks that the earlier fixed coordinates survive and that \(B\) is empty exactly when \(K\) is empty.
+
+Second, for each \(x\in D\), the recorded repair must specify exactly one applicable transformation \(T\). The checker evaluates \(T(x)\) and looks it up in \(K\). This tests all original clauses and every commitment made so far. Two sources may have the same image.
+
+\tabstart{p{.25\linewidth}p{.68\linewidth}}
+\headcell{Reported repair} & \headcell{Operation replayed on a source assignment}\\
+\midrule
+Single overwrite & Set the target to its recorded value. Leave the other bits unchanged.\\[2pt]
+Block overwrite & Replace each listed bit by the corresponding recorded value.\\[2pt]
+Group flip & Complement precisely the listed bits.\\[2pt]
+Guarded repair & Use the source's guard values to identify a leaf. Apply that leaf's overwrite or flip while preserving the guards.\\
+\tabend
+
+\subsection{Cases with no source assignment}
+If \(B\ne\varnothing\) but \(D=\varnothing\), every current solution already has the target value. If \(B=\varnothing\), both branches are empty. These events still test the state transition and the final decision. We count them separately because neither exercises the witness on a real source.
+
+\newpage
+\section{Test design and observation}
+\subsection{Selecting examples}
+The 12 examples from \three{} produced correct decisions but no repair attempts on replay. We retained them as controls. We then selected small cases for repeated repairs, a declined proposal and an attempt that finds a solution, among other behaviors. We screened toy formulas by observed events and reduced some clause lists while keeping the desired coverage. We constructed the block example in Section 5 directly.
+
+The first guarded cases left one guard value without any source solution. We added eight examples selected for live guard branches. Separately, we kept every member of a 128-case comparison panel, irrespective of the answer or the paths reached.
+
+\tabstart{lrrrrr}
+\headcell{Set} & Formulas & Variables & SAT & UNSAT & Truth-table rows\\
+\midrule
+Paper 03 controls & 12 & 1--5 & 6 & 6 & 154\\
+Targeted cases & 16 & 4--10 & 15 & 1 & 4,688\\
+Additional guard cases & 8 & 8--12 & 8 & 0 & 10,496\\
+Unfiltered panel & 128 & 8 & 105 & 23 & 32,768\\
+\midrule
+\textbf{Total} & \textbf{164} & & \textbf{134} & \textbf{30} & \textbf{48,106}\\
+\tabend
+
+For the comparison panel we drew 32 formulas at each of 20, 26, 32 and 40 clauses. Each clause uses three distinct positions and independently drawn sign bits. We discarded duplicate signed clauses within a formula. The archive fixes all inputs and records seed 20261219. The selected examples deliberately favor coverage. Their frequencies cannot estimate how often repairs succeed in general.
+
+\subsection{Unchanged builds and observed copies}
+We used the four public entry points of Paper 03. The primary pair consists of original Unified and Native. Unified-256 Improved and Native+ serve as cross-checks. The builds share code, so agreement between builds is insufficient as an independent reference.
+
+We ran each input twice per build. The first run used the unmodified sources. The second used temporary copies with logging around the existing repair calls. Each pair had to agree on the decision, returned assignment and all non-timing counters. All 656 pairs agreed. The tables count each pair once.
+
+\lead{Observation boundary.} Each entry to \texttt{try\_repair} counts as one attempt. The log records the root state, target, branch states when available, guard choices, candidate maps, return code and final state. The solver checks whether a map is safe. The audit applies the recorded map to the enumerated sources outside the solver.
+
+\newpage
+\section{Results across the four configurations}
+The recorded outputs gave 536 correct SAT decisions with checked models and 120 correct UNSAT decisions. There were 209 top-level attempts. The outcomes were mutually exclusive. A commitment kept the proposed branch, a witness ended the search by supplying a solution, and a decline left the state unchanged before branching.
+
+\tabstart{lrrrrr}
+\headcell{Configuration} & Attempts & Accepted & Witness & Declined & Images\\
+\midrule
+Unified & 57 & 41 & 14 & 2 & 455\\
+Native & 48 & 36 & 10 & 2 & 466\\
+Unified-256 Improved & 56 & 39 & 14 & 3 & 403\\
+Native+ & 48 & 36 & 10 & 2 & 466\\
+\midrule
+\textbf{All four} & \textbf{209} & \textbf{152} & \textbf{48} & \textbf{9} & \textbf{1,790}\\
+\tabend
+
+\subsection{Which accepted repairs had solutions to move?}
+Each cell below gives the number of accepted events with a nonempty source set divided by the number of accepted events of that type. Every configuration exercised all four repair types on real source assignments.
+
+\tabstart{lrrrr}
+\headcell{Configuration} & Single & Block overwrite & Group flip & Guarded\\
+\midrule
+Unified & 22/28 & 3/3 & 2/2 & 8/8\\
+Native & 19/23 & 3/3 & 2/2 & 8/8\\
+Unified-256 Improved & 21/27 & 3/3 & 2/2 & 7/7\\
+Native+ & 19/23 & 3/3 & 2/2 & 8/8\\
+\midrule
+\textbf{All four} & \textbf{81/101} & \textbf{12/12} & \textbf{8/8} & \textbf{31/31}\\
+\tabend
+
+Of 152 accepted repairs, 132 removed actual solutions. Twelve more occurred on satisfiable states with no discarded solution, and eight occurred on unsatisfiable states. No accepted event changed satisfiability or lost a model from the retained side.
+
+\subsection{What targeted cases added}
+Across all four builds the 128 unfiltered formulas produced 58 accepted repairs, all single overwrites. The 24 selected formulas supplied all 12 block overwrites, eight group flips and 31 guarded repairs. The original controls supplied no attempts. Coverage would therefore remain incomplete even after adding all 128 unfiltered formulas alone.
+
+Across the four configurations, 35 of the 164 cases produced at least one accepted repair. Their 1,790 image checks contain the same 528 distinct case, source and image triples as the primary pair. Repetition across builds tests consistency.
+
+\newpage
+\section{Worked checks on unguarded repairs}
+\subsection{Two commitments without a proof-counter increment}
+Consider \case{N-chain} with the clauses in their recorded order,
+\[
+ (x_4\lor x_5\lor x_6)\ \land\ (x_1\lor\neg x_2)\ \land\ (x_2\lor x_3).
+\]
+The admissible prefixes \(x_1x_2x_3\) are \(001,101,110,111\). Each allows the seven nonzero suffixes. This gives 28 models.
+
+Both primary builds first kept \(x_1=1\), then \(x_2=1\). The first step maps each \(001\) prefix to \(101\). The second maps each \(101\) prefix to \(111\). The suffix stays unchanged. Exhaustive enumeration gives the following transitions in each build.
+
+\tabstart{lrrrr}
+\headcell{Step} & Before & Removed & Retained & Proof checks\\
+\midrule
+Keep \(x_1=1\) & 28 & 7 & 21 & 0\\
+Keep \(x_2=1\) & 21 & 7 & 14 & 0\\
+\tabend
+
+The \stat{proof\_checks} counter records calls that consume the speculative proof budget. A successful repair may need none. Using this counter to detect repairs would miss 26 of the primary pair's 77 accepted events. Across all four builds it would miss 51 of 152.
+
+\subsection{Why setting the target alone can fail}
+Case \case{U-block} enforces \(x_1=x_2,\ x_3=x_4,\ x_5=x_6,\ x_7=x_8\) through pairs of binary clauses. It also requires
+\[
+ (x_1\lor x_2\lor x_3)\ \land\ (x_5\lor x_6\lor x_7).
+\]
+The two halves each have three assignments. Keeping \(x_1=1\) leaves six of the nine models. Changing only the first bit of \(00111100\) gives \(10111100\), violating the first equality. The observed block overwrite maps it to \(11111100\). The audit also checked the other two sources. The paired three-literal encoding \case{U-block3} gives the same counts in both primary builds.
+
+\subsection{A flip is counted once}
+On \case{U-flip}, the builds flipped bits 1 and 5. For example, \(0010110\) became \(1010010\). Four sources passed the check, leaving 18 of 22 models. The engine's aggregate \stat{block\_repairs} includes both overwrites and flips. The tables use the separate counters and check that their sum equals the aggregate.
+
+\newpage
+\section{A guarded repair that needs both branches}
+A guard selects the repair operation using a bit of the discarded assignment. Case \case{N-six} has eight variables and 20 clauses. The external truth table contains 13 models. Both primary builds committed to \(x_1=1\), leaving seven models.
+
+\subsection{All six source assignments}
+The guard reads \(x_8\). For \(x_8=0\) the repair sets \(x_1\) to one. For \(x_8=1\) it flips both \(x_1\) and \(x_2\). The table lists every source assignment, with \(x_1\) at left.
+
+\tabstart{clll}
+\(x_8\) & \headcell{Recorded action} & \headcell{Source} & \headcell{Image}\\
+\midrule
+0 & Set \(x_1=1\) & \texttt{00010110} & \texttt{10010110}\\
+1 & Flip \(x_1,x_2\) & \texttt{01100001} & \texttt{10100001}\\
+1 & Flip \(x_1,x_2\) & \texttt{01100101} & \texttt{10100101}\\
+1 & Flip \(x_1,x_2\) & \texttt{01000011} & \texttt{10000011}\\
+1 & Flip \(x_1,x_2\) & \texttt{01100011} & \texttt{10100011}\\
+1 & Flip \(x_1,x_2\) & \texttt{01000111} & \texttt{10000111}\\
+\tabend
+
+Every image satisfies all 20 clauses. Each retains the guard value and has the required target bit. The seventh retained solution needs no preimage from the discarded side.
+
+\subsection{A wrong map can leave the final answer correct}
+One clause in the input is \((\neg x_1\lor\neg x_2\lor x_5)\). If a copy of the trace is changed to flip only \(x_1\) on the second branch, then
+\[
+ \texttt{01000011}\ \longmapsto\ \texttt{11000011}.
+\]
+The displayed clause is now false. The final SAT answer and the solver's returned assignment are untouched. Both external checkers rejected the modified map. A test of the final assignment alone would have passed.
+
+\subsection{Coverage of guard values}
+Unified and Native together accepted 16 guarded events, six reaching a second guard. Of 22 guard nodes, 19 had actual source models for both values. The remaining three had only one live side. All 35 recorded leaves of the committed primary guard trees were used by at least one source model. In total these trees accounted for 518 of 921 primary image checks.
+
+\newpage
+\section{Two levels of guards and a later rejection}
+Case \case{U-three} exercises three different leaf operations in one committed repair. Both primary builds made the same two commitments and then declined a third. The 15 clauses are given below in their input order, read across each row. The triple \((a,b,c)\) denotes the disjunction of the three signed literals.
+\[
+\begin{array}{rrr}
+(-5,-7,-8)&(2,6,8)&(1,-8,-11)\\
+(3,4,10)&(1,-11,12)&(-2,7,-12)\\
+(-3,10,-12)&(-2,-5,9)&(5,-6,-10)\\
+(-1,5,-7)&(-8,9,-11)&(-1,8,11)\\
+(2,7,-12)&(-4,5,-10)&(3,-9,12)
+\end{array}
+\]
+The first commitment keeps \(x_{11}=0\). Of the \(4{,}096\) possible assignments, 390 satisfy the original clauses. Of those, 258 already have \(x_{11}=0\). Each of the other 132 must have a valid image.
+
+\subsection{Where the 132 solutions go}
+Of the 132, exactly 82 have \(x_{12}=0\). The remaining 50 require a second guard on \(x_5\). The table reports counts for one build. The other primary build reproduced every entry.
+
+\tabstart{ccllr}
+\(x_{12}\) & \(x_5\) & \headcell{Leaf} & \headcell{Action} & \headcell{Sources}\\
+\midrule
+0 & any & Flip & Complement \(x_1,x_{11}\) & 82\\
+1 & 0 & Single & Set \(x_{11}=0\) & 10\\
+1 & 1 & Block & Set \((x_1,x_7,x_8,x_{11})=(0,1,0,0)\) & 40\\
+\midrule
+& & & \textbf{Total} & \textbf{132}\\
+\tabend
+
+All 132 sources had exactly one matching leaf and produced 112 distinct images among the 258 retained solutions. For instance, the block overwrite maps both \texttt{000111100011} and \texttt{100111100011} to \texttt{000111100001}. This is a concrete many-to-one repair.
+
+\subsection{The next two decisions}
+The second commitment set \(x_1=0\), taking the live count from 258 to 202. It had to preserve the earlier choice \(x_{11}=0\). Every one of its 56 images passed. The third proposal, \(x_{12}=0\), was declined. The before and after states agreed, and the same 202 models were available to the subsequent search. We make no inference about the validity of a proposal from a declined check.
+
+\newpage
+\section{Independent checks and negative controls}
+\subsection{Two external readings of the same observations}
+The primary checker, \texttt{audit.py}, enumerates assignments as integers, tests the literal signs directly and compares the exact sets represented by the before and after states. It reconciles the accepted event types with the engine counters, checks the proof budget and verifies the guard route for each discarded assignment.
+
+The second checker, \texttt{second.py}, separately constructs strings of bits and sets of true signed literals. A model must intersect every original clause. The checker applies the recorded leaf by editing a copy of the source string. It uses no code from the first checker or the solvers.
+
+Both checked returned SAT witnesses, the absence of models for UNSAT answers, all committed restrictions and every discarded-model image. The two checks share the same observation log and input data. A defect in the observations could affect both. Agreement with the unchanged builds on all non-timing counters helps detect interference but cannot exclude every logging error.
+
+\subsection{Would the checks notice an error?}
+The negative controls change copies of actual Native records in memory. No executable or test input changes. We altered both copies of a leaf description together when testing a map error, so a mismatch between serialized fields could not by itself expose the fault.
+
+\tabstart{p{.49\linewidth}rr}
+\headcell{Trace fault} & \headcell{Primary} & \headcell{Second}\\
+\midrule
+Wrong decision or invalid returned model & 2/2 & 2/2\\
+Missing or duplicated guard leaf & 2/2 & 2/2\\
+Incorrect block value or flip mask & 2/2 & 2/2\\
+Extra commitment or lost earlier commitment & 2/2 & 2/2\\
+Commitment on a declined attempt & 1/1 & 1/1\\
+\midrule
+\textbf{Semantic faults detected} & \textbf{9/9} & \textbf{9/9}\\
+Counter-only change & 1/1 & Outside scope\\
+\tabend
+
+The final control cleared an aggregate repair counter while leaving all model transformations intact. Only the primary checker reads this counter. Both accepted the clean records before mutation.
+
+\lead{Interpreting declines.} Nine proposals returned control to ordinary branching and 48 produced a verified witness during the attempt. Neither outcome made a repair commitment. Counting every invocation as a successful repair would overstate coverage by 57 events.
+
+\newpage
+\section{What the repair checks establish}
+The study verifies recorded repair behavior on a finite set of inputs. A particularly useful check is that the retained set was \emph{exactly} the set of current models already having the chosen target bit. No additional model on that side disappeared during propagation.
+
+The experiment uses at most 12 variables. It does not exercise a machine-word boundary, verify every proof search, test the text parser, or certify all possible executions of the compiled program. Shared code and repeated fixtures limit the independence of measurements. No timing or comparative speed claim is made.
+
+\subsection{Correctness, completeness and polynomial time}
+A repair can preserve satisfiability without preserving the number or identities of solutions. Section 7 supplies an observed example. This is the distinction in \five, Sections 16--17. The paper's logarithmic residual condition concerns a uniform guarantee across all inputs. An individual successful commitment supplies no such guarantee.
+
+A complete SAT procedure halts with the correct decision on every valid input. Theorem 10 of \three{} gives a correctness and termination argument under its assumptions. The implementations tested here have fixed input limits. The upper bound on recursive calls in Section 6.1 of that paper is not a lower bound. \site{benchmarks/unified/bound.md}{Note 13} separately analyzes a constructed family for the original Unified policy. Sections~10--15 prove an independent lower bound on 2-SAT for both original policies.
+
+A proof that a deterministic SAT or 3-SAT procedure runs in polynomial worst-case time in the encoded input length would establish \pnp{} by NP-completeness. The procedure could already exist. These checks give no such bound. See S.~A. Cook, \href{https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf}{\emph{The P versus NP Problem}}, pp.~1--5, and the \href{https://www.claymath.org/millennium/p-vs-np/}{Clay Mathematics Institute problem statement}.
+
+\subsection{Why examine 2-SAT?}
+A repair preserves at least one solution if a solution exists. On an unsatisfiable formula there is no such witness to guide the search. A solver can therefore perform valid local work while repeatedly postponing the same contradiction. Restricting the clauses to two literals lets us isolate that behavior in a problem with a known linear-time solution [1].
+
+\tabstart{lp{.68\linewidth}}
+\headcell{Sections}&\headcell{Question and evidence}\\
+\midrule
+1--9 & Did the recorded repairs work? Two external checks replay the observed assignments.\\
+10--15 & Can the original policies take exponential time on 2-SAT? A constructed family yields an exact node count.\\
+16--19 & Can separate variants avoid branching on every 2-SAT input? A correctness proof and paired replays test the new path.\\
+20 & How can the claims be reproduced? The archive provides code, recorded evidence and source checksums.\\
+\tabend
+\newpage
+\fancyhead[L]{\small\scshape\color{slate}Exponential search on unsatisfiable 2-SAT}
+\section{Exponential search despite a three-step refutation}
+
+Consider a contradiction on three variables plus \(k\) satisfiable groups. Each group permits two constant assignments. The original rankings favor these groups over the variables responsible for the contradiction. We show that the solvers visit every combination of group assignments. The result also holds when the input graph is connected.
+
+\subsection{The original policies}
+
+A \emph{main call} is an invocation of recursive search, including the root. We count calls separately from trial assignments, repeated iterations within one call and speculative repair checks. Let \(k\) count the groups of variables defined in Section~11. Each group has size \(w\in\{4,7\}\).
+
+\lead{Theorem 1.} For either layout in Section~11 with \(wk\ge10\), Unified and Native return \uns{}. Every main leaf has depth \(k\). The numbers of leaves, splits and main calls are exactly
+\[
+ \boxed{\quad 2^k,\qquad 2^k-1,\qquad 2^{k+1}-1\quad}.
+\]
+For \(w=7\) the same conclusion holds for Native with its representative rewrite enabled.
+
+\tabstart{rrrrr}
+\headcell{Groups}&\headcell{Variables$^{*}$}&\headcell{Clauses$^{*}$}&\headcell{Splits}&\headcell{Main calls}\\
+\midrule
+3 & 15 & 40 & 7 & 15\\
+8 & 35 & 100 & 255 & 511\\
+12 & 51 & 148 & 4,095 & 8,191\\
+16 & 67 & 196 & 65,535 & 131,071\\
+\tabend
+{\footnotesize\color{slate}$^{*}$Separate groups of four. Both released builds reproduced these counts.}
+
+\lead{Scope.} We use \site{benchmarks/unified/locklab.py}{Unified's default \texttt{Solver()}} and \site{solvers/fast.py}{Native's \texttt{Fast(Adapter())}} at \edition{}. These builds accept at most 128 and 256 variables respectively, with at most 100,000 clauses. For asymptotics, lift storage and input limits, use exact arithmetic and keep the policies, budgets and tie rules fixed. The optional rewrite is a separate configuration. The theorem concerns these algorithms. A classical implication-graph algorithm decides 2-SAT in linear time [1].
+\newpage
+\section{Two encodings of the same obstruction}
+
+\subsection{The contradiction}
+
+Use three variables \(a,b,c\) and four binary clauses
+\[
+ C=(a\vee b)\land(a\vee\neg b)\land(\neg a\vee c)\land(\neg a\vee\neg c).
+\]
+Resolving the first pair on \(b\) gives \(a\). Resolving the second pair on \(c\) gives \(\neg a\). The third resolution step yields the empty clause. This proof is independent of \(k\).
+
+Setting either value of \(a\) forces two incompatible values of \(b\) or \(c\). Either value of \(b\) forces \(a\), and either value of \(c\) forces \(\neg a\). Thus propagation rejects both settings of \emph{any} core variable. With no initial assignment there is no unit clause.
+
+\subsection{The groups}
+
+For a group of \(w\) fresh Boolean variables \(X=(x_0,\ldots,x_{w-1})\), put
+\[
+ G_w(X)=\bigwedge_{i=0}^{w-1}\ \bigwedge_{j=1}^{3}
+ \left(\neg x_i\vee x_{(i+j)\bmod w}\right).
+\]
+The offset-one edges form a directed cycle. One true bit propagates forward around it and one false bit propagates backward. Thus each group has exactly two models, all zero or all one. Every variable occurs three times with each sign. There are \(3w\) distinct clauses.
+
+\lead{Four variables.} Every pair occurs in both directions. The six direct equality links are visible to the algebraic extraction routine.
+
+\lead{Seven variables.} Every unordered pair occurs in exactly one direction, since the nonzero residues modulo seven split into \(\{1,2,3\}\) and their negatives. No pair of clauses directly encodes an equality. Section~13 explains how the root learns some of these equalities.
+
+\subsection{Separate and connected layouts}
+
+Let \(\Base=C\land\bigwedge_{j=1}^{k}G_w(X_j)\), with all groups disjoint and fresh. Write \(B=wk\). This gives \(B+3\) variables and \(3B+4\) clauses. To obtain \(\Hub\), introduce three fresh variables \(s,t,u\) and conjoin
+\[
+ (\neg s\vee t)\land(\neg t\vee u)\land(\neg u\vee s)\land(s\vee a)
+ \land\!\!\!\bigwedge_{x\in \bigcup_j X_j}\!\!\! \big((s\vee x)\land(t\vee\neg x)\big).
+\]
+The result has \(B+6\) variables and \(5B+8\) clauses. Its variable co-occurrence graph is connected. Every variable appears in both polarities. Both layouts use exactly two distinct variables per clause and contain no duplicate clauses.
+\newpage
+\section{Why the solvers postpone the contradiction}
+
+\subsection{Preprocessing}
+
+Neither layout contains units or triples. The \uengine{71}{Unified} and \engine{66}{Native} extractors recognize a binary equality or inequality from a pair of fully sign-reversed clauses. For \(w=4\) they find exactly the six equality links per group. For \(w=7\) they find no links. The two clauses on each repeated core support differ in only one sign. The connector clauses create no reversed pair. The extracted system is consistent and forces no individual bit. Every candidate fails verification against \(C\).
+
+The \site{solvers/engine/variants.py}{matched Native build} runs a \site{solvers/engine/legacy/pairpass.py}{preliminary pair pass} only for an empty equation set and \(2m\le5n\), where \(m,n\) are the initial clause and variable counts. In the two layouts \(2m-5n\) equals \(B-7\) and \(5B-14\) respectively. Both are positive for \(B\ge10\). Thus search starts with all variables free.
+
+\subsection{Ranking by occurrences and neighbor degrees}
+
+For a literal \(\ell\), let \(d(\ell)\) count occurrences in the unresolved clauses. All such clauses are binary at each ranking used below. Write \(p\) for the active variable count and \(m'\) for the unresolved clause count. The \uengine{202}{Unified score} of \(v\) is
+\[
+ U(v)=(1+4d(v))(1+4d(\neg v)).
+\]
+For \engine{197}{Native's weighted score}, put \(D(\ell)=\sum_{(\ell\vee y)}(1+8d(\neg y))\), summing over the unresolved occurrences of \(\ell\). With \(f\) free occurring variables, set \(\mu=1+\lfloor8m'/f\rfloor\) and \(z=\mu/8>0\). Removing the common positive factor \((8\mu)^2\) gives
+\[
+ W(v)=(z+D(v))(z+D(\neg v)).
+\]
+The table gives \(U\) and the ordered pair \((D(v),D(\neg v))\).
+
+\tabstart{lrrrr}
+\headcell{Variable} & \headcell{Separate \(U\)} & \headcell{Separate \(D\)} & \headcell{Connected \(U\)$^{*}$} & \headcell{Connected \(D\)$^{*}$}\\
+\midrule
+Free group bit & 169 & \((75,75)\) & 289 & \((108,108)\)\\
+\(a\) & 81 & \((18,18)\) & 117 & \((27,18)\)\\
+\(b\) & 25 & \((17,17)\) & 25 & \((17,17)\)\\
+\(c\) & 25 & \((17,17)\) & 25 & \((25,25)\)\\
+\tabend
+{\footnotesize\color{slate}$^{*}$Before the first connected trial. Separate scores apply whenever only whole groups and \(C\) remain.}
+
+For example, a free group literal in the separate layout has three neighbors of opposite degree three, giving \(3(1+8\cdot3)=75\). With connectors this becomes \(3(1+8\cdot4)+(1+8)=108\). Every free group bit strictly outranks every core bit under both rules, independently of ties.
+\newpage
+\section{From the first trial to a main split}
+
+\lead{Separator check.} Both policies can promote a graph separator only when \(m'\le2p\) and \(p\ge6\). Initially on \(\Hub\), \(m'-2p=3B-4>0\). With \(r\ge1\) whole groups and \(C\) remaining, \(m'-2p=(3wr+4)-2(wr+3)=wr-2>0\). Thus no separator changes the comparisons in Section~12. Native's shorter nonroot ranking still selects the highest score.
+
+\subsection{Removing the connectors within the first main call}
+
+The first trial on \(\Hub\) must test a connector or a group bit. The following cases cover either ordering.
+
+\lead{Connector trial.} The cycle forces \(s=t=u\). A trial of zero forces \(x\) and \(\neg x\) through the two connector clauses for any group variable \(x\), causing a conflict. A trial of one fixes just the three connectors. The failed-literal rule commits the latter state.
+
+\lead{Group trial.} Either setting fixes the entire group by the cycle in Section~11. A zero forces \(s\) via \(s\vee x\), and a one forces \(t\) via \(t\vee\neg x\). Either way the connector cycle sets all three connectors to one. No further bit is forced. The common-assignment rule retains exactly these three bits, since the two assignments to the group are opposite.
+
+Both cases restart the root loop with every connector clause satisfied. Every group and the core are free. The remaining unresolved clauses coincide with \(\Base\).
+
+\subsection{Learning at the root}
+
+At the root there are \(wk\ge10\) group bits ahead of all core bits. The solvers probe at most ten variables per iteration. Either setting of a probed bit fixes precisely its group. Both settings survive, their assigned group values are opposite, and neither extends to a verified full model because of \(C\).
+
+For \(w=4\) every equality that such a probe could suggest is already present. For \(w=7\) the \uengine{349}{Unified} and \engine{379}{Native} root rules can learn only equalities within the probed group. An untouched group permits both constant assignments, so these equations force no bit. They do not change clause scores. Each restart for link learning adds a previously absent pair, and the rule also has a fixed threshold of 256 rows at batch entry. Eventually an iteration completes all probes without a restart.
+
+\lead{A check on the extra work.} For the seven-variable groups with consecutive labels, the ten highest positions cover the first group and three bits of the second. Each newly probed bit adds all missing links incident to it. The first six positions complete the 21 pairs in the first group. Positions 8, 9 and 10 add \(6+5+4\) pairs in the next group. This gives 36 links in nine restarts. Repeating the earlier trials costs \(2(1+2+3+4+5+6+8+9+10)=96\) single-value probes before the final pass of 20 probes. All this work occurs within the same main call.
+\newpage
+\section{Exact tree size and consequences}
+
+\subsection{Why the root repair does not prune}
+
+The \uengine{287}{Unified} and \engine{316}{Native} repair proposals use the smaller of the two weighted vote counts. The costs are 12 for any free group bit, 8 for \(a\), and 4 for \(b,c\). Thus the proposal tests \(b\) or \(c\). Its source trial, opposite to the preferred value, immediately conflicts by Section~11.
+
+A conflict in that trial makes \texttt{try\_repair} return false. The caller abandons the repair and proceeds to the split. It neither tests the destination in this routine nor commits a value. Neither engine invokes a speculative repair proof. The two saved states of the highest-ranked group bit remain available.
+
+\subsection{Proof of Theorem 1}
+
+Each \uengine{309}{Unified} or \engine{339}{Native} split fixes exactly one whole group and leaves \(C\) and all other free groups untouched. At nonroot calls the policies probe at most four variables for Unified and one for Native. Whenever \(r\ge1\), at least \(w\ge4\) group variables outrank the core. Both trials on each such variable survive and have no newly fixed value in common. Link learning and repairs are root-only. No acceptance test can pass.
+
+When \(r=0\), the first core probe conflicts on both values and ends the call. For \(r>0\), the first recursive child must return false, so the other child also runs. Let \(V(r)\) count main calls including the current one. Then
+\[
+ V(0)=1,\qquad V(r)=1+2V(r-1),\qquad V(k)=2^{k+1}-1.
+\]
+All \(2^k\) leaves are at depth \(k\), and the remaining \(2^k-1\) calls split. Native's \site{solvers/engine/bounds.py}{optional rewrite} needs a sign-reversed binary pair on these width-two inputs. The seven-variable construction contains none. The rewrite therefore leaves the formula unchanged, proving the extra assertion.\sproof
+
+\subsection{The component bound is sharp}
+
+Form the implication graph using \(\neg x\to y\) and \(\neg y\to x\) for \(x\vee y\). Let \(h\) count unordered pairs of distinct complementary strongly connected components (SCCs). A surviving probe fixes its entire SCC pair by propagation. Probing a self-complementary SCC fails on both values. Thus each main split consumes a new pair along that path, and \(V\le2^{h+1}-1\).
+
+In \(\Base\), the six core literals form one self-complementary SCC. Each group contributes exactly one distinct pair, so \(h=k\) and equality holds. In \(\Hub\), negative connector literals reach the core and groups, which reach positive connectors. No path reverses that order. This adds one pair, giving \(h=k+1\).
+\newpage
+\section{What the lower bound establishes}
+
+For fixed \(w\) both layouts have \(n=\Theta(k)\) variables and \(m=\Theta(k)\) binary clauses. Each main call costs at least one step. With explicit variable indices in ordinary DIMACS, the encoded length is \(N=\Theta(k\log k)\) bits because the variables are densely numbered. Hence the call count grows as \(2^{\Theta(n)}=2^{\Theta(N/\log N)}\), exceeding every polynomial in \(N\). Additional time for preprocessing and work inside each node only increases the total cost.
+
+For comparison, consider a satisfiable 2-CNF formula with model \(M\). After conflict-free propagation, each remaining clause contains two free literals. Copying \(M\) onto just the free variables therefore extends the current state to a solution. Under the decision invariant of \three{}, the first surviving child succeeds. The unsatisfiable family above behaves differently. Both children survive propagation at each group split and both must ultimately fail.
+
+\subsection{Checks against the pinned implementations}
+
+The verification package runs the two default policies and also \site{solvers/engine/adapter.py}{Native with rewriting}. For each configuration it checks both layouts and widths, \(k=1,\ldots,16\), plus six signed variable permutations with shuffled clauses at each of \(k=3,6,9\). Independent graph reachability checks verify the contradiction and \(h\) on each original input. The three configurations returned \uns{} in every run.
+
+\tabstart{lrrr}
+\headcell{Configuration}&\headcell{Tree predictions matched}&\headcell{Controls}&\headcell{Runs}\\
+\midrule
+Unified & 130 & 6 & 136\\
+Native & 130 & 6 & 136\\
+Native with rewrite & 66 & 70 & 136\\
+\midrule
+\textbf{Total} & \textbf{326} & \textbf{82} & \textbf{408}\\
+\tabend
+
+Every predicted tree matched its node count, split count and maximum depth. All 82 control runs used zero main splits. Controls cover \(wk<10\) and the four-variable groups under rewriting, which merge to one representative per group. In particular, on the connected seven-variable construction with \(k=16\), all three configurations visited 131,071 main nodes on 118 variables and 568 clauses. The proof above establishes growth beyond the measured cases.
+
+\lead{Implication.} The three-step proof in Section~11 remains available at every size. The growing tree measures the behavior of the chosen policies. The search count does not measure the shortest possible refutation [3].
+
+\newpage
+\fancyhead[L]{\small\scshape\color{slate}Unified-SCC and Native-SCC}
+\section{Unified-SCC and Native-SCC}
+
+We add two separately named entry points. Both first check the width of the entire input. If every clause has at most two literals, a shared routine uses the strongly connected components (SCCs) of the implication graph [1,2]. Otherwise the selected solver delegates the original formula to its existing backend. The original source files and commands remain available.
+
+\subsection{A guarantee for every 2-SAT formula}
+
+Let \(F\) be an explicitly listed formula in conjunctive normal form with \(m\) clauses over \(n\) declared variables. Every clause has zero, one or two literals. A signed literal is a nonzero integer of absolute value at most \(n\). Let \(N\) be the encoded input length in bits, including the header. We assume sufficient storage and exact indices. Section~18 states the cost models.
+
+\lead{Theorem 2.} On every such input, Unified-SCC and Native-SCC, with or without the optional representative rewrite, return the correct decision with
+\[
+ \boxed{\text{main calls}=\text{branch splits}=\text{trial probes}=0.}
+\]
+For parsed inputs the work and space, including a full assignment when requested, are \(O(1+n+m)\) on a word RAM. The decision-only method is polynomial in \(N\) even when \(n\) is exponentially larger than the number of occurring variables.
+
+\lead{What changed.} The shared Python routine runs before packing, rewriting and the original C++ search. The prior counts refer to the corresponding original configurations. The connected 118-variable example in Section~15 illustrates the change.
+
+\tabstart{lrrr}
+\headcell{New configuration}&\headcell{Prior main calls}&\headcell{New main calls}&\headcell{Answer}\\
+\midrule
+Unified-SCC & 131,071 & 0 & \uns\\
+Native-SCC & 131,071 & 0 & \uns\\
+Native-SCC with rewrite & 131,071 & 0 & \uns\\
+\tabend
+
+\lead{Boundary.} A clause of width three leaves the formula on the existing general path. The two new command-line programs support both input classes. The decision-only option accepts just 2-CNF. The archived algorithms, their lower bounds, and the general P versus NP question are unchanged.
+\newpage
+\section{Proof of correctness}
+
+\subsection{Literal implications}
+
+The routine first validates the complete \two{} input. An empty clause is immediately conclusive after validation. Otherwise form the directed graph on literal pairs \(x,\neg x\). For each binary clause and each unit clause respectively, add
+\[
+  (a\vee b)\ \longmapsto\ \neg a\to b,\quad\neg b\to a,
+  \qquad (a)\ \longmapsto\ \neg a\to a .
+\]
+A repeated literal needs only one edge. Opposite literals give harmless self-loops. A clause and its implication constraints have exactly the same satisfying assignments. Each edge \(p\to q\) has the companion edge \(\neg q\to\neg p\), possibly itself.
+
+\subsection{Component order}
+
+The first iterative depth-first traversal records vertices on exit. The second explores the transposed graph in decreasing exit order, starting a new component at each unvisited root. This is Kosaraju's algorithm [2].
+
+For distinct components \(A\to B\), the maximum exit time of \(A\) exceeds that of \(B\). If \(A\) is reached first, that traversal can reach \(B\) and finishes it before leaving \(A\). If \(B\) is reached first, it cannot reach \(A\) and finishes first. Thus the next root on the transpose lies in a source component of the remaining original graph. It reaches all members of that component and no other unvisited component. Induction proves that the component labels \(c\) are assigned in source-to-sink order. Every edge \(p\to q\) satisfies \(c(p)\le c(q)\).
+
+\subsection{Both outcomes}
+
+\lead{Contradiction.} If \(c(x)=c(\neg x)\), paths exist both ways. Either truth value implies its opposite. This proves unsatisfiability. The full result records the two paths as lists of original clause numbers. For an empty clause it records that clause number instead.
+
+\lead{Assignment.} Otherwise set each represented literal \(p\) true precisely when \(c(p)>c(\neg p)\). Exactly one of \(p,\neg p\) is true. Suppose an edge \(p\to q\) went from true to false. Then
+\[
+ c(\neg p)<c(p)\le c(q)<c(\neg q)\le c(\neg p),
+\]
+a contradiction. Hence every implication and every clause is satisfied. Omitted unused variables may take either value. The full interface checks the resulting assignment against the input.
+
+These cases exhaust the possibilities, including the empty conjunction. The caller returns before invoking the general solver, establishing the zero counts in Theorem~2.\sproof
+\newpage
+\section{Time, space and the cost of output}
+
+\lead{Machine model.} For parsed inputs, one word holds a variable label or a graph index, using \(O(\log(n+m+2))\) bits. Charge constant time for comparison, indexing and elementary word operations. Dynamic-array appends have linear total cost. Count all validation, indexing, graph construction, traversals, certificate generation and checking of SAT witnesses. The new entry points load the original C++ backends only for wider formulas. No pure 2-SAT input requires a compiler.
+
+\subsection{Indexing dense and sparse identifiers}
+
+Set \(b(0)=0\) and \(b(m)=1+\lfloor\log_2 m\rfloor\) for \(m>0\). The implementation uses a deterministic threshold \(H=m\,b(m)\).
+
+\lead{Dense case, \(n\le H\).} Index the variable range directly. This needs \(O(1+n+m)\) work and space, with \(n=O(m\log(m+2))\).
+
+\lead{Sparse case, \(n>H\).} Sort the at most \(2m\) occurring identifiers by absolute value, remove repeated neighbors and locate each literal by binary search. This needs \(O(1+m\log(m+2))\) work and \(O(1+m)\) space. Since \(n>H\), the work is also \(O(1+n+m)\). No hashing assumption is needed.
+
+With \(p\) indexed variables the graph has \(2p\) vertices and at most \(2m\) edges. Building both orientations, the two component traversals and up to two path extractions cost \(O(1+p+m)\). Each traversal visits a vertex once and scans each of its outgoing edges at most once. Explicit stacks avoid a recursion-depth restriction.
+
+\subsection{Polynomial decision in encoded length}
+
+For a decision alone, the two cases give \(O(1+m\log(m+2))\) word operations, independently of the magnitude of unused labels. In an explicit encoding \(m=O(N+1)\). Each label has \(O(N+1)\) bits. On a bit-cost random-access machine, charge for address and operand lengths. Each comparison, copy or graph-index operation costs at most \(O(N+1)\) bit operations. Threshold arithmetic on \(O(\log(N+2))\)-bit counts fits the same bound. Ordinary digit-by-digit parsing costs at most \(O((N+1)^2)\). Thus a conservative bound with fixed \(C\) is
+\[
+ \boxed{T_{\mathrm{decision}}(F)\le C(N+1)^3.}
+\]
+Printing a full \(n\)-bit assignment can itself take \(\Omega(n)\) time. The full API spends \(O(1+n+m)\) word operations including the assignment and its verification. For sparse headers use \texttt{decide\_2sat} when only the decision is needed.
+\newpage
+\section{Implementation and verification}
+
+The new files \sccsrc{unified_scc.py}{\texttt{unified\_scc.py}} and \sccsrc{native_scc.py}{\texttt{native\_scc.py}} call \sccsrc{two_sat.py}{\texttt{two\_sat.py}} before packing or rewriting. The 2-SAT path bypasses the 128- and 256-variable limits and the 100,000-clause cap. Wider inputs retain those limits. We also exercised Native-SCC with its optional rewrite setting enabled. On 2-SAT inputs the decision precedes any rewrite.
+
+\subsection{Replaying the earlier counterexamples}
+
+In the original clause order, the first four clauses are
+\[
+ (a\vee b),\quad(a\vee\neg b),\quad(\neg a\vee c),\quad(\neg a\vee\neg c).
+\]
+The 118-variable case returns the paths
+\[
+ a\xrightarrow{4}\neg c\xrightarrow{3}\neg a,
+ \qquad
+ \neg a\xrightarrow{2}\neg b\xrightarrow{1}a.
+\]
+Each arrow is justified by one numbered clause. The test program checks every step against the original clauses without recomputing the SCCs. The earlier 408 runs include controls and signed permutations of the two constructions in Section~11.
+
+\tabstart{lrrr}
+\headcell{New configuration}&\headcell{Runs}&\headcell{Prior main calls}&\headcell{New main calls}\\
+\midrule
+Unified-SCC &136&1,076,436&0\\
+Native-SCC &136&1,076,435&0\\
+Native-SCC with rewrite &136&538,256&0\\
+\midrule
+\textbf{Total}&\textbf{408}&\textbf{2,691,127}&\textbf{0}\\
+\tabend
+
+\subsection{Independent checks}
+
+Each configuration passed all 262,144 subsets of the six units and twelve distinct-variable binary clauses on three variables. Independent truth tables gave 26,365 satisfiable and 235,779 unsatisfiable cases. Each returned model or contradiction was verified. Another 532 tests per configuration included 4,097-variable implication chains. Boundary tests covered 100,001 clauses, empty inputs, malformed literals and a sparse decision with label \(10^{100}\).
+
+For 512 seeded width-three inputs per configuration, all non-timing fields matched the original outputs. The tests support the implementation. The proof in Sections~17 and~18 covers all input sizes under the stated assumptions.
+
+\newpage
+\section{Reproduction and review}
+
+The \paperhome{} directory contains the paper, LaTeX, source package and checksums. Run the following commands from the repository root or the extracted source archive. Use CPython 3.12, development headers and a C++17 compiler on Linux or WSL for the compiled checks. Keep assertions enabled.
+
+\lead{Check a contradiction without a compiler.} Run either named solver on the connected example. The JSON output includes the paths in Section~19, using one-based clause numbers, and zero main search calls.
+
+{\footnotesize
+\begin{verbatim}
+cd solvers/scc
+python3 -BS unified_scc.py examples/connected-w7-k16.cnf --json
+python3 -BS native_scc.py examples/connected-w7-k16.cnf --json
+cd ../..
+\end{verbatim}
+}
+\lead{Verify the three experiments.} The first command replays the recorded repairs with both external checkers. Adding \texttt{--repo .} rebuilds the observations using the 16 original files identified by the source manifest. The three baseline runs compare the original policies with their predicted search trees. The final command checks the named variants, including the wider-input comparisons.
+
+{\footnotesize
+\begin{verbatim}
+python3 -B research-papers/06/verify.py
+python3 -B research-papers/06/verify.py --repo .
+python3 -B research-papers/06/baseline/verify.py . Unified
+python3 -B research-papers/06/baseline/verify.py . Native
+python3 -B research-papers/06/baseline/verify.py . Rewrite
+python3 -BS solvers/scc/tests/verify.py
+\end{verbatim}
+}
+
+\lead{Reading the evidence.} The archived builds are pinned at \edition{}. Comparisons count main search calls. A zero count still includes graph construction, traversal and any witness work. These data establish no wall-clock speed ratio. The SCC method is classical. The results here concern the exact behavior of these solvers and the change in their coverage.
+
+\subsection{References}
+{\small
+[1] \acite{}, \emph{A linear-time algorithm for testing the truth of certain quantified Boolean formulas}, Information Processing Letters 8 (1979), 121--123.
+
+[2] \href{https://www.cis.upenn.edu/~cis1210/current/lectures/notes.pdf}{University of Pennsylvania, CIS 1210, Section 19.2}, Kosaraju's algorithm.
+
+[3] \ancite{}, \emph{Measuring the Hardness of SAT Instances}, AAAI 2008, Lemma~5, for related work on short refutations of unsatisfiable \two{}.
+
+\color{slate}AI assistance was used in drafting, implementation, fixture selection, instrumentation and verification. Independent human review and replication remain pending.}
+\end{document}

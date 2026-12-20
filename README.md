@@ -3,14 +3,34 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Run the solvers](#run) · [All 43 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Solver guide](#solver-guide) · [Run the solvers](#run) · [All 43 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
 [Originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](research-notes/LockLab-Notes-40-41-Review.pdf) · [324-page report · through Note 43](research-notes/LockLab-Full-Studies.pdf) · [Evidence and open claims](research-notes/REVIEW.md) · [Reproduce the results](research-notes/README.md#reproduction)
 
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.
 
-**LockLab studies how much search a solver can avoid by recognizing mathematical structure.** Our flagship solvers, [Native and Native+](solvers/), combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.
+**LockLab studies how much search a solver can avoid by recognizing mathematical structure.** On one 118-variable 2-SAT formula, Unified and Native each visited 131,071 main search nodes. [Unified-SCC](solvers/scc/unified_scc.py) and [Native-SCC](solvers/scc/native_scc.py) found the contradiction before branching. [See the proof and replay](research-papers/06/).
+
+<a name="solver-guide"></a>
+
+## <img src="docs/section.svg" width="5" height="21" alt=""> Solver guide
+
+| Solver | 2-SAT | 3-SAT | 3-SAT variable limit |
+|---|---|---|---:|
+| **[Unified-SCC](solvers/scc/unified_scc.py)** | Yes · SCC | Yes · Unified | 128 |
+| **[Native-SCC](solvers/scc/native_scc.py)** | Yes · SCC | Yes · Native | 256 |
+| [Unified](benchmarks/unified/) | Yes · general search | Yes | 128 |
+| [Unified-256](benchmarks/unified-256/) | Yes · general search | Yes | 256 |
+| [Unified-256-Adaptive](benchmarks/unified-256-adaptive/) | Yes · general search | Yes | 256 |
+| [Native](solvers/fast.py) | Yes · general search | Yes | 256 |
+| [Native+](solvers/candidate.py) | Yes · general search | Yes | 256 |
+
+For **2-SAT**, every clause has at most two literals. The SCC variants use strongly connected components to decide both SAT and UNSAT in polynomial time. The originals accept normalized 2-SAT inputs through their general engines.
+
+For **3-SAT** inputs containing a three-literal clause, the SCC variants call their original solvers. The variable limits above and the 100,000-clause cap apply to that path and to all original builds. The SCC path bypasses these caps for 2-SAT. No general 3-SAT polynomial-time guarantee is claimed.
+
+[Run the solvers](#run) · [Examples and certificates](solvers/scc/) · [All 408 replays](solvers/scc/tests/before-after.csv)
 
 <details>
 <summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
@@ -52,6 +72,8 @@ I started LockLab with a simple question. If checking a combination is easy, why
 **Working paper 04** · [Easy model recovery and hard first substitutions in 3-CNF (PDF)](research-papers/04/LockLab-First-Substitutions.pdf) · [Notes and verification](research-papers/04/)
 
 **Working paper 05** · [Model counts, affine compression and P versus NP (PDF)](research-papers/05/LockLab-Model-Counts-and-Affine-Compression.pdf) · [Notes and verification](research-papers/05/)
+
+**Working paper 06** · [Model repairs and 2-SAT without branching (PDF)](research-papers/06/LockLab-Repair-Verification.pdf) · [Notes and verification](research-papers/06/)
 
 ### Potentially original contributions
 
@@ -125,6 +147,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 
 | Achievement | Key result |
 |---|---|
+| [2-SAT coverage](research-papers/06/) | **2,691,127 → 0 main search calls** across 408 replays, including controls. Unified-SCC and Native-SCC verified each contradiction before branching. |
 | [Solver performance](research-notes/LockLab-Note-36.pdf) | **41/48** dense random 3-SAT formulas solved by Native in the one-second benchmark. |
 | [Search sensitivity](research-notes/LockLab-Note-39.pdf#page=8) | **0 to 65,535** main search splits on one formula as clause order changed. |
 | [Structural compression](research-notes/LockLab-Note-39.pdf#page=9) | **262,144 candidates → 16 patterns** on the 64-variable example. |
@@ -311,19 +334,24 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 
 ## <img src="docs/section.svg" alt=""> Run the solvers
 
-Start with **Native**. Try **Native+** to test additional variables before branching on selected sparse formulas. Both support up to 256 variables.
-
-Use Linux or WSL with Python 3.12, matching development headers and a C++17 compiler. The first two solver commands compile their builds in temporary directories. The last command checks archived files and selected benchmark results.
+**2-SAT · Python 3.12 only.** The first example returns a satisfying assignment. The second returns the two implication paths that prove the contradiction on 118 variables.
 
 ```sh
 git clone https://github.com/helenristov/pnp-lab.git
 cd pnp-lab
-python -B solvers/solve.py --solver native solvers/examples/sat.cnf
-python -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
-python -B research-notes/check.py
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json
 ```
 
-[Solver source code](solvers/) · [Reproduce the results](research-notes/README.md#reproduction)
+**3-SAT · Original solvers.** Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The same requirements apply when the SCC variants encounter a three-literal clause. The last command checks archived results.
+
+```sh
+python3 -B solvers/solve.py --solver native solvers/examples/sat.cnf
+python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
+python3 -B research-notes/check.py
+```
+
+[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Run guide](RUNNING.md)
 
 <a name="research-references"></a>
 <a name="7-research-references"></a>

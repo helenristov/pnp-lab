@@ -1,0 +1,7 @@
+Both import orders and both CLIs passed.
+408 counterexample and control runs. All UNSAT proofs checked. Main calls fell from 2,691,127 to zero.
+Each configuration passed 532 independent cases, including 261 SAT and 271 UNSAT.
+Sparse declarations, long inputs, invalid literals and wider fallback passed.
+All non-timing fields matched the original 512 wider runs per configuration.
+Each configuration passed 262,144 subsets, including 26,365 SAT and 235,779 UNSAT. All models and proofs checked.
+All checks passed.

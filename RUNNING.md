@@ -1,6 +1,6 @@
 # Running Boolean Lock Lab
 
-[Research report](README.md) · [unified-256](#unified-256) · [Solver benchmarks](benchmarks/) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [13](#locklab-unified) · [14–17](#notes-14-to-17) · [18–19](#notes-18-and-19) · [20–22](#notes-20-to-22) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
+[Research report](README.md) · [Unified-SCC and Native-SCC](#unified-scc-and-native-scc) · [unified-256](#unified-256) · [Solver benchmarks](benchmarks/) · [Notes 01–03](#try-the-shortcut) · [04](#where-the-shortcut-breaks) · [05](#run-hidden-links) · [06](#run-the-safe-choice-experiments) · [07](#run-the-follow-up) · [08](#run-one-safe-turn) · [09](#run-the-adaptive-repair) · [10](#run-compact-repairs) · [11](#run-the-130-missed-repairs) · [12](#run-the-depth-experiment) · [13](#locklab-unified) · [14–17](#notes-14-to-17) · [18–19](#notes-18-and-19) · [20–22](#notes-20-to-22) · [Your own input](#try-your-own-lock) · [Website](#run-the-interactive-lab-locally)
 
 ## Setup
 
@@ -14,6 +14,19 @@ python demo.py
 ```
 
 Use `python3.12` on systems where `python` selects a different version, or `py -3.12` on Windows. Keep Python assertions enabled. On the command line, do not use `-O`. If you see `ModuleNotFoundError`, run the named script by its path as shown below. Several studies have modules with the same filename.
+
+## Unified-SCC and Native-SCC
+
+[Solver comparison](README.md#solver-guide) · [SCC source and examples](solvers/scc/) · [Paper 06](research-papers/06/)
+
+For pure 2-SAT, use the Python standard library. With no option both solvers print the decision and, when satisfiable, a signed assignment. Use `--json` for the graph counts and contradiction certificate, or `--decision-only` when the declared variable range is much larger than the used part.
+
+```sh
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json
+```
+
+A formula containing a three-literal clause uses original Unified (128 variables) or Native (256 variables). Install the compiler and development headers described in [the SCC run guide](solvers/scc/) for these inputs and for the full verification suite. Each original entry point remains available.
 
 ## unified-256
 

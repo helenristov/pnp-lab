@@ -319,16 +319,38 @@ blockquote p{margin:0}summary{cursor:pointer}h3{font-size:1.2em;line-height:1.32
     .contributions tbody th{padding:.6em .7em}
   }
   @media print{.priority .contributions{break-inside:auto}.priority summary,.contributions th{break-after:avoid}}
-</style></head>
+</style><style>
+  .solver-list{overflow-x:auto}
+  .solver-list table{display:table;width:100%;margin:.5em 0}
+  .solver-list th,.solver-list td{text-align:left;white-space:nowrap;min-width:0;padding:.55em .7em}
+  .solver-list th:last-child,.solver-list td:last-child{text-align:right}
+  .solver-list tbody tr:nth-child(-n+2){background:#def3ef;color:#123c44}
+  .solver-list tbody tr:nth-child(-n+2) a{color:#075a60}
+</style>
+</head>
 <body id="top"><h1 id="locklab-structural-recognition-in-boolean-satisfiability">LockLab — Structural recognition in Boolean satisfiability</h1>
 <nav class="overview" aria-label="LockLab overview">
 <div><strong>Explore LockLab</strong>
-<ul><li><a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">Interactive lab</a></li><li><a href="#research">Research &amp; Findings</a></li><li><a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers">Research papers</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-36.pdf">Benchmarks</a></li><li><a href="#run">Run the solvers</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/README.md">All 43 notes</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Roadmap</a></li></ul></div>
+<ul><li><a href="https://boolean-lock-lab.helen-ristov.chatgpt.site/">Interactive lab</a></li><li><a href="#research">Research &amp; Findings</a></li><li><a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers">Research papers</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-36.pdf">Benchmarks</a></li><li><a href="#solver-guide">Solver guide</a></li><li><a href="#run">Run the solvers</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/README.md">All 43 notes</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Roadmap</a></li></ul></div>
 <div><strong>Research and verification</strong>
 <ul><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Originality-Shortlist.pdf">Originality shortlist</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Notes-40-41-Review.pdf">Proof and prior findings review</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Full-Studies.pdf">324-page report · through Note 43</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/REVIEW.md">Evidence and open claims</a></li><li><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/README.md#reproduction">Reproduce the results</a></li></ul></div>
 </nav>
 <p>I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.</p>
-<p><strong>LockLab studies how much search a solver can avoid by recognizing mathematical structure.</strong> Our flagship solvers, <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Native and Native+</a>, combine logical deductions, linear algebra and branching to find a satisfying assignment or establish that none exists.</p>
+<p><strong>LockLab studies how much search a solver can avoid by recognizing mathematical structure.</strong> On one 118-variable 2-SAT formula, Unified and Native each visited 131,071 main search nodes. <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/unified_scc.py">Unified-SCC</a> and <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/native_scc.py">Native-SCC</a> found the contradiction before branching. <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">See the proof and replay</a>.</p>
+<h2 id="solver-guide">Solver guide</h2>
+<div class="solver-list"><table><thead><tr><th scope="col">Solver</th><th scope="col">2-SAT</th><th scope="col">3-SAT</th><th scope="col">3-SAT variable limit</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/unified_scc.py">Unified-SCC</a></th><td>Yes · SCC</td><td>Yes · Unified</td><td>128</td></tr>
+<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/native_scc.py">Native-SCC</a></th><td>Yes · SCC</td><td>Yes · Native</td><td>256</td></tr>
+<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified/">Unified</a></th><td>Yes · general search</td><td>Yes</td><td>128</td></tr>
+<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256/">Unified-256</a></th><td>Yes · general search</td><td>Yes</td><td>256</td></tr>
+<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/tree/main/benchmarks/unified-256-adaptive/">Unified-256-Adaptive</a></th><td>Yes · general search</td><td>Yes</td><td>256</td></tr>
+<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/fast.py">Native</a></th><td>Yes · general search</td><td>Yes</td><td>256</td></tr>
+<tr><th scope="row"><a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/candidate.py">Native+</a></th><td>Yes · general search</td><td>Yes</td><td>256</td></tr>
+</tbody></table></div>
+<p>For <strong>2-SAT</strong>, every clause has at most two literals. The SCC variants use strongly connected components to decide both SAT and UNSAT in polynomial time. The originals accept normalized 2-SAT inputs through their general engines.</p>
+<p>For <strong>3-SAT</strong> inputs containing a three-literal clause, the SCC variants call their original solvers. The variable limits above and the 100,000-clause cap apply to that path and to all original builds. The SCC path bypasses these caps for 2-SAT. No general 3-SAT polynomial-time guarantee is claimed.</p>
+<p><a href="#run">Run the solvers</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc/">Examples and certificates</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/solvers/scc/tests/before-after.csv">All 408 replays</a></p>
 <details id="lingo">
 <summary>
 <strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong>
@@ -496,6 +518,8 @@ Still accepting applications.
 
 <p><strong>Working paper 05</strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/05/LockLab-Model-Counts-and-Affine-Compression.pdf">Model counts, affine compression and P versus NP (PDF)</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/05">Notes and verification</a></p>
 
+<p><strong>Working paper 06</strong> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/LockLab-Repair-Verification.pdf">Model repairs and 2-SAT without branching (PDF)</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">Notes and verification</a></p>
+
 <h3 id="potentially-original-contributions">Potentially original contributions</h3>
 
 <p>The <a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Originality-Shortlist.pdf">originality shortlist</a> compares these ten claims with earlier work. Their originality remains unconfirmed.</p>
@@ -569,6 +593,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 <table class="highlights">
 <thead><tr><th scope="col">Achievement</th><th scope="col">Key result</th></tr></thead>
 <tbody>
+<tr><td><a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers/06/">2-SAT coverage</a></td><td><strong>2,691,127 → 0 main search calls</strong> across 408 replays, including controls. Unified-SCC and Native-SCC verified each contradiction before branching.</td></tr>
 <tr><td><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-36.pdf">Solver performance</a></td><td><strong>41/48</strong> dense random 3-SAT formulas solved by Native in the one-second benchmark.</td></tr>
 <tr><td><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-39.pdf#page=8">Search sensitivity</a></td><td><strong>0 to 65,535</strong> main search splits on one formula as clause order changed.</td></tr>
 <tr><td><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/LockLab-Note-39.pdf#page=9">Structural compression</a></td><td><strong>262,144 candidates → 16 patterns</strong> on the 64-variable example.</td></tr>
@@ -783,14 +808,16 @@ T(N)\leq\operatorname{poly}(N)\,2^q.
 
 <p><a id="how-unified-works"></a> <a id="5-how-the-unified-solver-works"></a> <a id="reproduce-the-work"></a> <a id="run"></a> <a id="6-code-to-reproduce-the-work"></a></p>
 <h2 id="run-the-solvers">Run the solvers</h2>
-<p>Start with <strong>Native</strong>. Try <strong>Native+</strong> to test additional variables before branching on selected sparse formulas. Both support up to 256 variables.</p>
-<p>Use Linux or WSL with Python 3.12, matching development headers and a C++17 compiler. The first two solver commands compile their builds in temporary directories. The last command checks archived files and selected benchmark results.</p>
+<p><strong>2-SAT · Python 3.12 only.</strong> The first example returns a satisfying assignment. The second returns the two implication paths that prove the contradiction on 118 variables.</p>
 <pre class="sh"><code>git clone https://github.com/helenristov/pnp-lab.git
 cd pnp-lab
-python -B solvers/solve.py --solver native solvers/examples/sat.cnf
-python -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
-python -B research-notes/check.py</code></pre>
-<p><a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Solver source code</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/README.md#reproduction">Reproduce the results</a></p>
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json</code></pre>
+<p><strong>3-SAT · Original solvers.</strong> Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The same requirements apply when the SCC variants encounter a three-literal clause. The last command checks archived results.</p>
+<pre class="sh"><code>python3 -B solvers/solve.py --solver native solvers/examples/sat.cnf
+python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
+python3 -B research-notes/check.py</code></pre>
+<p><a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/">Original solvers</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc/">SCC solver guide</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/research-papers/06/CHECKS.md">Reproduce Paper 06</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/RUNNING.md">Run guide</a></p>
 <p><a id="research-references"></a> <a id="7-research-references"></a> <a id="research-papers"></a> <a id="4-research-papers-by-focus-area"></a> <a id="roadmap"></a></p>
 <h2 id="research-references-and-historical-letters">Research references</h2>
 <p><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/README.md">Research library</a> · <a href="https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-papers">Papers by focus area</a> · <a href="https://github.com/helenristov/pnp-lab/blob/main/ROADMAP.md">Research roadmap</a> · <a href="https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-references">Full bibliography</a> · <a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">Cook’s statement of P versus NP</a></p>
