@@ -3,46 +3,60 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Solver guide](#solver-guide) · [Run the solvers](#run) · [All 43 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Flagship solvers](#solver-guide) · [Run the solvers](#run) · [All 43 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
 [Originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](research-notes/LockLab-Notes-40-41-Review.pdf) · [324-page report · through Note 43](research-notes/LockLab-Full-Studies.pdf) · [Evidence and open claims](research-notes/REVIEW.md) · [Reproduce the results](research-notes/README.md#reproduction)
 
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.
 
-**How much search can a solver avoid by recognizing structure?** On a [69-variable example](solvers/scc/examples/chain16-strict.cnf), [Unified-SCC](solvers/scc/unified_scc.py) and [Native-SCC](solvers/scc/native_scc.py) each went from **131,071 main search calls to zero**. Both now prove that 200 binary clauses preserve every solution of the original 408 triples. [See the proof and tests](research-papers/06/).
-
-**What happens when certification fails?** [Working paper 07](research-papers/07/) shows how a solver can discard a branch and still retain a solution whenever one exists. *Pending independent review.*
-
-**How much search can one repair save?** On a 126-variable UNSAT example with no pure literals, both solvers visited **131,075 main nodes** with repair off. Allowing the first repair left **three**. Standard repair left **one**. [Working paper 08](research-papers/08/) explains the result and its limits. *Pending independent review.*
-
-**How close are the solvers to verified production execution?** [Working paper 09](research-papers/09/) consolidates **29 studies** and conditional machine-checked results covering input capture, branching, memory ownership, cleanup and compiled returns. The three released snapshot changes passed the finite regression panels; paired performance measurements document their overhead. Universal production-code correspondence remains open. *Pending independent review.*
-
 <a name="solver-guide"></a>
+<a name="flagship-solvers"></a>
 
-## <img src="docs/section.svg" width="5" height="21" alt=""> Solver guide
+## <img src="docs/section.svg" width="5" height="21" alt=""> Flagship solvers
 
-| Solver | 2-SAT | 3-SAT | Engine limit (variables) |
-|---|---|---|---:|
-| **[Unified-SCC](solvers/scc/unified_scc.py)** | Yes · SCC | SCC or Unified | 128 |
-| **[Native-SCC](solvers/scc/native_scc.py)** | Yes · SCC | SCC or Native | 256 |
-| [Unified](benchmarks/unified/) | Yes · general search | Yes | 128 |
-| [Unified-256](benchmarks/unified-256/) | Yes · general search | Yes | 256 |
-| [Unified-256-Adaptive](benchmarks/unified-256-adaptive/) | Yes · general search | Yes | 256 |
-| [Native](solvers/fast.py) | Yes · general search | Yes | 256 |
-| [Native+](solvers/candidate.py) | Yes · general search | Yes | 256 |
+LockLab's current flagship generation combines structural recognition, certified binary reduction, algebraic reasoning and model repair with general 3-SAT search when certification declines.
 
-**2-SAT.** The SCC solvers decide every formula with at most two literals per clause using strongly connected components. The original solvers use general search.
+| Solver | Role | 2-SAT | 3-SAT | Fallback engine limit |
+|---|---|---|---|---:|
+| **[Native-SCC](solvers/scc/native_scc.py)** | **Primary flagship** · Native C++ engine with optional equality rewriting | SCC | Certified SCC or Native search | 256 variables |
+| **[Unified-SCC](solvers/scc/unified_scc.py)** | **Companion flagship** · Unified algebraic and repair engine | SCC | Certified SCC or Unified search | 128 variables |
 
-**3-SAT.** Unified-SCC and Native-SCC try **direct coverage** first. If a triple lacks a covering pair, they test **logical implication**. A successful check certifies that the binary formula has exactly the same solutions. Otherwise they pass the original input to Unified or Native.
+**[Solver guide and examples](solvers/scc/) · [Run the solvers](#run) · [Mathematical proofs and verification](#flagship-guarantees) · [Performance comparisons](#solver-timings)**
 
-The variable limits in the table and the 100,000-clause cap apply to the original engines, including fallback. Pure 2-SAT and certified inputs bypass these caps. The polynomial guarantee covers those two cases. Arbitrary 3-SAT remains open.
+<a name="flagship-guarantees"></a>
 
-**Input-integrity update** · Unified-SCC, Native-SCC and Native Fast now capture private clause rows before processing. [Regression and performance comparison](solvers/scc/tests/snapshots/README.md) · [Preserved previous versions](https://github.com/helenristov/pnp-lab/tree/archive/pre-snapshot-20261223).
+### Mathematical guarantees and verification
 
-**New in both SCC solvers** · The [optional C++ checker](solvers/scc/#optional-c-backend) cut the time for 4,095 small direct cases from **513 to 22 ms** in Unified-SCC and **482 to 28 ms** in Native-SCC, compared with the Python checker. Both compiled versions beat their original engines in eight of ten groups. [Compare all ten](#solver-timings)
+| Result | What LockLab established |
+|---|---|
+| **Polynomial-time 2-SAT** | Both flagship solvers decide every valid 2-CNF input (SAT or UNSAT) through strongly connected components, without general search. [Paper 06](research-papers/06/) |
+| **Polynomial-time certified 3-SAT** | Direct coverage and logical implication certify an equivalent binary formula that preserves **every satisfying assignment**. With $m$ clauses, $M=m+1$ and $u$ uncovered triples, the stated word-operation bounds are $O(M\log(2M))$ for direct coverage and $O(M\log(2M)+uM)$ for implication certification and decision; returning a complete key adds $O(n)$ work for $n$ variables. These bounds apply to the implemented candidate and certified families. [Paper 06](research-papers/06/) · [Technical guide](solvers/scc/#what-is-certified) |
+| **Model repair and search reduction** | On a constructed UNSAT family with no pure literals, the proof-backed repair reduces main search from exponential to constant node count. At 126 variables, both solvers went from **131,075 → 3 → 1** main nodes. This is a family-specific result, not a general polynomial-time bound. [Paper 08](research-papers/08/) |
+| **Machine-checked UNSAT soundness** | In the verified mathematical model, a finite admitted fallback rejection excludes every solution of the original formula. All **9,438** recorded solver decisions agreed with the reference checks. [Paper 07](research-papers/07/) |
+| **Production-code verification** | **29 studies** establish conditional invariants and refinement results for input capture, clause decoding, propagation, parity equations, branch preservation, memory ownership, allocation, cleanup and compiled returns. The three released snapshot improvements passed finite regression panels. [Paper 09](research-papers/09/) · [All 29 verification packages](research-papers/09/LockLab-09-Source-Index.md) |
 
-[Solver timings](#solver-timings) · [Run the solvers](#run) · [Examples and certificates](solvers/scc/) · [3-SAT checks](solvers/scc/tests/coverage/checks.txt) · [408 earlier 2-SAT replays](solvers/scc/tests/before-after.csv)
+**Results in practice.** On the [69-variable certified example](solvers/scc/examples/chain16-strict.cnf), both flagships reduced **131,071 main search calls to zero** by certifying that 200 binary clauses preserve all solutions of the original 408 three-literal clauses.
+
+**Verification of the current release.** The [snapshot regression record](solvers/scc/tests/snapshots/README.md) includes **786,432 binary decisions**, **672 deliberately mutated public solve calls** (336 actual fallbacks), and **355 paired timing trials**, with no mismatches reported in the named regression checks. Private clause capture isolates later mutations after a successful copy; it is not atomic during copying. The timings also document the overhead of the additional protection.
+
+**Scope and open questions.** The fallback engines are limited to 100,000 clauses and the variable counts shown above. Pure 2-SAT and successfully certified inputs bypass those engine caps. When certification declines, the original search algorithms are used. Universal correspondence between actual production executions and the verified model, and a universal polynomial-time bound for arbitrary 3-SAT, remain open. The working papers are pending independent review.
+
+**Optimized certification.** In the earlier [Paper 06 benchmark](#solver-timings), the optional C++ checker cut the time for 4,095 small direct cases from **513 to 22 ms** in Unified-SCC and **482 to 28 ms** in Native-SCC, compared with the Python checker. Both compiled versions beat their original engines in eight of ten groups. These measurements precede the snapshot update; see the [current release comparison](solvers/scc/tests/snapshots/README.md) for the additional overhead.
+
+### Earlier solvers — research and development history
+
+The foundational algorithms and earlier implementations remain available for reproduction, benchmarking and research. They use general search for both 2-SAT and 3-SAT.
+
+| Solver | Research lineage | 2-SAT | 3-SAT | Engine limit (variables) |
+|---|---|---|---|---:|
+| [Unified](benchmarks/unified/) | Foundational Unified solver | General search | Yes | 128 |
+| [Unified-256](benchmarks/unified-256/) | Extended-capacity Unified | General search | Yes | 256 |
+| [Unified-256-Adaptive](benchmarks/unified-256-adaptive/) | Adaptive repair and search | General search | Yes | 256 |
+| [Native](solvers/fast.py) | Original Native engine | General search | Yes | 256 |
+| [Native+](solvers/candidate.py) | Experimental Native probe-width variant | General search | Yes | 256 |
+
+[Construction of Unified and Native (Paper 03)](research-papers/03/) · [Original solver sources](solvers/) · [Preserved pre-snapshot versions](https://github.com/helenristov/pnp-lab/tree/archive/pre-snapshot-20261223) · [3-SAT checks](solvers/scc/tests/coverage/checks.txt) · [408 earlier 2-SAT replays](solvers/scc/tests/before-after.csv)
 
 <details>
 <summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
@@ -165,6 +179,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 
 | Achievement | Key result |
 |---|---|
+| [Production-code verification](research-papers/09/) | **29 studies** of conditional implementation refinement, ownership and compiled execution; **786,432 binary decisions** in the snapshot release regression. Universal production correspondence remains open. |
 | [Search with model repair](research-papers/08/) | On a constructed UNSAT family, both solvers visit exactly $4\cdot 2^k+3$ main nodes with repair off or limited to pure variables, for $k$ blocks. One proof-backed repair leaves **three**. The five-variable core stays fixed. [Recorded results](research-papers/08/study-2/results.csv) |
 | [Fallback correctness](research-papers/07/) | In the verified model, whenever fallback search returns UNSAT, the original formula has no solution. Separately, **all 9,438 solver decisions** matched [reference checks](research-papers/07/checks/combined.json). |
 | [Certified 3-SAT inputs](research-papers/06/) | **10,927 strict inputs per solver** solved without branching. Direct coverage certified 4,303 and logical implication certified 6,624. All 608 fallback controls reached the original engines. |
@@ -369,7 +384,7 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 ### Open research questions
 
 - **The 108-pin case.** Can rank 501 still answer every question that fixes up to 108 bits in the ten-block example? [Note 46](research-notes/LockLab-Note-46.pdf)
-- **Solver correctness.** Does every actual Python and C++ execution that returns UNSAT after certification fails follow the verified model? [Paper 07, Section 20](research-papers/07/LockLab-07-Formal-Verification.pdf#page=20) · [Verification follow-up](research-papers/07/follow-up/)
+- **Solver correctness.** Does every actual Python and C++ execution that returns UNSAT after certification fails follow the verified model? [Paper 07, Section 20](research-papers/07/LockLab-07-Formal-Verification.pdf#page=20) · [Paper 09 proof-gap audit](research-papers/09/audit/LockLab-09-Proof-Gap-Audit.pdf) · [Verification follow-up](research-papers/07/follow-up/)
 - **Independent verification.** Can independent reviewers confirm the proposed reductions and the assumptions behind the [resolution proof](research-notes/LockLab-Note-26.pdf)?
 - **Representation and decision time.** When does a limit on what a representation can preserve also constrain the time needed to decide satisfiability? The current bounds apply to specific representations. P versus NP remains open.
 - **Replication.** Does Native’s advantage on the 48 dense formulas persist on independently selected benchmarks and different time limits?
