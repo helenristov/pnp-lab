@@ -3,12 +3,26 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Research supplements](research-supplements/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Flagship solvers](#solver-guide) · [Run the solvers](#run) · [All 44 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Interactive research](#interactive-research) · [Research & Findings](#research) · [Research papers](research-papers/) · [Research supplements](research-supplements/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Flagship solvers](#solver-guide) · [Run the solvers](#run) · [All 44 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
 [Originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](research-notes/LockLab-Notes-40-41-Review.pdf) · [324-page report · through Note 43](research-notes/LockLab-Full-Studies.pdf) · [Evidence and open claims](research-notes/REVIEW.md) · [Reproduce the results](research-notes/README.md#reproduction)
 
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 44 research notes.
+
+<a name="interactive-research"></a>
+
+## <img src="docs/section.svg" width="5" height="21" alt=""> Interactive research
+
+**[Open the interactive research hub](https://helenristov.github.io/pnp-lab/)** · Three browser-based explanations of Paper 09's verification investigation.
+
+| Interactive tool | Explore | |
+|---|---|---|
+| **[Proof register](https://helenristov.github.io/pnp-lab/proof-register.html)** | Search and filter proof obligations, evidence and outstanding gaps from the earlier 25-study audit. | [Open in browser](https://helenristov.github.io/pnp-lab/proof-register.html) |
+| **[Branch walkthrough](https://helenristov.github.io/pnp-lab/branch-walkthrough.html)** | Step through the parent state, both probes, saved alternatives and recursive search. | [Open in browser](https://helenristov.github.io/pnp-lab/branch-walkthrough.html) |
+| **[Equation lifecycle explorer](https://helenristov.github.io/pnp-lab/equation-branches.html)** | Explore model sets before and after repair, learned equations and a conflict. | [Open in browser](https://helenristov.github.io/pnp-lab/equation-branches.html) |
+
+*Working findings pending independent review.* The visualizations illustrate selected models and execution evidence; universal production-code correspondence remains open. [Paper 09](research-papers/09/) · [Original HTML files for offline use](research-supplements/paper-09/).
 
 <a name="solver-guide"></a>
 <a name="flagship-solvers"></a>
@@ -111,7 +125,7 @@ The foundational algorithms and earlier implementations remain available for rep
 
 **Independent benchmark replay** · [R30 verification](research-supplements/r30/) · [Original verification package](research-supplements/r30/LockLab-R30-Independent-Verification.zip) · *Pending independent review*. Four contributed instances were checked against exhaustive assignments; both SCC solvers and checker backends certified the three SAT and one UNSAT decisions on the pinned pre-snapshot revision.
 
-**[Historical research supplements](research-supplements/)** · Original intermediate reports, proof sources and verification archives · [Interactive proof register](research-supplements/paper-09/LockLab-09-Proof-Register.html) · [Branch walkthrough](research-supplements/paper-09/LockLab-09-Branch-Walkthrough.html) · [Equation lifecycle explorer](research-supplements/paper-09/LockLab-09-Equation-Branches.html) (download the HTML files and open locally).
+**[Historical research supplements](research-supplements/)** · Original intermediate reports, proof sources and verification archives · [Open the interactive research hub](https://helenristov.github.io/pnp-lab/) · [Original HTML files](research-supplements/paper-09/).
 
 ### Potentially original contributions
 

@@ -23,7 +23,7 @@ The [snapshot implementation release](https://github.com/helenristov/pnp-lab/com
 
 ## Historical supplements and interactive explanations
 
-[Earlier Paper 09 manuscripts and supplementary evidence](../../research-supplements/#paper-09) · [Proof register](../../research-supplements/paper-09/LockLab-09-Proof-Register.html) · [Branch walkthrough](../../research-supplements/paper-09/LockLab-09-Branch-Walkthrough.html) · [Equation lifecycle explorer](../../research-supplements/paper-09/LockLab-09-Equation-Branches.html). Download the HTMLs and open in a local browser. These historical materials cover earlier investigation stages; the consolidated 29-study paper remains the current scope. Pending independent review.
+[Earlier Paper 09 manuscripts and supplementary evidence](../../research-supplements/#paper-09) · [Interactive research hub](https://helenristov.github.io/pnp-lab/) · [Proof register](https://helenristov.github.io/pnp-lab/proof-register.html) · [Branch walkthrough](https://helenristov.github.io/pnp-lab/branch-walkthrough.html) · [Equation lifecycle explorer](https://helenristov.github.io/pnp-lab/equation-branches.html). [Original HTML files for offline use](../../research-supplements/paper-09/). These historical materials cover earlier investigation stages; the consolidated 29-study paper remains the current scope. Pending independent review.
 
 ## Verification and reproduction
 
