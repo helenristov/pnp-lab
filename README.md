@@ -16,6 +16,8 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 **How much search can one repair save?** On a 126-variable UNSAT example with no pure literals, both solvers visited **131,075 main nodes** with repair off. Allowing the first repair left **three**. Standard repair left **one**. [Working paper 08](research-papers/08/) explains the result and its limits. *Pending independent review.*
 
+**How close are the solvers to verified production execution?** [Working paper 09](research-papers/09/) consolidates **29 studies** and conditional machine-checked results covering input capture, branching, memory ownership, cleanup and compiled returns. The three released snapshot changes passed the finite regression panels; paired performance measurements document their overhead. Universal production-code correspondence remains open. *Pending independent review.*
+
 <a name="solver-guide"></a>
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> Solver guide
@@ -88,6 +90,8 @@ The variable limits in the table and the 100,000-clause cap apply to the origina
 **Working paper 07** · [Formal verification of Unified-SCC and Native-SCC (PDF)](research-papers/07/LockLab-07-Formal-Verification.pdf) · [Notes and verification](research-papers/07/) · *Pending independent review*
 
 **Working paper 08** · [When model repair reduces search (PDF)](research-papers/08/LockLab-08-Model-Repair-and-Search.pdf) · [Notes and verification](research-papers/08/) · *Pending independent review*
+
+**Working paper 09** · [From mathematical correctness to production execution (PDF)](research-papers/09/LockLab-09-Production-Correctness.pdf) · [29 studies and verification packages](research-papers/09/LockLab-09-Source-Index.md) · [Regression and performance](solvers/scc/tests/snapshots/README.md) · *Pending independent review*
 
 ### Potentially original contributions
 
@@ -412,7 +416,7 @@ python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
 python3 -B research-notes/check.py
 ```
 
-[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Reproduce Paper 08](research-papers/08/CHECKS.md) · [Run guide](RUNNING.md)
+[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Reproduce Paper 08](research-papers/08/CHECKS.md) · [Paper 09 verification index](research-papers/09/LockLab-09-Source-Index.md) · [Run guide](RUNNING.md)
 
 <a name="research-references"></a>
 <a name="7-research-references"></a>

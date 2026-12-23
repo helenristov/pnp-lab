@@ -71,4 +71,4 @@ git worktree add --detach ../locklab-pre-snapshot 7c5cbdcec292effe2f6a905e33349e
 python3 -BS solvers/scc/tests/compare_snapshots.py --baseline ../locklab-pre-snapshot --trials 5 > snapshot-trials.csv
 ```
 
-See [regression output](checks.txt) for the run record. No Paper 09 manuscript or private proof packages are published by this implementation update.
+See [regression output](checks.txt) for the run record. The subsequent [Paper 09 release](../../../../research-papers/09/) includes the consolidated manuscript and all 29 study reports and verification packages.

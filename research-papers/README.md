@@ -66,4 +66,12 @@ How much work does a safe repair save? [Study I](08/study-1/) isolates the effec
 
 **[Read the PDF](08/LockLab-08-Model-Repair-and-Search.pdf)** · [Results and supporting notes](08/) · [LaTeX](08/LockLab-08-Model-Repair-and-Search.tex) · [Full review package (ZIP)](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/08/LockLab-08-Review-Package.zip)
 
+## 09 · [From mathematical correctness to production execution](09/)
+
+**Helena Ristov** · Working paper pending independent review · 23 December 2026 · 18 pages
+
+Consolidates 29 studies of Unified-SCC and Native-SCC, from input capture through compiled execution, branching, memory ownership, failure cleanup and return. It presents conditional machine-checked results and the remaining universal execution-correspondence problem. The published snapshot wrappers passed the reported finite regression panels; 355 paired timing trials quantify their cost. All 29 original reports and verification archives accompany the manuscript.
+
+**[Read the PDF](09/LockLab-09-Production-Correctness.pdf)** · [LaTeX](09/LockLab-09-Production-Correctness.tex) · [All 29 studies and verification packages](09/LockLab-09-Source-Index.md) · [Regression and performance data](../solvers/scc/tests/snapshots/README.md)
+
 All manuscripts are working papers pending independent review.
