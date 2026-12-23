@@ -17,6 +17,29 @@ else:
 _IMPORT_LOCK = Lock()
 
 
+def _snapshot(n, rows):
+    """Detach mutable containers before the first checker. Copying is not atomic."""
+    if type(n) is not int or n < 0:
+        raise ValueError("Variable count must be a nonnegative integer")
+    if type(rows) is not list and type(rows) is not tuple:
+        raise ValueError("Expected a list or tuple of clauses")
+
+    # Certification can handle larger inputs than Native's general engine.
+    # Apply the engine caps only after every available checker declines.
+    owned = []
+    for row in rows[:]:
+        if type(row) is not list and type(row) is not tuple:
+            raise ValueError("Expected a list or tuple for each clause")
+        frozen = tuple(row[:4])
+        if len(frozen) > 3:
+            raise ValueError("Clauses must contain at most three literals")
+        for literal in frozen:
+            if type(literal) is not int:
+                raise ValueError("Invalid literal")
+        owned.append(frozen)
+    return owned if type(rows) is list else tuple(owned)
+
+
 def _original_native(rewrite):
     # The archived loader uses bare imports and prepends two search paths.
     # Restore the caller's bindings, including any other copy of locklab.
@@ -41,8 +64,16 @@ def _original_native(rewrite):
 class NativeSCC:
     """Use Native's original Fast path, or Adapter with its optional rewrite."""
 
-    decide_2sat = staticmethod(decide_2sat)
-    decide_certified = staticmethod(decide_certified)
+    @staticmethod
+    def decide_2sat(n, rows):
+        return decide_2sat(n, _snapshot(n, rows))
+
+    @staticmethod
+    def decide_certified(n, rows):
+        return decide_certified(n, _snapshot(n, rows))
+
+    def _decide_certified(self, n, rows):
+        return self._checker.decide_certified(n, _snapshot(n, rows))
 
     def __init__(self, rewrite=False, *, backend="auto"):
         self._rewrite = rewrite
@@ -50,7 +81,7 @@ class NativeSCC:
         self._checker = Checker(backend)
         # Instance calls use this solver's backend. The static method above
         # also preserves the original Class.decide_certified(n, rows) API.
-        self.decide_certified = self._checker.decide_certified
+        self.decide_certified = self._decide_certified
 
     @property
     def backend(self):
@@ -58,12 +89,13 @@ class NativeSCC:
 
     def solve(self, n, rows):
         start = perf_counter_ns()
-        answer = self._checker.solve_certified(n, rows)
+        captured = _snapshot(n, rows)
+        answer = self._checker.solve_certified(n, captured)
         if answer is None:
-            validate_fallback(n, rows, 256)
+            validate_fallback(n, captured, 256)
             if self._original is None:
                 self._original = _original_native(self._rewrite)
-            return self._original.solve(n, rows)
+            return self._original.solve(n, captured)
 
         elapsed = perf_counter_ns() - start
         answer.update(dict.fromkeys(FIELDS, 0))

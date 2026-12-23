@@ -36,6 +36,8 @@ I started LockLab with a simple question. If checking a combination is easy, why
 
 The variable limits in the table and the 100,000-clause cap apply to the original engines, including fallback. Pure 2-SAT and certified inputs bypass these caps. The polynomial guarantee covers those two cases. Arbitrary 3-SAT remains open.
 
+**Input-integrity update** · Unified-SCC, Native-SCC and Native Fast now capture private clause rows before processing. [Regression and performance comparison](solvers/scc/tests/snapshots/README.md) · [Preserved previous versions](https://github.com/helenristov/pnp-lab/tree/archive/pre-snapshot-20261223).
+
 **New in both SCC solvers** · The [optional C++ checker](solvers/scc/#optional-c-backend) cut the time for 4,095 small direct cases from **513 to 22 ms** in Unified-SCC and **482 to 28 ms** in Native-SCC, compared with the Python checker. Both compiled versions beat their original engines in eight of ten groups. [Compare all ten](#solver-timings)
 
 [Solver timings](#solver-timings) · [Run the solvers](#run) · [Examples and certificates](solvers/scc/) · [3-SAT checks](solvers/scc/tests/coverage/checks.txt) · [408 earlier 2-SAT replays](solvers/scc/tests/before-after.csv)

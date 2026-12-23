@@ -1,0 +1,86 @@
+LockLab snapshot update — 23 December 2026
+
+=== baseline-quick ===
+Both import orders and both CLIs passed.
+408 counterexample and control runs. All UNSAT proofs checked. Main calls fell from 2,691,127 to zero.
+Each configuration passed 532 independent cases, including 261 SAT and 271 UNSAT.
+Sparse declarations, size boundaries, invalid literals and wider fallback passed.
+512 wider decisions per configuration matched truth tables and the original engines. 49 direct, 280 implication, 183 fallback. All non-timing fallback fields and original fingerprints matched.
+All checks passed.
+
+=== candidate-full ===
+Both import orders and both CLIs passed.
+408 counterexample and control runs. All UNSAT proofs checked. Main calls fell from 2,691,127 to zero.
+Each configuration passed 532 independent cases, including 261 SAT and 271 UNSAT.
+Sparse declarations, size boundaries, invalid literals and wider fallback passed.
+512 wider decisions per configuration matched truth tables and the original engines. 49 direct, 280 implication, 183 fallback. All non-timing fallback fields and original fingerprints matched.
+Each configuration passed 262,144 subsets, including 26,365 SAT and 235,779 UNSAT. All models and proofs checked.
+All checks passed.
+
+=== candidate-coverage ===
+Per solver: 4,303 direct inputs passed (2,500 SAT, 1,803 UNSAT).
+Per solver: 6 additional mixed inputs passed.
+Per solver: 6,624 implication inputs passed.
+Per solver: 608 uncertified inputs rejected by decide_certified().
+Per solver: all 608 controls reached the original engine and matched truth tables.
+Implication checks for these 6,624 solve() calls per solver: 6,720.
+Both census tables matched, including the empty conjunction.
+All certified results used zero main calls, splits and probes.
+SAT models, all candidate sources and UNSAT paths or empty clauses checked.
+
+=== candidate-backends ===
+edge  22 inputs x 2 modes
+invalid  22 inputs x 2 modes
+sparse-32  3 inputs x 1 modes
+sparse-64  3 inputs x 1 modes
+sparse-101  3 inputs x 1 modes
+randomized  3,000 inputs x 2 modes
+Per solver: 6,624 implication inputs passed.
+Per solver: 608 uncertified inputs rejected by decide_certified().
+Implication checks for these 6,624 solve() calls per solver: 6,720.
+binary118  1 inputs x 2 modes
+strict69_unsat  1 inputs x 2 modes
+strict69_sat  1 inputs x 2 modes
+direct_small  4,095 inputs x 2 modes
+direct_paths  72 inputs x 2 modes
+direct_groups_other  134 inputs x 2 modes
+implication  6,624 inputs x 2 modes
+fallback  608 inputs x 2 modes
+mixed  512 inputs x 2 modes
+repairs  164 inputs x 2 modes
+Panel dispatch in full mode {'reference': 8, 'direct': 4354, 'implication': 6904, 'rejected': 946}
+Matched 30,521 results per backend {'SAT': 20477, 'UNSAT': 6137, 'uncertified': 3863, 'invalid': 44}
+full graph SAT compiled SAT
+full graph UNSAT compiled UNSAT
+variable limit compiled SAT
+above variable limit Python SAT
+clause limit compiled SAT
+above clause limit Python SAT
+Six additional boundary inputs matched in both modes.
+UnifiedSCC passed CLI and API selection with and without a local build.
+NativeSCC passed CLI and API selection with and without a local build.
+Trace mode, optional rewrite and decision-only rejection passed.
+
+=== candidate-snapshot ===
+Outer snapshots: 672 mutated solve calls (336 real fallbacks), 504 decision calls passed.
+Fast snapshots: 40 mutated native-list and Python-tuple pack/solve calls passed.
+
+=== candidate-python-quick ===
+Both import orders and both CLIs passed.
+408 counterexample and control runs. All UNSAT proofs checked. Main calls fell from 2,691,127 to zero.
+Each configuration passed 532 independent cases, including 261 SAT and 271 UNSAT.
+Sparse declarations, size boundaries, invalid literals and wider fallback passed.
+512 wider decisions per configuration matched truth tables and the original engines. 49 direct, 280 implication, 183 fallback. All non-timing fallback fields and original fingerprints matched.
+All checks passed.
+
+=== native-cli ===
+native sat
+s SATISFIABLE
+v -1 -2 3 0
+native unsat
+s UNSATISFIABLE
+native-plus sat
+s SATISFIABLE
+v -1 -2 3 0
+native-plus unsat
+s UNSATISFIABLE

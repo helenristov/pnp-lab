@@ -12,6 +12,14 @@ Both solvers use the same [strongly connected components routine](two_sat.py) fo
 
 Both certificate methods have a Python implementation and an optional C++ backend. The polynomial bounds apply to these paths. Uncertified formulas retain the original search behavior.
 
+## Private formula capture (December 2026)
+
+The current callers incorporate LockLab Paper 09 Studies 04–06. Unified-SCC captures a tuple of tuple clauses before certification. Native-SCC privately owns an outer list or tuple of tuple clauses before certification and passes that capture to fallback or optional rewriting. Native's Fast caller also captures before validation/packing and uses the captured row count and clauses for dispatch and SAT-key checking. The class and instance decision helpers capture their inputs as well.
+
+Supply built-in lists or tuples of built-in list or tuple clauses, with ordinary integer literals. Custom container subclasses and iterables are rejected. The copy is **not atomic**; keep the source stable during copying if the result must describe the entry state. Subsequent changes to the original containers do not change the captured rows. General engine caps still apply only when certification declines. The original C++ checker and search engines are unchanged.
+
+Capture adds linear time and storage in the rows and literals. Native direct fallback takes a second private copy inside Fast; this is the implementation checked in the archived studies. The earlier Paper 06 timing tables and source hashes describe the historical implementation. See the [snapshot regression and timing comparison](tests/snapshots/README.md) and [full preserved pre-change repository](https://github.com/helenristov/pnp-lab/tree/archive/pre-snapshot-20261223).
+
 ## Optional C++ backend
 
 From the repository root, build the [CPython extension](certfast.cpp) once for the interpreter you will use. The tested environment is Linux with CPython 3.12, development headers and a C++17 compiler. The [build script](build_backend.py) uses `g++` by default. Set `CXX` to a different compiler executable if needed. It checks the new binary before installing it alongside these scripts. Rebuild after changing the C++ source or interpreter, then start a fresh process.

@@ -18,6 +18,8 @@
 
 The variable limits in the table and the 100,000-clause cap apply to the original engines, including fallback. Pure 2-SAT and certified inputs bypass these caps. The polynomial guarantee covers those two cases. Arbitrary 3-SAT remains open.
 
+**Input ownership.** The SCC callers and Native Fast now capture their own clause rows before processing. See the [snapshot scope, regression tests and performance comparisons](scc/tests/snapshots/README.md). The [previous versions](https://github.com/helenristov/pnp-lab/tree/archive/pre-snapshot-20261223) remain available. Existing benchmark tables describe earlier releases.
+
 Build the [optional C++ backend](scc/#optional-c-backend) once with `python3 -BS solvers/scc/build_backend.py`. Both SCC solvers use the local build automatically. Select `--backend python` to force the original checker or `--backend cpp` to require the build. [Measured performance](scc/tests/backends/summary.csv)
 
 The commands and sources below reproduce the Native and Native+ benchmarks. The SCC solvers have [separate commands and examples](scc/).
