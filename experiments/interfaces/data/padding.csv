@@ -1,3 +1,0 @@
-mode,expected,n,m,bits,cap,route,variables,clauses,first,width,blocked,status,key
-free,SAT,86,8148,800224,19,shape,86,8148,85,,85,OUTSIDE,
-twist,UNSAT,86,8652,849328,19,shape,86,8652,85,,85,OUTSIDE,

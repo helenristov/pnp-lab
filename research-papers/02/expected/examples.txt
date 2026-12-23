@@ -1,6 +1,0 @@
-one points 127 lines 2667 source rows 8 models 7
-twice points 511 lines 43435 source rows 8 models 6
-mixed points 511 lines 43435 source rows 64 models 36
-seven points 511 lines 43435 source rows 8 models 1
-eight points 511 lines 43435 source rows 8 models 0
-PASS

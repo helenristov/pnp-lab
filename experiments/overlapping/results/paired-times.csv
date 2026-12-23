@@ -1,5 +1,0 @@
-family,pairs,both,faster_when_both,count_median_ms,signed3_median_ms,ratio_median,count_total_ms,signed3_total_ms
-same,31,31,31,7.14822,5.12467,1.396321,224.332,161.261
-permuted,48,48,47,7.49207,5.2408,1.4087,380.941,273.442
-fresh0,144,84,77,11.67586,8.20102,1.605206,23245.782,21271.551
-fresh1,144,84,76,14.18677,7.8929,1.659153,23506.341,21522.23

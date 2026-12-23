@@ -1,7 +1,0 @@
-Matched uf100-430.tar.gz
-Matched uf125-538.tar.gz
-Matched uf75-325.tar.gz
-Matched uuf100-430.tar.gz
-Matched uuf125-538.tar.gz
-Matched uuf75-325.tar.gz
-All 4,800 outcomes, keys and archived work counters match. {100: 2000, 125: 200, 75: 200}

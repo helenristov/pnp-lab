@@ -1,9 +1,0 @@
-1200 direct signed substitution checks, 1073 feasible and 127 infeasible.
-All affirmative results passed the original triples. Two impossible examples gave OPEN.
-Independent 12-column rank check passed.
-The 960-star certificate passed. Two deliberately damaged certificates were rejected.
-Shift example, n = 51, score zero on all rows, cover 17, OPEN, known key checked.
-Shift example, n = 93, score zero on all rows, cover 31, OPEN, known key checked.
-Shift example, n = 141, score zero on all rows, cover 47, OPEN, known key checked.
-Shift example, n = 291, score zero on all rows, cover 97, OPEN, known key checked.
-Shift example, n = 771, score zero on all rows, cover 257, OPEN, known key checked.

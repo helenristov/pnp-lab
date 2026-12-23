@@ -1,9 +1,0 @@
-Per solver: 4,303 direct inputs passed (2,500 SAT, 1,803 UNSAT).
-Per solver: 6 additional mixed inputs passed.
-Per solver: 6,624 implication inputs passed.
-Per solver: 608 uncertified inputs rejected by decide_certified().
-Per solver: all 608 controls reached the original engine and matched truth tables.
-Implication checks for these 6,624 solve() calls per solver: 6,720.
-Both census tables matched, including the empty conjunction.
-All certified results used zero main calls, splits and probes.
-SAT models, all candidate sources and UNSAT paths or empty clauses checked.

@@ -1,5 +1,0 @@
-id,minimum,blocks,components,free_total,kept,links,max_d,options,pair_tests,reason,repairs,result,retained,tries
-weave-1,6,8,1,2,120,0,2,3,0,verified product,2,SAT,3,4
-weave-4,1296,32,4,8,466,14,2,12,54,verified product,4,SAT,8,16
-weave-16,2821109907456,128,16,32,1859,61,2,48,432,verified product,16,SAT,32,64
-weave-32,7958661109946400884391936,256,32,64,3714,126,2,96,1017,verified product,32,SAT,64,128

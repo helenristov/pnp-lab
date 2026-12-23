@@ -1,9 +1,0 @@
-999 cases, 11988 correct timed calls, 6000 validated keys, 5988 UNSAT calls matched labels.
-All formula identities, input hashes, solver orders, within-block CPU pins and Unified counters verified.
-Rows by size, in ms of CPU time. Columns are baseline, improved, MiniSat and Glucose.
-150 18.439 11.065 11.993 23.082
-175 53.087 28.838 38.095 85.354
-200 161.902 73.161 137.049 312.17
-225 459.013 186.991 555.221 1016.291
-250 1458.536 503.455 2202.765 2781.778
-all 430.464 160.789 589.477 844.267

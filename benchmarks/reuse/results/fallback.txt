@@ -1,2 +1,0 @@
-45 dials 240 clauses 1023 main splits OUTSIDE restart UNSAT
-53 dials 308 clauses 4095 main splits OUTSIDE restart UNSAT

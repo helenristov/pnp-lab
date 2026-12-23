@@ -1,2 +1,0 @@
-python-sat==1.9.dev27
-numpy==2.3.5

@@ -1,7 +1,0 @@
-Original SHA-256  62981e5ed0b5f8ed02e503e17e6407343c79c3241c8f85d678641dd03d460eb7
-6635520 clauses on 248832 signed dials
-3317760 tautologies after alias substitution
-3317760 other clauses have a fixed true literal
-8192 distinct projected signed clauses, exactly two per group rule
-All 960 group coordinates vary independently. The concrete expanded key also passed every clause.
-The larger product certificate survives the same projection.

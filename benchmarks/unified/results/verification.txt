@@ -1,3 +1,0 @@
-Checked 2160 truth certificates, {'key': 1095, 'RUP': 1025, 'odd parity': 40}. 67600 valid RUP steps.
-Verified 67800 outcomes and keys.
-Summary verified.

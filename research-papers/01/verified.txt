@@ -1,8 +1,0 @@
-d = 5 edges 0 max charge 1 prescriptions 40320
-d = 7 edges 1706 max charge 2 prescriptions 46080
-d = 8 edges 2560 max charge 30/11 prescriptions 23040
-d = 9 edges 0 max charge 5 prescriptions 5120
-Eligibility upper bounds [0, 36, 72, 108, 144, 180, 231, 280, 324, 360, 360]
-m = 8 initial boxes 1032 terminal boxes 44625 maximum depth 22
-m = 9 initial boxes 784 terminal boxes 17823 maximum depth 20
-All exact checks passed.

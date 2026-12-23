@@ -1,3 +1,0 @@
-UnifiedSCC passed CLI and API selection with and without a local build.
-NativeSCC passed CLI and API selection with and without a local build.
-Trace mode, optional rewrite and decision-only rejection passed.
