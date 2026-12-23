@@ -1,16 +1,30 @@
-# Unified-SCC and Native-SCC
+# Native-SCC and Unified-SCC — LockLab flagship solvers
 
-[Solver guide](../../README.md#solver-guide) · [Paper 06](../../research-papers/06/) · [Verification](../../research-papers/06/CHECKS.md) · [Original solvers](../)
+[Flagship overview](../../README.md#solver-guide) · [Paper 06: mathematical guarantees](../../research-papers/06/) · [Paper 07: formal verification](../../research-papers/07/) · [Paper 08: model repair](../../research-papers/08/) · [Paper 09: production verification](../../research-papers/09/)
 
-Both solvers use the same [strongly connected components routine](two_sat.py) for pure 2-SAT. When the input contains a triple, they first [check whether a binary formula preserves all its solutions](_binary_coverage.py). They only load the original C++ solver if that check fails.
+| Solver | Role | General-search fallback |
+| --- | --- | --- |
+| **[Native-SCC](native_scc.py)** | **Primary flagship** — Native C++ engine with optional equality rewriting | Up to 256 variables |
+| **[Unified-SCC](unified_scc.py)** | **Companion flagship** — Unified algebraic and repair engine | Up to 128 variables |
 
-| Input | [Unified-SCC](unified_scc.py) | [Native-SCC](native_scc.py) |
+Both flagships use the same [strongly connected components routine](two_sat.py) for pure 2-SAT. When the input contains a triple, they first [check whether a binary formula preserves all its solutions](_binary_coverage.py). They only load the original C++ solver if that check fails.
+
+| Input | [Native-SCC](native_scc.py) | [Unified-SCC](unified_scc.py) |
 | --- | --- | --- |
 | Clauses of width at most two | SCC | SCC |
 | Three-literal clauses certified by direct coverage or implication | SCC | SCC |
-| Uncertified, normalized 3-CNF | [Unified](../../benchmarks/unified/), up to 128 variables | [Native](../fast.py), up to 256 variables |
+| Uncertified, normalized 3-CNF | [Native](../fast.py), up to 256 variables | [Unified](../../benchmarks/unified/), up to 128 variables |
 
-Both certificate methods have a Python implementation and an optional C++ backend. The polynomial bounds apply to these paths. Uncertified formulas retain the original search behavior.
+### Mathematical guarantees and verification
+
+- **Polynomial-time decisions (SAT and UNSAT)** for valid pure 2-SAT and the 3-SAT families successfully certified by the implemented exact binary reduction. Both certificate methods have a Python implementation and an optional C++ backend. [Proofs and scope (Paper 06)](../../research-papers/06/).
+- **Model repair:** a proved exponential-to-constant main-node reduction on a constructed UNSAT family with no pure literals; both engines went from 131,075 to three to one main nodes on the 126-variable example. [Paper 08](../../research-papers/08/).
+- **Machine-checked UNSAT soundness:** a finite admitted rejection in the verified fallback model excludes every solution of the original formula. [Paper 07](../../research-papers/07/) and its [verification follow-up](../../research-papers/07/follow-up/).
+- **Partial production verification:** Paper 09 consolidates conditional implementation invariants and refinement results in [29 studies and verification packages](../../research-papers/09/LockLab-09-Source-Index.md). The published snapshot update passed finite regression panels including 786,432 binary decisions across three configurations and 672 deliberately mutated public solve calls. [Regression and performance evidence](tests/snapshots/README.md).
+
+The variable and clause caps govern the general-search fallback; pure 2-SAT and successfully certified inputs bypass the fallback caps. Universal correspondence between actual production executions and the formal model remains open, as does a polynomial-time bound for arbitrary 3-SAT. The papers are working papers pending independent review.
+
+The [earlier solver family](../../README.md#earlier-solvers--research-and-development-history) remains available for research, reproducibility and benchmarks, including Unified, Unified-256, Unified-256-Adaptive, Native and Native+. [Preserved pre-snapshot versions](https://github.com/helenristov/pnp-lab/tree/archive/pre-snapshot-20261223) · [Construction and mathematical foundations (Paper 03)](../../research-papers/03/).
 
 ## Private formula capture (December 2026)
 
