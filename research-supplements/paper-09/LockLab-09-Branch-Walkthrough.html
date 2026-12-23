@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Two branches, one solution found · LockLab 09</title>
+<style>
+:root{--ink:#142f44;--muted:#445d6e;--quiet:#5b707c;--teal:#075e61;--hint:#e5f3f1;--rule:#cddbdd;--rust:#994219;--warm:#fdf1e9;--paper:#fff;--tint:#f5f8f8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1070px;margin:auto;padding:0 30px 34px}
+h1,h2,h3,p,blockquote,ol{margin:0}
+h1,h2,.brand{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em;line-height:1.14}
+p{color:var(--muted)}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #adc3c6;border-radius:8px;cursor:pointer}
+button{font-weight:640}
+button:hover:not(:disabled),select:hover{border-color:var(--teal);background:var(--hint)}
+button:disabled{opacity:.53;cursor:default}
+:focus-visible{outline:3px solid #b35423;outline-offset:3px}
+.between,header,footer,.toolbar,.actions,.trial,.masked,nav button,.keybar{display:flex;align-items:center;gap:12px}
+header,footer,.between,.toolbar,.actions,.masked{justify-content:space-between}
+header,footer{font-size:.8rem;color:var(--muted);padding:16px 0;border-bottom:1px solid var(--rule)}
+header strong{font-size:1.27rem;color:var(--ink);font-weight:700}
+.brand:before{content:"";display:inline-block;width:12px;height:12px;margin:0 9px 0 0;vertical-align:-1px;background:var(--teal);border:3px solid var(--teal);box-shadow:inset 0 0 0 3px white}
+header .sep{margin:0 12px;color:var(--rule)}
+h1{font-size:clamp(2rem,4.3vw,2.85rem);margin:23px 0 8px}
+.lead{font-size:1.04rem;max-width:870px;margin-bottom:19px}
+.toolbar{font-size:.86rem;color:var(--muted);flex-wrap:wrap;margin-bottom:12px}
+.toolbar b{color:var(--ink)}
+label{display:flex;gap:8px;align-items:center}
+select{font-weight:600;color:var(--ink);padding:7px 9px}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:9px}
+nav button{justify-content:center;gap:7px;background:var(--tint);border:1px solid transparent;padding:10px 2px;min-height:44px;font-size:.85rem;font-weight:560;white-space:nowrap}
+nav button small{font-size:.71rem;font-variant-numeric:tabular-nums;color:var(--quiet)}
+nav button[aria-current=step],nav button[aria-current=step]:hover{background:var(--ink);color:white}
+nav button[aria-current=step] small{color:#ace0db}
+.walk{border:1px solid #bfd1d2;box-shadow:0 3px 10px #19354007;border-radius:12px;overflow:hidden}
+.scene{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+.scene>div,.scene>aside{padding:22px 24px}
+.scene>aside{background:#f3f8f7;border-left:1px solid var(--rule)}
+.eyebrow{font-size:.71rem;color:var(--teal);text-transform:uppercase;font-weight:750;letter-spacing:.105em}
+h2{font-size:1.7rem;font-weight:550}
+#headline{margin:6px 0 8px}
+#explanation{font-size:.97rem;min-height:4.7em;max-width:620px}
+.bits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:13px 0 10px}
+.cell{display:grid;gap:4px;justify-items:stretch;text-align:center}
+.cell small{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cell b{display:grid;place-items:center;font:600 1.05rem/1.2 ui-monospace,"Courier New",monospace;border:1px solid #cad9db;background:#f7fafa;color:var(--quiet);border-radius:6px;min-height:39px}
+.cell.on b{background:var(--teal);border-color:var(--teal);color:white}
+.cell.off b{background:white;color:var(--ink);border-color:#68818a}
+.cell.focus b{box-shadow:0 0 0 2px #198886}
+.cell.focus small{font-weight:800;color:var(--teal)}
+.cell.change b{border-color:var(--rust);box-shadow:0 0 0 2px var(--rust);color:var(--rust);background:var(--warm)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0 6px}.pair>div{padding:11px 12px;border:1px solid var(--rule);background:var(--tint);border-radius:8px}.pair b,.pair span{display:block}.pair b{font-size:1rem;color:var(--teal);margin-bottom:3px}.pair span{color:var(--muted);font-size:.81rem}.masked{align-items:flex-start;font-size:.775rem;color:var(--muted);flex-wrap:wrap;gap:4px 10px}
+.note{font-size:.85rem;color:var(--muted)}
+#evidence{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;min-height:3.25em}
+#evidence strong{color:var(--ink)}
+.bigcount{font-family:Georgia,"Times New Roman",serif;line-height:1.2;font-size:2.6rem;color:var(--teal);margin:4px 0 8px}
+.bigcount span{font:500 .9rem/1.2 system-ui,sans-serif;color:var(--muted)}
+#dots{display:flex;gap:7px;margin:10px 0 15px}
+#dots i{display:block;width:19px;height:19px;border:1px solid #a4b7ba;border-radius:50%;background:white}
+#dots i.available{background:var(--teal);border-color:var(--teal)}
+#insight{font-size:.95rem;min-height:4.5em}
+aside .note{border-top:1px solid var(--rule);margin-top:15px;padding-top:12px;font-size:.81rem}
+.actions{border-top:1px solid var(--rule);background:white;padding:12px 22px}
+.actions button{font-size:.88rem;padding:8px 17px;min-height:39px}
+.actions .primary,.actions .primary:hover:not(:disabled){color:white;background:var(--teal);border-color:var(--teal)}
+.actions .primary:hover:not(:disabled){background:#084e51}
+.actions span{color:var(--muted);font-size:.84rem;font-variant-numeric:tabular-nums}
+.experiment{margin-top:27px}
+.experiment h2{font-size:1.44rem;margin-bottom:6px}
+.experiment p{font-size:.94rem}
+.keybar{margin:13px 0 5px;flex-wrap:wrap;justify-content:space-between;gap:10px 18px}
+#keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#keys button{font-variant-numeric:tabular-nums;font-size:.88rem;min-width:57px;padding:8px 10px}
+#keys button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.trial{font-size:.9rem;font-weight:620;color:var(--ink);gap:8px;cursor:pointer;min-height:38px}
+input{accent-color:var(--rust);width:18px;height:18px;margin:0}
+#check{padding:11px 14px;border-left:3px solid var(--teal);background:var(--hint);font-size:.9rem;border-radius:0 6px 6px 0;color:var(--ink);margin-top:10px}
+#check.fail{border-color:var(--rust);background:var(--warm)}
+details{padding:12px 2px 0;margin-top:14px;border-top:1px solid var(--rule)}
+summary{color:var(--teal);cursor:pointer;font-weight:640;font-size:.91rem}
+details p,details ol{font-size:.86rem;margin-top:8px}
+ol{padding-left:28px}
+li::marker{color:var(--quiet);font-size:.76rem;font-family:system-ui,sans-serif}
+#clauses{columns:3;column-gap:39px}
+#clauses li{font:1.04rem/1.8 Georgia,serif;white-space:nowrap;break-inside:avoid;padding-left:4px}
+#clauses .miss{background:var(--warm);font-weight:700;color:var(--rust)}
+#clauses .miss:after{content:" ×";font-family:system-ui,sans-serif}
+#trace{font:.87rem/1.65 ui-monospace,"Courier New",monospace}
+footer{border:0;border-top:1px solid var(--rule);margin-top:19px;align-items:flex-start;flex-wrap:wrap;gap:6px}
+footer p{max-width:780px}
+noscript{display:block;padding:16px;background:var(--warm);color:var(--rust)}
+@media(max-width:890px){
+nav{grid-template-columns:repeat(3,minmax(0,1fr))}.scene{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.scene>div,.scene>aside{padding:19px 17px}.bits{gap:4px}.cell b{min-height:34px}#explanation{min-height:6em}.actions{padding:11px 17px}#clauses{columns:2}main{padding:0 20px 24px}.keybar{gap:5px}}
+@media(max-width:720px){
+.scene{display:block}.scene>aside{border:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+.bigcount{margin:2px 0;font-size:2rem}#dots{grid-column:1;margin:4px 0;gap:5px}#dots i{width:14px;height:14px}
+#insight{min-height:0;grid-column:2;grid-row:1/4;font-size:.9rem}
+aside .note{grid-column:1/-1;margin-top:9px;padding-top:8px;font-size:.77rem}#explanation,#evidence{min-height:0}.scene>aside{padding:13px 17px}.cell small{font-size:.72rem}#evidence{margin-top:10px}
+.eyebrow{font-size:.665rem}.masked{font-size:.75rem}header .sep,header .wide{display:none}.lead{font-size:.96rem}.toolbar{gap:9px}.actions button{padding:7px 13px}.experiment{margin-top:23px}
+}
+@media(max-width:500px){
+main{padding:0 13px 15px}header{font-size:.71rem;gap:6px;padding:12px 0}header strong{font-size:1.14rem}
+h1{font-size:1.98rem;margin-top:18px}h2{font-size:1.43rem}.scene>div,.scene>aside{padding:15px 13px}
+#explanation{font-size:.91rem}nav button{font-size:.78rem;gap:4px;min-height:39px;padding:8px 0}nav button small{font-size:.68rem}#keys{width:100%;gap:4px}#keys button{min-width:0;font-size:.82rem;padding:7px 0}
+.bits{gap:3px}.cell b{min-height:31px;font-size:.92rem}.cell small{font-size:.67rem}.cell.focus b,.cell.change b{box-shadow:none;outline:1px solid currentColor;outline-offset:1px}.cell.focus.on b{outline-color:var(--teal)}.cell.focus.off b{outline-color:var(--ink)}
+.actions{padding:10px 13px;gap:4px}.actions button{font-size:.82rem;padding:7px 10px}.actions span{font-size:.78rem}
+.scene>aside{column-gap:12px}.scene>aside .eyebrow{letter-spacing:.03em}.bigcount span{font-size:.78rem}
+#clauses{columns:1}.experiment h2{font-size:1.32rem}footer{font-size:.76rem}
+}
+@media(max-width:365px){.scene>aside{display:block}#insight{margin-top:8px}nav button small{display:none}.actions button{padding:7px 6px}.toolbar{font-size:.8rem}}
+@media print{.walk{break-inside:avoid}nav,.actions,.trial,#keys{display:none}.walk,main{box-shadow:none;padding:0}.experiment{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><div><strong class="brand">LockLab</strong><span class="sep">/</span><span class="wide">Paper 09 · Search verification</span></div><span>Working note pending independent review</span></header>
+<h1>Why the first branch failed</h1>
+<p class="lead">A probe is a quick trial of one setting. Both probes of dial 9 passed, yet only one branch contained a solution. Follow the saved states to see when the solver discovered the difference.</p>
+<noscript>Enable JavaScript to replay the steps and check the solutions. This example runs entirely offline.</noscript>
+<div class="toolbar"><span><b>12</b> dials &nbsp;·&nbsp; <b>42</b> clauses &nbsp;·&nbsp; Combined mode</span>
+<label for="build">Engine <select id="build"><option value="64">Unified 64</option><option value="128">Unified 128</option><option value="256">Native matched 256</option></select></label></div>
+<nav aria-label="Choose a step in the recorded search">
+<button data-step="0" aria-current="step"><small>01</small> Parent</button>
+<button data-step="1"><small>02</small> Probe 0</button>
+<button data-step="2"><small>03</small> Probe 1</button>
+<button data-step="3"><small>04</small> Save both</button>
+<button data-step="4"><small>05</small> Branch 0</button>
+<button data-step="5"><small>06</small> Branch 1</button>
+</nav>
+<section class="walk" aria-label="Recorded search">
+<div class="scene" aria-live="polite" aria-atomic="true">
+<div><div class="eyebrow" id="tag"></div>
+<h2 id="headline"></h2>
+<p id="explanation"></p>
+<div id="bits"></div>
+<div id="masks" class="masked"></div>
+<p class="note" id="evidence"></p>
+</div>
+<aside>
+<div class="eyebrow">Independent check</div>
+<div class="bigcount" id="total"></div>
+<div id="dots" aria-hidden="true"></div>
+<p id="insight"></p>
+<p class="note">This page checks all 4,096 assignments. The count comes from checking the complete formula. The solver did not receive that count.</p>
+</aside>
+</div>
+<div class="actions"><button id="back">← Back</button><span id="stepNumber"></span><button class="primary" id="next">Next step →</button></div>
+</section>
+
+<section class="experiment">
+<h2>Try the six solutions</h2>
+<p>Start with key <strong>472</strong>, the answer all three engines returned. Pick any solution and switch dial 9 to zero to see exactly which clauses break.</p>
+<div class="keybar">
+<div id="keys" role="group" aria-label="Pick a satisfying assignment"></div>
+<label class="trial"><input id="flip" type="checkbox">Change dial 9 to 0</label>
+</div>
+<div id="full"></div>
+<div id="check" role="status"></div>
+<details>
+<summary>Inspect all 42 clauses</summary>
+<p>Each row needs at least one true literal. The symbol ∨ means “or” and ¬ reverses a dial’s value. Rows 1 and 6 repeat the same clause. A × marks a failed row for the assignment above.</p>
+<ol id="clauses"></ol>
+</details>
+<details><summary>Read the selected engine’s trace</summary>
+<p id="source"></p><ol id="trace"></ol>
+</details>
+<details><summary>How to read the bits and the evidence</summary>
+<p>A dash is a free dial. The known mask marks assigned dials. The true mask marks assigned dials set to 1. Dial 1 contributes 1, dial 2 contributes 2, and each successive weight doubles. Dial 9 contributes 256. With only dial 9 set to 0, the masks are 256 and 0. With it set to 1, both masks are 256.</p>
+<p>A key is a number representing the complete assignment. Key 472 has dials 4, 5, 7, 8 and 9 set to 1. Their weights add up to 8 + 16 + 64 + 128 + 256 = 472. Changing a single dial tests one assignment. Checking all 4,096 establishes that no other settings can rescue the branch with dial 9 at zero.</p>
+<p>The walkthrough shows the twelve variables that appear in the clauses. Each engine has extra unused bit positions. The six solutions are counted over the twelve active variables only.</p>
+</details>
+</section>
+<footer><p>Saved states were observed in temporary instrumented C++ builds. The unchanged libraries returned the same answers and traces. The SCC wrappers also returned key 472 after certification declined. This is one observed search. It cannot establish correctness on every input.</p><span>combined_12_1195</span></footer>
+</main>
+<script>
+'use strict';
+const fixture={"name":"combined_12_1195","rows":[[5,-10,6],[-11,5,-8],[-2,-10,-3],[-11,-10,12],[9,12,-8],[5,-10,6],[9,-8,-6],[9,-8,11],[-6,-12,7],[-2,10,-4],[-11,-9,10],[-2,4,6],[3,2,-11],[5,-4,3],[9,10,-3],[-9,6,-1],[2,-5,-10],[8,12,-4],[-9,-4,-1],[-6,2,-3],[-1,-9,2],[7,-1,-2],[-2,8,-9],[-4,9,-7],[6,5,3],[-1,5,-11],[3,8,11],[7,4,-12],[-9,-5,4],[-10,2,-11],[6,-10,-2],[4,-2,-1],[1,7,11],[-9,5,-8],[-7,-9,4],[9,1,-2],[-12,11,2],[4,-3,11],[-10,-1,-9],[-10,1,8],[5,-10,-7],[-5,4,-8]],"active_variables":12,"models":[472,476,504,1018,3066,4090],"mode":4,"builds":{"64":{"build":"Unified 64","state_layout":["known","true"],"parent":[0,0],"probes":[[256,0],[256,256]],"children":[[256,0],[256,256]],"variable":9,"preferred":0,"child_results":[0,1],"models_by_value":[0,6],"status":1,"key":472,"counts":{"both_sides_have_models":0,"cases":1,"child_calls":2,"double_conflicts":1,"entered_search":1,"first_one":0,"first_zero":1,"last_position_splits":0,"later_candidate_snapshots":9,"left_captures":1,"nodes":3,"observer_words":1024,"probe_conflicts":4,"probe_pairs":13,"probes":27,"probes_with_models":17,"ranked_positions":53,"rankings":5,"restart_failed_side":2,"sat":1,"saves":1,"seconds":1,"separator_swaps":0,"six_or_more":5,"splits":1,"splits_after_later_probes":1,"splits_with_models":1,"successful_seconds":1,"trial_starts":14,"trials_above_first_word":0,"trials_of_last_position":0,"unsat":0},"trace":["Extracted 0 triple parity equations and 0 binary consequences.","Split on dial 9 at depth 0","Only dial 2 = 0 survives this trial.","Both settings of dial 11 contradict the rules.","Only dial 4 = 1 survives this trial.","A trial produced a verified key."]},"128":{"build":"Unified 128","state_layout":["known","true"],"parent":[0,0],"probes":[[256,0],[256,256]],"children":[[256,0],[256,256]],"variable":9,"preferred":0,"child_results":[0,1],"models_by_value":[0,6],"status":1,"key":472,"counts":{"both_sides_have_models":0,"cases":1,"child_calls":2,"double_conflicts":1,"entered_search":1,"first_one":0,"first_zero":1,"last_position_splits":0,"later_candidate_snapshots":9,"left_captures":1,"nodes":3,"observer_words":1817,"probe_conflicts":4,"probe_pairs":13,"probes":27,"probes_with_models":17,"ranked_positions":53,"rankings":5,"restart_failed_side":2,"sat":1,"saves":1,"seconds":1,"separator_swaps":0,"six_or_more":5,"splits":1,"splits_after_later_probes":1,"splits_with_models":1,"successful_seconds":1,"trial_starts":14,"trials_above_first_word":0,"trials_of_last_position":0,"unsat":0},"trace":["Extracted 0 triple parity equations and 0 binary consequences.","Split on dial 9 at depth 0","Only dial 2 = 0 survives this trial.","Both settings of dial 11 contradict the rules.","Only dial 4 = 1 survives this trial.","A trial produced a verified key."]},"256":{"build":"Native matched 256","state_layout":["known","true"],"parent":[0,0],"probes":[[256,0],[256,256]],"children":[[256,0],[256,256]],"variable":9,"preferred":0,"child_results":[0,1],"models_by_value":[0,6],"status":1,"key":472,"counts":{"both_sides_have_models":0,"cases":1,"child_calls":2,"double_conflicts":1,"entered_search":1,"first_one":0,"first_zero":1,"last_position_splits":0,"later_candidate_snapshots":9,"left_captures":1,"nodes":3,"observer_words":3401,"probe_conflicts":4,"probe_pairs":13,"probes":27,"probes_with_models":16,"ranked_positions":51,"rankings":5,"restart_failed_side":2,"sat":1,"saves":1,"seconds":1,"separator_swaps":0,"six_or_more":5,"splits":1,"splits_after_later_probes":1,"splits_with_models":1,"successful_seconds":1,"trial_starts":14,"trials_above_first_word":0,"trials_of_last_position":0,"unsat":0},"trace":["Extracted 0 triple parity equations and 0 binary consequences.","Split on dial 9 at depth 0","Only dial 2 = 0 survives this trial.","Both settings of dial 3 contradict the rules.","Only dial 8 = 1 survives this trial.","A trial produced a verified key."]}}};
+const by=id=>document.getElementById(id);
+const rows=fixture.rows;
+const subset=(k,i)=>(k>>>(i-1))&1;
+const holds=(key,c)=>c.some(t=>subset(key,Math.abs(t))===Number(t>0));
+const complete=2**fixture.active_variables-1;
+const models=Array.from({length:complete+1},(_,i)=>i).filter(k=>rows.every(c=>holds(k,c)));
+const choices=Array.from(document.querySelectorAll('[data-step]'));
+const compatible=(k,state)=>(k&state[0])===state[1];
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function requireRecord(x){if(!x){by('headline').textContent='The recorded data did not pass verification.';throw Error('Unmatched case data');}}
+requireRecord(same(models,fixture.models)&&rows.length===42&&same(rows[0],rows[5]));
+for(const data of Object.values(fixture.builds)){
+ requireRecord(data.variable===9&&data.preferred===0&&same(data.parent,[0,0]));
+ requireRecord(same(data.probes,[[256,0],[256,256]])&&same(data.probes,data.children));
+ requireRecord(data.counts.later_candidate_snapshots===9&&same(data.child_results,[0,1]));
+ requireRecord(data.status===1&&data.key===472&&models.includes(data.key));
+ requireRecord(same(data.models_by_value,data.children.map(s=>models.filter(k=>compatible(k,s)).length)));
+}
+let active=0;
+let picked=fixture.builds['64'].key;
+const sub=x=>String(x).replace(/[0-9]/g,c=>'₀₁₂₃₄₅₆₇₈₉'[Number(c)]);
+function showDials(state,changed=false){
+ const cells=Array.from({length:12},(_,j)=>{
+  const label=j+1,assigned=subset(state[0],label),value=subset(state[1],label);
+  const cls=(!assigned?'':value?' on':' off')+(label===9?(changed?' change':' focus'):'');
+  return '<span class="cell'+cls+'"><small>'+label+'</small><b>'+(assigned?value:'–')+'</b></span>';
+ });
+ const words=Array.from({length:12},(_,i)=>(i+1)+' '+(subset(state[0],i+1)?subset(state[1],i+1):'free')).join(', ');
+ return '<div class="bits" role="img" aria-label="Dials in order, '+words+'">'+cells.join('')+'</div>';
+}
+function step(n){
+ active=n;
+ const r=fixture.builds[by('build').value],native=by('build').value==='256';
+ const modelKey=r.key,other=native?3:11,fixed=native?8:4;
+ const scenes=[
+ ['Root state','Dial 9 is still free','The solver ranks the unassigned dials and chooses dial 9 first. It makes two separate copies of this parent state before testing either value.',r.parent,'No dial is fixed yet. Both copies begin with exactly the same values.','All six solutions are still possible. Every one of them has dial 9 set to 1.'],
+ ['First probe · returned without conflict','Try dial 9 at zero','The first copy takes the value 0. The solver checks the immediate consequences and finds no contradiction. It has no complete answer yet.',r.probes[0],'The other copy stays untouched. A conflict can appear later, after more choices.','No complete solution agrees with this probe. The solver has yet to discover why.'],
+ ['Second probe · returned without conflict','Start again from the parent','The second copy still has all twelve dials free. This time the solver sets dial 9 to 1. Again, the trial ends without a conflict or a complete answer.',r.probes[1],'The first probe leaves no assignments in this copy. Only dial 9 is fixed here.','All six solutions agree with this state. Finding any one of them would be enough.'],
+ ['Saved states · nine later trials','Keep both results intact','The solver saves both results, tests nine other dials and returns to the original pair. Both saved states still match the first probes.',r.parent,'Both probes held dial 9 fixed. The other eleven dials remained free in each saved state.','The parent has six solutions. Zero belong to the first saved state. All six belong to the second.'],
+ ['First child · conflict','Search the zero branch','The engine starts with the saved zero state shown below. Inside this branch, only 0 survives for dial 2. Both settings of dial '+other+' then lead to contradictions.',r.children[0],'The engine returns failure for this branch. It can still use the other saved state.','The branch really has no solution. Rejecting this branch leaves the six solutions of its sibling available.'],
+ ['Second child · SAT','Restore the one branch','The solver restores the second saved state shown below. Only 1 survives for dial '+fixed+'. A later trial supplies key '+modelKey+', which passes all 42 clauses.',r.children[1],'Dial 2 starts free again. Decisions made while exploring the failed child stay in that child.','This saved state has six completions. The solver finds one and stops. See key '+modelKey+' below.']
+ ];
+ const [tag,title,description,state,note,insight]=scenes[n];
+ const count=models.filter(k=>compatible(k,state)).length;
+ by('tag').textContent=tag;
+ by('headline').textContent=title;
+ by('explanation').textContent=description;
+ by('bits').innerHTML=showDials(state);
+ by('masks').innerHTML='<span>Dial numbers 1–12 &nbsp;·&nbsp; – means free</span><span>Known mask <b>'+state[0]+'</b> &nbsp; True mask <b>'+state[1]+'</b></span>';
+ if(n===3){
+  by('bits').innerHTML='<div class="pair">'+r.probes.map((p,i)=>'<div><b>Dial 9 = '+i+'</b><span>Known mask '+p[0]+'</span><span>True mask '+p[1]+'</span></div>').join('')+'</div>';
+  by('masks').innerHTML='<span>Both saved copies match their corresponding child inputs.</span>';
+ }
+ by('evidence').textContent=note;
+ by('total').innerHTML=count+' <span>of 6 solutions fit</span>';
+ by('dots').innerHTML=models.map(k=>'<i class="'+(compatible(k,state)?'available':'')+'"></i>').join('');
+ by('insight').textContent=insight;
+ by('stepNumber').textContent='Step '+(n+1)+' of '+scenes.length;
+ by('back').disabled=n===0;
+ by('next').textContent=n===scenes.length-1?'Start over':'Next step →';
+ by('source').textContent=r.build+' recorded these six messages for the complete run. The walkthrough groups the decisions around the split.';
+ by('trace').innerHTML=r.trace.map(t=>'<li>'+t+'</li>').join('');
+ choices.forEach((b,i)=>b.setAttribute('aria-current',i===n?'step':'false'));
+}
+function inspect(){
+ const changed=by('flip').checked;
+ const trial=changed?(picked&~256):picked;
+ by('full').innerHTML=showDials([complete,trial],changed);
+ const bad=rows.map((c,i)=>holds(trial,c)?0:i+1).filter(Boolean);
+ const message=by('check');
+ message.className=bad.length?'fail':'';
+ message.textContent=bad.length?'Key '+picked+' becomes '+trial+'. '+(42-bad.length)+' of 42 rows pass. Failed '+(bad.length===1?'row is ':'rows are ')+bad.join(', ')+'.':'Key '+picked+' satisfies all 42 rows.'+(picked===472?' This is the answer the engines returned.':' This is another solution found by enumeration.');
+ by('clauses').innerHTML=rows.map((c,i)=>'<li class="'+(bad.includes(i+1)?'miss':'')+'">'+c.map(t=>(t<0?'¬':'')+'x'+sub(Math.abs(t))).join(' ∨ ')+'</li>').join('');
+ keyButtons.forEach((b,i)=>b.setAttribute('aria-pressed',models[i]===picked?'true':'false'));
+}
+const keyButtons=models.map(k=>{
+ const b=document.createElement('button');b.textContent=String(k);b.onclick=()=>{picked=k;inspect()};by('keys').append(b);return b;
+});
+choices.forEach((button,i)=>button.onclick=()=>step(i));
+by('back').onclick=()=>step(Math.max(0,active-1));
+by('next').onclick=()=>step((active+1)%choices.length);
+by('build').onchange=()=>step(active);
+by('flip').onchange=inspect;
+step(0);inspect();
+</script>
+</body>
+</html>

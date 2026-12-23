@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>When does a learned equation hold? · LockLab 09</title>
+<style>
+:root{--navy:#142f44;--teal:#065e63;--slate:#405a6d;--line:#cddcde;--tint:#edf6f5;--copper:#9a431b;--warm:#fff3e8;--muted:#dce6e9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--navy);background:white;font:1rem/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:auto;padding:0 32px 28px}
+header,footer,.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,footer{color:var(--slate);font-size:.81rem}
+header{padding:17px 0 14px;border-bottom:1px solid var(--line)}
+header strong{color:var(--navy);font:700 1.22rem Georgia,serif}
+header strong:before{content:"";display:inline-block;width:12px;height:12px;border:3px solid var(--teal);box-shadow:inset 0 0 0 3px #fff;background:var(--teal);margin-right:9px;vertical-align:-1px}
+h1,h2,h3,p{margin:0}
+h1,h2,.math{font-family:Georgia,"Times New Roman",serif}
+h1{font-size:clamp(2rem,4vw,2.75rem);font-weight:500;letter-spacing:-.032em;line-height:1.14;margin:25px 0 9px}
+h2{font-size:1.42rem;letter-spacing:-.015em;font-weight:600;line-height:1.28}
+p{color:var(--slate)}
+.intro{max-width:850px;font-size:1.04rem;line-height:1.55}
+.math{font-size:1.15em;white-space:nowrap;font-variant-numeric:lining-nums;color:var(--navy)}
+sub{font-size:.7em;line-height:0}
+.deck{display:grid;grid-template-columns:34fr 66fr;border:1px solid #b9ced0;border-radius:14px;overflow:hidden;margin:23px 0 22px;box-shadow:0 3px 9px #142f4407}
+.tools,.readout{padding:22px 24px;min-width:0}
+.tools{background:#f5f9f9;border-right:1px solid var(--line)}
+.tools h2,.readout h2{font-size:1.23rem}
+.tools p{font-size:.88rem;margin:6px 0 18px}
+.opt{display:grid;grid-template-columns:40px 1fr;align-items:center;margin-top:10px}
+.opt .math{font-size:1.36rem;font-style:italic}
+.opt .math sub{font-style:normal}
+.options{display:grid;grid-template-columns:1.6fr 1fr 1fr;padding:3px;gap:3px;background:white;border-radius:9px;border:1px solid #bdcfd2}
+label{position:relative;display:flex;align-items:center;justify-content:center}
+input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+label span{border-radius:6px;text-align:center;width:100%;padding:7px 3px;font-size:.9rem;font-weight:600}
+input:hover+span{background:var(--tint)}
+input:checked+span{background:var(--teal);color:white}
+input:focus-visible+span,button:focus-visible,summary:focus-visible{outline:3px solid #9b510b;outline-offset:3px}
+button{background:none;color:var(--teal);cursor:pointer;border:0;font:inherit}
+.shortcuts{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:17px;border-top:1px solid var(--line);padding-top:12px}
+.shortcuts button{font-size:.85rem;font-weight:600;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
+button:hover{color:var(--navy)}
+.eyebrow{text-transform:uppercase;font-size:.71rem;color:var(--teal);font-weight:750;letter-spacing:.105em}
+.numbers{display:flex;gap:6px;align-items:baseline;margin-top:3px}
+.numbers b{font-size:2.35rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.numbers span{font-size:.94rem;color:var(--slate)}
+.verdict{font-size:1.5rem;text-align:right;letter-spacing:.01em}
+.plot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:12px 0}
+.cluster{padding:10px 7px 9px;border:1px solid var(--line);border-radius:9px;background:white;min-width:0;text-align:center;color:var(--teal)}
+.cluster[data-x="0"]{color:var(--copper)}
+.cluster.off{background:#f9fbfc;color:#556e7b}
+.cluster.active{border-color:currentColor}
+.cluster:hover{outline:1px solid currentColor}
+.prefix{font-family:Georgia,serif;font-size:1.08rem;white-space:nowrap;letter-spacing:.02em}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:133px;margin:9px auto 7px}
+.dots i{display:block;aspect-ratio:1;border-radius:50%;background:currentColor}
+[data-x="0"] .dots i{border-radius:2px}
+.off .dots i{background:var(--muted)}
+.legend{font-size:.77rem;font-weight:650;line-height:1.35}
+.caption{font-size:.8rem;line-height:1.42}
+.explain{border-left:3px solid var(--teal);background:var(--tint);padding:11px 14px;margin-top:12px;font-size:.9rem;line-height:1.44}
+.explain.warn{background:var(--warm);border-color:var(--copper)}
+.explain b{display:block;color:var(--teal);margin-bottom:2px}
+.explain.warn b{color:var(--copper)}
+.explain p{color:var(--navy)}
+.walk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:15px 0 17px}
+.step{padding-top:10px;border-top:2px solid #b9d3d2}
+h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.step h3 span{color:var(--teal);margin-right:6px;font-variant-numeric:tabular-nums}
+.step p{font-size:.9rem}
+details{padding:0 2px;border-top:1px solid var(--line)}
+summary{font-size:.91rem;color:var(--teal);font-weight:600;cursor:pointer;padding:12px 0}
+details p{font-size:.92rem;max-width:900px;margin:0 0 12px}
+ol{margin:15px 0 16px;padding:0 0 0 28px;columns:3;column-gap:34px}
+li{font:1.02rem/1.75 Georgia,serif;padding-left:4px;break-inside:avoid;white-space:nowrap}
+li::marker{font: .76rem system-ui;color:var(--slate)}
+li:first-child,li:nth-child(-n+4){color:var(--teal);font-weight:600}
+footer{border-top:1px solid var(--line);padding:13px 0 0;flex-wrap:wrap}
+@media(max-width:840px){.deck{grid-template-columns:1fr}.tools{border-right:0;border-bottom:1px solid var(--line)}.fields{display:flex;gap:16px}.opt{display:block;flex:1 1 0;min-width:0}.tools p{margin-bottom:4px}.opt .math{font-size:1.11rem}.options{margin-top:4px}.shortcuts{margin:7px 0 0;border:0;padding:2px 0 0}.tools,.readout{padding:17px 20px}.walk{gap:16px}.deck{margin:18px 0}.verdict{font-size:1.35rem}}
+@media(max-width:650px){main{padding:0 17px 20px}header{font-size:.72rem}header strong{font-size:1.04rem}.fields{display:block}.opt{display:grid;grid-template-columns:31px 1fr;margin-top:4px}.options{margin-top:3px}.tools,.readout{padding:15px}.walk{grid-template-columns:1fr;gap:11px}h1{margin-top:20px}.intro{font-size:.95rem}.numbers b{font-size:1.8rem}.numbers span{font-size:.8rem}.verdict{font-size:1.12rem}.plot{gap:6px}.dots{gap:3px}.cluster{padding:8px 5px}.legend{font-size:.69rem}.prefix{font-size:.98rem}.eyebrow{font-size:.65rem}.caption{font-size:.78rem}.shortcuts{gap:3px 13px}.shortcuts button{font-size:.8rem}.between{gap:6px}ol{columns:2}li{font-size:.94rem}.explain{padding:10px}}
+@media(max-width:410px){ol{columns:1}.verdict{font-size:1rem}.numbers span{max-width:80px}.numbers{align-items:center}.prefix{font-size:.88rem}.cluster{padding:8px 4px}.legend{font-size:.65rem}.dots{gap:2px}.tools,.readout{padding:13px}.eyebrow{letter-spacing:.07em}}
+@media print{*{print-color-adjust:exact}.shortcuts,details{display:none}.deck,.walk{break-inside:avoid}.deck{grid-template-columns:34fr 66fr}.fields,.opt{display:block}.opt{display:grid}.walk{grid-template-columns:repeat(3,1fr)}body{font-size:90%}main{padding:0}.tools,.readout{padding:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>LockLab</strong><span>Paper 09 &nbsp;·&nbsp; Equation lifecycle</span></header>
+<h1>When does a learned equation hold?</h1>
+<p class="intro">These 24 clauses have <strong>90 satisfying assignments</strong> on nine variables. A repair commits the solver to <span class="math"><i>x</i><sub>1</sub> = 1</span>. In all <strong>60</strong> assignments that remain, <span class="math"><i>x</i><sub>2</sub> = <i>x</i><sub>3</sub></span>. The other <strong>30</strong> show why that condition matters.</p>
+<noscript>Enable JavaScript to filter the assignments and inspect the clauses.</noscript>
+<section class="deck" aria-label="Interactive model filter">
+<div class="tools">
+<h2>Choose the fixed values</h2>
+<p>Filters explore the original formula. Leave a variable free to allow either value.</p>
+<div id="fields" class="fields"></div>
+<div class="shortcuts"><button id="original">All 90 models</button><button id="scope">After repair</button><button id="conflict">Show a conflict</button></div>
+</div>
+<div class="readout">
+<div class="between">
+<div><div class="eyebrow">Compatible models</div><div class="numbers"><b id="count">60</b><span>of 90</span></div></div>
+<div><div class="eyebrow" style="text-align:right">Learned equation</div><div class="math verdict" aria-label="x two exclusive OR x three equals zero"><i>x</i><sub>2</sub> ⊕ <i>x</i><sub>3</sub> = 0</div></div>
+</div>
+<div class="plot" id="plot" aria-label="Assignments grouped by their first three values"></div>
+<p class="caption">Each mark is one satisfying assignment. Select a group to fix its values of <span class="math">(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>)</span>. Gray marks fall outside the filters.</p>
+<div role="status" aria-live="polite" aria-atomic="true" id="explain" class="explain"><b id="verdict"></b><p id="reason"></p></div>
+</div>
+</section>
+<section>
+<h2>What the engines actually did</h2>
+<div class="walk">
+<div class="step"><h3><span>01</span>Repair first</h3><p>A group flip at the root committed to <i>x</i>₁ = 1 before learning. The <i>x</i>₁ = 0 assignments above are a comparison with the original formula. The solver did not search both sides as siblings.</p></div>
+<div class="step"><h3><span>02</span>Learn equality</h3><p>With <i>x</i>₁ = 1, clauses 3 and 4 force <i>x</i>₂ and <i>x</i>₃ to agree. Probing both values showed that their exclusive OR is zero. With <i>x</i>₁ = 0, clauses 1 and 2 instead force the pair (0, 1).</p></div>
+<div class="step"><h3><span>03</span>Keep the commitment</h3><p>Each build read the equation 32 times, always with <i>x</i>₁ = 1. A later repair fixed <i>x</i>₄ = 1. All three builds found and checked a satisfying assignment.</p></div>
+</div>
+</section>
+<details><summary>Inspect all 24 clauses and a repair example</summary>
+<p>The first four clauses explain the pattern. Repeated rows retain the exact order used by the engines. Each row is a disjunction (∨), and ¬ means negation. All rows must hold together.</p>
+<ol id="rows"></ol>
+<p>In variable order from <i>x</i>₁ through <i>x</i>₉, the original model <strong>(0, 0, 1, 1, 0, 0, 1, 0, 0)</strong> violates the learned equation. Flipping the first and third bits gives <strong>(1, 0, 0, 1, 0, 0, 1, 0, 0)</strong>. Both satisfy all 24 clauses.</p>
+<p>The explorer checks all 512 bit patterns on these nine variables in your browser. Each count refers to those variables alone. The example shows why the scope matters. A general proof requires checking each equation’s origin and each later use.</p>
+</details>
+<footer><span>Unified 64 · Unified 128 · Native matched 256</span><span>Working note pending independent review</span></footer>
+</main>
+<script>
+'use strict';
+const rows=[[1,-2],[1,3],[-1,-2,3],[-1,2,-3],[2,4,5],[-3,4,5],[2,4,5],[-3,4,5],[4,5,6],[-4,-5,-6],[7,8,9],[-7,-8,-9],[4,5,6],[-4,-5,-6],[7,8,9],[-7,-8,-9],[4,5,6],[-4,-5,-6],[7,8,9],[-7,-8,-9],[4,5,6],[-4,-5,-6],[7,8,9],[-7,-8,-9]];
+const el=id=>document.getElementById(id);
+const assignments=Array.from({length:512},(_,m)=>Array.from({length:9},(_,i)=>(m>>i)&1));
+const satisfies=(a,row)=>row.some(t=>a[Math.abs(t)-1]===Number(t>0));
+const models=assignments.filter(a=>rows.every(row=>satisfies(a,row)));
+const fmt=n=>'<i>x</i><sub>'+n+'</sub>';
+const clause=r=>r.map(t=>(t<0?'¬':'')+fmt(Math.abs(t))).join(' ∨ ');
+el('rows').innerHTML=rows.map(r=>'<li>('+clause(r)+')</li>').join('');
+const groups=Array.from(new Set(models.map(a=>a.slice(0,3).join('')))).sort();
+for(let n=1;n<=3;n++){
+ const div=document.createElement('div');div.className='opt';div.setAttribute('role','radiogroup');div.setAttribute('aria-label','Variable x'+n);
+ div.innerHTML='<span class="math" aria-hidden="true">'+fmt(n)+'</span><div class="options">'+['*','0','1'].map(v=>'<label><input type="radio" name="x'+n+'" value="'+v+'"'+(v===(n===1?'1':'*')?' checked':'')+'><span>'+(v==='*'?'Free':v)+'</span></label>').join('')+'</div>';
+ el('fields').append(div);
+}
+for(const key of groups){
+ const b=document.createElement('button');b.className='cluster';b.dataset.x=key[0];b.dataset.key=key;
+ const count=models.filter(a=>a.slice(0,3).join('')===key).length;
+ b.innerHTML='<span class="prefix">('+[...key].join(', ')+')</span><span class="dots" aria-hidden="true">'+'<i></i>'.repeat(count)+'</span><span class="legend"></span>';
+ b.addEventListener('click',()=>choose(key));el('plot').append(b);
+}
+function choose(keys){[...keys].forEach((v,i)=>document.querySelector('input[name="x'+(i+1)+'"][value="'+v+'"]').checked=true);update()}
+function update(){
+ const filter=[...document.querySelectorAll('input:checked')].map(b=>b.value);
+ const compatible=a=>filter.every((v,i)=>v==='*'||Number(v)===a[i]);
+ const visible=models.filter(compatible);
+ const yes=visible.filter(a=>a[1]===a[2]).length,no=visible.length-yes;
+ el('count').textContent=visible.length;
+ document.querySelectorAll('.cluster').forEach(b=>{
+   const key=b.dataset.key,active=compatible([...key].map(Number)),count=b.querySelectorAll('i').length;
+   const action=key[1]===key[2]?'satisfy':'violate';
+   b.className='cluster '+(active?'active':'off');
+   b.querySelector('.legend').textContent=active?count+' '+action:count+' hidden';
+   b.setAttribute('aria-label','Set x1, x2, x3 to '+[...key].join(', ')+'. '+count+' models '+action+' the equation. '+(active?'Included':'Hidden'));
+ });
+ let title,detail;
+ if(!visible.length){
+   const k=rows.findIndex(row=>row.every(t=>filter[Math.abs(t)-1]===String(Number(t<0))));
+   title='Conflict · no compatible model';
+   detail=k>=0?'These settings make clause '+(k+1)+' false. No value of the other variables can repair that clause while these choices stay fixed.':'No assignment satisfies all the clauses under these choices. Free a variable to try another setting.';
+ }else if(no&&yes){
+   title=yes+' satisfy the equation · '+no+' violate it';
+   detail='The equation is unsafe across this selection. Applying it here would discard '+no+' valid assignments with x₁ = 0.';
+ }else if(no){
+   title='All '+no+' violate the equation';
+   detail='These are valid solutions of the original formula. They have x₁ = 0 and (x₂, x₃) = (0, 1). The learned equation would wrongly reject every one.';
+ }else{
+   title='All '+yes+' satisfy the equation';
+   detail='Every compatible assignment has x₁ = 1 and x₂ = x₃. Using the learned equation here preserves all '+yes+' solutions.';
+ }
+ el('explain').classList.toggle('warn',Boolean(no)||!visible.length);
+ el('verdict').textContent=title;el('reason').textContent=detail;
+}
+el('fields').addEventListener('change',update);
+el('original').onclick=()=>choose('***');
+el('scope').onclick=()=>choose('1**');
+el('conflict').onclick=()=>choose('101');
+update();
+</script>
+</body>
+</html>

@@ -1,18 +1,19 @@
 # LockLab · Research notes
 
-[Research papers](../research-papers/) · [Collected edition (324 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
+[Research papers](../research-papers/) · [Historical supplements](../research-supplements/) · [Collected edition (324 pages)](LockLab-Full-Studies.pdf) · [Research overview](../README.md) · [Original editions](../archive/) · [Cross-study review](LockLab-Cross-Check.pdf)
 
 [Originality shortlist](LockLab-Originality-Shortlist.pdf) · [Original reports, source and results](#reproduction) · [Review addendum](REVIEW.md) · [Papers by focus area](../README.md#research-papers)
 
 ## New research and reviews
 
-The library contains **43 numbered studies and three reviews**. [Working paper 01](../research-papers/01/) develops the residual-rank results from Notes 42 and 44–46. [Working paper 02](../research-papers/02/) extends the Projective 3-SAT construction in Note 03. [Working paper 03](../research-papers/03/) traces the construction of Unified and Native through Notes 13, 25 and 34–35. [Working paper 04](../research-papers/04/) develops Note 17 and its proof audit in Note 26, separating model recovery from the cost of certifying a first substitution. [Working paper 05](../research-papers/05/) builds on Notes 40–41 with a sharp gap in model counts and explains the connection between satisfiability and P versus NP. [Working paper 06](../research-papers/06/) checks the model repairs in Unified and Native and proves polynomial bounds for pure 2-SAT and certified 3-SAT inputs in [Unified-SCC and Native-SCC](../solvers/scc/).
+The library contains **44 numbered studies and three reviews**. [Working paper 01](../research-papers/01/) develops the residual-rank results from Notes 42 and 44–46. [Working paper 02](../research-papers/02/) extends the Projective 3-SAT construction in Note 03. [Working paper 03](../research-papers/03/) traces the construction of Unified and Native through Notes 13, 25 and 34–35. [Working paper 04](../research-papers/04/) develops Note 17 and its proof audit in Note 26, separating model recovery from the cost of certifying a first substitution. [Working paper 05](../research-papers/05/) builds on Notes 40–41 with a sharp gap in model counts and explains the connection between satisfiability and P versus NP. [Working paper 06](../research-papers/06/) checks the model repairs in Unified and Native and proves polynomial bounds for pure 2-SAT and certified 3-SAT inputs in [Unified-SCC and Native-SCC](../solvers/scc/). [Working paper 07](../research-papers/07/) establishes modeled fallback UNSAT soundness; [Working paper 08](../research-papers/08/) studies restricted repair families; [Working paper 09](../research-papers/09/) consolidates 29 conditional implementation-verification studies. The [R30 independent replay](../research-supplements/r30/) and [historical supplements](../research-supplements/) preserve additional evidence. All latest findings remain pending independent review.
 
 | Latest note | What it covers | Source and checks |
 |---|---|---|
 | [44 · Reusable answers](LockLab-Note-44.pdf) | How storage, rank and the number of witness rows differ | [ZIP](LockLab-Note-44.zip) |
 | [45 · Rank thresholds](LockLab-Note-45.pdf) | Why the minimum rank jumps from 503 to 505 in the ten-block example | [ZIP](LockLab-Note-45.zip) |
 | [46 · The 108-pin case](LockLab-Note-46.pdf) | Which restricted rank-501 constructions fail and what remains open | [ZIP](LockLab-Note-46.zip) |
+| [47 · One easy family with three restricted costs](LockLab-Note-47.pdf) | Conditional on Paper 04: linear affine costs, exponential resolution length and exponential specified-tree search despite an immediate model. Pending independent review. | [LaTeX](LockLab-Note-47.tex) · [Source ZIP](LockLab-Note-47-Source.zip) |
 
 Notes 44–46 retain their original draft labels, including “private” where it appears. The **324-page collected edition** covers 40 numbered studies through Note 43 and three reviews. Its final additions are listed below.
 
@@ -77,6 +78,7 @@ Notes 01–41 open with a summary. Notes 23–25, 27 and 28 were typeset from Ma
 | 44 | [Reusable answers and representation costs](LockLab-Note-44.pdf) | 9 |
 | 45 | [Residual rank thresholds for ten blocks](LockLab-Note-45.pdf) | 8 |
 | 46 | [The 108-pin case](LockLab-Note-46.pdf) | 8 |
+| 47 | [One easy family with three restricted costs](LockLab-Note-47.pdf) | 1 |
 
 **Use the bookmarks in the collected edition to locate Notes 01–43.** Pages 1–307 retain the previous edition, including its printed contents through Note 35. Bookmarks lead to Note 36 (259–262), Note 39 (263–285), Note 40 (286–292), Note 41 (293–299), the [proof and prior findings review](LockLab-Notes-40-41-Review.pdf) (300–307) and the final additions on pages 308–324. Notes 37 and 38 have no published paper here.
 
@@ -116,6 +118,7 @@ Extract each ZIP to its own directory. Run the commands in a working copy after 
 | [44](LockLab-Note-44.pdf) | [Representation costs and row constructions](LockLab-Note-44.zip) | `python3 -B check_note44.py` |
 | [45](LockLab-Note-45.pdf) | [Rank bounds and word assignments](LockLab-Note-45.zip) | `python3 -B check45.py` |
 | [46](LockLab-Note-46.pdf) | [The 108-pin case](LockLab-Note-46.zip) | Follow the included README for two Python checks and one C++20 check. |
+| [47](LockLab-Note-47.pdf) | [Note 47 source and original manuscript](LockLab-Note-47-Source.zip) | Conditional mathematical argument; compile the TeX twice. No new computational claim. |
 
 ### Verify saved evidence
 

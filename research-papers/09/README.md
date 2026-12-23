@@ -21,6 +21,10 @@ The [snapshot implementation release](https://github.com/helenristov/pnp-lab/com
 
 [Regression log](../../solvers/scc/tests/snapshots/checks.txt) · [Timing summaries](../../solvers/scc/tests/snapshots/summary.csv) · [Raw trials](../../solvers/scc/tests/snapshots/trials.csv) · [Reproduction instructions](../../solvers/scc/tests/snapshots/README.md#replay)
 
+## Historical supplements and interactive explanations
+
+[Earlier Paper 09 manuscripts and supplementary evidence](../../research-supplements/#paper-09) · [Proof register](../../research-supplements/paper-09/LockLab-09-Proof-Register.html) · [Branch walkthrough](../../research-supplements/paper-09/LockLab-09-Branch-Walkthrough.html) · [Equation lifecycle explorer](../../research-supplements/paper-09/LockLab-09-Equation-Branches.html). Download the HTMLs and open in a local browser. These historical materials cover earlier investigation stages; the consolidated 29-study paper remains the current scope. Pending independent review.
+
 ## Verification and reproduction
 
 Each of the 29 entries in the [source index](LockLab-09-Source-Index.md) includes its report and original ZIP verification package. The cross-study proof-gap audit is also included; its larger verification archive is distributed as three lossless parts with [reconstruction instructions](audit/README.md). The packages retain their historical code, build identifiers, assumptions, and replay instructions. Later archives may embed earlier work. Verify integrity with `sha256sum -c SHA256SUMS` from this folder; extract each ZIP and follow its README. The historical formal checks are not newly replayed by this publication.

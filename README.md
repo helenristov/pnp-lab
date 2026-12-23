@@ -3,12 +3,12 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Flagship solvers](#solver-guide) · [Run the solvers](#run) · [All 43 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Research papers](research-papers/) · [Research supplements](research-supplements/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Flagship solvers](#solver-guide) · [Run the solvers](#run) · [All 44 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
 [Originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](research-notes/LockLab-Notes-40-41-Review.pdf) · [324-page report · through Note 43](research-notes/LockLab-Full-Studies.pdf) · [Evidence and open claims](research-notes/REVIEW.md) · [Reproduce the results](research-notes/README.md#reproduction)
 
-I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 43 research notes.
+I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 44 research notes.
 
 <a name="solver-guide"></a>
 <a name="flagship-solvers"></a>
@@ -107,6 +107,12 @@ The foundational algorithms and earlier implementations remain available for rep
 
 **Working paper 09** · [From mathematical correctness to production execution (PDF)](research-papers/09/LockLab-09-Production-Correctness.pdf) · [29 studies and verification packages](research-papers/09/LockLab-09-Source-Index.md) · [Regression and performance](solvers/scc/tests/snapshots/README.md) · *Pending independent review*
 
+**Research Note 47** · [One easy family with three restricted costs (PDF)](research-notes/LockLab-Note-47.pdf) · [LaTeX](research-notes/LockLab-Note-47.tex) · [Source and original edition](research-notes/LockLab-Note-47-Source.zip) · *Pending independent review*. Conditional on Paper 04, a family with an immediate satisfying assignment has linear affine representation costs, an exponential resolution proof requirement for a forced literal and exponential search under one specified policy. No unrestricted SAT lower bound follows.
+
+**Independent benchmark replay** · [R30 verification](research-supplements/r30/) · [Original verification package](research-supplements/r30/LockLab-R30-Independent-Verification.zip) · *Pending independent review*. Four contributed instances were checked against exhaustive assignments; both SCC solvers and checker backends certified the three SAT and one UNSAT decisions on the pinned pre-snapshot revision.
+
+**[Historical research supplements](research-supplements/)** · Original intermediate reports, proof sources and verification archives · [Interactive proof register](research-supplements/paper-09/LockLab-09-Proof-Register.html) · [Branch walkthrough](research-supplements/paper-09/LockLab-09-Branch-Walkthrough.html) · [Equation lifecycle explorer](research-supplements/paper-09/LockLab-09-Equation-Branches.html) (download the HTML files and open locally).
+
 ### Potentially original contributions
 
 The [originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) compares these ten claims with earlier work. Their originality remains unconfirmed.
@@ -179,6 +185,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 
 | Achievement | Key result |
 |---|---|
+| [Three restricted costs](research-notes/LockLab-Note-47.pdf) | Conditional on Paper 04: one immediately satisfiable family combines linear affine representation costs, exponential resolution proof length and exponential search under a specified tree policy. Pending independent review. |
 | [Production-code verification](research-papers/09/) | **29 studies** of conditional implementation refinement, ownership and compiled execution; **786,432 binary decisions** in the snapshot release regression. Universal production correspondence remains open. |
 | [Search with model repair](research-papers/08/) | On a constructed UNSAT family, both solvers visit exactly $4\cdot 2^k+3$ main nodes with repair off or limited to pure variables, for $k$ blocks. One proof-backed repair leaves **three**. The five-variable core stays fixed. [Recorded results](research-papers/08/study-2/results.csv) |
 | [Fallback correctness](research-papers/07/) | In the verified model, whenever fallback search returns UNSAT, the original formula has no solution. Separately, **all 9,438 solver decisions** matched [reference checks](research-papers/07/checks/combined.json). |

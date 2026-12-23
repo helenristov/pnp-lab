@@ -74,4 +74,10 @@ Consolidates 29 studies of Unified-SCC and Native-SCC, from input capture throug
 
 **[Read the PDF](09/LockLab-09-Production-Correctness.pdf)** · [LaTeX](09/LockLab-09-Production-Correctness.tex) · [All 29 studies and verification packages](09/LockLab-09-Source-Index.md) · [Regression and performance data](../solvers/scc/tests/snapshots/README.md)
 
-All manuscripts are working papers pending independent review.
+## Additional research and verification
+
+- [Research Note 47 · One easy family with three restricted costs](../research-notes/LockLab-Note-47.pdf) — conditional on Paper 04; combines the restricted representation, resolution and specified search-tree costs on an immediately satisfiable family.
+- [R30 independent verification](../research-supplements/r30/) — contributed benchmark replay on a pinned historical solver revision.
+- [Historical research supplements](../research-supplements/) — archival reports, source and checks for earlier investigations and interactive HTMLs.
+
+All manuscripts and additional findings are working research pending independent review.

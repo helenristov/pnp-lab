@@ -1,0 +1,77 @@
+% Standalone source. Compile twice with XeLaTeX or pdfLaTeX on a standard TeX Live installation.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}\usepackage{lmodern}
+\else
+  \usepackage{fontspec}\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=1.03in,bottom=1.03in,
+ headheight=25pt,headsep=13pt,footskip=30pt]{geometry}
+\definecolor{accent}{HTML}{075E61}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{415E70}
+\definecolor{ice}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfauthor={Helena Ristov},bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}\runningtitle}
+\fancyhead[R]{\small\sffamily\bfseries\color{accent}LockLab}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace \statusline\enspace $\cdot$ \enspace 20 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\newcommand{\lead}[1]{\par\smallskip\textbf{\color{accent}#1}\enspace}
+\newcommand{\qedmark}{\hfill\(\square\)}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\UNSAT}{\mathsf{UNSAT}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\boxnote}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\medskip}
+\newcommand{\note}[1]{\par\medskip{\footnotesize\sffamily\raggedright\color{slate}#1\par}}
+\newcommand{\tabstart}[1]{\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\tabend}{\bottomrule\end{tabular*}\end{center}}
+\newcommand{\studies}[1]{\hyperref[sec:index]{\textsf{[S#1]}}}
+\newcommand{\coq}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proofstart}{\par\textit{Proof.}\enspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.20}
+\linespread{1.035}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newcommand{\runningtitle}{One easy family with three restricted costs}
+\newcommand{\statusline}{Research Note 47, conditional on Paper 04}
+\hypersetup{pdftitle={One easy family with three restricted costs},pdfsubject={Research Note 47, pending independent review}}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries\color{navy}One easy family with three restricted costs}\\[6pt]
+{\small\itshape LockLab\enspace $\cdot$ \enspace Research Note 47\enspace $\cdot$ \enspace Pending independent review}
+\end{center}
+
+\textbf{Conditional claim.} Assume Theorem 1 of LockLab working paper 04. For every sufficiently large $n$, a strict 3-CNF on $3n$ variables and $37n$ clauses has an immediate solution, linear affine representation costs, an exponentially long resolution proof requirement for a forced literal and an exponential search tree under a specified branching policy.
+
+\lead{Construction.} Take the $n$-variable, $36n$-clause formula in Paper 04. Complement the variables where its unique solution is zero, obtaining $G_n$ with sole solution $1^n$. Flipping signs consistently in a resolution proof preserves its length. Thus the forced unit $x_1$ still needs at least $2^{cn}$ lines for some constant $c>0$, even with weakening. For fresh pairs $(y_i,z_i)$ let
+\[
+       H_n = G_n\ \land\ \bigwedge_{i=1}^{n}(\neg x_i\lor y_i\lor z_i).
+\]
+Every variable can be set to one. This solves the entire family by a fixed rule. The normalization defines an existential family and makes no assertion about arbitrary 3-CNF inputs.
+
+\lead{1. Affine representation.} Each $x_i$ is forced to one, leaving three independent choices $01,10,11$ per pair. There are $3^n$ models. In the single affine representation of Paper 05, Section 3, the minimum residual dimensions for preserving the count and the exact model set are
+\[
+       q_{\mathrm{count}}=\lceil n\log_2 3\rceil,\qquad q_{\mathrm{set}}=2n .
+\]
+The odd count forces each accepted fiber to be a singleton. For the set, each pair spans its full affine plane, and the product has no nonzero translation period because its size is odd. Both dimensions grow linearly even though a single solution is immediate.
+
+\lead{2. Resolution.} Set all fresh variables to one. The added clauses disappear and $x_1$ survives. Restricting a proof of $x_1$ from $H_n$ yields a proof from $G_n$ of at most the same length. Drop satisfied lines. A resolution step whose pivot is fixed reduces to a weakening of the surviving parent, and the other surviving steps remain valid. The lower bound transfers.
+
+\lead{3. A fixed search policy.} Use depth-first binary branching in variable order, trying zero first, with no preprocessing or learning. Close a path only when it falsifies an input clause. The $x_1=0$ subtree must fail. At each leaf weaken the falsified clause to the disjunction negating the entire path. Resolving sibling clauses upward derives $x_1$ at the subtree root with at most a constant number of proof lines per node. This forces $2^{\Omega(n)}$ nodes before the search tries $x_1=1$.\qedmark
+
+\note{\textbf{Scope and sources.} The search bound concerns the specified tree policy only. It implies no lower bound for the two SCC solvers or unrestricted SAT. The proof and tree costs share a common cause. See H. Ristov, \emph{Easy model recovery and hard first substitutions in 3-CNF}, Theorem 1, and \emph{Model Counts and Affine Compression in Connected 3-CNF}, equation (1). Both are working papers pending review.}
+\end{document}
