@@ -68,11 +68,11 @@ How much work does a safe repair save? [Study I](08/study-1/) isolates the effec
 
 ## 09 · [From mathematical correctness to production execution](09/)
 
-**Helena Ristov** · Working paper pending independent review · 23 December 2026 · 18 pages
+**Helena Ristov** · Working paper pending independent review · 27 December 2026 · 23 pages
 
-Consolidates 29 studies of Unified-SCC and Native-SCC, from input capture through compiled execution, branching, memory ownership, failure cleanup and return. It presents conditional machine-checked results and the remaining universal execution-correspondence problem. The published snapshot wrappers passed the reported finite regression panels; 355 paired timing trials quantify their cost. All 29 original reports and verification archives accompany the manuscript.
+The revised paper adds Studies 31–42, including 40A and 40B. It proves termination under explicit search contracts and separates checked answers from production execution correctness. The [final audit](09/studies/S42/LockLab-09-Study-42.pdf) classifies all 20 original obligations. Universal production correctness remains open.
 
-**[Read the PDF](09/LockLab-09-Production-Correctness.pdf)** · [LaTeX](09/LockLab-09-Production-Correctness.tex) · [All 29 studies and verification packages](09/LockLab-09-Source-Index.md) · [Regression and performance data](../solvers/scc/tests/snapshots/README.md)
+**[Read the PDF](09/LockLab-09-Production-Correctness.pdf)** · [LaTeX](09/LockLab-09-Production-Correctness.tex) · [Study reports and verification packages](09/LockLab-09-Source-Index.md) · [Regression and performance data](../solvers/scc/tests/snapshots/README.md)
 
 ## Additional research and verification
 

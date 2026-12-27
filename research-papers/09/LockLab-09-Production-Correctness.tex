@@ -14,7 +14,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\scshape\color{slate}From mathematical correctness to production execution}
 \fancyhead[R]{\small\scshape\color{slate}LockLab}
-\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 09 pending independent review\enspace $\cdot$ \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 09 pending independent review\enspace $\cdot$ \enspace 27 December 2026}
 \fancyfoot[R]{\small\bfseries\color{navy}\thepage}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
@@ -68,9 +68,9 @@ Helena Ristov\\[4pt]
 {\small\itshape LockLab \enspace $\cdot$ \enspace Working paper 09 \enspace $\cdot$ \enspace Pending independent review}
 \end{center}
 \begin{quotation}\small
-\textbf{Abstract.} A proof that a SAT search model preserves satisfiability does not by itself establish that an executable implements that model. We consolidate 29 studies of two LockLab solvers, from Python input capture and native packing through propagation, parity-equation discovery, recursive branching, machine-level storage, allocation and exceptional return. The central result is a collection of conditional refinement obligations and mechanically checked invariants. We construct an admitted rejection for every member of a signed four-clause family and follow a selected Unified 64-bit production route under explicit service contracts. On the modeled allocation histories every payload read refers to initialized live storage; failure cleanup releases the exact outstanding inventory. A small decoder of the archived return instructions proves that caller restoration is equivalent to seven saved word equalities given the correct stack pointer. Separate binary analyses, instrumented experiments and native executions support these results. The missing universal implication from an independently specified production execution to an admitted mathematical rejection remains open. The three snapshot changes are now released and tested against the archived implementation; finite regression and paired timings quantify the resulting behavior and cost. The paper records which implementation versions were studied and identifies the remaining proof obligations, including recursive coverage, external runtime behavior and termination.
+\textbf{Abstract.} A proof that a SAT search model preserves satisfiability does not by itself establish that an executable implements that model. We follow Unified-SCC and Native-SCC from input capture to compiled return. We prove a conditional search theorem by tracking live alternatives and a decreasing integer rank. Separately, a checked witness or independently replayed refutation can justify a published answer under verifier and delivery contracts. A 37-clause example exhausts the prototype's default proof budget on four routes. Reordering its clauses changes the recorded proof length from 1,769,471 to 26. Of twenty broad production obligations, fifteen have conditional support, four remain open and one exceeds the chosen runtime boundary. Universal production correctness remains open.
 \end{quotation}
-\boxnote{\textbf{Scope of contribution.} This consolidated revision supersedes the earlier Paper 09 narrative for reading purposes. The individual studies and their proof packages remain the authoritative detailed evidence. This release incorporates the published snapshot changes and their regression evidence. It does not rerun the historical proof packages or extend their universal correctness claims.}
+\boxnote{\textbf{Scope of contribution.} The 27 December revision adds Studies 31--42, including 40A and 40B, beginning in Section \ref{sec:revision}. The individual studies and their proof packages remain the authoritative detailed evidence. This release incorporates the published snapshot changes and their regression evidence. It does not rerun the historical proof packages or extend their universal correctness claims.}
 \section{Introduction}
 LockLab's SCC variants first look for a binary certificate. When certification declines, the general solver may propagate literals, extract or learn parity equations, repair a partial assignment, probe alternatives and recurse. Paper 07 proves soundness for finite negative executions admitted by its formal model. Paper 08 examines the reduction in search on specified repair families. Here the research question is whether the concrete code supplies the premises of those results.
 
@@ -410,7 +410,7 @@ Recursive disjunction & 3 & Both actual children rejected in the correct context
 
 The audit also proves a conditional startup exclusion: if a satisfiable binary candidate includes all input empty or unit rows, the scanned short rows come from that input, and every known value is justified by a scanned unit, then no empty or opposed unit can cause rejection. A model of the candidate witnesses consistency of all units. After rewriting, the provenance premise must be re-established. The audit's finite panel of 15,008 fallback calls agreed with a three-variable oracle, but the 32-origin inventory remains in force.
 
-\subsection{Remaining obligations, ordered by dependency}
+\subsection{Original obligations before the follow-up audit}
 \begin{enumerate}
 \item Establish from actual cleanup call entries the precise stack displacement and seven intact words of Theorem 12. Account for every relevant intervening write, including runtime calls.
 \item Complete the restricted S26 end-to-end implication with independently defined production events, including loaded checker, packing, control flow, ownership and status delivery.
@@ -477,9 +477,78 @@ Most groups slowed (69 of 71). The extra linear work does not change the establi
 \boxnote{\textbf{Reproduction.} The release contains the \href{https://github.com/helenristov/pnp-lab/tree/222b00ff18b47cd07c0dc854ee6000e4b4829fc1/solvers/scc/tests/snapshots}{protocol, regression log, summary CSV and trial CSV}, and scripts \coq{verify_snapshots.py} and \coq{compare_snapshots.py}. The historical 29 study packages and their proofs remain version-pinned evidence. The release tests do not constitute a new replay of those packages.}
 
 \newpage
+\section{From local checks to search correctness}
+\label{sec:revision}
+\lead{Target.} Studies 31--42 concern the published snapshot wrappers at \coq{222b00f} and, separately, the research prototypes in 40A and 40B. We assume sequential public calls with stable built-in lists or tuples through capture, integer literals on distinct variables within each row, and at most 100,000 rows of width at most three. The main domain is $1\le n\le128$ for Unified and $1\le n\le256$ for Native. The routes are Unified-64, Unified-128, generated Native-256 direct and Native-256 with rewriting.
+
+\lead{Runtime boundary.} Study 31 follows both selected exception landing pads in the archived Unified-64 image. Under the stated service and frame contracts the six saved registers and return address survive. The error epilogue restores the stack and returns $-1$ to the immediate native caller. Extending this result to the Python caller requires further evidence.
+
+Study 32 assumes ordinary interpreter, ABI, compiler, allocator, unwinding and operating-system behavior on legal calls (R1--R6). R7 adds sufficient resources and eventual service completion for totality. The implementation must establish every precondition. For example, if a service can write in $W$ while a live frame occupies $P$, the caller must establish $W\cap P=\varnothing$ whenever that frame needs protection. Study 33 examines capture, packing, dispatch and the generated Native engine. The protocol checker covers 752 labeled states and 1,004 transitions. Its abstract engine return cannot establish internal progress.
+
+\lead{Local evidence.} Study 34 groups 32 possible negative origins into twelve logical patterns. Study 35 checks local propagation and reduction implications. Study 36 exercised all 41 direct call sites and checked 427,081 observed entries. These checks leave the reachability premises open.
+
+\lead{Scope matters.} In Study 37 a learned equation failed on 72 of the 432 original solutions. All 288 solutions retained after repair satisfied it. Thus a global entailment requirement would reject this valid scoped inference. Retaining a fact across a sibling transition requires a proof that the receiving scope supports it.
+
+\boxnote{\textbf{What changes after repair?} A repair may lose individual assignments. The proof needs a satisfying image for every discarded model. It must also preserve the assumptions needed by each surviving equation. Studies 38 and 39 track those obligations across recursion and return.}
+
+\newpage
+\section{Conditional termination and answer safety}
+\thm{13}{Search under the transition contracts}
+Assume the captured formula agrees in satisfiability with the dispatched instance. Assume sound local deductions and conflicts, valid repair maps, exhaustive splits, intact pending siblings with correctly scoped facts, and faithful result delivery. Assume finite local work between search transitions and the progress conditions below. Then the modeled search terminates, and exhaustion implies unsatisfiability of the original instance.
+
+\prf
+Associate with each active or pending state the solutions compatible with its commitments. Initially the existence of a solution is equivalent to nonemptiness of the union. A deduction preserves compatible solutions. A repair maps each discarded solution to a surviving solution. An exhaustive split covers both choices, and a conflict removes only an empty set. Returning to a sibling restores its own commitments and facts. Hence if the original instance has a solution, some state remains viable until success. Exhaustion contradicts this invariant.
+
+For a state with $u$ free used variables and $k$ active equations clipped at 256, put
+\[
+ H(u)=2^{u+1}-1,\qquad W(u,k)=257H(u)-k.
+\]
+Sum $W$ over the active state and every unvisited alternative exactly once. Each term is positive. A retry must decrease $u$ or keep $u$ fixed and increase $k$. A decrease of $u$ outweighs even a full reset of $k$. A split replaces a parent by at most two children with at most $u-1$ free variables each. Since $H(u)=2H(u-1)+1$, the parent outweighs both children by at least $257-256=1$. Closing a state deletes a positive term. Resuming a pending sibling does not count it twice. With finite administrative work, an infinite search would give an infinite descent in the natural numbers. \qedmark
+
+\lead{Evidence.} Study 41 recorded 48,054 instrumented runs. Of 32,645 retries, 730 progressed through equation learning without a new assignment. A rank based only on free variables would miss them. The 30 symbolic checks concern local implications. The induction above is a written proof under contracts. The exponential weight gives no polynomial time bound.
+
+\lead{Separate answer theorem.} Assume a mandatory verifier checks the exact captured formula and the caller delivers its accepted answer unchanged. An exact binary key of length $n$ satisfying every original clause witnesses $\SAT$. A sound replay ending in contradiction with all alternatives closed implies $\UNSAT$. The implication concerns published decisions only. It places no requirement on a run that withholds its verdict.
+
+\newpage
+\section{Independent evidence and a limit on delivery}
+Study 40 found that a fabricated high bit could produce an overlong Unified key. The normal tests showed no such failure. Study 40A adds exact length and alphabet checks and replays binary contradictions. Study 40B adds a separate fallback refutation writer and verifier. These prototype wrappers are distributed inside the research archives. The production solver files are unchanged.
+
+\lead{Replay argument.} A derived binary clause must follow from its cited parents. Opposite implication paths force a literal and its complement to agree, which is impossible. In fallback replay, a unit step uses the only remaining literal of a clause. An equality requires justification of both implications by contradiction under their negations. A repair must preserve committed bits and justify every changed clause under simultaneous substitution. A split saves the other assignment and the current clause count. On conflict the verifier restores the saved state and truncates local additions. Induction on the replay records now gives the same existence invariant as Theorem 13. A final conflict with no pending sibling excludes all solutions, conditional on faithful implementation of these checks.
+
+\lead{Fault injection.} In 1,638 substitution tests, the plain prototype accepted twelve incorrect decisions from injected zero statuses on satisfiable inputs. Both proof-required variants accepted zero wrong answers. They withheld 468 and 441 answers respectively out of 546 tests each. These deliberate substitutions measure the public checks, not an observed error frequency of the engines.
+
+\lead{Counterexample to guaranteed delivery.} Take the 17 positive pairs $(x_{2i-1}\lor x_{2i})$ for $1\le i\le17$. On variables 35 through 39 include each triple once all positive and once all negative. Three of any five Boolean values agree, so one triple clause fails. The resulting 37 clauses are inconsistent.
+
+With pairs first, the writer repairs one pair, then branches on the remaining 16. Each internal pair costs two records and each core leaf costs 25. The generated and replayed length is
+\[
+  1+2(2^{16}-1)+25\cdot2^{16}=1{,}769{,}471.
+\]
+With the core first, the same clauses require 26 records in this writer. The 100,000-record default withheld the first verdict on all four routes. Unified-128 used 65 declared variables to select its width. This refutes total decision delivery for this bounded configuration. It gives no general lower bound on certificate length.
+
+\newpage
+\section{Final audit of production obligations}
+Study 42 grades the original twenty obligations against their full acceptance criteria. A local result can be complete while the enclosing production obligation remains conditional. The classifications are review judgments. The audit script checks register coverage, identifiers and selected recorded outcomes.
+
+\tabstart{@{}p{.23\linewidth}p{.27\linewidth}p{.43\linewidth}}
+Grade & Identifiers & Interpretation\\\midrule
+Conditional (15) & T1, D1--D2, E1--E2, E4--E9, M1--M2, W1--W2 & Restricted results or implications still require production premises.\\
+Open (4) & T2, E3, E10, W3 & A central construction or whole-program proof is missing.\\
+Outside Path A (1) & W4 & Exact instruction histories or verification inside trusted services.\\
+Closed (0) & None & No broad obligation passes its full production criterion.\\
+\tabend
+
+\lead{T2 and E3.} Define the actual execution independently of mathematical correctness. Include errors, infinite paths and internal steps. Derive a simulation for every reachable state, including every call precondition, lifetime, write and exceptional transfer. The progress argument cannot rule out divergence inside a step whose termination has been assumed.
+
+\lead{E10.} For every actual declined rejection, derive Paper 07's \coq{accepted_input} and \coq{engine_case} for the same formula and configuration. Apply \coq{exact_obligations} and \coq{excludes} with those witnesses. The remaining task is to construct these witnesses for arbitrary executions.
+
+\lead{W3.} Prove progress through preprocessing, both checkers, fallback, reconstruction and publication. Account for resource bounds and recoverable errors. A proof-required total decision procedure also needs a delivery policy that succeeds on every supported input. R7 does not override a program's explicit proof limit.
+
+\boxnote{\textbf{Publication status.} Working paper pending independent review. The results justify conditional search and answer claims. Universal production correctness remains open. The \href{https://github.com/helenristov/pnp-lab/blob/main/research-papers/09/studies/S42/LockLab-09-Study-42.pdf}{Study 42 register} gives the evidence and acceptance test for each obligation.}
+\newpage
+
 \appendix
 \section{Study index and evidence map}
-Each study below retains its original identifier. The findings in the third column are restricted to the reported models and analyses. See the companion source index for exact archive names and links. The first twelve studies also appear in the earlier 42-page research summary; S13 is documented in revision 2. The audit is a cross-study supplement, not an additional numbered study.
+Each study below retains its original identifier. The findings in the third column are restricted to the reported models and analyses. See the companion source index for exact archive names and links. The first twelve studies also appear in the earlier 42-page research summary; S13 is documented in revision 2. The original cross-study audit is separate. Study 30 is outside this edition. The added reports retain their original numbering.
 \small
 \begin{longtable}{@{}p{.08\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.55\linewidth}@{}}
 \toprule Study & Subject & Principal contribution\\\midrule
@@ -517,19 +586,34 @@ Each study below retains its original identifier. The findings in the third colu
 \hypertarget{study:27}{S27} & Memory ownership & Initialized live reads and cleanup on selected histories. \\
 \hypertarget{study:28}{S28} & Allocation failure & Exact live cleanup and error classification. \\
 \hypertarget{study:29}{S29} & Compiled return & Seven-word restoration equivalence; actual reachability open. \\
+\hypertarget{study:31}{S31} & Seven saved words across exceptional cleanup & For the pinned Unified 64-bit fallback, the solver instructions reachable from either selected exception landing pad preserve the six saved registers and return address under the service contracts below. \\
+\hypertarget{study:32}{S32} & A trusted computing boundary for Native-SCC and Unified-SCC & We specify the runtime contracts for a conditional source-level correctness theorem, including who must establish each precondition. \\
+\hypertarget{study:33}{S33} & From captured rows to three fallback engines & For valid, stable inputs the reviewed release admits a conditional source argument for snapshot preservation, buffer sizes, packed-clause meaning and routing. \\
+\hypertarget{study:34}{S34} & When can a fallback engine soundly return false? & All 32 inventory entries have valid conditional rejection rules. \\
+\hypertarget{study:35}{S35} & Conflicts and forced bits in extend and reduce & We obtained a conditional source argument with machine-checked local steps and a bounded exhaustive result on the actual functions. \\
+\hypertarget{study:36}{S36} & What must hold on entry to extend and reduce? & All 41 direct call sites in the pinned fallback sources were exercised with a compatible witness at least once. \\
+\hypertarget{study:37}{S37} & When a learned equation depends on repair & Unified-64, Unified-128 and generated Native-256 all learned an equation that fails on 72 of the original formula’s 432 solutions. \\
+\hypertarget{study:38}{S38} & A joint invariant for search and saved branches & A machine-checked induction step connects scoped deductions, repair, search and return in an abstract model with arbitrary finite stack depth. \\
+\hypertarget{study:39}{S39} & What survives a recursive search? & Under explicit ownership and write conditions, every live saved sibling retains its assignment and the formula and facts it depends on. \\
+\hypertarget{study:40}{S40} & Can the public solver answers be trusted? & The conditional proof connects certificate evidence, fallback search, reconstruction and error handling to the public answer. \\
+\hypertarget{study:40A}{S40A} & Checking answers before publication & Unified-SCC now rejects both overlong keys demonstrated in Study 40 in the patched build. \\
+\hypertarget{study:40B}{S40B} & Independent proofs for fallback UNSAT & All 120 fallback UNSAT calls in the Study 40 regression panel produced independently replayable refutations. \\
+\hypertarget{study:41}{S41} & Termination, checked answers and production execution & Under explicit progress and evidence contracts, the search model terminates and the proof-required publication model cannot return a false decision. \\
+\hypertarget{study:42}{S42} & Final proof audit for the SCC solvers & Close this phase with a conditional theorem for Unified-SCC and Native-SCC. \\
 \end{longtable}
 \normalsize
 
 \section{Reproducibility conventions}
 The original study archives contain source and build identifiers, Coq developments, logs, experimental fixtures and replay instructions. Later packages may embed earlier ones. Retain the original names and hashes. Follow each README, distinguishing integrity checks from fresh proof compilation and native execution; several checks require a pinned Linux runtime. The historical proof packages have not been freshly replayed for publication. Section \ref{sec:release} records the separate regression and performance experiments run for the snapshot implementation release.
 
-The accompanying \href{https://github.com/helenristov/pnp-lab/blob/main/research-papers/09/LockLab-09-Source-Index.md}{public source index} links to all 29 reports and verification packages. They remain separate from this manuscript. SHA-256 digests identify the published copies.
+The accompanying \href{https://github.com/helenristov/pnp-lab/blob/main/research-papers/09/LockLab-09-Source-Index.md}{public source index} links to the original 29 reports and 14 follow-up reports and verification packages. They remain separate from this manuscript. SHA-256 digests identify the published copies.
 
 \section{References and prior research}
 \refitem{07}{Helena Ristov. \href{https://github.com/helenristov/pnp-lab/tree/main/research-papers/07}{Formal verification of Unified-SCC and Native-SCC}. LockLab working paper 07 and correspondence follow-up, December 2026.}
 \refitem{08}{Helena Ristov. \href{https://github.com/helenristov/pnp-lab/tree/main/research-papers/08}{When model repair reduces search}. LockLab working paper 08, December 2026.}
 \refitem{06}{Helena Ristov. \href{https://github.com/helenristov/pnp-lab/tree/main/research-papers/06}{Model repairs and 2-SAT without branching}. LockLab working paper 06, December 2026.}
 \refitem{S01--29}{Helena Ristov. LockLab Paper 09 numbered studies, 20--21 December 2026. Reports and verification packages indexed in Appendix A and the source index.}
+\refitem{S31--42}{Helena Ristov. Follow-up reports and verification packages, including S40A and S40B, 27 December 2026.}
 \refitem{Audit}{Helena Ristov. \emph{What remains to prove about Unified-SCC and Native-SCC?} LockLab Paper 09 proof-gap audit, 21 December 2026.}
 \end{document}
 

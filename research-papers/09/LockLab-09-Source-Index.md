@@ -34,7 +34,32 @@ Working paper pending independent review. Original study reports and verificatio
 | S28 | [LockLab-09-Study-28.pdf](studies/S28/LockLab-09-Study-28.pdf) | [LockLab-09-Study-28.zip](studies/S28/LockLab-09-Study-28.zip) |
 | S29 | [LockLab-09-Study-29.pdf](studies/S29/LockLab-09-Study-29.pdf) | [LockLab-09-Study-29.zip](studies/S29/LockLab-09-Study-29.zip) |
 
-## Cross-study audit
+## Studies 31–42 · December revision
+
+**[Start with the final audit](studies/S42/LockLab-09-Study-42.pdf)** · [Audit package](studies/S42/LockLab-09-Study-42.zip)
+
+These 14 additions include 40A and 40B. Study 30 is outside this release. The original reports use “private” for the experimental wrappers at the time of testing. Those versions are now available inside the archives. The production solvers remain unchanged.
+
+| Study | Report and source | Verification |
+|---|---|---|
+| S31 | [Seven saved words across exceptional cleanup](studies/S31/LockLab-09-Study-31.pdf) · [Text](studies/S31/LockLab-09-Study-31.md) | [ZIP](studies/S31/LockLab-09-Study-31.zip) |
+| S32 | [A trusted computing boundary for Native-SCC and Unified-SCC](studies/S32/LockLab-09-Study-32.pdf) · [Text](studies/S32/LockLab-09-Study-32.md) | [ZIP](studies/S32/LockLab-09-Study-32.zip) |
+| S33 | [From captured rows to three fallback engines](studies/S33/LockLab-09-Study-33.pdf) · [Text](studies/S33/LockLab-09-Study-33.md) | [ZIP](studies/S33/LockLab-09-Study-33.zip) |
+| S34 | [When can a fallback engine soundly return false?](studies/S34/LockLab-09-Study-34.pdf) · [Text](studies/S34/LockLab-09-Study-34.md) | [ZIP](studies/S34/LockLab-09-Study-34.zip) |
+| S35 | [Conflicts and forced bits in extend and reduce](studies/S35/LockLab-09-Study-35.pdf) · [Text](studies/S35/LockLab-09-Study-35.md) | [ZIP](studies/S35/LockLab-09-Study-35.zip) |
+| S36 | [What must hold on entry to extend and reduce?](studies/S36/LockLab-09-Study-36.pdf) · [Text](studies/S36/LockLab-09-Study-36.md) | [ZIP](studies/S36/LockLab-09-Study-36.zip) |
+| S37 | [When a learned equation depends on repair](studies/S37/LockLab-09-Study-37.pdf) · [Text](studies/S37/LockLab-09-Study-37.md) | [ZIP](studies/S37/LockLab-09-Study-37.zip) |
+| S38 | [A joint invariant for search and saved branches](studies/S38/LockLab-09-Study-38.pdf) · [Text](studies/S38/LockLab-09-Study-38.md) | [ZIP](studies/S38/LockLab-09-Study-38.zip) |
+| S39 | [What survives a recursive search?](studies/S39/LockLab-09-Study-39.pdf) · [Text](studies/S39/LockLab-09-Study-39.md) | [ZIP](studies/S39/LockLab-09-Study-39.zip) |
+| S40 | [Can the public solver answers be trusted?](studies/S40/LockLab-09-Study-40.pdf) · [Text](studies/S40/LockLab-09-Study-40.md) | [ZIP](studies/S40/LockLab-09-Study-40.zip) |
+| S40A | [Checking answers before publication](studies/S40A/LockLab-09-Study-40A.pdf) · [Text](studies/S40A/LockLab-09-Study-40A.md) | [ZIP](studies/S40A/LockLab-09-Study-40A.zip) |
+| S40B | [Independent proofs for fallback UNSAT](studies/S40B/LockLab-09-Study-40B.pdf) · [Text](studies/S40B/LockLab-09-Study-40B.md) | [ZIP](studies/S40B/LockLab-09-Study-40B.zip) |
+| S41 | [Termination, checked answers and production execution](studies/S41/LockLab-09-Study-41.pdf) · [Text](studies/S41/LockLab-09-Study-41.md) | [ZIP](studies/S41/LockLab-09-Study-41.zip) |
+| S42 | [Final proof audit for the SCC solvers](studies/S42/LockLab-09-Study-42.pdf) · [Text](studies/S42/LockLab-09-Study-42.md) | [ZIP](studies/S42/LockLab-09-Study-42.zip) |
+
+Extract each ZIP separately. Use the study’s replay instructions and pinned sources. For the final audit, run `sha256sum -c SHA256SUMS` and `python3 -IB audit.py` inside the extracted S42 folder. The included catalog records the historical input set including Study 30. Rebuilding that optional historical catalog requires the original inputs. The bundled register audit runs independently.
+
+## Original cross-study audit
 
 - [LockLab-09-Proof-Gap-Audit.pdf](audit/LockLab-09-Proof-Gap-Audit.pdf)
 - [Proof-gap audit verification package (three lossless parts; reconstruction instructions)](audit/README.md)

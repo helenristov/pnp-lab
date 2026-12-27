@@ -1,10 +1,18 @@
 # 09 · From mathematical correctness to production execution
 
-**Helena Ristov · Working paper pending independent review · 23 December 2026**
+**Helena Ristov · Working paper pending independent review · 27 December 2026**
 
 Partial verification of Unified-SCC and Native-SCC.
 
-[Read the paper (PDF)](LockLab-09-Production-Correctness.pdf) · [LaTeX source](LockLab-09-Production-Correctness.tex) · **[All 29 study reports and verification packages](LockLab-09-Source-Index.md)** · [SHA-256 checksums](SHA256SUMS)
+[Read the paper (PDF)](LockLab-09-Production-Correctness.pdf) · [LaTeX source](LockLab-09-Production-Correctness.tex) · **[Study reports and verification packages](LockLab-09-Source-Index.md)** · [SHA-256 checksums](SHA256SUMS)
+
+## December revision · Studies 31–42
+
+[Final audit](studies/S42/LockLab-09-Study-42.pdf) · [Termination and answer safety](studies/S41/LockLab-09-Study-41.pdf) · [Independent refutations](studies/S40B/LockLab-09-Study-40B.pdf)
+
+The revised paper gives a conditional termination proof and distinguishes verifying a single answer from verifying the execution that produced it. Of 20 broad production obligations, 15 have conditional support, four remain open and one exceeds the chosen runtime boundary. None is fully discharged at universal scope.
+
+A 37-clause example required 1,769,471 records in one order and 26 in another. The prototype withheld the first answer at its default limit. Studies 40A and 40B include experimental code in their archives. This publication leaves the production wrappers unchanged.
 
 ## Findings and scope
 
