@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=.89in,bottom=.90in,headheight=23pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\definecolor{ice}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Helena Ristov},pdftitle={LockLab Study 30: search progress and stopping rules}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Search progress and stopping rules}
+\fancyhead[R]{\small\scshape\color{slate}LockLab}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Paper 09\enspace$\cdot$\enspace Study 30\enspace$\cdot$\enspace Pending independent review}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\raggedbottom
+\renewcommand{\arraystretch}{1.08}
+\newcommand{\thm}[1]{\par\smallskip\textbf{\color{navy}#1.}\enspace}
+\newcommand{\term}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\boxnote}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\medskip}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Search progress and stopping rules}\\[5pt]
+{\large Conditional source-level termination for Unified-SCC and Native-SCC}\\[7pt]
+Helena Ristov\\[4pt]
+{\small\itshape LockLab $\cdot$ Paper 09, Study 30 $\cdot$ 27 December 2026}
+\end{center}
+\begin{quotation}\small
+\textbf{Abstract.} We investigate the termination and no-choice rejection obligations identified in Paper 09. For the current fallback source of Unified (64 and 128 bits) and Native (256 bits), a finite-set ranking function decreases on every continued search iteration, while each recursive child has a strictly larger known-variable set. We derive the local soundness of the two no-choice rejection rules. Sixty-six SMT obligations were checked over the full machine-mask widths or integer count model, with satisfiable premises and unsatisfiable counterexample queries. A separate differential panel compared 7,560 case/build pairs on original and instrumented C++ source. This is conditional source-level verification; it does not resolve the independent compiled-execution, error-cleanup, runtime or public-API correspondence obligations.
+\end{quotation}
+\boxnote{\textbf{Status.} New working study, pending independent review. No production-code changes. No claim that all machine executions terminate or that arbitrary 3-SAT is solvable in polynomial time.}
+\section*{1. Source identity and proof premises}
+The source files in the reproduction package are byte-identical to the GitHub blobs fetched on 27 December 2026. The reference files and SHA-1 Git blob identifiers are in \term{verify.py}. The 64- and 128-bit builds share Unified's source; Native uses four 64-bit limbs and an improved ranking policy. All three are examined in combined mode.
+
+Let $V$ be the set of variables present in the packed input or sound extracted clauses, $U=|V|\le n\le W$, and $W\in\{64,128,256\}$. Let state $(K,v)$ determine known bits $K\subseteq V$ and the value-one bits $v\subseteq K$. Assume defined C++ execution, valid owned storage, exact packed input and helper operations, returning allocation/standard-library operations (or correctly propagated exceptions), and sufficient resources for the execution in question. These are explicit conditions on the execution, not established here.
+
+A successful \term{extend} call monotonically extends its incoming state, and \term{rank} lists distinct unassigned members of $V$. We justify the structural portions of these premises below; their actual storage and instruction correspondence are separate obligations from Studies 01--29.
+\subsection*{Outstanding end-to-end obligations}
+S29's seven-word cleanup/return premises; all actual negative control-flow origins and live-frame effects; full source-to-compiled and Python/FFI correspondence across builds and Native rewrite; certified decisions, SAT reconstruction, resource/error contracts and loaded build identity. The remaining work is not counted as closed by the lemmas below.
+\newpage
+\section*{2. Progress within helper routines}
+\thm{Lemma 1 (finite-mask progress)}
+For finite masks, strict inclusion increases cardinality. If $t$ is a fresh nonzero mask, $K\cup t$ strictly contains $K$. Removing a nonzero mask's least bit decreases cardinality. Native's four-limb first/clear implementation is equivalent to the corresponding full-width first/clear operations under its nonzero precondition (SMT obligations).
+
+\textbf{Reduction.} In \term{reduce}, the initial row mask is $m=e.m\setminus K$. Stored pivot rows have the same freshness invariant; XOR preserves it. For a nonempty row with highest bit $t$, XOR with the row stored at pivot $t$ clears that highest bit; both rows have no higher bit. The unsigned mask strictly decreases until a new pivot is installed or a contradiction/zero row is reached. Thus the elimination loop is finite. The later outer pivot enumeration and inner dependency enumeration each clear one bit. Returned fixed bits are a subset of fresh pivots.
+
+\textbf{Extension.} For consistent requests, \term{s.k|=assign} and \term{s.v|=values&assign} preserve the incoming known values and the state invariant. The queue starts from only newly known bits. Each watch-list visit is a finite scan. A newly forced variable is a singleton of $c.m\setminus K$, hence has never been known previously in this call; it cannot requeue an already processed bit. A queue phase therefore processes at most $U$ distinct bits, and no bit processed in an earlier phase can be queued again. After the first phase, every continuing algebra round has a nonempty fixed mask disjoint from $K$; on the next successful request $|K|$ strictly increases. There are at most $U+1$ such outer rounds including the initial possibly empty request. A conflict exits rather than continues.
+
+\textbf{Ranking and graph scans.} The active mask begins empty and accumulates $c.m\setminus K$ for unresolved clauses. Enumerating it clears one bit per step; sorting and swapping permute the selected IDs. In the separator traversal, the unvisited mask is disjoint from the frontier. A frontier visit removes one bit from their union; new frontier bits transfer from unvisited storage, not from outside that union. The outer component scan also removes a bit. The other ranking, extraction and acceptance scans are bounded by finite container sizes; extraction scans fixed temporary copies and the pattern loops have fixed limits. These conclusions assume valid iterators and terminating library operations.
+
+\textbf{Speculative proofs and repair.} Each entered \term{refute} that gets beyond its initial guard decrements the shared fuel (initially 32); recursive proof depth decreases and is guarded at zero. Current callers request proof depth zero or one. The guarded repair recursion decreases \term{readings} from two; each frame scans finite ranks and two guard values. Neither routine recursively enters main search. The helper call graph is consequently finite under the stated conditions.
+\section*{3. Progress of the main search}
+For an entered search loop define the remaining equation budget
+\[
+ b(e)=\max(0,256-e),\qquad \mu(K,e)=U-|K|+b(e),
+\]
+where $e$ is the actual equation-vector length. This is an integer ranking function, not a solver counter. The operand $256$ is the source guard on beginning a learning batch, not a claim that the vector can never exceed 256 elements.
+\newpage
+\thm{Theorem 1 (strict continued-loop progress)}
+Every continued iteration of \term{search} decreases $\mu$; every recursive search call adds at least one new known variable.
+
+\textit{Proof.} Inspect the two \term{continue} routes in each pinned search body.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item A failed trial leaves the surviving child, which has fixed the fresh trial variable. Thus $|K|$ increases.
+\item Shared probe values are intersected with the complement of $K\cup\{t\}$. When this mask is nonempty, successful extension adds at least one previously unknown variable.
+\item Root equation learning starts only below 256 equations. A changed batch pushes at least one equation, and does not remove any. Hence $b(e)$ strictly decreases, even when the mask does not change or the batch overshoots 256. The subsequent extension preserves or enlarges $K$.
+\item A successful root repair assigns \term{s=dst}. The destination extends the old state by the fresh selected target, so $|K|$ increases even if the repair proof was speculative.
+\end{itemize}
+All other outcomes return or proceed to the recursive disjunction. Equations are not removed inside search. Consequently the integer measure is nonnegative and strictly decreases on each continue path. For a recursive call, the saved first-trial zero and one states both extend the same parent and include its fresh trial bit. When reused, they strictly increase the known-set size. By induction over the recursion stack, depth is at most $U$, so the finite binary call tree has at most
+\[
+ 2^{U+1}-1
+\]
+search invocations. Each call has at most $U+257$ loop entries, since its initial ranking measure is at most $U+256$. Combining the finite helper routines with the finite tree gives conditional termination of the fallback search computation. \hfill$\square$
+
+This bound need not be tight and says nothing polynomial about arbitrary 3-CNF. It is a source-level control argument, not a resource-sufficiency or machine-code proof. Unsigned instrumentation counters may wrap in sufficiently large runs; the ranking function is mathematical and does not depend on those counters.
+
+\section*{4. No-choice rejection}
+For clause mask $m$ and forbidden values $y$, falsity of the concrete candidate is $(v\oplus y)\cap m=\varnothing$. A total completion $x$ agrees on known values when $(x\oplus v)\cap K=\varnothing$.
+
+\thm{Theorem 2 (local rejection)}
+If \term{accept(s.v)} has rejected the candidate by inspecting a clause $C$ and either $K=V$ or ranking returns no active variable, then no completion agreeing with $K$ satisfies the active formula.
+
+\textit{Proof.} Choose a clause falsified by the candidate. If $K=V$, its whole support lies in $K$. Otherwise, since this clause is false even in the candidate, it has no known satisfying literal. If $m\setminus K$ were nonempty, ranking would OR that set into the active mask. Later ORs cannot remove it and the ordering/count enumeration would be nonempty. Thus rank count zero implies $m\subseteq K$. Every completion agrees on the entire falsified support, so every completion falsifies this clause. \hfill$\square$
+
+The implication to the original input is conditional on the clause provenance and earlier model/repair invariants of Paper 07. This gives the missing explicit local stopping-rule reasoning for two source exits in each of the three archived build categories, not proof that all six executable origins satisfy the premises.
+\newpage
+\section*{5. Mechanical checks and experiments}
+The reproduction script checks source blob identity and lexical anchors, constructs SMT-LIB obligations, and calls Z3 through its C interface. It proves each counterexample query unsatisfiable after checking that its premises are satisfiable. Width-specific relations cover state extension, queue freshness, least-bit operations, elimination, ranking, branch progress, stopping rules and graph traversal. Native's first/clear operations are separately compared with full 256-bit expressions. Integer checks establish ranking-function and recursion arithmetic.
+
+\begin{center}\begin{tabular}{lrr}
+\toprule
+Obligation model & Queries & Counterexamples\\
+\midrule
+64-bit masks & 19 & 0\\
+128-bit masks & 19 & 0\\
+256-bit masks & 19 & 0\\
+Native limb equivalence & 2 & 0\\
+Integer progress & 7 & 0\\
+\midrule
+Total & 66 & 0\\
+\bottomrule
+\end{tabular}\end{center}
+These are checked formulas with a trusted SMT solver, not a verified extraction of C++ or a full compiler proof. The finite-set cardinality and control-flow joining arguments are mathematical proofs by source review.
+
+A separate experiment compiled original and assertion-instrumented copies at \term{-O2}. Each build received 2,504 small independently enumerated instances and 16 constructed UNSAT instances with the five-variable monochromatic-triple core. Active IDs include the top of each native width; half of calls enable tracing. All compared statuses, output key words and 23 common counters agreed. Every returned SAT key satisfied the input.
+
+\begin{center}\begin{tabular}{lrrrrr}
+\toprule
+Build & Case pairs & SAT & UNSAT & Split cases & Depth max.\\
+\midrule
+Unified-64 & 2,520 & 1,627 & 893 & 13 & 8\\
+Unified-128 & 2,520 & 1,627 & 893 & 13 & 8\\
+Native-256 & 2,520 & 1,627 & 893 & 14 & 8\\
+\midrule
+Total & 7,560 & 4,881 & 2,679 & 40 & 8\\
+\bottomrule
+\end{tabular}\end{center}
+The panel includes 399 case/build pairs reporting successful repairs and 70 reporting common units. It contains 15,120 direct C-ABI runs (original and instrumented). There were no failed assertions or decision/key/counter mismatches. This is finite validation; the panel does not exercise the public SCC checker, rewrite dispatch, runtime failure injection or all reachable states.
+\textbf{Reproduction.} See \term{README.md}, \term{verify.py}, the SMT-LIB files and \term{panel.py} in the accompanying package. Prior evidence: \href{https://github.com/helenristov/pnp-lab/tree/main/research-papers/09}{Paper 09 and Studies 01--29}. No repository release is made in this study.
+\end{document}

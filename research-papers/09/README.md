@@ -6,9 +6,11 @@ Partial verification of Unified-SCC and Native-SCC.
 
 [Read the paper (PDF)](LockLab-09-Production-Correctness.pdf) · [LaTeX source](LockLab-09-Production-Correctness.tex) · **[Study reports and verification packages](LockLab-09-Source-Index.md)** · [SHA-256 checksums](SHA256SUMS)
 
-## December revision · Studies 31–42
+## December revision · Studies 30–42
 
 [Final audit](studies/S42/LockLab-09-Study-42.pdf) · [Termination and answer safety](studies/S41/LockLab-09-Study-41.pdf) · [Independent refutations](studies/S40B/LockLab-09-Study-40B.pdf)
+
+[Study 30](studies/S30/LockLab-09-Study-30.pdf) explains why a search loop makes progress and when an empty ranking permits rejection. [Verification package](studies/S30/LockLab-09-Study-30.zip) · The Native panel used base source. Study 32 explains the generated build.
 
 The revised paper gives a conditional termination proof and distinguishes verifying a single answer from verifying the execution that produced it. Of 20 broad production obligations, 15 have conditional support, four remain open and one exceeds the chosen runtime boundary. None is fully discharged at universal scope.
 

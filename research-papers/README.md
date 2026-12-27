@@ -68,9 +68,9 @@ How much work does a safe repair save? [Study I](08/study-1/) isolates the effec
 
 ## 09 · [From mathematical correctness to production execution](09/)
 
-**Helena Ristov** · Working paper pending independent review · 27 December 2026 · 23 pages
+**Helena Ristov** · Working paper pending independent review · 27 December 2026 · 24 pages
 
-The revised paper adds Studies 31–42, including 40A and 40B. It proves termination under explicit search contracts and separates checked answers from production execution correctness. The [final audit](09/studies/S42/LockLab-09-Study-42.pdf) classifies all 20 original obligations. Universal production correctness remains open.
+The revised paper adds Studies 30–42, including 40A and 40B. It proves termination under explicit search contracts and separates checked answers from production execution correctness. The [final audit](09/studies/S42/LockLab-09-Study-42.pdf) classifies all 20 original obligations. Universal production correctness remains open.
 
 **[Read the PDF](09/LockLab-09-Production-Correctness.pdf)** · [LaTeX](09/LockLab-09-Production-Correctness.tex) · [Study reports and verification packages](09/LockLab-09-Source-Index.md) · [Regression and performance data](../solvers/scc/tests/snapshots/README.md)
 
