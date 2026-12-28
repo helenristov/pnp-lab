@@ -85,7 +85,7 @@ The [frontier pipeline](solvers/frontier/#the-frontier-pipeline) checks for know
 
 **Why the SATLIB totals differ.** Frontier returned `UNKNOWN` on all 2,000 SATLIB cases. The flagship solvers answered every one. In a separate experiment, [Paper 11’s Native logging build](research-notes/repair-proofs/crosscheck-summary.md) produced proofs for all 1,000 SATLIB UNSAT cases and 25 mixed UNSAT cases. Two checkers accepted them. These proofs establish the verdicts for those inputs. They do not certify the internal execution of the released solvers.
 
-The [flagship run](solvers/frontier/results/flagships.csv) recorded **1,092 shared UNSAT verdicts without a checked proof in that run**. These comprised 1,000 SATLIB, 25 mixed, 61 random and 6 repository cases. Both solvers agreed on 2,561 shared answers. Neither crashed or timed out. Native-SCC skipped 13 inputs and Unified-SCC skipped 294. [Frontier data](solvers/frontier/results/runs.csv) · [Frontier solver findings](#frontier-solvers)
+**All 1,092 previously unverified UNSAT records now have proof evidence.** Paper 11 covered 1,025 direct matches and one duplicate SATLIB example. The other 66 records represented 63 unique formulas. Glucose generated 63 new refutations and three checkers accepted all 63. [Original run](solvers/frontier/results/flagships.csv) · [Reconciliation and replay](solvers/frontier/consolidated/) · [Frontier data](solvers/frontier/results/runs.csv) · [Per-solver totals](#frontier-solvers)
 
 #### How search scaled
 
@@ -286,12 +286,15 @@ LockLab's current flagship generation combines structural recognition, certified
 
 **Symmetry reduced Native’s search from 9,834,227 nodes to 11** on the 3-CNF encoding of 11 pigeons in 10 holes. Increasing the released solver’s repair budget alone left the node count unchanged. The experimental build recognized that pigeons are interchangeable. Finding those symmetries took 5.45 of its 5.49 seconds. The released solvers are unchanged. [Pigeonhole experiments](solvers/frontier/#do-model-repairs-help-on-pigeonhole) · [Variant data](solvers/frontier/results/pigeonhole-variants.csv)
 
-**What could be verified?** On the 2,855-formula benchmark, the two flagship solvers agreed on all 2,561 cases both answered. Neither timed out or crashed. Both lacked checked proofs for the same **1,092 UNSAT verdicts** in this run.
+**All 5,403 answers were correct and supported by checked evidence** across 2,842 of the 2,855 benchmark records. Both solvers answered 2,561 of those records and agreed on every one. Neither timed out or crashed. Skipped inputs are excluded from the accuracy totals.
 
-| Solver | Answered | Checked | Unverified UNSAT | Skipped |
+| Solver | Checked SAT witnesses | Proof-backed UNSAT | Correct / answered | Skipped |
 |---|---:|---:|---:|---:|
-| Native-SCC | 2,842 | 1,750 | 1,092 | 13 |
-| Unified-SCC | 2,561 | 1,469 | 1,092 | 294 |
+| Native-SCC | 1,534 | 1,308 | **2,842 / 2,842** | 13 |
+| Unified-SCC | 1,402 | 1,159 | **2,561 / 2,561** | 294 |
+| **Combined calls** | **2,936** | **2,467** | **5,403 / 5,403** | **307** |
+
+The original comparison matched 216 Native-SCC and 67 Unified-SCC UNSAT answers to checked proofs. The [consolidated review](solvers/frontier/consolidated/) covered the remaining 1,092 shared records. Independent proofs establish the answers on these inputs, without certifying every step of the released engines.
 
 The [separate frontier pipeline](solvers/frontier/#the-frontier-pipeline) recognizes structure and returns a checkable assignment or refutation. It decided **543 cases** (323 SAT and 220 UNSAT), including all 280 hidden Horn, 3-XOR, banded and mixture cases. It returned `UNKNOWN` on the remaining 2,312. For comparison, Paper 06’s binary certification step alone decided 14 cases before search.
 

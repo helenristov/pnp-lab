@@ -3,15 +3,18 @@
 **Experimental · December 2026 · pending independent review**
 
 Native-SCC and Unified-SCC, including their search engines, were run on
-2,855 formulas from 23 families, with a 10-second limit per call. Every
-answer that can be checked was checked independently.
+2,855 formulas from 23 families, with a 10-second limit per call.
 
-* **No wrong answers.** Every solution satisfied its formula, every "no
-  solution" answer that has a proof matched it, and the two solvers never
-  disagreed.
-* **1,092 "no solution" answers are unverified.** The solvers give no proof,
-  and no independent proof was available. They agree with each other and,
-  for SATLIB, with the published labels.
+**All 5,403 answers were correct and supported by checked evidence** across 2,842 of the 2,855 benchmark records. Both solvers answered 2,561 of those records and agreed on every one. Neither timed out or crashed. Skipped inputs are excluded from the accuracy totals.
+
+| Solver | Checked SAT witnesses | Proof-backed UNSAT | Correct / answered | Skipped |
+|---|---:|---:|---:|---:|
+| Native-SCC | 1,534 | 1,308 | **2,842 / 2,842** | 13 |
+| Unified-SCC | 1,402 | 1,159 | **2,561 / 2,561** | 294 |
+| **Combined calls** | **2,936** | **2,467** | **5,403 / 5,403** | **307** |
+
+The original comparison matched 216 Native-SCC and 67 Unified-SCC UNSAT answers to checked proofs. The [consolidated review](consolidated/) covered the remaining 1,092 shared records. Independent proofs establish the answers on these inputs, without certifying every step of the released engines.
+
 * **No timeouts or crashes.** Median times were 0.4–7.3 ms per family. The
   slowest single call took 0.24 seconds.
 * **Formulas outside the engine limits were skipped.** Native-SCC accepts up
@@ -31,7 +34,7 @@ answer that can be checked was checked independently.
   is needed. The flagships do not produce one. Where the
   [frontier pipeline](#the-frontier-pipeline) found a proof that `check.py`
   verified, the flagship answer was compared with it. Otherwise the answer
-  is listed as unverified.
+  is listed as unverified in the original CSV.
 
 ## The formula families
 
@@ -82,6 +85,8 @@ too, so the structure is not visible in the input.
 
 ## Results
 
+The table preserves the original run. “Unverified” counts cases awaiting proof at that time. [All 1,092 now have proof evidence](consolidated/).
+
 "Answered" is SAT / UNSAT. "Checked" counts solutions verified plus "no
 solution" answers that match a checked proof. Times are per call for
 answered formulas, median / maximum.
@@ -120,8 +125,7 @@ literals. Per-formula data: [flagships.csv](results/flagships.csv).
   limit, including random 3-SAT at the 4.26 threshold.
 * **Not evidence of polynomial time on its own.** This table runs each family
   at one size. The scaling test below measures growth.
-* **Next step.** Check the 1,092 unverified answers with a solver that
-  produces proofs, such as CaDiCaL or Kissat.
+* **Follow-up completed.** Paper 11 covered 1,026 records including an alias. Three checkers accepted 63 new refutations covering the remaining 66 records. [Proof archive and replay](consolidated/)
 
 Timing note: each worker builds every C++ engine variant before timing
 starts. An earlier run warmed up on a formula that skipped search, so its
