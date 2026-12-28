@@ -2,106 +2,97 @@
 
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/title-dark.svg"><img alt="LockLab — Structural recognition in Boolean satisfiability" src="docs/title-light.svg" width="100%"></picture>
 
-<img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Interactive research](#interactive-research) · [Research & Findings](#research) · [Research papers](research-papers/) · [Research supplements](research-supplements/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Flagship solvers](#solver-guide) · [Run the solvers](#run) · [All 44 notes](research-notes/README.md) · [Roadmap](ROADMAP.md)
-
-<img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
-[Originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](research-notes/LockLab-Notes-40-41-Review.pdf) · [324-page report · through Note 43](research-notes/LockLab-Full-Studies.pdf) · [Evidence and open claims](research-notes/REVIEW.md) · [Reproduce the results](research-notes/README.md#reproduction)
-
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 44 research notes.
 
-<a name="interactive-research"></a>
-
-## <img src="docs/section.svg" width="5" height="21" alt=""> Interactive research
-
-**[Open the interactive research hub](https://helenristov.github.io/pnp-lab/)** · Three browser-based explanations of Paper 09's verification investigation.
-
-| Interactive tool | Explore | |
-|---|---|---|
-| **[Proof register](https://helenristov.github.io/pnp-lab/proof-register.html)** | Search and filter proof obligations, evidence and outstanding gaps from the earlier 25-study audit. | [Open in browser](https://helenristov.github.io/pnp-lab/proof-register.html) |
-| **[Branch walkthrough](https://helenristov.github.io/pnp-lab/branch-walkthrough.html)** | Step through the parent state, both probes, saved alternatives and recursive search. | [Open in browser](https://helenristov.github.io/pnp-lab/branch-walkthrough.html) |
-| **[Equation lifecycle explorer](https://helenristov.github.io/pnp-lab/equation-branches.html)** | Explore model sets before and after repair, learned equations and a conflict. | [Open in browser](https://helenristov.github.io/pnp-lab/equation-branches.html) |
-
-*Working findings pending independent review.* The visualizations illustrate selected models and execution evidence; universal production-code correspondence remains open. [Paper 09](research-papers/09/) · [Original HTML files for offline use](research-supplements/paper-09/).
-
-<a name="solver-guide"></a>
-<a name="flagship-solvers"></a>
-
-## <img src="docs/section.svg" width="5" height="21" alt=""> Flagship solvers
-
-LockLab's current flagship generation combines structural recognition, certified binary reduction, algebraic reasoning and model repair with general 3-SAT search when certification declines.
-
-| Solver | Role | 2-SAT | 3-SAT | Fallback engine limit |
-|---|---|---|---|---:|
-| **[Native-SCC](solvers/scc/native_scc.py)** | **Primary flagship** · Native C++ engine with optional equality rewriting | SCC | Certified SCC or Native search | 256 variables |
-| **[Unified-SCC](solvers/scc/unified_scc.py)** | **Companion flagship** · Unified algebraic and repair engine | SCC | Certified SCC or Unified search | 128 variables |
-
-**[Solver guide and examples](solvers/scc/) · [Run the solvers](#run) · [Mathematical proofs and verification](#flagship-guarantees) · [Performance comparisons](#solver-timings)**
-
-<a name="flagship-guarantees"></a>
-
-### Mathematical guarantees and verification
-
-| Result | What LockLab established |
-|---|---|
-| **Polynomial-time 2-SAT** | Both flagship solvers decide every valid 2-CNF input (SAT or UNSAT) through strongly connected components, without general search. [Paper 06](research-papers/06/) |
-| **Polynomial-time certified 3-SAT** | Direct coverage and logical implication certify an equivalent binary formula that preserves **every satisfying assignment**. With $m$ clauses, $M=m+1$ and $u$ uncovered triples, the stated word-operation bounds are $O(M\log(2M))$ for direct coverage and $O(M\log(2M)+uM)$ for implication certification and decision; returning a complete key adds $O(n)$ work for $n$ variables. These bounds apply to the implemented candidate and certified families. [Paper 06](research-papers/06/) · [Technical guide](solvers/scc/#what-is-certified) |
-| **Model repair and search reduction** | On a constructed UNSAT family with no pure literals, the proof-backed repair reduces main search from exponential to constant node count. At 126 variables, both solvers went from **131,075 → 3 → 1** main nodes. This is a family-specific result, not a general polynomial-time bound. [Paper 08](research-papers/08/) |
-| **Machine-checked UNSAT soundness** | In the verified mathematical model, a finite admitted fallback rejection excludes every solution of the original formula. All **9,438** recorded solver decisions agreed with the reference checks. [Paper 07](research-papers/07/) |
-| **Production-code verification** | [Paper 09](research-papers/09/) adds **Studies 30–42** on termination, independently checked answers and the limits of production verification. [Final audit](research-papers/09/studies/S42/LockLab-09-Study-42.pdf) · [Reports and verification packages](research-papers/09/LockLab-09-Source-Index.md) |
-
-**Results in practice.** On the [69-variable certified example](solvers/scc/examples/chain16-strict.cnf), both flagships reduced **131,071 main search calls to zero** by certifying that 200 binary clauses preserve all solutions of the original 408 three-literal clauses.
-
-**Verification of the current release.** The [snapshot regression record](solvers/scc/tests/snapshots/README.md) includes **786,432 binary decisions**, **672 deliberately mutated public solve calls** (336 actual fallbacks), and **355 paired timing trials**, with no mismatches reported in the named regression checks. Private clause capture isolates later mutations after a successful copy; it is not atomic during copying. The timings also document the overhead of the additional protection.
-
-**Scope and open questions.** The fallback engines are limited to 100,000 clauses and the variable counts shown above. Pure 2-SAT and successfully certified inputs bypass those engine caps. When certification declines, the original search algorithms are used. Universal correspondence between actual production executions and the verified model, and a universal polynomial-time bound for arbitrary 3-SAT, remain open. The working papers are pending independent review.
-
-**Optimized certification.** In the earlier [Paper 06 benchmark](#solver-timings), the optional C++ checker cut the time for 4,095 small direct cases from **513 to 22 ms** in Unified-SCC and **482 to 28 ms** in Native-SCC, compared with the Python checker. Both compiled versions beat their original engines in eight of ten groups. These measurements precede the snapshot update; see the [current release comparison](solvers/scc/tests/snapshots/README.md) for the additional overhead.
-
-### Earlier solvers — research and development history
-
-The foundational algorithms and earlier implementations remain available for reproduction, benchmarking and research. They use general search for both 2-SAT and 3-SAT.
-
-| Solver | Research lineage | 2-SAT | 3-SAT | Engine limit (variables) |
-|---|---|---|---|---:|
-| [Unified](benchmarks/unified/) | Foundational Unified solver | General search | Yes | 128 |
-| [Unified-256](benchmarks/unified-256/) | Extended-capacity Unified | General search | Yes | 256 |
-| [Unified-256-Adaptive](benchmarks/unified-256-adaptive/) | Adaptive repair and search | General search | Yes | 256 |
-| [Native](solvers/fast.py) | Original Native engine | General search | Yes | 256 |
-| [Native+](solvers/candidate.py) | Experimental Native probe-width variant | General search | Yes | 256 |
-
-[Construction of Unified and Native (Paper 03)](research-papers/03/) · [Original solver sources](solvers/) · [Preserved pre-snapshot versions](https://github.com/helenristov/pnp-lab/tree/archive/pre-snapshot-20261223) · [3-SAT checks](solvers/scc/tests/coverage/checks.txt) · [408 earlier 2-SAT replays](solvers/scc/tests/before-after.csv)
-
-<details>
-<summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
-
-<p>Forty-three research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.</p>
-
-<table><thead><tr><th>Original LockLab</th><th>Conventional SAT</th><th>What we actually meant</th></tr></thead><tbody><tr><td>Lock</td><td>Boolean formula</td><td>The problem.</td></tr>
-<tr><td>Dial</td><td>Boolean variable</td><td>Something we can change.</td></tr>
-<tr><td>Dial position</td><td>Truth value</td><td>Zero or one.</td></tr>
-<tr><td>Combination</td><td>Truth assignment</td><td>A candidate solution.</td></tr>
-<tr><td>Working key</td><td>Satisfying assignment</td><td>We’re in.</td></tr>
-<tr><td>Impossible lock</td><td>Unsatisfiable formula</td><td>No amount of fiddling will help.</td></tr>
-<tr><td>Safe turn</td><td>Satisfiability-preserving assignment</td><td>A decision we can justify.</td></tr>
-<tr><td>Hidden gears</td><td>Logical dependencies</td><td>Things were connected all along.</td></tr>
-<tr><td>Trying every combination</td><td>Exhaustive search</td><td>There goes the weekend.</td></tr>
-<tr><td>Locksmith</td><td>SAT solver</td><td>Someone had to do it.</td></tr>
-<tr><td>Universal master key</td><td>Polynomial-time algorithm for SAT</td><td>Still accepting applications.</td></tr>
-</tbody></table>
-
-<p><em>No physical locks were picked during this research. Several mathematical assumptions, however, did not survive testing.</em></p>
-</details>
+<img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Flagship solvers](#solver-guide) · [Run the solvers](#run) · [3-SAT families](#three-sat-families) · [Math procedures](#mathematical-procedures)
 
 <a name="research"></a>
 <a name="key-findings"></a>
 <a name="3-breakthroughs-and-key-insights"></a>
 
 <a name="research-achievements"></a> <a name="-research-achievements"></a>
+<a name="research-papers"></a>
+<a name="4-research-papers-by-focus-area"></a>
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> Research & Findings
 
-[Contributions](#potentially-original-contributions) · [Achievements](#research-achievements-at-a-glance) · [Claims and experiments](#mathematical-claims-and-experiments) · [Open questions](#open-research-questions)
+**Latest papers** · [12 — PR lower bounds](research-papers/12/) · [11 — Checkable certificates](research-papers/11/) · [10 — Model counts](research-papers/10/)
+
+*Working papers and research notes are pending independent review.*
+
+<a name="other-accomplishments"></a> <a name="benchmark-results"></a> <a name="2-solver-benchmark-results"></a>
+<a name="research-achievements-at-a-glance"></a>
+
+<details>
+<summary><strong>Research achievements at a glance</strong></summary>
+
+| Achievement | Key result |
+|---|---|
+| [Narrow PR lower bound](research-papers/12/) | On random 4-regular 3-XOR, every refutation that keeps the input clauses and whose non-RUP PR clauses have width at most (ln *n*)/25 − 2 needs **2<sup>Ω(*n*)</sup> lines**. Asymptotic; pending independent review. |
+| [Checked UNSAT proofs](research-papers/11/) | **All 1,025** benchmark UNSAT cases have DPR proofs from the engine's own reasoning, checked by two independent checkers; 1,008 are shorter than the stored Glucose proofs. |
+| [Three restricted costs](research-notes/LockLab-Note-47.pdf) | Conditional on Paper 04: one immediately satisfiable family combines linear affine representation costs, exponential resolution proof length and exponential search under a specified tree policy. Pending independent review. |
+| [Production-code verification](research-papers/09/) | Conditional search termination, scoped repair and independently replayable prototype refutations. The release recorded **786,432 binary decisions** in the snapshot release regression. Universal production correspondence remains open. |
+| [Search with model repair](research-papers/08/) | On a constructed UNSAT family, both solvers visit exactly $4\cdot 2^k+3$ main nodes with repair off or limited to pure variables, for $k$ blocks. One proof-backed repair leaves **three**. The five-variable core stays fixed. [Recorded results](research-papers/08/study-2/results.csv) |
+| [Fallback correctness](research-papers/07/) | In the verified model, whenever fallback search returns UNSAT, the original formula has no solution. Separately, **all 9,438 solver decisions** matched [reference checks](research-papers/07/checks/combined.json). |
+| [Certified 3-SAT inputs](research-papers/06/) | **10,927 strict inputs per solver** solved without branching. Direct coverage certified 4,303 and logical implication certified 6,624. All 608 fallback controls reached the original engines. |
+| [2-SAT coverage](research-papers/06/) | **2,691,127 → 0 main search calls** across 408 replays, including controls. Unified-SCC and Native-SCC verified each contradiction before branching. |
+| [Solver performance](research-notes/LockLab-Note-36.pdf) | **41/48** dense random 3-SAT formulas solved by Native in the one-second benchmark. |
+| [Search sensitivity](research-notes/LockLab-Note-39.pdf#page=8) | **0 to 65,535** main search splits on one formula as clause order changed. |
+| [Structural compression](research-notes/LockLab-Note-39.pdf#page=9) | **262,144 candidates → 16 patterns** on the 64-variable example. |
+| [Compression limits](research-notes/LockLab-Note-40.pdf#page=2) | **Exact minimum residual dimension** for preserving a positive solution count in one affine representation. |
+| [Connection to P versus NP](research-notes/LockLab-Note-41.pdf#page=3) | Under the stated rules, a universal polynomial-time rewrite to logarithmic residual dimension exists **if and only if P = NP**. |
+
+</details>
+
+<a name="three-sat-families"></a>
+
+<details>
+<summary><strong>Recent 3-SAT families · Polynomial or exponential?</strong></summary>
+
+**The family and the procedure both matter.** A search node is one state the solver visits. A proof line is one step a checker reads. Neither count alone measures total running time. The results below come from the papers and their recorded runs.
+
+#### Where a mathematical bound applies
+
+| 3-SAT family | Classification | Scope of the result |
+|---|---|---|
+| [Triples certified equivalent to 2-SAT](research-papers/06/) | **Polynomial decision time** | Both SCC solvers certified 10,927 strict inputs each. Direct coverage accounted for 4,303 and implication checks for 6,624. The guarantee covers accepted inputs. |
+| [Unate triples and the fixed-core constructions](research-papers/08/) | **Polynomial work with repair** | Paper 08 gives an upper bound of $O(L^4)$ word operations for its first three theorems. Here $L$ includes the input length and declared variables. |
+| [Mixed-sign blocks without pure literals](research-papers/08/study-2/results.csv) | **Exponential search without repair, polynomial work with repair** | On the negative family $S_k^-$, the specified policies visit $4 \cdot 2^k + 3$ main nodes with repair off or limited to pure targets. Full repair takes one main node and at most cubic work in the stated model. At 126 variables the counts were 131,075 and 1. |
+| [Random 4-regular 3-XOR encoded as triples](research-papers/12/) | **Exponential proof length under restrictions** | Paper 12 claims a high-probability asymptotic lower bound on simple instances. Proofs must retain all inputs, introduce no variables and limit non-RUP PR clauses to width $\lfloor (\ln n)/25 \rfloor - 2$. This bound concerns proof length. |
+
+#### What the recent proof checks measured
+
+| Test family | Observed result | Interpretation |
+|---|---|---|
+| [Paper 08 blocks, checked again in Paper 11](research-notes/repair-proofs/repo-families-summary.md) | Five UNSAT instances from 14 to 254 variables each took one main node and five added proof lines. | The replays support the repair result. The runtime argument comes from Paper 08. |
+| [Tseitin on cubic graphs](research-notes/repair-proofs/xor-scale-tseitin-summary.md) | With Gaussian elimination disabled, the default logging build went from 8,191 median nodes at 36 variables to 131,071 at 48. | **Exponential pattern in the measured search.** A [separate cycle-flip prover](research-notes/repair-proofs/cycle-flip-summary.md) implements a **polynomial-size proof** construction. Both checkers accepted all 96 proofs. |
+| [Random 3-XOR, two equations per variable](research-notes/repair-proofs/xor-scale-summary.md) | All 90 default runs through 48 variables produced verified refutations. Median search size was one node at every tested size. | **Empirical.** This sample differs from the random family in Paper 12. |
+| [SATLIB, mixed and parity benchmarks](research-notes/repair-proofs/proofs-summary.md) | The logging build verified 1,000 SATLIB and 25 mixed cases. In a separate parity panel, 20 of 40 exceeded 120 seconds. | **Empirical.** Neither successful checks nor timeouts establish an asymptotic bound. |
+
+The polynomial guarantees cover specified families and procedures. General 3-SAT remains outside those guarantees. All working papers are pending independent review.
+
+</details>
+
+<details>
+<summary><strong>Papers 10–12 · Model counts, certificates and proof complexity</strong></summary>
+
+**Working paper 12** · [Toward lower bounds for propagation redundancy without new variables (PDF)](research-papers/12/LockLab-12-Toward-PR-Lower-Bounds.pdf) · [Notes and verification](research-papers/12/) · [Proof notes and checks](research-notes/repair-proofs/) · *Pending independent review*
+
+> **Progress on an open problem in proof complexity.** No superpolynomial lower bound is known for PR without new variables. On random 4-regular 3-XOR systems, the paper proves an exponential lower bound when every non-RUP PR clause is narrow, extending a recent SPR⁻ result to PR steps.
+
+**Working paper 11** · [Checkable certificates for a repair-based SAT engine (PDF)](research-papers/11/LockLab-11-Checkable-Certificates.pdf) · [Notes and verification](research-papers/11/) · [Scripts and data](research-notes/repair-proofs/) · *Pending independent review*
+
+> **Standard proofs for LockLab's answers.** A proof-logging build of the existing Native engine writes every UNSAT answer as a DPR proof, with each repair as one propagation-redundant step. Two independent checkers verified proofs for all 1,025 benchmark UNSAT cases.
+
+**Working paper 10** · [Sharp Gaps in the Model-Count Spectrum of Connected 3-CNF Formulas (PDF)](research-papers/10/LockLab-10-Sharp-Gaps.pdf) · [LaTeX](research-papers/10/LockLab-10-Sharp-Gaps.tex) · [Verification package](research-papers/10/) · *Pending independent review*
+
+> **Which solution counts are possible?** A connected strict 3-CNF formula on nine variables can have 341 or 352 satisfying assignments, but no count in between. The paper proves a sharp gap for every $n \ge 8$ and classifies all formulas attaining the lower endpoint.
+
+</details>
+
+<details>
+<summary><strong>Papers 01–09 · Foundations, solver design and verification</strong></summary>
 
 **Working paper 01** · [Residual rank thresholds for disjoint at-most-one constraints (PDF)](research-papers/01/LockLab-Residual-Rank-Thresholds.pdf) · [Notes and verification](research-papers/01/)
 
@@ -123,29 +114,23 @@ The foundational algorithms and earlier implementations remain available for rep
 
 > **27 December revision** · [Study 30](research-papers/09/studies/S30/LockLab-09-Study-30.pdf) covers search progress and stopping rules. The [final audit](research-papers/09/studies/S42/LockLab-09-Study-42.pdf) finds conditional support for 15 of 20 broad obligations. Four remain open and one lies outside the trusted runtime boundary. [Study 41](research-papers/09/studies/S41/LockLab-09-Study-41.pdf) shows why a terminating search can still exhaust a certificate budget. The experimental checks in [40A](research-papers/09/studies/S40A/LockLab-09-Study-40A.pdf) and [40B](research-papers/09/studies/S40B/LockLab-09-Study-40B.pdf) are distributed as research archives. The released solvers are unchanged.
 
-**Working paper 10** · [Sharp Gaps in the Model-Count Spectrum of Connected 3-CNF Formulas (PDF)](research-papers/10/LockLab-10-Sharp-Gaps.pdf) · [LaTeX](research-papers/10/LockLab-10-Sharp-Gaps.tex) · [Verification package](research-papers/10/) · *Pending independent review*
+</details>
 
-> **Which solution counts are possible?** A connected strict 3-CNF formula on nine variables can have 341 or 352 satisfying assignments, but no count in between. The paper proves a sharp gap for every $n \ge 8$ and classifies all formulas attaining the lower endpoint.
+<a name="research-notes"></a>
 
-**Working paper 11** · [Checkable certificates for a repair-based SAT engine (PDF)](research-papers/11/LockLab-11-Checkable-Certificates.pdf) · [Notes and verification](research-papers/11/) · [Scripts and data](research-notes/repair-proofs/) · *Pending independent review*
-
-> **Standard proofs for LockLab's answers.** A proof-logging build of the existing Native engine writes every UNSAT answer as a DPR proof, with each repair as one propagation-redundant step. Two independent checkers verified proofs for all 1,025 benchmark UNSAT cases.
-
-**Working paper 12** · [Toward lower bounds for propagation redundancy without new variables (PDF)](research-papers/12/LockLab-12-Toward-PR-Lower-Bounds.pdf) · [Notes and verification](research-papers/12/) · [Proof notes and checks](research-notes/repair-proofs/) · *Pending independent review*
-
-> **Progress on an open problem in proof complexity.** No superpolynomial lower bound is known for PR without new variables. On random 4-regular 3-XOR systems, the paper proves an exponential lower bound when every non-RUP PR clause is narrow, extending a recent SPR⁻ result to PR steps.
-
-**Independent benchmark replay** · [R30 verification](research-supplements/r30/) · [Original verification package](research-supplements/r30/LockLab-R30-Independent-Verification.zip) · *Pending independent review*. Four contributed instances were checked against exhaustive assignments; both SCC solvers and checker backends certified the three SAT and one UNSAT decisions on the pinned pre-snapshot revision.
-
-**[Historical research supplements](research-supplements/)** · Original intermediate reports, proof sources and verification archives · [Open the interactive research hub](https://helenristov.github.io/pnp-lab/) · [Original HTML files](research-supplements/paper-09/).
-
-### Research notes
+<details>
+<summary><strong>Research notes · Complete index and featured Note 47</strong></summary>
 
 [Browse all research notes](research-notes/README.md)
 
 **Research Note 47** · [One easy family with three restricted costs (PDF)](research-notes/LockLab-Note-47.pdf) · [LaTeX](research-notes/LockLab-Note-47.tex) · [Source and original edition](research-notes/LockLab-Note-47-Source.zip) · *Pending independent review*. Conditional on Paper 04, a family with an immediate satisfying assignment has linear affine representation costs, an exponential resolution proof requirement for a forced literal and exponential search under one specified policy. No unrestricted SAT lower bound follows.
 
-### Potentially original contributions
+</details>
+
+<a name="potentially-original-contributions"></a>
+
+<details>
+<summary><strong>Potentially original contributions</strong></summary>
 
 The [originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) compares these ten claims with earlier work. Their originality remains unconfirmed.
 
@@ -211,25 +196,215 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 </tbody>
 </table>
 
-<a name="other-accomplishments"></a> <a name="benchmark-results"></a> <a name="2-solver-benchmark-results"></a>
+</details>
 
-### Research achievements at a glance
+<a name="open-research-questions"></a>
 
-| Achievement | Key result |
+<details>
+<summary><strong>Open research questions</strong></summary>
+
+- **The 108-pin case.** Can rank 501 still answer every question that fixes up to 108 bits in the ten-block example? [Note 46](research-notes/LockLab-Note-46.pdf)
+- **Solver correctness.** Does every actual Python and C++ execution that returns UNSAT after certification fails follow the verified model? [Paper 07, Section 20](research-papers/07/LockLab-07-Formal-Verification.pdf#page=20) · [Paper 09 final audit](research-papers/09/studies/S42/LockLab-09-Study-42.pdf) · [Verification follow-up](research-papers/07/follow-up/)
+- **Independent verification.** Can independent reviewers confirm the proposed reductions and the assumptions behind the [resolution proof](research-notes/LockLab-Note-26.pdf)?
+- **Representation and decision time.** When does a limit on what a representation can preserve also constrain the time needed to decide satisfiability? The current bounds apply to specific representations. P versus NP remains open.
+- **PR without new variables.** Can the narrow-clause lower bound of [Paper 12](research-papers/12/) be extended to wider PR clauses, or to refutations that delete input clauses? A superpolynomial lower bound for PR⁻ remains open.
+- **Replication.** Does Native’s advantage on the 48 dense formulas persist on independently selected benchmarks and different time limits?
+
+</details>
+
+<a name="solver-guide"></a>
+<a name="flagship-solvers"></a>
+
+## <img src="docs/section.svg" width="5" height="21" alt=""> Flagship solvers
+
+LockLab's current flagship generation combines structural recognition, certified binary reduction, algebraic reasoning and model repair with general 3-SAT search when certification declines.
+
+<details>
+<summary><strong>Compare Native-SCC and Unified-SCC</strong></summary>
+
+| Solver | Role | 2-SAT | 3-SAT | Fallback engine limit |
+|---|---|---|---|---:|
+| **[Native-SCC](solvers/scc/native_scc.py)** | **Primary flagship** · Native C++ engine with optional equality rewriting | SCC | Certified SCC or Native search | 256 variables |
+| **[Unified-SCC](solvers/scc/unified_scc.py)** | **Companion flagship** · Unified algebraic and repair engine | SCC | Certified SCC or Unified search | 128 variables |
+
+**[Solver guide and examples](solvers/scc/) · [Run the solvers](#run) · [Mathematical proofs and verification](#flagship-guarantees) · [Performance comparisons](#solver-timings)**
+
+</details>
+
+<a name="mathematical-procedures"></a>
+
+<details>
+<summary><strong>Mathematical procedures · Checking answers and proving correctness</strong></summary>
+
+**What would it take to verify every run?** For every supported input F, the solver must terminate, every SAT answer must supply a satisfying assignment and every UNSAT answer must exclude all assignments. LockLab proves parts of this statement under specific assumptions. The full connection to every Python and C++ execution remains open.
+
+**1. Check the binary reduction.** Both SCC solvers keep the short clauses of F. When two triples differ only in the sign of their third literal, they imply a binary clause.
+
+$$
+(a \lor b \lor c) \land (a \lor b \lor \neg c) \equiv (a \lor b).
+$$
+
+Call the binary candidate B. Its construction gives F ⇒ B. To prove B ⇒ F, check that each triple contains a clause of B or that forcing its three literals false makes B inconsistent. If every triple passes at least one of these tests, F and B have exactly the same models. A failed certification leaves the original question undecided. [Paper 06](research-papers/06/)
+
+**2. Check the implication graph.** For each binary clause a ∨ b, draw ¬a → b and ¬b → a. A unit a gives ¬a → a. An empty clause is an immediate contradiction. Otherwise, the binary formula is UNSAT exactly when some x and ¬x belong to the same strongly connected component. Paths in both directions certify that contradiction. When no such pair exists, a component ordering yields a model. [Solver guide](solvers/scc/#what-is-certified)
+
+**3. Check fallback reasoning.** When the binary test declines, the general engines can use additional reasoning. Each operation has a separate proof obligation.
+
+| Operation | What must hold |
 |---|---|
-| [Narrow PR lower bound](research-papers/12/) | On random 4-regular 3-XOR, every refutation that keeps the input clauses and whose non-RUP PR clauses have width at most (ln *n*)/25 − 2 needs **2<sup>Ω(*n*)</sup> lines**. Asymptotic; pending independent review. |
-| [Checked UNSAT proofs](research-papers/11/) | **All 1,025** benchmark UNSAT cases have DPR proofs from the engine's own reasoning, checked by two independent checkers; 1,008 are shorter than the stored Glucose proofs. |
-| [Three restricted costs](research-notes/LockLab-Note-47.pdf) | Conditional on Paper 04: one immediately satisfiable family combines linear affine representation costs, exponential resolution proof length and exponential search under a specified tree policy. Pending independent review. |
-| [Production-code verification](research-papers/09/) | Conditional search termination, scoped repair and independently replayable prototype refutations. The release recorded **786,432 binary decisions** in the snapshot release regression. Universal production correspondence remains open. |
-| [Search with model repair](research-papers/08/) | On a constructed UNSAT family, both solvers visit exactly $4\cdot 2^k+3$ main nodes with repair off or limited to pure variables, for $k$ blocks. One proof-backed repair leaves **three**. The five-variable core stays fixed. [Recorded results](research-papers/08/study-2/results.csv) |
-| [Fallback correctness](research-papers/07/) | In the verified model, whenever fallback search returns UNSAT, the original formula has no solution. Separately, **all 9,438 solver decisions** matched [reference checks](research-papers/07/checks/combined.json). |
-| [Certified 3-SAT inputs](research-papers/06/) | **10,927 strict inputs per solver** solved without branching. Direct coverage certified 4,303 and logical implication certified 6,624. All 608 fallback controls reached the original engines. |
-| [2-SAT coverage](research-papers/06/) | **2,691,127 → 0 main search calls** across 408 replays, including controls. Unified-SCC and Native-SCC verified each contradiction before branching. |
-| [Solver performance](research-notes/LockLab-Note-36.pdf) | **41/48** dense random 3-SAT formulas solved by Native in the one-second benchmark. |
-| [Search sensitivity](research-notes/LockLab-Note-39.pdf#page=8) | **0 to 65,535** main search splits on one formula as clause order changed. |
-| [Structural compression](research-notes/LockLab-Note-39.pdf#page=9) | **262,144 candidates → 16 patterns** on the 64-variable example. |
-| [Compression limits](research-notes/LockLab-Note-40.pdf#page=2) | **Exact minimum residual dimension** for preserving a positive solution count in one affine representation. |
-| [Connection to P versus NP](research-notes/LockLab-Note-41.pdf#page=3) | Under the stated rules, a universal polynomial-time rewrite to logarithmic residual dimension exists **if and only if P = NP**. |
+| Unit propagation | Every forced literal holds in all models compatible with the current branch. |
+| Gaussian elimination over GF(2) | The active parity equations must be justified in the current state. Row operations preserve their solutions. A candidate still has to satisfy the original clauses. |
+| Model repair | Every solution discarded by a commitment must map to a retained solution that respects earlier commitments. Several discarded solutions may map to the same one. |
+| Branching | Both values of an unassigned variable must be covered. A saved sibling must remain available until it is explored or soundly excluded. |
+
+**4. Check a returned answer.** For SAT, evaluate every original clause on the returned assignment. For UNSAT, the separate [Paper 11 logging build](research-papers/11/) produces proofs that external checkers can replay. A reverse unit propagation (RUP) step leads to a contradiction when its clause is negated. A propagation redundancy (PR) step supplies a witness that justifies preserving satisfiability. The empty clause completes the refutation. This build disables Gaussian elimination and other operations.
+
+**5. Check the scope of the proof.** [Paper 07](research-papers/07/) proves properties of a mathematical model. [Paper 09, Study 42](research-papers/09/studies/S42/LockLab-09-Study-42.pdf) identifies the remaining work on real execution, reachable transitions, final rejection and delivery of an answer. A checked certificate establishes one verdict. It cannot establish termination or a polynomial running time on every input.
+
+</details>
+
+<a name="flagship-guarantees"></a>
+
+<details>
+<summary><strong>Mathematical guarantees and verification</strong></summary>
+
+| Result | What LockLab established |
+|---|---|
+| **Polynomial-time 2-SAT** | Both flagship solvers decide every valid 2-CNF input (SAT or UNSAT) through strongly connected components, without general search. [Paper 06](research-papers/06/) |
+| **Polynomial-time certified 3-SAT** | Direct coverage and logical implication certify an equivalent binary formula that preserves **every satisfying assignment**. With $m$ clauses, $M=m+1$ and $u$ uncovered triples, the stated word-operation bounds are $O(M\log(2M))$ for direct coverage and $O(M\log(2M)+uM)$ for implication certification and decision; returning a complete key adds $O(n)$ work for $n$ variables. These bounds apply to the implemented candidate and certified families. [Paper 06](research-papers/06/) · [Technical guide](solvers/scc/#what-is-certified) |
+| **Model repair and search reduction** | On a constructed UNSAT family with no pure literals, the proof-backed repair reduces main search from exponential to constant node count. At 126 variables, both solvers went from **131,075 → 3 → 1** main nodes. This is a family-specific result, not a general polynomial-time bound. [Paper 08](research-papers/08/) |
+| **Machine-checked UNSAT soundness** | In the verified mathematical model, a finite admitted fallback rejection excludes every solution of the original formula. All **9,438** recorded solver decisions agreed with the reference checks. [Paper 07](research-papers/07/) |
+| **Production-code verification** | [Paper 09](research-papers/09/) adds **Studies 30–42** on termination, independently checked answers and the limits of production verification. [Final audit](research-papers/09/studies/S42/LockLab-09-Study-42.pdf) · [Reports and verification packages](research-papers/09/LockLab-09-Source-Index.md) |
+
+**Results in practice.** On the [69-variable certified example](solvers/scc/examples/chain16-strict.cnf), both flagships reduced **131,071 main search calls to zero** by certifying that 200 binary clauses preserve all solutions of the original 408 three-literal clauses.
+
+**Verification of the current release.** The [snapshot regression record](solvers/scc/tests/snapshots/README.md) includes **786,432 binary decisions**, **672 deliberately mutated public solve calls** (336 actual fallbacks), and **355 paired timing trials**, with no mismatches reported in the named regression checks. Private clause capture isolates later mutations after a successful copy; it is not atomic during copying. The timings also document the overhead of the additional protection.
+
+**Scope and open questions.** The fallback engines are limited to 100,000 clauses and the variable counts shown above. Pure 2-SAT and successfully certified inputs bypass those engine caps. When certification declines, the original search algorithms are used. Universal correspondence between actual production executions and the verified model, and a universal polynomial-time bound for arbitrary 3-SAT, remain open. The working papers are pending independent review.
+
+**Optimized certification.** In the earlier [Paper 06 benchmark](#solver-timings), the optional C++ checker cut the time for 4,095 small direct cases from **513 to 22 ms** in Unified-SCC and **482 to 28 ms** in Native-SCC, compared with the Python checker. Both compiled versions beat their original engines in eight of ten groups. These measurements precede the snapshot update; see the [current release comparison](solvers/scc/tests/snapshots/README.md) for the additional overhead.
+
+</details>
+
+<a name="earlier-solvers--research-and-development-history"></a>
+
+<details>
+<summary><strong>Earlier solvers and development history</strong></summary>
+
+The foundational algorithms and earlier implementations remain available for reproduction, benchmarking and research. They use general search for both 2-SAT and 3-SAT.
+
+| Solver | Research lineage | 2-SAT | 3-SAT | Engine limit (variables) |
+|---|---|---|---|---:|
+| [Unified](benchmarks/unified/) | Foundational Unified solver | General search | Yes | 128 |
+| [Unified-256](benchmarks/unified-256/) | Extended-capacity Unified | General search | Yes | 256 |
+| [Unified-256-Adaptive](benchmarks/unified-256-adaptive/) | Adaptive repair and search | General search | Yes | 256 |
+| [Native](solvers/fast.py) | Original Native engine | General search | Yes | 256 |
+| [Native+](solvers/candidate.py) | Experimental Native probe-width variant | General search | Yes | 256 |
+
+[Construction of Unified and Native (Paper 03)](research-papers/03/) · [Original solver sources](solvers/) · [Preserved pre-snapshot versions](https://github.com/helenristov/pnp-lab/tree/archive/pre-snapshot-20261223) · [3-SAT checks](solvers/scc/tests/coverage/checks.txt) · [408 earlier 2-SAT replays](solvers/scc/tests/before-after.csv)
+
+</details>
+
+<a name="how-unified-works"></a>
+<a name="5-how-the-unified-solver-works"></a>
+<a name="reproduce-the-work"></a>
+<a name="run"></a>
+<a name="6-code-to-reproduce-the-work"></a>
+
+## <img src="docs/section.svg" alt=""> Run the solvers
+
+<details>
+<summary><strong>Quick start · Run 2-SAT and certified 3-SAT without a build</strong></summary>
+
+**2-SAT · No build required.** The first example returns a satisfying assignment. The second returns the two implication paths that prove the contradiction on 118 variables.
+
+```sh
+git clone https://github.com/helenristov/pnp-lab.git
+cd pnp-lab
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json
+```
+
+**Certified 3-SAT · No build required.** Run the 408 triples through direct coverage, then try a five-clause input where one extra implication check is needed.
+
+```sh
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --decision-only
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --json
+```
+
+</details>
+
+<details>
+<summary><strong>Optional C++ checker and fallback engines</strong></summary>
+
+**Optional C++ checker.** Build once with CPython 3.12, development headers and `g++` on Linux. Both solvers automatically use the local build when available. Choose `--backend python` to force the reference checker or `--backend cpp` to require the extension. [Backend guide](solvers/scc/#optional-c-backend)
+
+```sh
+python3 -BS solvers/scc/build_backend.py
+python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --backend cpp --json
+python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --backend cpp --decision-only
+```
+
+**Original engines and fallback.** Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The last command checks archived results.
+
+```sh
+python3 -B solvers/solve.py --solver native solvers/examples/sat.cnf
+python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
+python3 -B research-notes/check.py
+```
+
+</details>
+
+<details>
+<summary><strong>Solver guides and reproduction instructions</strong></summary>
+
+[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Reproduce Paper 08](research-papers/08/CHECKS.md) · [Paper 09 verification index](research-papers/09/LockLab-09-Source-Index.md) · [Reproduce Paper 10](research-papers/10/#reproduction) · [Run guide](RUNNING.md)
+
+</details>
+
+<a name="interactive-research"></a>
+
+## <img src="docs/section.svg" width="5" height="21" alt=""> Interactive research
+
+**[Open the interactive research hub](https://helenristov.github.io/pnp-lab/)** · Three browser-based explanations of Paper 09's verification investigation.
+
+<details>
+<summary><strong>Proof register, branch walkthrough and equation explorer</strong></summary>
+
+| Interactive tool | Explore | |
+|---|---|---|
+| **[Proof register](https://helenristov.github.io/pnp-lab/proof-register.html)** | Search and filter proof obligations, evidence and outstanding gaps from the earlier 25-study audit. | [Open in browser](https://helenristov.github.io/pnp-lab/proof-register.html) |
+| **[Branch walkthrough](https://helenristov.github.io/pnp-lab/branch-walkthrough.html)** | Step through the parent state, both probes, saved alternatives and recursive search. | [Open in browser](https://helenristov.github.io/pnp-lab/branch-walkthrough.html) |
+| **[Equation lifecycle explorer](https://helenristov.github.io/pnp-lab/equation-branches.html)** | Explore model sets before and after repair, learned equations and a conflict. | [Open in browser](https://helenristov.github.io/pnp-lab/equation-branches.html) |
+
+*Working findings pending independent review.* The visualizations illustrate selected models and execution evidence; universal production-code correspondence remains open. [Paper 09](research-papers/09/) · [Original HTML files for offline use](research-supplements/paper-09/).
+
+</details>
+
+<details>
+<summary><strong>🔐 Before We Learned to Speak SAT — A Translation Guide</strong></summary>
+
+<p>Forty-three research notes and a family of SAT solvers later, it seemed appropriate to learn the official vocabulary.</p>
+
+<table><thead><tr><th>Original LockLab</th><th>Conventional SAT</th><th>What we actually meant</th></tr></thead><tbody><tr><td>Lock</td><td>Boolean formula</td><td>The problem.</td></tr>
+<tr><td>Dial</td><td>Boolean variable</td><td>Something we can change.</td></tr>
+<tr><td>Dial position</td><td>Truth value</td><td>Zero or one.</td></tr>
+<tr><td>Combination</td><td>Truth assignment</td><td>A candidate solution.</td></tr>
+<tr><td>Working key</td><td>Satisfying assignment</td><td>We’re in.</td></tr>
+<tr><td>Impossible lock</td><td>Unsatisfiable formula</td><td>No amount of fiddling will help.</td></tr>
+<tr><td>Safe turn</td><td>Satisfiability-preserving assignment</td><td>A decision we can justify.</td></tr>
+<tr><td>Hidden gears</td><td>Logical dependencies</td><td>Things were connected all along.</td></tr>
+<tr><td>Trying every combination</td><td>Exhaustive search</td><td>There goes the weekend.</td></tr>
+<tr><td>Locksmith</td><td>SAT solver</td><td>Someone had to do it.</td></tr>
+<tr><td>Universal master key</td><td>Polynomial-time algorithm for SAT</td><td>Still accepting applications.</td></tr>
+</tbody></table>
+
+<p><em>No physical locks were picked during this research. Several mathematical assumptions, however, did not survive testing.</em></p>
+</details>
+
+<a name="mathematical-claims-and-experiments"></a>
+
+## <img src="docs/section.svg" width="5" height="21" alt=""> Benchmarks and mathematical claims
 
 <a name="solver-timings"></a>
 
@@ -396,8 +571,6 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 
 </details>
 
-### Mathematical claims and experiments
-
 <details>
 <summary><strong>Six mathematical claims and their assumptions</strong></summary>
 
@@ -422,80 +595,48 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 
 </details>
 
-### Open research questions
+<details>
+<summary><strong>Independent benchmark replay · R30</strong></summary>
 
-- **The 108-pin case.** Can rank 501 still answer every question that fixes up to 108 bits in the ten-block example? [Note 46](research-notes/LockLab-Note-46.pdf)
-- **Solver correctness.** Does every actual Python and C++ execution that returns UNSAT after certification fails follow the verified model? [Paper 07, Section 20](research-papers/07/LockLab-07-Formal-Verification.pdf#page=20) · [Paper 09 final audit](research-papers/09/studies/S42/LockLab-09-Study-42.pdf) · [Verification follow-up](research-papers/07/follow-up/)
-- **Independent verification.** Can independent reviewers confirm the proposed reductions and the assumptions behind the [resolution proof](research-notes/LockLab-Note-26.pdf)?
-- **Representation and decision time.** When does a limit on what a representation can preserve also constrain the time needed to decide satisfiability? The current bounds apply to specific representations. P versus NP remains open.
-- **PR without new variables.** Can the narrow-clause lower bound of [Paper 12](research-papers/12/) be extended to wider PR clauses, or to refutations that delete input clauses? A superpolynomial lower bound for PR⁻ remains open.
-- **Replication.** Does Native’s advantage on the 48 dense formulas persist on independently selected benchmarks and different time limits?
+**Independent benchmark replay** · [R30 verification](research-supplements/r30/) · [Original verification package](research-supplements/r30/LockLab-R30-Independent-Verification.zip) · *Pending independent review*. Four contributed instances were checked against exhaustive assignments; both SCC solvers and checker backends certified the three SAT and one UNSAT decisions on the pinned pre-snapshot revision.
 
----
-
-<a name="how-unified-works"></a>
-<a name="5-how-the-unified-solver-works"></a>
-<a name="reproduce-the-work"></a>
-<a name="run"></a>
-<a name="6-code-to-reproduce-the-work"></a>
-
-## <img src="docs/section.svg" alt=""> Run the solvers
-
-**2-SAT · No build required.** The first example returns a satisfying assignment. The second returns the two implication paths that prove the contradiction on 118 variables.
-
-```sh
-git clone https://github.com/helenristov/pnp-lab.git
-cd pnp-lab
-python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/forced.cnf
-python3 -BS solvers/scc/native_scc.py solvers/scc/examples/connected-w7-k16.cnf --json
-```
-
-**Certified 3-SAT · No build required.** Run the 408 triples through direct coverage, then try a five-clause input where one extra implication check is needed.
-
-```sh
-python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --decision-only
-python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --json
-```
-
-**Optional C++ checker.** Build once with CPython 3.12, development headers and `g++` on Linux. Both solvers automatically use the local build when available. Choose `--backend python` to force the reference checker or `--backend cpp` to require the extension. [Backend guide](solvers/scc/#optional-c-backend)
-
-```sh
-python3 -BS solvers/scc/build_backend.py
-python3 -BS solvers/scc/unified_scc.py solvers/scc/examples/chain16-strict.cnf --backend cpp --json
-python3 -BS solvers/scc/native_scc.py solvers/scc/examples/implication.cnf --backend cpp --decision-only
-```
-
-**Original engines and fallback.** Use Linux or WSL, CPython 3.12 with development headers and a C++17 compiler. The last command checks archived results.
-
-```sh
-python3 -B solvers/solve.py --solver native solvers/examples/sat.cnf
-python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
-python3 -B research-notes/check.py
-```
-
-[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Reproduce Paper 08](research-papers/08/CHECKS.md) · [Paper 09 verification index](research-papers/09/LockLab-09-Source-Index.md) · [Reproduce Paper 10](research-papers/10/#reproduction) · [Run guide](RUNNING.md)
+</details>
 
 <a name="research-references"></a>
 <a name="7-research-references"></a>
 <a name="research-references-and-historical-letters"></a>
 <a name="-research-references-and-historical-letters"></a>
-<a name="research-papers"></a>
-<a name="4-research-papers-by-focus-area"></a>
 <a name="roadmap"></a>
 
 ## <img src="docs/section.svg" alt=""> Research references
 
+<details>
+<summary><strong>Research reports, verification packages and bibliography</strong></summary>
+
+<img src="docs/section.svg" width="4" height="15" alt=""> **Research and verification**<br>
+[Research papers](research-papers/) · [Benchmarks](research-notes/LockLab-Note-36.pdf) · [Research supplements](research-supplements/) · [Interactive research](#interactive-research)  
+[Originality shortlist](research-notes/LockLab-Originality-Shortlist.pdf) · [Proof and prior findings review](research-notes/LockLab-Notes-40-41-Review.pdf) · [324-page report · through Note 43](research-notes/LockLab-Full-Studies.pdf) · [Evidence and open claims](research-notes/REVIEW.md) · [Reproduce the results](research-notes/README.md#reproduction)
+
+[Contributions](#potentially-original-contributions) · [Achievements](#research-achievements-at-a-glance) · [Claims and experiments](#mathematical-claims-and-experiments) · [Open questions](#open-research-questions)
+
+**[Historical research supplements](research-supplements/)** · Original intermediate reports, proof sources and verification archives · [Open the interactive research hub](https://helenristov.github.io/pnp-lab/) · [Original HTML files](research-supplements/paper-09/).
+
 [Research library](research-notes/README.md) · [Papers by focus area](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-papers) · [Research roadmap](ROADMAP.md) · [Full bibliography](https://github.com/helenristov/pnp-lab/blob/4f35ef782df2b398b6a34885254692a3058c6615/README.md#research-references) · [Cook’s statement of P versus NP](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
+
+</details>
 
 <a name="historical-letters"></a>
 <a name="8-historical-letters-of-interest"></a>
 
-**Historical letters**
+<details>
+<summary><strong>Historical letters · Turing, Nash and Gödel</strong></summary>
 
 - [Alan Turing to Max Newman, circa 1940](https://turingarchive.kings.cam.ac.uk/correspondence-amtd/amt-d-2) · Finding and checking proofs.
 - [John Nash to the NSA, 1955](https://www.nsa.gov/serve-from-netstorage/Portals/70/documents/news-features/press-room/press-releases/2012/nash-exhibit/nash_letters1.pdf) · How computational effort can grow with key length.
 - [Kurt Gödel to John von Neumann, 1956](https://www.cs.cmu.edu/~sutner/CDM/resources/GoedelvonNeumann.pdf) · How quickly a machine might decide whether a proof of a given length exists.
 
+</details>
+
 ---
 
-[Web Edition](docs/LockLab-README.html) (download and open in a browser) · [Previous README](https://github.com/helenristov/pnp-lab/blob/62fa6ac79482242f43a5cc4ff9bb9cd151fa9fb4/README.md) · [Research archive](archive/) · [Back to top](#top)
+[Web Edition](docs/LockLab-README.html) (download and open in a browser) · [Previous README](https://github.com/helenristov/pnp-lab/blob/caadcbf0a785612b7e36d7c035dda945c1ddb278/README.md) · [Research archive](archive/) · [Back to top](#top)
