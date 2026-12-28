@@ -304,24 +304,139 @@ fired rows and one falsified row, *p* + 1 ≤ 5 rows touching
 > |*A*| = 4: a row, or the resolvent of two rows on their one shared
 > variable; |*A*| = 5: also chains and stars of three rows).
 
-**Clauses of width 2 or 3.** Lemma 2's argument then gives the
-following conditional statement. Let *C* contain a positive literal
-(otherwise *F* ∧ *C* is unsatisfiable and *C* is not PR). If a PR witness
-ω assigns every variable of *C*, and no clause *C* ∨ *R*, for *R* a
-remainder of a row as in the corollary, contains a row tree, then ω is
-an autarky, hence all ones, hence (by Lemmas 4–5 and (5)) the full
-model. Two gaps remain before this is a theorem about all witnesses for
-short clauses:
+**Clauses of width 2 or 3 on *F*′ (in progress).** The target is
+condition (N) at width 3: every clause of width at most 3 that is PR
+with respect to *F*′ is already RUP. Theorem 3 is the width-1 case. For
+wider clauses, Lemma 2's conclusion (the witness is an autarky) fails,
+but only near the clause.
 
-1. a witness may leave some variables of *C* unassigned; rows
-   containing the negation of such a literal are then satisfied by α
-   and impose nothing, so the autarky argument breaks on them;
-2. clauses *C* that sit next to a row tree (for example, a resolvent of
-   two rows minus a literal) are exempt, and for those a small witness
-   may exist.
+**Lemma 7 (bad rows sit next to the clause).** Let *F*′ have no unit
+clauses and incidence girth > 10. Let *C* be a non-tautological clause
+of width at most 3 that is not RUP with respect to *F*′, and ω a PR
+witness for *C*, with α = ¬*C*. Call a row *D* **bad** if ω touches it
+without satisfying it, and let *R*_*D* be its literals on variables
+outside dom(ω). Then every bad row *D*
 
-Both are local conditions, so a counting argument over the random
-formula may bound them, but that is not done.
+(a) has *R*_*D* nonempty, so ω falsifies no row outright; and
+
+(b) contains a variable of *C*, or is linked to one through at most
+three other rows: there is a path in the incidence graph from a
+variable of *C* to a variable of *D* that passes through at most 3 rows.
+
+*Proof.* PR requires, for each bad *D*, that *R*_*D* be RUP from
+*F*′|α. If *R*_*D* contains ¬*c* for a literal *c* of *C*, the
+requirement holds trivially, and *D* contains a variable of *C*. Otherwise
+*A* = α ∪ ¬*R*_*D* is consistent with |*A*| ≤ 5, and the requirement is
+that unit propagation from *A* conflicts. By the five-literal lemma this
+happens exactly when *C* ∪ *R*_*D* contains the resolvent of a row tree
+*T* of at most 3 rows. If *R*_*D* is empty, *C* contains it, so *C* is
+RUP, which is excluded; this gives (a). If the resolvent lies inside
+*C*, again *C* is RUP. If it lies inside *R*_*D*, propagation from
+¬*R*_*D*, at most two literals, would conflict, which Lemma 1(a)
+excludes. So the resolvent has a literal on a variable of *C* and a
+literal on a variable *v* of *R*_*D* ⊆ *D*. *T* is connected, so it
+contains a path from a variable of *C* to *v* through its at most 3
+rows, and *v* lies in *D*. ∎
+
+So ω is an autarky of *F*′ except on the rows within distance 4 of the
+clause's variables. Call this set of rows *B*(*C*). Theorem 3's proof
+used the autarky property for every row, through two facts: closed sets
+are all or nothing (Lemmas 5 and 6), and an autarky has no zeros
+(Lemma 3, from uniqueness). Both have robust versions, which count how
+many rows must fail rather than showing that one does.
+
+All counts below are over Paper 04's independent row draws; "after
+deletion" means after its removal of at most ⌊√*n*⌋ rows, in which each
+owner loses at most one row (Paper 04, Section "The simultaneous event
+after deletion"). The constants are recomputed in
+[`closure_check.py`](closure_check.py).
+
+**Lemma 8 (robust closure).** With probability 1 − *o*(1), after
+deletion, every nonempty proper set *W* of variables has at least
+min(|*W*|, *n* − |*W*|, *n*/40 − √*n*) rows with an edge of *D* leaving it.
+
+*Proof.* Mid-size sets are Lemma 6. Let 1 ≤ |*W*| = *s* ≤ *n*/8 and
+*r* = *s*/*n*. The 8*s* rows *B*ᵤ with *u* ∈ *W* are independent, and each
+has its edge *u* → *j* leaving *W* unless *j* ∈ *W*, which has probability at
+most *r*. Fewer than 2*s* of them leave only if at least 6*s* do not, with
+probability at most C(8*s*, 6*s*)·*r*^(6*s*) ≤ (256 *r*⁶)^*s*. There are at most
+(*e*/*r*)^*s* sets of size *s*, so the union is at most (256*e* *r*⁵)^*s*, and
+256*e*/8⁵ < 0.022. Summed over *s* this is *o*(1). So at least 2*s* rows
+leave *W*; deletion removes at most one per owner, at most *s* of them.
+Sets whose complement *U* has size *s* ≤ *n*/8 are the same with the 8*s*
+rows *A*ᵤ, *u* ∈ *U*, which leave *W* unless both partners lie in *U*
+(probability at most (*s*/*n*)²); the union is at most
+(256*e* (*s*/*n*)¹¹)^*s*. ∎
+
+**Lemma 9 (robust zero sets).** For a partial assignment ω, call a row
+bad if ω touches it without satisfying it. With probability 1 − *o*(1),
+after deletion, every partial assignment whose set *Z* of zeros is
+nonempty has at least min(|*Z*|, *n*/1000 − √*n*) bad rows.
+
+*Proof.* A row *A*ᵤ = (*x*ᵤ ∨ ¬*x*ⱼ ∨ ¬*x*ₖ) with *u* ∈ *Z* and neither
+partner in *Z* is bad, since *x*ᵤ is false and ¬*x*ⱼ, ¬*x*ₖ are not true. So
+is an extra row with three positive literals on variables of *Z*. Let
+|*Z*| = *s* = *zn*.
+
+* *z* ≤ 1/9: the 8*s* rows *A*ᵤ, *u* ∈ *Z*, each meet *Z* with probability at
+  most 2*z*. At least 6*s* of them do with probability at most
+  (2⁸ (2*z*)⁶)^*s*, and the union over (*e*/*z*)^*s* sets is at most
+  (16384*e* *z*⁵)^*s*, with 16384*e*/9⁵ < 0.76. So more than 2*s* are bad,
+  and more than *s* survive deletion.
+* *z* ≥ 1/9: each *A*ᵤ row with *u* ∈ *Z* is bad with probability
+  (1 − *z*)² − *O*(1/*n*), and each of the 20*n* extra rows with probability
+  *z*³/4 − *O*(1/*n*), independently. Allowing up to *n*/1000 bad rows among these, the union over the
+  C(*n*, *zn*) sets has logarithm per *n* at most
+  *H*(*z*) + 8*z* ln(1 − (1 − *z*)²) + 20 ln(1 − *z*³/4) + 0.013, whose
+  maximum on [1/9, 1] is below −1.03. ∎
+
+**Proposition 10 (short-clause witnesses are near-trivial or
+near-total).** With probability 1 − *o*(1) the following holds for *F*′
+(with *N* one all-negative row on a uniform triple; *F*′ then has girth
+> 10 with high probability, by Theorem 3's argument with paths through
+at most 4 rows). Let *b* = |*B*(*C*)| and
+let Δ be the largest number of rows on one variable; with high
+probability Δ ≤ log *n*, so *b* = *O*(Δ⁴) is polylogarithmic. For every
+non-RUP clause *C* of width at most 3 and every PR witness ω for it:
+
+* ω sets at most *b* variables to 0;
+* the set *W*₁ of variables it sets to 1 has at most *b*(1 + Δ) elements,
+  or all but at most *b*(1 + Δ) variables.
+
+*Proof.* Every bad row lies in *B*(*C*) by Lemma 7, so Lemma 9 gives
+|*Z*| ≤ *b* (as *b* < *n*/1000 − √*n* for large *n*). A row leaving *W*₁ in *D* has
+a negative literal on *W*₁ and its positive literal not set to 1, so it
+is bad unless its remaining literal is ¬*x*_*z* with *z* ∈ *Z*. At most Δ|*Z*|
+rows contain a variable of *Z*. So at most *b* + Δ*b* rows leave *W*₁, and
+Lemma 8 gives the claim. ∎
+
+So, under Paper 04's model, a PR witness for a short clause on *F*′ has
+discrepancy either polylogarithmic or *n* minus polylogarithmic: it
+looks like the empty assignment or like all-ones, up to a polylogarithmic
+set of variables. Neither form is yet ruled out. What remains:
+
+1. **Near all-ones.** Then *W*₁ contains almost every variable. If it
+   contains all three variables of *N*, that row is falsified outright,
+   contradicting Lemma 7(a). So some variable of *N* is a zero or
+   unassigned, and the witness differs from all-ones on a small set
+   that includes a variable of *N*. Excluding this needs a local
+   argument around *N* and *C*, like the example below.
+2. **Near empty.** The witness assigns a polylogarithmic set of
+   variables. Its bad rows lie near *C*, but its domain need not. The
+   part far from *C* is an autarky of the rows it touches, and a small
+   such autarky should be impossible by the same counts; making that
+   precise needs Lemmas 8 and 9 in a form that counts only rows away
+   from *B*(*C*), which they do not yet give.
+3. **The local question near *C* and *N*.** With girth > 10 the
+   neighbourhood is a forest out to five rows, so the question is finite
+   and combinatorial, but row trees do occur there, including through
+   the added row: for *C* = (¬*x*ₐ ∨ ¬*x*_b) with
+   *N* = (¬*x*ₐ ∨ ¬*x*_b ∨ ¬*x*_c), the clause
+   (¬*x*ₐ ∨ ¬*x*_b ∨ ¬*x*ⱼ ∨ ¬*x*ₖ) contains the resolvent of *N* and the
+   row *A*_c = (*x*_c ∨ ¬*x*ⱼ ∨ ¬*x*ₖ). Paper 04 deletes cycles only up to
+   length 10. Deleting short cycles up to a larger constant length
+   should also cost few rows and make these neighbourhoods tree-like
+   further out, but that needs Paper 04's deletion argument rechecked.
 
 **Substitution (SR) steps.** For a unit (*x*ᵢ), an SR witness is a
 substitution σ with σ(*x*ᵢ) = 1 that may map other variables to

@@ -58,3 +58,19 @@ def q_ok(n):
     return 65 * (u - 1) * (u - 2) >= (n - 1) * (n - 2) and 65 * (w - 1) >= n - 1
 n0 = next(n for n in range(16, 10**6) if all(q_ok(m) for m in range(n, n + 2000)))
 print('Lemma 6: q >= 1/65 for both row kinds once n >=', n0, '(checked to n0 + 2000); n/40 > sqrt(n) once n > 1600')
+
+# Constants in Lemmas 8 and 9 (robust closure and zero-set counts).
+print('Lemma 8, small W:      256 e r^5 at r = 1/8 =', round(256 * math.e / 8**5, 4), '(need < 1)')
+print('Lemma 8, small U:      256 e u^11 at u = 1/8 =', 256 * math.e / 8**11)
+print('Lemma 9, small Z:      16384 e z^5 at z = 1/9 =', round(16384 * math.e / 9**5, 4), '(need < 1)')
+def Hn(z): return 0.0 if z >= 1 else -z * math.log(z) - (1 - z) * math.log(1 - z)
+def h9(z):   # log per n of C(n, zn) * P(no bad row among A rows of owners in Z and extra rows)
+    return Hn(z) + 8 * z * math.log(1 - (1 - z) ** 2) + 20 * math.log(1 - z ** 3 / 4)
+zs = [1 / 9 + k * (1 - 1 / 9) / 20000 for k in range(20001)]
+zw = max(zs, key=h9)
+print('Lemma 9, large Z:      max over [1/9, 1] of H(z) + 8z ln(1-(1-z)^2) + 20 ln(1-z^3/4) =',
+      round(h9(zw), 4), 'at z =', round(zw, 3))
+qmin = min(1 - (1 - 1 / 9) ** 2, 3 / 4)
+eps = 1 / 1000
+slack = eps * (math.log(28 / eps) + 1) + eps * math.log(1 / qmin)
+print('Lemma 9, slack for eps n bad rows (eps = 1/1000):', round(slack, 4), '; total', round(h9(zw) + slack, 4), '(need < 0)')
