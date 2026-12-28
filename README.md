@@ -396,6 +396,38 @@ The columns show which outcomes each method can certify on a qualifying componen
 | **6. Clause–variable matching** | Yes | **No** | Each clause can be assigned a distinct variable that occurs in it. This includes some sparse 3-SAT formulas. | A bipartite matching covering all clauses lets Frontier set each matched variable to satisfy its assigned clause. An incomplete matching leaves the decision open. |
 | **7. Bounded variable elimination** | Yes | Yes | The greedy elimination order stays within the configured limits. The tested banded 3-SAT families are examples. | Davis–Putnam resolution eliminates variables. An empty clause proves UNSAT. If elimination finishes consistently, reverse the steps to reconstruct a model. Exceeding a limit makes the method decline. |
 
+<details>
+<summary><strong>Why matching can certify SAT but cannot certify UNSAT · Hall’s marriage theorem</strong></summary>
+
+Build a bipartite graph with one vertex for each clause on the left and one for each variable on the right. Connect a clause to every variable it contains, regardless of sign.
+
+**Hall’s marriage theorem.** A matching covers every clause exactly when every subset $S$ of clauses has at least as many distinct neighboring variables as clauses. Writing $N(S)$ for that set of variables, the condition is
+
+$$
+|N(S)| \ge |S| \quad \text{for every subset } S.
+$$
+
+A covering matching gives each clause its own variable. Set each matched variable so its literal is true in the assigned clause. Since no variable is assigned twice, these choices are consistent and satisfy every clause.
+
+**Counterexample.** Consider four clauses on three variables.
+
+$$
+\begin{aligned}
+C_1 &= (x \lor y \lor z) \\
+C_2 &= (\neg x \lor y \lor z) \\
+C_3 &= (x \lor \neg y \lor z) \\
+C_4 &= (\neg x \lor \neg y \lor z)
+\end{aligned}
+$$
+
+Take $S$ to be all four clauses. Its neighbors are $x$, $y$ and $z$, so $|N(S)| = 3 < 4 = |S|$. Hall’s condition fails. No matching can cover all four clauses.
+
+Yet **setting $z$ to true satisfies every clause**, whatever values $x$ and $y$ take. A single variable can satisfy several clauses at once. Matching requires a distinct variable for each.
+
+This is a mathematical limitation of the matching criterion. Even a maximum matching that leaves a clause uncovered establishes only that no covering matching exists. [Frontier’s matching check](solvers/frontier/recognizers.py) therefore declines and lets the pipeline try another method.
+
+</details>
+
 **Elimination limits.** For a component starting with $m$ clauses, Frontier permits resolvents of at most 10 literals, a clause database of at most $3m + 500$ clauses and up to 400,000 resolution attempts. A narrow band or a good theoretical ordering alone does not guarantee that the implemented order will finish within these limits.
 
 **Combining the results.** One refuted component proves the entire formula UNSAT. For SAT, Frontier combines models from every component with the earlier assignments and checks the original clauses. If any component remains undecided and none proves a contradiction, Frontier returns `UNKNOWN`. The polynomial-time bound applies to the recognition procedure, including runs that return `UNKNOWN`. The certificates verify individual answers. The runtime bound comes from analysis of the algorithms and their limits.
