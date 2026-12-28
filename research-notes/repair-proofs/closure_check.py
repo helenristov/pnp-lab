@@ -43,3 +43,18 @@ worst = max(rs, key=f)
 print('first moment: max over (0,1) of log E/n =', round(f(worst), 3), 'at r =', worst)
 print('max over [1/8,7/8]:', round(max(f(r) for r in rs if 0.125 <= r <= 0.875), 3))
 for r in (0.001, 0.01, 0.05, 0.125, 0.5, 0.875, 0.95, 0.99, 0.999): print(r, round(f(r), 3))
+
+# Constants in Lemma 6 (hypothesis (5) with high probability).
+from fractions import Fraction
+g = lambda r: 16 * (1 - r) * math.log(1 - r) + 8 * r * math.log(r)
+grid = [Fraction(1, 8) + Fraction(k, 8000) for k in range(6001)]
+print('Lemma 6: g(1/8) =', round(g(1/8), 4), ' g(7/8) =', round(g(7/8), 4),
+      ' max of g on the grid over [1/8, 7/8] =', round(max(g(float(r)) for r in grid), 4))
+tail = (1 / 40) * (math.log(8 * 40) + 1) + (1 / 40) * math.log(65)
+print('Lemma 6: log 2 + (1/40)(log 320 + 1) + (1/40) log 65 + max g =', round(math.log(2) + tail + g(1/8), 4))
+def q_ok(n):
+    u = math.ceil(n / 8)          # complement size is at least n/8
+    w = n // 8 + 1                # |W| is more than floor(n/8)
+    return 65 * (u - 1) * (u - 2) >= (n - 1) * (n - 2) and 65 * (w - 1) >= n - 1
+n0 = next(n for n in range(16, 10**6) if all(q_ok(m) for m in range(n, n + 2000)))
+print('Lemma 6: q >= 1/65 for both row kinds once n >=', n0, '(checked to n0 + 2000); n/40 > sqrt(n) once n > 1600')

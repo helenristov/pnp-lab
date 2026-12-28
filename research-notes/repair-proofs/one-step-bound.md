@@ -1,7 +1,8 @@
 # One PR step cannot certify a first move cheaply on Paper 04's family
 
 *Draft proof, 28 December 2026, with a targeted literature check the same
-day (see Remarks), strengthened the same day to Theorem 2. Not independently reviewed. Theorem 1 here uses only
+day (see Remarks), strengthened the same day to Theorem 2, with its random hypothesis
+proved in Lemma 6. Not independently reviewed. Theorem 1 here uses only
 the four properties of Paper 04's Theorem 1, which is itself a working
 paper pending review.*
 
@@ -144,7 +145,7 @@ row. For the upper bound, let *U* be the complement, with
 *j* → *u* leaves *W*. ∎
 
 > **Theorem 2.** Assume properties 1–4, with property 3 for both types,
-> and (5): *D* has no closed set *W* with ⌊*n*/8⌋ < |*W*| < *n* − ⌊*n*/8⌋.
+> and (5) (proved for Paper 04's random formulas in Lemma 6): *D* has no closed set *W* with ⌊*n*/8⌋ < |*W*| < *n* − ⌊*n*/8⌋.
 > Then for every *i* the only PR witness for (*x*ᵢ) is the model itself:
 > all *n* variables set to 1. Its discrepancy is exactly *n* − 1, and the
 > bound is attained.
@@ -157,23 +158,67 @@ witness for (*x*ᵢ) (ATVA 2019, Thm 18). ∎
 So, under these hypotheses, *any* single PR step that adds a first unit
 must, in effect, write down the whole satisfying assignment.
 
-**Why (5) should hold with high probability (sketch, not a proof).**
-Treat the rows as independent with the generator's distribution:
-8 *A*ᵢ and 8 *B*ᵢ rows per owner with uniform partners, and 20*n* extra
-rows on uniform triples whose sign pattern is one-positive with
-probability 3/4. For a fixed *W* of size *rn*, a row avoids every edge
-leaving *W* with probability (1 − *r*)² for an *A* row whose owner is
-outside *W*, *r* for a *B* row whose owner is inside, 1 − *r*(1 − *r*) for a
-*B* row whose owner is outside, and
-1/4 + (3/4)(1 − (1 − *r*)(1 − (1 − *r*)²)) for an extra row. Multiplying
-and summing over the C(*n*, *rn*) sets gives an expected number of
-closed sets of size *rn* at most exp(*n*·*f*(*r*) + *O*(log *n*)), with
-*f*(*r*) ≤ −6.7 on [1/8, 7/8] (its maximum there is at *r* = 7/8;
-*f*(1/2) ≈ −15.4). A proof needs the actual dependencies (owners'
-partners are distinct, duplicate rows merge) and Paper 04's deletion of
-up to ⌊√*n*⌋ rows on short cycles. The margin is large: deleting √*n* rows
-changes the exponent by *O*(√*n* log *n*), so the argument should
-survive, but I have not written it out.
+**Lemma 6 (hypothesis (5) holds with high probability).** Sample
+Paper 04's rows (its Section 2: for each owner *i*, eight rows of each
+type, each with a fresh uniform ordered pair of distinct partners from
+[*n*] \ {*i*}, plus 20*n* extra rows, all 36*n* draws independent). Then
+with probability at least 1 − *e*^(−2.9*n*), for all large *n*, every *W*
+with ⌊*n*/8⌋ < |*W*| < *n* − ⌊*n*/8⌋ has more than *n*/40 row draws with an
+edge of *D* leaving *W*. So deleting at most ⌊√*n*⌋ rows, as Paper 04
+does, leaves every such *W* non-closed once *n* > 1600, and (5) holds for
+the resulting formula.
+
+*Proof.* Fix *W* with |*W*| = *rn*; then 1/8 < *r* ≤ 7/8. Call a row draw
+**violated** if it has one positive literal *x*ₚ with *p* ∉ *W* and a
+negative variable in *W*, that is, an edge leaving *W*. Use only two
+kinds of draws, which are independent:
+
+* the 8(1 − *r*)*n* rows *A*ᵢ = (*x*ᵢ ∨ ¬*x*ⱼ ∨ ¬*x*ₖ) with owner *i* ∉ *W*.
+  Such a row is violated when *j* or *k* lies in *W*. It is not violated
+  with probability *q* = (*u* − 1)(*u* − 2)/((*n* − 1)(*n* − 2)) ≤ (1 − *r*)²,
+  where *u* = (1 − *r*)*n*;
+* the 8*rn* rows *B*ᵢ = (¬*x*ᵢ ∨ *x*ⱼ ∨ ¬*x*ₖ) with owner *i* ∈ *W*. Such a
+  row is violated when *j* ∉ *W*. It is not violated with probability
+  *q* = (*rn* − 1)/(*n* − 1) ≤ *r*.
+
+These 8*n* draws are independent, so the probability that none is
+violated is at most exp(*n*·*g*(*r*)), where
+*g*(*r*) = 16(1 − *r*) ln(1 − *r*) + 8*r* ln *r*. Both terms are convex,
+so on [1/8, 7/8] the maximum of *g* is at an endpoint:
+*g*(1/8) ≈ −3.949 and *g*(7/8) ≈ −5.094.
+
+For at most *m* = ⌊*n*/40⌋ violated draws, choose the set *S* of
+draws that may be violated. All draws outside *S* are not violated, with
+probability at most exp(*n* *g*(*r*)) / min(*q*)^|*S*|. With *u* ≥ *n*/8 and
+|*W*| > *n*/8, each *q* is at least 1/65 for large *n* (*n* ≥ 1,361
+suffices, since the limits are 1/64 and 1/8). Hence
+
+  P(at most *m* violated) ≤ (*m* + 1)·C(8*n*, *m*)·65^*m*·exp(*n* *g*(*r*)).
+
+Since C(8*n*, *m*) ≤ (320*e*)^(*n*/40), the exponent per *n* is at most
+(ln 320 + 1)/40 + (ln 65)/40 − 3.949 < −3.67. A union bound over at most
+2^*n* sets *W* adds ln 2 and leaves −2.98 < −2.9. ∎
+
+This mirrors Paper 04's own Section "Distant assignments violate more
+rows than can be deleted", which handles assignments at distance more
+than *n*/8 from all-ones by the same union bound over 2^*n* sets; the
+deletion step is accounted for the same way. The constants are
+recomputed in [`closure_check.py`](closure_check.py).
+
+> **Corollary 2.** With probability 1 − *o*(1), Paper 04's formula (after
+> its deletion step) satisfies every hypothesis of Theorem 2 except
+> δ*n* ≥ 4. So once *n* ≥ 2⁵⁸, for every *i* the only PR witness for
+> (*x*ᵢ) is the full model, of discrepancy *n* − 1.
+
+*Proof.* Paper 04's Theorem 1 gives properties 1–4, with two external
+rows of each type, with probability 1 − *o*(1) after the deletion of at
+most ⌊√*n*⌋ rows. Lemma 6 gives (5) on the same draws with probability
+1 − *o*(1), after any such deletion. Intersect. ∎
+
+Paper 04 also shows that for every large *n* a sample exists with all
+36*n* rows kept and its four properties. Lemma 6 fails with probability
+*e*^(−Ω(*n*)), smaller than the constant lower bound on that event, so
+such samples also satisfy (5).
 
 **Computed.** [`closure_check.py`](closure_check.py) builds *D* for the
 generator's formulas (3 seeds each at *n* = 20, 40, 60, 80, 120, 240,
@@ -287,7 +332,8 @@ I have not connected them to the SR condition.
   obstacle is again (N) for PR: witnesses that reach outside the
   clause, which is what this theorem controls on the satisfiable family.
 * **Tightness.** Theorem 2 is tight under hypothesis (5): the bound
-  ⌊*n*/8⌋ becomes exactly *n* − 1. Hypothesis (5) is sketched, not proved.
+  ⌊*n*/8⌋ becomes exactly *n* − 1, and hypothesis (5) holds with high
+  probability (Lemma 6).
 * **Extensions.** Short clauses and SR steps are discussed in the
   section above; both are partial.
 
