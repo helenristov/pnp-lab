@@ -1,0 +1,9 @@
+Remark 3.4(3): C PR for F: True; tau satisfies W = F: True (so overwrite detection fails, consistent with C not being implied by F)
+Tseitin K4: 608 (clause, witness) pairs, simulation verified for 608; discrepancy 0-3, unassigned 1-5, most lines 63
+Tseitin prism: 384 (clause, witness) pairs, simulation verified for 384; discrepancy 3-4, unassigned 3-4, most lines 31
+Tseitin K3,3: 4992 (clause, witness) pairs, simulation verified for 4992; discrepancy 0-5, unassigned 1-8, most lines 511
+4-regular 3-XOR n=6 #0: 96 (clause, witness) pairs, simulation verified for 96; discrepancy 0-4, unassigned 1-5, most lines 63
+4-regular 3-XOR n=6 #1: 96 (clause, witness) pairs, simulation verified for 96; discrepancy 0-4, unassigned 1-5, most lines 63
+4-regular 3-XOR n=6 #2: 96 (clause, witness) pairs, simulation verified for 96; discrepancy 0-4, unassigned 1-5, most lines 63
+4-regular 3-XOR n=9 #0: 560 (clause, witness) pairs, simulation verified for 560; discrepancy 0-7, unassigned 1-8, most lines 511
+4-regular 3-XOR n=9 #1: 464 (clause, witness) pairs, simulation verified for 464; discrepancy 0-7, unassigned 1-8, most lines 511

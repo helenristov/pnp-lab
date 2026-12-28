@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=1.03in,bottom=1.04in,
+ headheight=23pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr,xurl}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\definecolor{ice}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfauthor={Helena Ristov},pdftitle={Checkable certificates for a repair-based SAT engine},
+ pdfsubject={LockLab working paper 11 pending independent review, 28 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Checkable certificates for a repair-based SAT engine}
+\fancyhead[R]{\small\scshape\color{slate}LockLab}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 11 pending review\enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\newcommand{\lead}[1]{\par\smallskip\textbf{\color{accent}#1}\enspace}
+\newcommand{\site}[2]{\href{https://github.com/helenristov/pnp-lab/blob/research/repair-proofs/#1}{#2}}
+\newcommand{\rp}{\begingroup\catcode`\_=12 \rpx}
+\newcommand{\rpx}[1]{\site{research-notes/repair-proofs/#1}{\nolinkurl{#1}}\endgroup}
+\newcommand{\boxnote}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.19}
+\linespread{1.02}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newcommand{\tabstart}[1]{\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\tabend}{\bottomrule\end{tabular*}\end{center}}
+\newcommand{\refitem}[2]{\par\begingroup\hangindent=4.3em\hangafter=1\noindent\makebox[4.3em][l]{\textbf{\color{accent}[#1]}}#2\par\endgroup}
+\hypersetup{bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries\color{navy}Checkable certificates for a\\[3pt]repair-based SAT engine}\\[7pt]
+{\large Proof logging LockLab's Native engine in DPR}\\[8pt]
+Helena Ristov\\[4pt]
+{\small\itshape LockLab \enspace $\cdot$ \enspace Working paper 11 \enspace $\cdot$ \enspace Pending independent review}
+\end{center}
+\begin{quotation}\small
+\textbf{Abstract.} LockLab's engine commits a value before splitting whenever it can show that any solution can be repaired to one with that value. Earlier LockLab papers gave the repair semantics and a Coq model, but no certificate in a standard format. An UNSAT answer could therefore not be checked by tools outside LockLab. We describe a proof-logging build of the existing engine that writes every UNSAT answer as a DPR proof. Each repair becomes one propagation-redundant (PR) line and all other reasoning becomes unit-propagation (RUP) lines. Two independent checkers verify the proofs: a new stand-alone checker and Heule's dpr-trim. All 1,025 SATLIB and mixed UNSAT cases of LockLab's benchmark now have independently checked proofs, including 767 repair steps, and on 1,008 of them the proof is shorter than the benchmark's stored Glucose proof. A variant that repairs inside the search produces PR steps that no SPR witness can replace. We report the cost of switching off Gaussian elimination to stay within DPR. We also report a separate cycle-flip prototype that gives checked polynomial-size proofs where the logged engine's are exponential.
+\end{quotation}
+
+\section{What was already there, and what is new}\label{sec:provenance}
+\lead{From LockLab's own work.} The engine is the released Native engine, \site{solvers/engine/solver/locklab.cpp}{\nolinkurl{solvers/engine/solver/locklab.cpp}}. Its search, propagation, repairs and heuristics are LockLab's. The repair semantics are from Papers 03 and 07, with a Coq model: safe commitment, the failure-preimage clause test, one-sided refutation and guarded commitment. Paper 09, Study 40B, replays fallback UNSAT answers in a LockLab-specific JSON format with its own verifier. It does not show that the C++ engine itself took those steps.
+
+\lead{New in this work.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item A mapping from each engine step to a standard proof rule (Section~\ref{sec:mapping}).
+\item A proof-logging build of that same engine. \rp{logging_build.py} compiles a patched copy of the released source, and the released source is not changed. The patch adds logging calls at each step, so the engine writes its own proof as it searches. There is no new solver.
+\item An independent checker, \rp{check_dpr.py}, which imports nothing from the solvers, and a cross-check against dpr-trim.
+\item The measurements of Section~\ref{sec:results}.
+\item A stand-alone prototype, \rp{cycle_flip.py}, for Tseitin formulas (Section~\ref{sec:cycle}). It is a separate Python program, not part of the engine.
+\end{itemize}
+
+\boxnote{\textbf{\color{navy}The logging build is not the released engine unchanged.} To keep every step inside DPR, it differs in four ways.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Gaussian elimination is off. Extracted equations are dropped and no links are learned, because DPR cannot express parity reasoning.
+\item Group flips are off. They are SR steps, not PR steps.
+\item Depth-1 repair checks are off by default. When switched on, each is logged as two RUP lemmas before its PR line.
+\item It is built from the plain engine with the improved settings, without the pair pass of Native-SCC's matched build.
+\end{enumerate}
+On pigeonhole formulas its node counts equal the released engine's ($h=5$--$7$: 125, 765 and 5,919). On parity formulas it is far slower (Section~\ref{sec:coverage}).}
+
+\section{Background}
+A DPR proof adds and deletes clauses. Each added clause must be RUP, or PR with a stated witness~[HKB]. PR generalizes RAT and blocked clauses. Following Buss and Thapen~[BT], the discrepancy of a witness is the number of variables it assigns outside its clause, and SPR is the case of discrepancy~0. dpr-trim~[DT] checks DPR proofs. \rp{check_dpr.py} is a second, independent implementation, strict about deletions and about the final empty clause.
+
+\section{From engine steps to proof lines}\label{sec:mapping}
+The full mapping, with source line references, is in \rp{NOTES.md} (sections ``How the engine commits a repair'' and ``The mapping'').
+\tabstart{ll}
+Engine step & Proof line\\\midrule
+Failed probe, common unit, binary, closed node & RUP\\
+Single repair & PR with witness $\{\ell\}$ (a RAT line)\\
+Block overwrite & PR, witness $\ell$ plus what the repair forces\\
+Guarded repair & one PR line per guard case, then a RUP line\\
+Depth-1 check & two RUP lemmas, the two sides of the split\\
+Group flip & SR; not logged in this build\\
+Gaussian elimination & not expressible in DPR; off in this build\\
+\tabend
+In the \emph{everywhere + deep} variant, repairs are also made inside the search. A repair at an internal node adds $\ell\vee\neg\text{guards}\vee\neg\text{decisions}$, and the line is deleted when that node closes.
+
+\section{Results}\label{sec:results}
+Every proof below is checked by \rp{check_dpr.py} and, unless noted, by dpr-trim in forward mode (\texttt{-f -w}).
+
+\subsection{Correctness and coverage}\label{sec:coverage}
+\lead{Brute-force test.} \rp{test_proofs.py} ran 5,000 random formulas with up to 12 variables, plus pigeonhole $h=2$--$7$. Every answer matched brute force and all 2,538 UNSAT proofs passed. On SAT runs, all 168 repair lines written before the solution was found passed, and adding them kept each formula satisfiable, as PR requires.
+
+\lead{Benchmark UNSAT cases.} From \rp{proofs-summary.md}, with a 2-minute limit for solving plus checking:
+\tabstart{lrrrrr}
+Family & Cases & Verified & Timeouts & Median lines & Repair (PR) lines\\\midrule
+SATLIB, 50 variables & 1,000 & 1,000 & 0 & 31 & 763\\
+Mixed & 25 & 25 & 0 & 53 & 4\\
+Parity & 40 & 20 & 20 & 12,287 & 0\\
+\tabend
+The parity timeouts are the cost of switching Gaussian elimination off. The released engine decides all 40 without search. The logging build needs $2^9-1$ nodes at 24 variables and $2^{13}-1$ at 36, and times out at 48 and 60.
+
+\subsection{Agreement between the two checkers}
+\lead{Valid proofs.} Both checkers verified all 3,583 proofs from the default build and all 3,583 from the everywhere + deep build, with no disagreements (\rp{crosscheck-summary.md}, \rp{crosscheck-variant-summary.md}).
+
+\lead{Corrupted proofs.} We damaged 3,563 proofs in six ways and checked every copy with both checkers (\rp{corrupt-summary.md}). \texttt{check\_dpr.py} never accepted a copy that dpr-trim rejected. Every disagreement went the other way and comes from dpr-trim's documented conventions: it ignores deletions of unit and reason clauses, stops at the first top-level conflict, and tries RAT on every literal. With \texttt{check\_dpr.py} set to the same conventions, 53 disagreements remain. In none of them is the proof unsound: removing all its deletions gives a proof that \texttt{check\_dpr.py} also accepts.
+
+Dropping a witness literal usually leaves a valid witness, and both checkers accepted 451 of 457 such copies. This shows how much slack the engine's witnesses have, not a gap in checking.
+
+\subsection{Proof size}
+The benchmark stores a Glucose RUP proof for each of its 1,025 RUP-certified UNSAT cases. We count added lines, and neither proof is trimmed. Lines differ in width and checking cost, so this compares counts only.
+\tabstart{lrrrrr}
+ & \multicolumn{2}{c}{Logged DPR} & \multicolumn{2}{c}{Glucose RUP} & \\
+Family & median & total & median & total & Logged shorter\\\midrule
+SATLIB & 31 & 32,376 & 64 & 65,479 & 984 of 1,000\\
+Mixed & 53 & 1,399 & 72 & 2,121 & 24 of 25\\
+\tabend
+
+\subsection{How much the repairs use PR}
+In the default build all 2,847 repair lines are valid, and almost all need no extra variables; a few need one (\rp{discrepancy-summary.md}). On pigeonhole, repairs inside the search need real discrepancy.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Exact search over subsets of the engine's witness finds steps that need 5 or more extras: 10 at $h=6$ and 102 at $h=7$ (\rp{discrepancy-exact-summary.md}).
+\item For those steps we tried every witness on the clause's own variables (\rp{spr-check-summary.md}). At $h=6$, 2 lines have no SPR witness, and at $h=7$, 30 do. These 32 lines need discrepancy at least~1 for \emph{any} witness, the one lower bound here that does not depend on the engine's choice.
+\end{itemize}
+The variant also cuts pigeonhole search by a factor of 8--21.
+
+\subsection{Parity families with Gaussian elimination off}
+On random 3-XOR at density~2, the engine refutes systems of up to 48 variables at the root, in about 20 lines (\rp{xor-scale-summary.md}). Tseitin formulas on random cubic graphs are the hard case (\rp{xor-scale-tseitin-summary.md}, \rp{tseitin-trim-summary.md}).
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The default build's node counts are $2^k-1$ at each size, for example 8,191 at 36 variables and 131,071 at 48.
+\item The everywhere + deep build needs far fewer nodes, 63 at 36 variables, but writes longer proofs. Trimming to the core keeps 46--58\% of lines from 15 variables up.
+\item At 36 variables, 965 core lines of those proofs have no SPR witness.
+\end{itemize}
+
+\subsection{A stand-alone cycle-flip prototype for Tseitin}\label{sec:cycle}
+Buss and Thapen give polynomial SPR\textsuperscript{$-$} refutations of Tseitin formulas by flipping cycles~[BT]. \rp{cycle_flip.py} is a separate Python prover, not part of the engine, that writes such proofs (\rp{cycle-flip-summary.md}). It uses the same graphs and seeds as the previous subsection, with 0 mismatches against the engine's generator on 30 graphs. All 96 proofs passed both checkers. They grow polynomially, with medians of 42 lines at 12 variables, 220 at 36 and 6,234 at 192. At 36 variables the default build's median is 12,383 added lines. Moving this repair into the engine is the natural next engineering step, and has not been started.
+
+\section{Limitations}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Gaussian elimination.} Logging it needs a format beyond DPR, such as VeriPB, which has not been tried. Until then, parity formulas cost the logged engine an exponential search where the released engine needs none.
+\item \textbf{Group flips} (SR steps) are not logged.
+\item \textbf{Only the logging build is checked}, not the released engine's own runs. The logging build's answers matched brute force on every test formula, and its node counts equal the released engine's on pigeonhole. Node counts have not been compared on other families.
+\item \textbf{The new checker is slow.} \texttt{check\_dpr.py} is written in Python, so dpr-trim is the fast check.
+\item \textbf{Instance sizes are small.} The benchmark's instances have 50--60 variables, and the scaling studies stop at 36--192 variables.
+\end{itemize}
+
+\section{Conclusion}
+A repair-based engine can produce standard, independently checkable proofs with modest changes. Its repairs map onto PR steps, some with real discrepancy, and on the benchmark its proofs are as short as a CDCL solver's. The main gap is parity reasoning. Closing it needs either a stronger proof format or a cycle-flip repair inside the engine.
+
+\section*{Reproducing}
+Run under Linux or WSL with \texttt{g++}. Proofs: \rp{test_proofs.py}, \rp{bench_proofs.py}. Checker agreement: \rp{crosscheck.py} (with \texttt{--variant}), \rp{corrupt_test.py}. Discrepancy: \rp{discrepancy.py}, \rp{discrepancy_exact.py}, \rp{spr_check.py}. Parity: \rp{xor_scale.py}, \rp{tseitin_trim.py}, \rp{cycle_flip.py}. dpr-trim is built from \url{https://github.com/marijnheule/dpr-trim}.
+
+\section*{Acknowledgments}
+The proof-logging build, the independent checker, the experiments and the drafting of this paper were carried out with substantial assistance from Claude (Anthropic), an AI assistant. The author reviewed the results and takes responsibility for the content.
+
+\section*{References}
+\refitem{BT}{S.~Buss and N.~Thapen. DRAT and propagation redundancy proofs without new variables. \emph{Logical Methods in Computer Science} 17(2):12, 2021.}
+\refitem{HKB}{M.~J.~H. Heule, B.~Kiesl and A.~Biere. Strong extension-free proof systems. \emph{Journal of Automated Reasoning} 64(3):533--554, 2020.}
+\refitem{DT}{M.~J.~H. Heule. dpr-trim, a checker for DPR proofs. \url{https://github.com/marijnheule/dpr-trim}.}
+\refitem{LL}{H.~Ristov. LockLab working papers 03, 07 and 09. \site{research-papers/README.md}{\texttt{research-papers/}}.}
+\end{document}

@@ -1,0 +1,10 @@
+case,n,m,status,nodes,repairs,lines,rup,rat,pr,ours,dpr_trim
+Paper 08 S_1^-,14,77,UNSAT,1,2,5,3,0,2,VERIFIED,VERIFIED
+Paper 08 S_4^-,38,245,UNSAT,1,2,5,3,0,2,VERIFIED,VERIFIED
+Paper 08 S_8^-,70,469,UNSAT,1,2,5,3,0,2,VERIFIED,VERIFIED
+Paper 08 S_15^-,126,861,UNSAT,1,2,5,3,0,2,VERIFIED,VERIFIED
+Paper 08 S_31^-,254,1757,UNSAT,1,2,5,3,0,2,VERIFIED,VERIFIED
+Paper 08 S_1^+,14,76,SAT,1,2,3,1,0,2,valid prefix,
+Paper 08 S_15^+,126,860,SAT,1,2,3,1,0,2,valid prefix,
+"Study 41, pairs first",39,37,UNSAT,1,18,21,3,0,18,VERIFIED,VERIFIED
+"Study 41, core first",39,37,UNSAT,1,18,21,3,0,18,VERIFIED,VERIFIED

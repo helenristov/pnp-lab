@@ -82,6 +82,22 @@ A connected strict 3-CNF formula on nine variables can have 341 or 352 satisfyin
 
 **[Read the PDF](10/LockLab-10-Sharp-Gaps.pdf)** · [LaTeX](10/LockLab-10-Sharp-Gaps.tex) · [Verification files](10/checks/) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/10/LockLab-10-Source-and-Verification.zip)
 
+## 11 · [Checkable certificates for a repair-based SAT engine](11/)
+
+**Helena Ristov** · Working paper pending independent review · 28 December 2026 · 5 pages
+
+Can a "no solution" answer from LockLab be checked by tools outside LockLab? A proof-logging build of the existing Native engine writes every UNSAT answer as a standard DPR proof, with each repair as one propagation-redundant line. No new solver is involved; the paper lists the four engine features the logging build switches off. Two independent checkers verified proofs for all 1,025 benchmark UNSAT cases, and 1,008 of them are shorter than the stored Glucose proofs.
+
+**[Read the PDF](11/LockLab-11-Checkable-Certificates.pdf)** · [Results and supporting notes](11/) · [LaTeX](11/LockLab-11-Checkable-Certificates.tex) · [Scripts and data](../research-notes/repair-proofs/)
+
+## 12 · [Toward lower bounds for propagation redundancy without new variables](12/)
+
+**Helena Ristov** · Working paper pending independent review · 28 December 2026 · 12 pages
+
+Exponential size for narrow PR refutations of random parity systems. Proving superpolynomial lower bounds for PR without new variables (PR⁻) is an open problem. The paper extends a recent SPR⁻ lower bound to PR steps: on random 4-regular 3-XOR systems, every refutation that keeps the input clauses and whose non-RUP PR clauses have width at most (ln *n*)/25 − 2 needs 2<sup>Ω(*n*)</sup> lines. The bound is asymptotic and does not cover wider clauses.
+
+**[Read the PDF](12/LockLab-12-Toward-PR-Lower-Bounds.pdf)** · [Results and supporting notes](12/) · [LaTeX](12/LockLab-12-Toward-PR-Lower-Bounds.tex) · [Proof notes and checks](../research-notes/repair-proofs/)
+
 ## Additional research and verification
 
 - [Research Note 47 · One easy family with three restricted costs](../research-notes/LockLab-Note-47.pdf) — conditional on Paper 04; combines the restricted representation, resolution and specified search-tree costs on an immediately satisfiable family.
