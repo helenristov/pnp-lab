@@ -109,7 +109,7 @@ The foundational algorithms and earlier implementations remain available for rep
 
 **Working paper 03** · [How LockLab Unified and Native were built (PDF)](research-papers/03/LockLab-Unified-and-Native.pdf) · [Notes and verification](research-papers/03/)
 
-**Working paper 04** · [Easy model recovery and hard first substitutions in 3-CNF (PDF)](research-papers/04/LockLab-First-Substitutions.pdf) · [Notes and verification](research-papers/04/)
+**Working paper 04** · [Easy model recovery and hard first substitutions in 3-CNF (PDF)](research-papers/04/LockLab-First-Substitutions.pdf) · [Notes and verification](research-papers/04/) · [Related Note 47](#research-notes)
 
 **Working paper 05** · [Model counts, affine compression and P versus NP (PDF)](research-papers/05/LockLab-Model-Counts-and-Affine-Compression.pdf) · [Notes and verification](research-papers/05/)
 
@@ -127,11 +127,15 @@ The foundational algorithms and earlier implementations remain available for rep
 
 > **Which solution counts are possible?** A connected strict 3-CNF formula on nine variables can have 341 or 352 satisfying assignments, but no count in between. The paper proves a sharp gap for every $n \ge 8$ and classifies all formulas attaining the lower endpoint.
 
-**Research Note 47** · [One easy family with three restricted costs (PDF)](research-notes/LockLab-Note-47.pdf) · [LaTeX](research-notes/LockLab-Note-47.tex) · [Source and original edition](research-notes/LockLab-Note-47-Source.zip) · *Pending independent review*. Conditional on Paper 04, a family with an immediate satisfying assignment has linear affine representation costs, an exponential resolution proof requirement for a forced literal and exponential search under one specified policy. No unrestricted SAT lower bound follows.
-
 **Independent benchmark replay** · [R30 verification](research-supplements/r30/) · [Original verification package](research-supplements/r30/LockLab-R30-Independent-Verification.zip) · *Pending independent review*. Four contributed instances were checked against exhaustive assignments; both SCC solvers and checker backends certified the three SAT and one UNSAT decisions on the pinned pre-snapshot revision.
 
 **[Historical research supplements](research-supplements/)** · Original intermediate reports, proof sources and verification archives · [Open the interactive research hub](https://helenristov.github.io/pnp-lab/) · [Original HTML files](research-supplements/paper-09/).
+
+### Research notes
+
+[Browse all research notes](research-notes/README.md)
+
+**Research Note 47** · [One easy family with three restricted costs (PDF)](research-notes/LockLab-Note-47.pdf) · [LaTeX](research-notes/LockLab-Note-47.tex) · [Source and original edition](research-notes/LockLab-Note-47-Source.zip) · *Pending independent review*. Conditional on Paper 04, a family with an immediate satisfying assignment has linear affine representation costs, an exponential resolution proof requirement for a forced literal and exponential search under one specified policy. No unrestricted SAT lower bound follows.
 
 ### Potentially original contributions
 
