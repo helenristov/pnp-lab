@@ -396,8 +396,125 @@ The columns show which outcomes each method can certify on a qualifying componen
 | **6. Clause–variable matching** | Yes | **No** | Each clause can be assigned a distinct variable that occurs in it. This includes some sparse 3-SAT formulas. | A bipartite matching covering all clauses lets Frontier set each matched variable to satisfy its assigned clause. An incomplete matching leaves the decision open. |
 | **7. Bounded variable elimination** | Yes | Yes | The greedy elimination order stays within the configured limits. The tested banded 3-SAT families are examples. | Davis–Putnam resolution eliminates variables. An empty clause proves UNSAT. If elimination finishes consistently, reverse the steps to reconstruct a model. Exceeding a limit makes the method decline. |
 
+#### Worked examples · SAT witnesses and UNSAT certificates
+
+Each example shows what the named method can establish when applied directly. In a full run, simplification or an earlier recognizer may settle the same input first. A displayed literal on its own is a unit clause.
+
 <details>
-<summary><strong>Why matching can certify SAT but cannot certify UNSAT · Hall’s marriage theorem</strong></summary>
+<summary><strong>1. 2-SAT · Follow the implication paths</strong></summary>
+
+**Rule.** Each clause $a \lor b$ contributes the edges $\neg a \to b$ and $\neg b \to a$. A binary formula without empty clauses is unsatisfiable exactly when some variable and its negation belong to the same strongly connected component. The graph check takes linear time in the number of variables and clauses.
+
+**SAT.** Consider
+
+$$
+B=(x\lor y)\land(\neg x\lor y)\land(x\lor\neg y).
+$$
+
+The assignment $x=y=1$ satisfies all three clauses. An independent checker can verify it by substitution.
+
+**UNSAT.** Add $\neg x\lor\neg y$. Now the graph contains both paths
+
+$$
+x\to y\to\neg x
+\qquad\text{and}\qquad
+\neg x\to y\to x.
+$$
+
+Assuming $x$ forces a contradiction, so the checker can accept $\neg x$ as a derived unit. Propagating that unit forces $x$ too, proving the empty clause.
+
+</details>
+
+<details>
+<summary><strong>2. Horn and dual Horn · Propagate forced values</strong></summary>
+
+**Rule.** A Horn clause has at most one positive literal. For example, $\neg x\lor\neg y\lor z$ means $(x\land y)\to z$. Propagate units until a conflict occurs or no new value is forced. In the latter case, setting every remaining variable false gives a Horn model. Complementing all variables gives the dual Horn rule, with remaining variables set true.
+
+| Form | SAT example and witness | Change that proves UNSAT |
+|---|---|---|
+| Horn | $x\land y\land(\neg x\lor\neg y\lor z)$ forces $x=y=z=1$. | Add $\neg z$. The first two units force $z$, contradicting the new unit. |
+| Dual Horn | $\neg x\land\neg y\land(x\lor y\lor\neg z)$ forces $x=y=z=0$. | Add $z$. The first two units force $\neg z$, contradicting the new unit. |
+
+In both refutations, unit propagation alone verifies the contradiction. Each variable needs to be fixed at most once.
+
+</details>
+
+<details>
+<summary><strong>3. Renamable Horn · Find one consistent sign change</strong></summary>
+
+**Rule.** Give each variable a Boolean flip indicator. For each pair of literals in a clause, forbid the choice of flips that would make both positive. These pairwise conditions form a 2-SAT problem. One satisfying choice of flips converts the entire component to Horn form.
+
+**SAT.** Start with
+
+$$
+(x\lor y\lor z)\land(\neg x\lor\neg z\lor\neg w)\land\neg x\land\neg y.
+$$
+
+Set $u=\neg x$ and $v=\neg y$. The renamed formula is
+
+$$
+(\neg u\lor\neg v\lor z)\land(u\lor\neg z\lor\neg w)\land u\land v.
+$$
+
+Each clause now has at most one positive literal. The units force $u=v=z=1$. Choose $w=0$ and undo the flips to obtain $(x,y,z,w)=(0,0,1,0)$.
+
+**UNSAT.** Add $\neg z$ to the original formula. The units $\neg x,\neg y$ force $z$ in the first clause, contradicting $\neg z$. The checker can replay that conflict on the original input. If the auxiliary 2-SAT problem itself fails, that proves only that no Horn renaming exists.
+
+</details>
+
+<details>
+<summary><strong>4. LockLab binary coverage · Recover a binary formula from triples</strong></summary>
+
+**Rule.** For a binary clause $C$, define the pair of triples
+
+$$
+T(C)=(C\lor z)\land(C\lor\neg z).
+$$
+
+If $C$ is true, both triples hold. If $C$ is false, the pair requires both values of $z$. Thus $T(C)$ is equivalent to $C$ for either value of $z$.
+
+**SAT.** Take the six triples
+
+$$
+T(x\lor y)\land T(\neg x\lor y)\land T(x\lor\neg y).
+$$
+
+Their three binary clauses give the formula $B$ from example 1. The assignment $(x,y,z)=(1,1,0)$ satisfies all six triples.
+
+**UNSAT.** Add the two triples $T(\neg x\lor\neg y)$. Resolving each pair on $z$ recovers the four binary clauses from the contradiction in example 1. A checker can verify each binary clause by setting both of its literals false and propagating the resulting $z,\neg z$ conflict.
+
+This example uses direct coverage. For an uncovered triple, [Paper 06](research-papers/06/) tests whether the binary candidate implies it by adding three temporary units and running another 2-SAT check.
+
+</details>
+
+<details>
+<summary><strong>5. Affine constraints · Add parity equations to expose a contradiction</strong></summary>
+
+**Rule.** Over $\mathrm{GF}(2)$, addition is XOR, so $a\oplus a=0$. Frontier checks the allowed assignments of each small clause group and uses Gaussian elimination on the resulting equations. For example, $x\oplus y\oplus z=0$ excludes the four odd-parity rows and is encoded by
+
+$$
+\begin{aligned}
+&(x\lor y\lor\neg z)\land(x\lor\neg y\lor z)\\
+&{}\land(\neg x\lor y\lor z)\land(\neg x\lor\neg y\lor\neg z).
+\end{aligned}
+$$
+
+**SAT.** Consider the system
+
+$$
+x\oplus y\oplus z=0,\qquad
+x\oplus y\oplus w=1,\qquad
+z\oplus w=1.
+$$
+
+The assignment $(x,y,z,w)=(0,0,0,1)$ satisfies all three equations. Adding the first two equations cancels $x$ and $y$ and yields the third.
+
+**UNSAT.** Replace the last equation with $z\oplus w=0$. Adding all three equations now yields $0=1$. The checker verifies that the cited clauses imply each equation, then checks the cancellation. This gives a refutation without enumerating the full solution space.
+
+</details>
+
+<details>
+<summary><strong>6. Clause–variable matching · Why Hall’s theorem gives a SAT-only test</strong></summary>
 
 Build a bipartite graph with one vertex for each clause on the left and one for each variable on the right. Connect a clause to every variable it contains, regardless of sign.
 
@@ -425,6 +542,30 @@ Take $S$ to be all four clauses. Its neighbors are $x$, $y$ and $z$, so $|N(S)| 
 Yet **setting $z$ to true satisfies every clause**, whatever values $x$ and $y$ take. A single variable can satisfy several clauses at once. Matching requires a distinct variable for each.
 
 This is a mathematical limitation of the matching criterion. Even a maximum matching that leaves a clause uncovered establishes only that no covering matching exists. [Frontier’s matching check](solvers/frontier/recognizers.py) therefore declines and lets the pipeline try another method.
+
+</details>
+
+<details>
+<summary><strong>7. Bounded elimination · Resolve away one variable at a time</strong></summary>
+
+**Rule.** Eliminating $x$ pairs each clause containing $x$ with each clause containing $\neg x$. Keep the clauses that omit $x$ and replace the pairs by their non-tautological resolvents. For one pair, with $A,B$ independent of $x$,
+
+$$
+\exists x\,[(x\lor A)\land(\neg x\lor B)]\equiv A\lor B.
+$$
+
+**SAT.** Form all eight triples obtained by choosing one sign for each of $x,y,z$, then omit $x\lor y\lor z$. Every remaining triple contains a negative literal. The assignment $(0,0,0)$ satisfies all seven. After elimination, Frontier reconstructs a witness in reverse order and checks the original clauses.
+
+**UNSAT.** Restore the missing triple. Eliminating $x$ leaves all four sign choices on $y,z$:
+
+$$
+(y\lor z),\quad(y\lor\neg z),\quad
+(\neg y\lor z),\quad(\neg y\lor\neg z).
+$$
+
+Eliminating $y$ gives the units $z$ and $\neg z$. Resolving them gives the empty clause. Each step can be checked by unit propagation after negating the proposed resolvent.
+
+The configured limits below bound the work. If a limit is reached before a decision, the method declines.
 
 </details>
 
