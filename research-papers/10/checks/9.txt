@@ -1,0 +1,14 @@
+n 9 total normalized connected unions 1452
+341 180
+342 0
+343 0
+344 0
+345 0
+346 0
+347 0
+348 0
+349 0
+350 0
+351 0
+352 510
+other lower endpoint shapes 0

@@ -74,6 +74,14 @@ The revised paper adds Studies 30–42, including 40A and 40B. It proves termina
 
 **[Read the PDF](09/LockLab-09-Production-Correctness.pdf)** · [LaTeX](09/LockLab-09-Production-Correctness.tex) · [Study reports and verification packages](09/LockLab-09-Source-Index.md) · [Regression and performance data](../solvers/scc/tests/snapshots/README.md)
 
+## 10 · [Sharp Gaps in the Model-Count Spectrum of Connected 3-CNF Formulas](10/)
+
+**Helena Ristov** · Working paper pending independent review · 27 December 2026 · 12 pages
+
+A connected strict 3-CNF formula on nine variables can have 341 or 352 satisfying assignments, but no count in between. The paper proves a sharp gap for every $n \ge 8$ and classifies all formulas attaining the lower endpoint.
+
+**[Read the PDF](10/LockLab-10-Sharp-Gaps.pdf)** · [LaTeX](10/LockLab-10-Sharp-Gaps.tex) · [Verification files](10/checks/) · [Download source and checks](https://raw.githubusercontent.com/helenristov/pnp-lab/main/research-papers/10/LockLab-10-Source-and-Verification.zip)
+
 ## Additional research and verification
 
 - [Research Note 47 · One easy family with three restricted costs](../research-notes/LockLab-Note-47.pdf) — conditional on Paper 04; combines the restricted representation, resolution and specified search-tree costs on an immediately satisfiable family.

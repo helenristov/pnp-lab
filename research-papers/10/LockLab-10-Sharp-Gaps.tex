@@ -1,0 +1,396 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={Sharp Gaps in the Model-Count Spectrum of Connected 3-CNF Formulas},
+  pdfsubject={Working paper 10 pending independent review, 27 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Sharp gaps in connected 3-CNF}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 10 pending independent review\enspace $\cdot$ \enspace 27 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\cert}{\texttt{verify.py}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\stargraph}[1]{K_{1,#1}}
+\newcommand{\nodeat}[3]{\put(#1,#2){\color{accent}\circle*{5}}\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand{\paperfive}{\href{https://github.com/helenristov/pnp-lab/blob/c20f4ca20714a6c270fdad7990398c76aca74383/research-papers/05/LockLab-Model-Counts-and-Affine-Compression.pdf}{Paper 05}}
+\begin{document}
+\thispagestyle{opening}
+\pdfbookmark[1]{Sharp Gaps in the Model-Count Spectrum of Connected 3-CNF Formulas}{title}
+\begin{center}
+{\color{navy}\LARGE\bfseries Sharp Gaps in the Model-Count Spectrum\\[4pt]of Connected 3-CNF Formulas\par}
+\vspace{8pt}
+{\large Helena Ristov\par}
+\vspace{4pt}
+{\small\itshape LockLab \enspace$\cdot$\enspace Working paper 10 \enspace$\cdot$\enspace Pending independent review\par}
+{\small 27 December 2026}
+\end{center}
+\begin{quotation}\small
+\textbf{Abstract.} Which counts of satisfying assignments can occur immediately below density $11/16$? For connected strict 3-CNF on $n\ge8$ occurring variables, the largest count below that threshold is $21\cdot 2^{n-5}+5$. We classify all formulas attaining this count. Up to symmetries there is one type for $n\ge9$ and exactly two for $n=8$. The proof tracks faces excluded by clauses and reduces the extremal case to a graph on a single slice. Two implementations check the nine-variable gap, and a connected enumeration checks the full classification through twelve variables.
+\end{quotation}
+\section{The gap and its extremizers}
+Each clause contains exactly three literals on distinct variables. Every variable occurs. The bipartite incidence graph joins clauses to their variables and must be connected. Signs are unrestricted. We identify formulas up to permutations of variables, complementation of coordinates, clause order and repeated clauses. Write $M(F)$ for the number of satisfying assignments on the $n$ named variables and $\mathcal S_n$ for the set of such counts.
+
+For a simple graph $G$ on $n-1$ vertices without isolates, put
+\[
+ F_G=\bigwedge_{ij\in E(G)}(g\vee x_i\vee x_j).
+\]
+Here $g$ is a new common variable. Write $\sqcup$ for disjoint union.
+\begin{theorem}[Sharp gap and complete lower-endpoint classification]\label{thm:gap}
+For $n\ge8$ and $t=2^{n-5}$,
+\[
+ \boxed{\mathcal S_n\cap[21t+5,22t]=\{21t+5,22t\}.}
+\]
+Every formula at $21t+5$ is equivalent under the stated symmetries to $F_G$ for $G=\stargraph{2}\sqcup\stargraph{n-5}$ or, only when $n=8$, for $G=\stargraph{2}\sqcup K_2\sqcup K_2$. Both listed types attain the bound whenever specified.
+\end{theorem}
+The gap and the classification from nine variables onward first appeared in LockLab \paperfive~\cite{LL}. This paper gives a self-contained proof, resolves the eight-variable equality cases and adds a second enumeration.
+\newpage
+\section{Constructions and the role of connectivity}\label{sec:sharp}
+When $g=1$, every assignment to the remaining variables satisfies $F_G$. When $g=0$, the vertices assigned zero must form an independent set of $G$. Writing $i(G)$ for the number of independent sets including the empty set gives
+\[
+ M(F_G)=2^{n-1}+i(G),\qquad
+ i(G_1\sqcup G_2)=i(G_1)i(G_2).
+\]
+A star with $r$ leaves allows every subset of leaves, plus the center alone. The two stars in Theorem~\ref{thm:gap} therefore give
+\[
+ 2^{n-1}+(2^2+1)(2^{n-5}+1)=21t+5.
+\]
+At eight variables the second construction gives $128+5\cdot3\cdot3=173$. Its four distinct clauses distinguish it from the five-clause two-star formula.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(404,83)
+\color{navy}\linethickness{.95pt}
+\put(12,48){\line(1,0){60}}\put(130,48){\line(-1,1){24}}\put(130,48){\line(-1,-1){24}}\put(130,48){\line(1,0){34}}
+\put(230,48){\line(1,0){60}}\put(316,48){\line(1,0){28}}\put(364,48){\line(1,0){28}}
+\multiput(12,48)(30,0){3}{\color{accent}\circle*{6}}
+\multiput(230,48)(30,0){3}{\color{accent}\circle*{6}}
+\nodeat{106}{72}{}\nodeat{106}{24}{}\nodeat{130}{48}{}\nodeat{164}{48}{}
+\nodeat{316}{48}{}\nodeat{344}{48}{}\nodeat{364}{48}{}\nodeat{392}{48}{}
+\put(90,5){\makebox(0,0){\small Two stars \quad $5\cdot9=45$}}
+\put(310,5){\makebox(0,0){\small One star and two edges \quad $5\cdot3^2=45$}}
+\end{picture}
+
+\small\color{slate}Figure 1. The two graphs at $n=8$. Adding the same literal $g$ to every edge makes each formula connected, even though its graph $G$ is disconnected.
+\end{center}
+\heading{Upper endpoint}
+Use $g\vee u\vee x_i$ for every remaining variable $x_i$, and add $g\vee u\vee\neg x_1$. Together these enforce $g\vee u$. Add $g\vee x_1\vee x_2$. The two slices contribute $2^{n-1}$ and $3\cdot2^{n-4}$, giving $22t$. This construction uses every variable syntactically, although some are inessential to the final Boolean function.
+
+\heading{The nine-variable test}
+The lower construction gives $256+5\cdot17=341$ and the upper one gives $352$. Three disjoint positive clauses give $7^3=343$. Thus dropping connectivity admits a count strictly between the two endpoints.
+
+\heading{Size of the gap}
+The number of excluded integers is $t-6$. The difference in endpoint densities is $1/32-5/2^n$. It tends to $1/32$ as $n$ grows. These statements refer to the interval immediately below $11/16$ and do not classify the entire spectrum.
+\newpage
+\section{Counting the assignments excluded by clauses}\label{sec:lemmas}
+A clause excludes a face of the Boolean cube. That face fixes its three variables to their falsifying values. For a formula on \(d\) variables, write \(D\) for the union of all excluded faces in this proof, and put
+\[
+              H_d=2^{d-2},\qquad E_d=|D|-H_d .
+\]
+A \emph{pair face} \(P\) fixes two coordinates. All excluded faces lie in \(P\) exactly when every clause contains the corresponding two literals with matching signs. In that case the clauses reduce on \(P\) to unit requirements on all other variables. At most one point in \(P\) survives, since every variable occurs in the prefix under consideration.
+
+\subsection{A connected ordering}
+Start with a single clause. Until every variable appears, choose a clause meeting the covered variables and introducing \(k=1\) or \(2\) new variables. Connectivity guarantees such a choice and keeps each chosen prefix connected. Defer all other clauses until the end. They can only increase the excluded set.
+
+Let \(T\) consist of the old assignments matching the new clause's \(3-k\) fixed old coordinates. Each excluded old assignment has \(2^k\) excluded extensions. Each point of \(T\setminus D\) contributes one further exclusion. Consequently
+\begin{equation}\label{eq:step}
+ \begin{aligned}
+ |D'|&=2^k|D|+|T\setminus D|,\\
+ E'_{d+k}&=\begin{cases}
+ E_d+|D\setminus T| & k=1,\\
+ H_d+3E_d+|D\setminus T| & k=2.
+ \end{cases}
+ \end{aligned}
+\end{equation}
+Here \(|T|\) equals \(H_d\) or \(2H_d\), respectively. Since \(E_3=-1\) and \(H_d\ge2\), induction gives \(E_d\ge-1\) throughout, including after deferred clauses.
+
+\subsection{Intersections with a fixed pair}
+If a clause face \(B\) is not contained in a pair face \(P\), the possibilities follow by counting the free coordinates in their intersection.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Relation to the fixed pair & \(|B\setminus P|\) in dimension \(d\) & At \(d=n\)\\
+\midrule
+One matching coordinate, other absent & \(2^{d-4}\) & \(2t\)\\
+Neither coordinate present & \(3\cdot2^{d-5}\) & \(3t\)\\
+A conflicting coordinate & \(2^{d-3}\) & \(4t\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We will use one more elementary bound. If a clause face contains any point outside \(P\cup B\), then it contains at least \(2^{n-5}=t\) such points. Fix its own three coordinates and one coordinate witnessing nonmembership in each of \(P\) and \(B\). The chosen point ensures consistency, and at most five coordinates have been fixed.
+\newpage
+\section{Reducing the problem to one final variable}
+We first bound the number of excluded assignments when the clauses have no common signed pair. The estimate controls both possible sizes of the last introducing step.
+
+\begin{lemma}\label{lem:old}
+On \(d\ge5\) occurring variables, a connected strict 3-CNF without a common signed pair satisfies \(E_d\ge2^{d-4}-3\).
+\end{lemma}
+\begin{proof}
+At \(d=5\) this is \(E_5\ge-1\). For larger \(d\), consider the final introducing clause of Section~\ref{sec:lemmas}. If \(k=2\), equation~\eqref{eq:step} gives \(E_d\ge H_{d-2}-3\), as required.
+
+If \(k=1\), its old face \(T\) fixes a pair. If the preceding prefix lacks a common pair, induction gives \(E_{d-1}\ge2^{d-5}-3\). Some old face contributes at least \(2^{d-5}\) outside \(T\). Adding the two bounds proves the claim.
+
+If the old prefix has a pair face \(P\ne T\), at most half of \(P\) lies in \(T\). All but at most one point of \(P\) are excluded. Hence \(E_d\ge-1+2^{d-4}-1\). If \(P=T\), the prefix after the introducing clause still has that common pair. A deferred clause must extend outside it, adding at least \(2^{d-4}\) to an excess already at least \(-1\).
+\end{proof}
+
+\subsection{The narrow interval to analyze}
+To prove the upper bound and identify equality, suppose \(21t+5\le M<22t\). Since \(2^n=32t\), the equivalent conditions on the final excluded set are
+\begin{equation}\label{eq:budget}
+           10t<|D_{\rm final}|\le11t-5,\qquad 2t<E_n\le3t-5 .
+\end{equation}
+Consider the last introducing step. Write \(d=n-k\) and \(D\) for its old excluded set. When comparing faces on different cubes, extend the old ones by allowing both values of each new coordinate.
+
+\heading{If the old prefix has a common pair}
+The lifted pair face \(P\) has \(8t\) points, with at most \(2^k\le4\) still allowed. Some clause \(B\) must extend outside \(P\). It can add only \(2t\) outside, since \(8t-4+3t>11t-5\). Thus \(|P\cup B|=10t\), of which all but at most four points are excluded. To exceed \(10t\), a further clause must add points outside this union. It adds at least \(t\), contradicting~\eqref{eq:budget}.
+
+\heading{If two variables are introduced}
+Without a common pair, Lemma~\ref{lem:old} and~\eqref{eq:step} give
+\[
+ E_n\ge2t+3(t/2-3)=(3t-5)+(t/2-4).
+\]
+This is impossible for \(n\ge9\), and only equality can occur at \(n=8\).
+\newpage
+\section{The three slices outside the last pair}
+It remains to analyze \(k=1\) with no common pair in the old prefix. The old cube has \(d=n-1\) variables. Write \(P\) for the pair face fixed by the last introducing clause. Let
+\[
+             w=|D\setminus P|,\qquad m=|P\setminus D|.
+\]
+Inside the lifted \(P\), exactly one extension of each of these \(m\) old allowed points survives the new clause. Outside \(P\), each old exclusion doubles. Hence \(E'_n=2w-m\). Since \(E_d=w-m\), Lemma~\ref{lem:old} and the final budget imply
+\begin{equation}\label{eq:w}
+ w-m\ge t-3,\qquad 2w-m\le3t-5,\qquad w\le2t-2 .
+\end{equation}
+
+Flip coordinates so that \(P\) fixes the first two bits to \(00\). The remaining \(n-3\) old bits form a cube of size \(4t\). There are three slices outside \(P\), indexed by \(01,10,11\). An old clause with a conflicting fixed bit would exclude \(2t\) points outside \(P\), impossible. Therefore an old face not contained in \(P\) has just two possible forms.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.42\linewidth}ccc@{}}
+\toprule
+Old face & Slice \(01\) & Slice \(10\) & Slice \(11\)\\
+\midrule
+Matches the first bit only & \(t\) & 0 & 0\\
+Matches the second bit only & 0 & \(t\) & 0\\
+Avoids both bits & \(t/2\) & \(t/2\) & \(t/2\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subsection{A clause avoiding both bits}
+Two different faces of the last type would exclude at least \(3t/4\) per slice, since distinct equal-sized coordinate faces intersect in at most half their size. This would give \(w\ge9t/4\). One such face together with either of the first two types gives \(w\ge t+t/2+t/2=2t\). Thus if a clause avoids both bits, it is the only distinct old face outside \(P\), and \(w=3t/2\).
+
+Every remaining old bit outside that triple occurs in a clause containing the pair, so it is fixed within \(P\). At least one variable of the triple also occurs in such a clause by connectivity of the old prefix. At most two coordinates are then free, so \(m\le4\). This gives \(2w-m\ge3t-4\), contradicting~\eqref{eq:w}.
+
+\subsection{A graph on the remaining old bits}
+Only one of the first two types can occur, since they contribute in disjoint slices and \(w<2t\). At least one occurs, since the old prefix has no common pair. Interchange the first two coordinates if needed to use slice \(01\). Each contributing face fixes two of the remaining bits. The resulting pairs must have consistent signs wherever they share a coordinate, or two faces would be disjoint and contribute \(2t\). Flip these coordinates so that each pair forbids \(00\). We obtain a simple graph with the pairs as edges.
+\newpage
+\section{Graph cases and the sharp bound}\label{sec:star}
+In slice \(01\), \(w\) counts assignments whose zero-valued vertices contain an edge. Inside \(P\), the \(m\) surviving old assignments must avoid all such edges and satisfy the unit requirements from pair clauses. Every vertex outside the edges is fixed by such a unit because it occurs in the old prefix.
+
+\subsection{Two disjoint edges}
+Two disjoint edges exclude a fraction \(1-(3/4)^2=7/16\) of the slice, giving \(7t/4\) points. Any third distinct edge adds at least \(t/4\). Set its endpoints to zero and choose on each original edge one endpoint outside the third edge to be one. This fixes at most four bits and gives points missed by the first two edges. Thus no third edge can occur, by~\eqref{eq:w}.
+
+With exactly the two disjoint edges, \(m\le3^2=9\). Hence
+\[
+                   E'_n=2w-m\ge 7t/2-9=(3t-5)+(t/2-4).
+\]
+As before, only a tie at \(n=8\) remains possible.
+
+\subsection{Pairwise intersecting edges}
+A pairwise intersecting family of edges is either a star or a triangle. Indeed, given edges \(ab,ac\), an edge missing \(a\) must be \(bc\), and no fourth distinct edge meets all three. A triangle excludes half the slice by requiring at least two zeros among three vertices for exclusion. This gives \(w=2t\), impossible.
+
+A single edge gives \(w=t\), hence \(m\le3\) by~\eqref{eq:w}. Immediately after the final introducing clause the excluded set lies in \(P\cup B\), where \(B\) is the one exceptional face. The union has size \(10t\), with at most three points still allowed. Adding any point outside it costs at least \(t\) by Section~\ref{sec:lemmas}. This contradicts~\eqref{eq:budget}.
+
+\subsection{A star with at least two leaves}
+Let \(s\ge2\) be the number of leaves and put \(x=2^s\). Exclusion requires a zero center and at least one zero leaf. Thus \(w=2t-2t/x\). Inside \(P\), either the center is one with arbitrary leaves, or all leaves are one with a zero center. Therefore \(m\le x+1\). From \(w\le2t-2\) we get \(4\le x\le t\). Subtracting the target excess gives the key inequality
+\[
+ \boxed{E_n-(3t-5)\ \ge\ 4t-4t/x-(x+1)-(3t-5)
+                  =\frac{(x-4)(t-x)}{x}\ \ge\ 0 .}
+\]
+This proves the exclusion. In every possible case under~\eqref{eq:budget} we have \(E_n=3t-5\), so \(|D_{\rm final}|=11t-5\) and \(M=21t+5\). For \(n\ge9\) equality requires the star case, \(x=4\) or \(x=t\), and \(m=x+1\).
+
+\heading{Specializing the calculation to nine variables}
+Here \(t=16\) and \(H_9=128\). A count of 342 through 351 would exclude 161 through 170 points, giving \(33\le E_9\le42\). The bound above forces \(E_9\ge43\) once more than 160 points are excluded within the stated budget. The next possible excluded count is therefore at least \(128+43=171\).
+\newpage
+\section{Equality in the three surviving cases}\label{sec:equality}
+Any remaining case has exhausted the final budget. Thus a deferred clause cannot remove a model. We first classify the prefix through the last introduction.
+
+\subsection{The star case in every dimension}
+Equality in the factored inequality forces $x=4$ or $x=t$ and $m=x+1$. The first pair bit is the common literal $g$. The exceptional edges form a star with $s=2$ or $s=n-5$ leaves. All $2^s+1$ assignments of that star survive inside $P$. Each of its bits varies among those assignments. Hence no pair clause pins any star bit. Each remaining old bit off the pair must occur in a pair clause and receives one consistent requirement. The new bit supplies another leaf. After sign normalization the second pair bit centers a star with $n-3-s$ leaves, giving the first graph of Theorem~\ref{thm:gap}.
+
+\subsection{Two disjoint edges at eight variables}
+Equality requires $m=9$. All nine independent choices on the two edges must survive. No endpoint can be pinned. The fifth old bit outside the pair must be pinned, and the introducing clause pins the new bit on $P$. Thus the second pair bit centers a two-leaf star alongside the two disjoint edges. The first bit supplies $g$.
+
+\subsection{Two fresh variables at eight variables}
+Now $d=6$, $H_6=16$ and $E_8=19$. The recurrence gives
+\[
+ 19=16+3E_6+|D\setminus T|,\qquad E_6\ge1.
+\]
+Consequently $E_6=1$ and $D\subseteq T$. Every old clause shares the signed bit defining $T$ since its whole forbidden face lies there. Normalize it to $g$. On $g=0$ the old formula becomes a signed binary formula covering five variables with $32-(16+1)=15$ models. The next lemma identifies it. The introducing clause contributes a disjoint edge on the two new bits, again giving the second graph.
+
+\subsection{Why no deferred clause can alter the description}
+In a normalized positive prefix, take any implied signed triple. Set precisely its positive variables to zero, and every other bit to one. This falsifies the proposed triple. If it has a negative literal there are fewer than three zeros, so the prefix is satisfied, a contradiction. With three zeros the only possible violated prefix clause has those exact three variables. Hence every implied strict triple duplicates a prefix clause. This also proves that distinct normalized constructions cannot be disguised by redundant clauses.
+\newpage
+\section{The exceptional five-variable slice}
+\begin{lemma}\label{lem:five}
+A conjunction of signed binary clauses, each on two distinct variables, using all five variables and admitting exactly fifteen models, is a two-leaf star and a disjoint edge up to coordinate flips, relabeling and duplicate clauses.
+\end{lemma}
+\begin{proof}
+Form the simple graph of supports. Choose an inclusion-minimal edge cover and retain one signed clause on each chosen edge. Every edge of the cover has a degree-one endpoint, since otherwise the edge could be removed. Each component is a star. Indeed two adjacent vertices of degree at least two would violate this condition, and any two such vertices in a component would yield an adjacent pair along a shortest path. With five vertices and no isolates the possibilities are a four-leaf star, or a two-leaf star and an edge.
+
+In the four-leaf case let $a$ be the number of clauses with the center positive. Fixing the center in the two possible ways gives $2^a+2^{4-a}$ models. Mixed signs give at most ten, too few. Otherwise normalize all four clauses to be positive. There are seventeen models. In the slice where the center is one, the four leaves are free. Any extra clause on two leaves removes at least four models in this slice. An extra clause using the negative center removes eight. A new clause with the positive center and a negative leaf removes only the unique model with center zero, and any further clauses of this kind remove that same model. Thus no selection leaves fifteen models.
+
+In the second case opposite signs at the center give four assignments on the star, hence twelve in total. Consistent signs allow five, giving exactly fifteen in total. Normalize the signs by flipping variables. Any additional binary clause must be implied. As for triples, falsify it by setting just its positive variables to zero. This violates a positive binary clause only if it coincides with the proposed one. All remaining clauses are duplicates.
+\end{proof}
+
+\heading{Completion of Theorem~\ref{thm:gap}}
+The lemma settles the last case of Section~\ref{sec:equality}. The earlier bounds exclude the open interval, the two endpoint constructions establish sharpness, and the equality cases exhaust the possibilities. Both graph types at eight variables occur. From nine onward both exceptional inequalities are strict. \hfill$\square$
+
+\begin{corollary}
+The number of lower-endpoint model sets on $n\ge9$ labeled variables, before any normalization, is
+\[
+ 2^n n(n-1)(n-2)\binom{n-3}{2}.
+\]
+\end{corollary}
+\begin{proof}
+Choose the common variable, the ordered centers and the two small-star leaves. The centers have different degrees. Choose a sign on every variable. The implied-clause argument recovers the distinct signed clauses from the model set, so there is no overcount.
+\end{proof}
+\newpage
+\section{First check: the anchored nine-variable census}
+We reran the original C++20 program from \paperfive. Each of the \(\binom93 2^3=672\) clause faces contains 64 of the 512 assignments. Fix the face \(x_1=x_2=x_3=0\). A permutation of variables and flips of coordinates carry any selected input face to it, preserving model count and connectivity. The normalization preserves all attainable counts but does not give one representative per symmetry class.
+
+\subsection{Exhaustive coverage}
+Start with just the fixed face as a union. For each of the 672 faces, keep every existing union and also its union with that face when the result contains at most 171 points. Merge equal sets by comparing all 512 bits. By induction this covers every union containing the fixed face with \(M\ge341\), since a partial union cannot exceed its final size.
+
+For each union \(D\), take all faces contained in \(D\). Together they still have union \(D\). This maximal family is connected on all nine variables if and only if some family representing \(D\) is. Adding faces to a family already connected on all variables preserves this property. Testing the maximal family therefore includes representations using redundant clauses.
+
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Models & Fixed-face unions & All nine occur & Connected on nine\\
+\midrule
+341 & 34,560 & 34,560 & 34,560\\
+342 & 167,040 & 0 & 0\\
+343 & 5,440 & 5,440 & 0\\
+344 & 902,400 & 0 & 0\\
+345 & 0 & 0 & 0\\
+346 & 92,160 & 0 & 0\\
+347 & 0 & 0 & 0\\
+348 & 103,680 & 0 & 0\\
+349 & 0 & 0 & 0\\
+350 & 16,320 & 0 & 0\\
+351 & 0 & 0 & 0\\
+352 & 190,458 & 540 & 540\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Over the entire range \(M\ge341\), the program generated 1,871,818 fixed-face unions. Exactly 85,983 admit a connected representation on all nine variables. The table reports distinct excluded sets, not numbers of formulas.
+
+\heading{A second check at 341}
+Choose the common variable, the two distinguishable centers, the two leaves of the smaller star, and the signs of all nine variables. Section~\ref{sec:equality} ensures distinct labelled, signed two-star families give distinct unions before the first face is fixed. Each union contains exactly six clause faces. Counting incidences and using symmetry gives
+\[
+           9\cdot8\cdot7\cdot\binom62\cdot2^9\cdot\frac{6}{672}
+                   =34{,}560
+\]
+unions containing the chosen face, in agreement with the census.
+\newpage
+
+\section{Second check: grow only connected prefixes}
+The second C++ implementation uses the same forbidden-face interpretation with a different enumeration order and a stronger symmetry reduction. It uses no graph classification to generate cases. The only numerical cutoff is $M\ge21t+5$, so an unexpected count in the proposed gap would be retained.
+
+\subsection{Coverage of the enumeration}
+Choose the first face on coordinates $1,2,3$ with forbidden word $000$. At a prefix on $d$ coordinates, adjoin a face introducing exactly the next $k=1$ or $2$ coordinates, both when permitted. Require their forbidden bits to be zero. Earlier coordinates may use either sign. Every formula in scope has a connected ordering as proved in Section~\ref{sec:lemmas}. Name new coordinates in that order and flip each at its first appearance. These choices leave earlier faces unchanged. Thus at least one representative survives for each formula up to symmetry.
+
+After all variables occur, adjoin arbitrary faces until the collection of unions stabilizes. Equal unions at a given stage have identical possible extensions. The program stores masks on twelve coordinates with unused bits free. Dividing counts by $2^{12-n}$ gives the size on the target cube. Adding faces cannot shrink a union, so pruning excess exclusions is safe. Hash collisions are resolved by full bitwise equality.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$n$ & All retained & At $21t+5$ & Two stars & Other type & At $22t$\\
+\midrule
+8 & 1,086 & 156 & 120 & 36 & 366\\
+9 & 1,452 & 180 & 180 & 0 & 510\\
+10 & 1,920 & 252 & 252 & 0 & 678\\
+11 & 2,454 & 336 & 336 & 0 & 870\\
+12 & 3,054 & 432 & 432 & 0 & 1,086\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each row has zero unions in the open gap. All entries count distinct unions after the indicated normalization. The first column of counts includes values above $22t$. More labelings survive the first census because only the first clause is normalized there. In particular 34,560 and 180 refer to different sets of labeled representatives at 341.
+
+\subsection{Checking equality independently of generation}
+For each lower-endpoint union the program collects every contained clause face. It tests consistent signs and a unique common coordinate. Removing that coordinate must leave two hubs of degrees $2,n-5$, with exactly one degree-one endpoint per edge, or at $n=8$ one vertex of degree two and six of degree one. These are precisely the two listed graphs. Each edge has a private leaf, so every representation covering all variables must use every edge. The tests check the classification only after the unions have been generated.
+\newpage
+\section{Cross-checks on the normalized counts}
+\begin{proposition}
+With the second enumeration's conventions, the two-star count is
+\[
+ 12\left((n-4)+\binom{n-4}{2}\right).
+\]
+At eight variables the other graph gives 36 further normalized unions.
+\end{proposition}
+\begin{proof}
+Every variable of an extremizer has a consistent sign and therefore becomes positive at first appearance. The first triple contains the common variable, a center and a leaf. Choose those roles in six ways. Write $s$ for the leaf count of the first star, either $2$ or $n-5$. The other center and its first leaf must enter together in consecutive positions, in either order. Every other introduction brings one leaf.
+
+Compress this consecutive pair to a single position. The resulting $n-4$ positions after the first triple contain $s-1$ additional leaves of the first star. Choose their positions freely. The earliest other position must be the compressed pair. All remaining positions are leaves of the second star. This gives $12\binom{n-4}{s-1}$ possibilities. The first appearances of the second star recover the compressed pair uniquely, so the count has no multiplicity. Sum over $s$, using $\binom{n-4}{n-6}=\binom{n-4}{2}$.
+
+For the exceptional type choose $g$ in three ways. If the first edge belongs to the two-leaf star, choose its center in two ways and place the last leaf before, between or after the two consecutive edge blocks. This gives six choices per $g$. If the first edge is isolated, the remaining labels form a star and an isolated edge. If the isolated edge comes first there are two choices for the star center in its first pair. If the star starts first there are two center choices and two orders for the last leaf and the isolated edge. Thus there are six more possibilities per $g$, giving $3(6+6)=36$. Distinct descriptions give distinct model sets by Section~\ref{sec:equality}.
+\end{proof}
+
+\subsection{Reproduction}
+The companion archive contains this manuscript, its PDF, both C++ programs and the complete expected transcripts. In an extracted copy run \texttt{sha256sum -c SHA256SUMS}, then \texttt{sh checks/replay.sh}. The script compiles with GNU C++20, compares each output line with its transcript and runs the endpoint assertions. Keep assertions enabled. The full nine-variable census uses substantially more memory than the connected search.
+
+The second program is independent of the first implementation. Both use the face model, and the second uses the connected ordering. Their agreement is finite computational evidence. The proof for arbitrary $n$ is the argument in Sections 2--8. Independent external review is pending.
+\newpage
+\section{Prior work and scope of the result}
+\heading{Satisfaction probabilities}
+Tantau's spectral well-ordering theorem implies a nonempty interval below each positive threshold that contains no bounded-width satisfaction probability \cite{T}. His full version also gives a quantitative estimate (Corollary 1.3 and Theorem 2.15). The present question fixes the number of variables, requires exact width three and imposes connectivity. For example, $343/512$ is an unrestricted probability strictly between $341/512$ and $11/16$. Thus an exclusion interval valid for every width-three formula cannot itself exclude that value. The connectivity argument is essential here.
+
+\heading{Threshold testing}
+Akmal and Williams \cite{AW} study how to decide whether an input formula meets a prescribed satisfaction threshold. Here the extremum ranges over all permitted formulas at a fixed order. The issue is which counts occur and which signed clause families realize equality.
+
+\heading{Independent sets}
+For positive clauses the zero sets of satisfying assignments are independent sets of the support hypergraph. Bonato, Brown, Mitsche and Pra\l at \cite{BBMP} study independence densities. Balister, Bollob\'as and Gunderson \cite{BBG} establish closedness and the absence of infinite increasing sequences for bounded edge size. Arbitrary signs need not admit the positive interpretation at the outset. The slice argument derives sign consistency in the surviving extremal cases.
+
+\heading{Priority and limitations}
+The review covered satisfaction spectra, gaps in model counts, and extremal counts of independent sets in graphs and hypergraphs. We located no external source giving the same fixed-order signed classification in this review. This does not establish priority. Sections 3--6 adapt the proof from \paperfive. The eight-variable classification and the connected census extend that account. No conclusion about the running time of general SAT algorithms follows.
+
+\begingroup\small
+\begin{thebibliography}{BBMP}
+\setlength{\itemsep}{2pt}
+\bibitem[AW]{AW} S. Akmal and R. Williams. \href{https://arxiv.org/abs/2107.02748}{MAJORITY-3SAT (and Related Problems) in Polynomial Time}. 2021.
+\bibitem[BBG]{BBG} P. Balister, B. Bollob\'as and K. Gunderson. \href{https://arxiv.org/abs/1505.08044}{Positive independence densities of finite rank countable hypergraphs are achieved by finite hypergraphs}. 2015 preprint.
+\bibitem[BBMP]{BBMP} A. Bonato, J. Brown, D. Mitsche and P. Pra\l at. \href{https://arxiv.org/abs/1308.2837}{Independence densities of hypergraphs}. 2013 preprint.
+\bibitem[LL5]{LL} H. Ristov. \paperfive, \emph{Model Counts and Affine Compression in Connected 3-CNF}. LockLab working paper, 18 December 2026, Sections 1, 5--9 and 14.
+\bibitem[T]{T} T. Tantau. \href{https://doi.org/10.4230/LIPIcs.CCC.2022.2}{On the Satisfaction Probability of $k$-CNF Formulas}. CCC 2022, article 2. \href{https://arxiv.org/abs/2201.08895}{Full version}.
+\end{thebibliography}
+\endgroup
+{\footnotesize\color{slate}AI assistance supported drafting, proof review, literature searches and computational verification.}
+\end{document}

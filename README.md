@@ -123,6 +123,10 @@ The foundational algorithms and earlier implementations remain available for rep
 
 > **27 December revision** · [Study 30](research-papers/09/studies/S30/LockLab-09-Study-30.pdf) covers search progress and stopping rules. The [final audit](research-papers/09/studies/S42/LockLab-09-Study-42.pdf) finds conditional support for 15 of 20 broad obligations. Four remain open and one lies outside the trusted runtime boundary. [Study 41](research-papers/09/studies/S41/LockLab-09-Study-41.pdf) shows why a terminating search can still exhaust a certificate budget. The experimental checks in [40A](research-papers/09/studies/S40A/LockLab-09-Study-40A.pdf) and [40B](research-papers/09/studies/S40B/LockLab-09-Study-40B.pdf) are distributed as research archives. The released solvers are unchanged.
 
+**Working paper 10** · [Sharp Gaps in the Model-Count Spectrum of Connected 3-CNF Formulas (PDF)](research-papers/10/LockLab-10-Sharp-Gaps.pdf) · [LaTeX](research-papers/10/LockLab-10-Sharp-Gaps.tex) · [Verification package](research-papers/10/) · *Pending independent review*
+
+> **Which solution counts are possible?** A connected strict 3-CNF formula on nine variables can have 341 or 352 satisfying assignments, but no count in between. The paper proves a sharp gap for every $n \ge 8$ and classifies all formulas attaining the lower endpoint.
+
 **Research Note 47** · [One easy family with three restricted costs (PDF)](research-notes/LockLab-Note-47.pdf) · [LaTeX](research-notes/LockLab-Note-47.tex) · [Source and original edition](research-notes/LockLab-Note-47-Source.zip) · *Pending independent review*. Conditional on Paper 04, a family with an immediate satisfying assignment has linear affine representation costs, an exponential resolution proof requirement for a forced literal and exponential search under one specified policy. No unrestricted SAT lower bound follows.
 
 **Independent benchmark replay** · [R30 verification](research-supplements/r30/) · [Original verification package](research-supplements/r30/LockLab-R30-Independent-Verification.zip) · *Pending independent review*. Four contributed instances were checked against exhaustive assignments; both SCC solvers and checker backends certified the three SAT and one UNSAT decisions on the pinned pre-snapshot revision.
@@ -454,7 +458,7 @@ python3 -B solvers/solve.py --solver native-plus solvers/examples/unsat.cnf
 python3 -B research-notes/check.py
 ```
 
-[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Reproduce Paper 08](research-papers/08/CHECKS.md) · [Paper 09 verification index](research-papers/09/LockLab-09-Source-Index.md) · [Run guide](RUNNING.md)
+[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Reproduce Paper 08](research-papers/08/CHECKS.md) · [Paper 09 verification index](research-papers/09/LockLab-09-Source-Index.md) · [Reproduce Paper 10](research-papers/10/#reproduction) · [Run guide](RUNNING.md)
 
 <a name="research-references"></a>
 <a name="7-research-references"></a>

@@ -1,0 +1,6 @@
+n 8 total normalized connected unions 1086
+173 156
+174 0
+175 0
+176 366
+other lower endpoint shapes 36
