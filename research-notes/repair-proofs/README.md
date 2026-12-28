@@ -763,12 +763,50 @@ path clauses written before them.
    vertices have small girth, while the preprint's results need large
    girth.
 
-**Next.** Whether context-relative PR steps of this kind can make Tseitin
-proofs short is the PR⁻ question on this family. A useful measurement
-would be the shortest proof the engine's rules allow, not the proof its
-search order happens to write: for example, logging only the lemmas used
-in the final refutation (trimming with dpr-trim's core output) and
-measuring how proof size and discrepancy scale after trimming.
+**Trimmed to their core.** The proofs above count every lemma the search
+writes. [`tseitin_trim.py`](tseitin_trim.py) runs dpr-trim in backward
+mode with `-l`, which keeps only the lemmas the refutation uses, checks
+the trimmed proof again with both checkers, and measures it
+([`tseitin-trim-summary.md`](tseitin-trim-summary.md); 6 graphs per size,
+both builds, 12–36 variables; line counts are added lemmas, deletions
+excluded):
+
+| Variables | Default: core lines (share kept) | Everywhere + deep: full → core lines (share kept) | Core PR lines still needing a witness | Core lines needing > 3 extras | of which no SPR witness |
+|---:|---|---|---:|---:|---:|
+| 12 | 43 (92%) | 94 → 68 (74%) | 22 | 0 | 0 |
+| 18 | 185 (97%) | 436 → 262 (58%) | 20 | 0 | 0 |
+| 24 | 759 (97%) | 1,807 → 886 (50%) | 89 | 6 | 6 |
+| 30 | 3,273 (93%) | 7,123 → 3,530 (52%) | 346 | 3 | 3 |
+| 33 | 6,132 (96%) | 14,119 → 6,614 (46%) | 268 | 17 | 17 |
+| 36 | 12,333 (98%) | 21,743 → 11,326 (49%) | 2,150 | 1,235 | 965 |
+
+(Medians per size for lines; totals over the 6 graphs for the last three
+columns.) All 108 trimmed proofs passed both checkers.
+
+**What trimming shows.**
+
+1. **Half of the variant's lemmas are unused.** Trimming keeps 46–58% of
+   its lines, against 92–99% for the default build: most deep-check
+   lemmas never contribute to the refutation.
+2. **Trimmed, the variant's proofs are the same size as plain search's.**
+   At 33 variables 6,614 lines against 6,132; at 36, 11,326 against
+   12,333. Both roughly double with every 3 variables. So on Tseitin
+   formulas, repairs at every node shrink the search tree but not the
+   proof, and the engine's proofs stay exponential although polynomial
+   SPR⁻ proofs exist (Buss & Thapen, Thm 4.10).
+3. **The genuine PR steps are part of the core.** At 36 variables 1,235
+   core lines need more than 3 extras and 965 of them have no SPR
+   witness, so the refutation really depends on PR steps that SPR cannot
+   make (relative to the proof's own earlier lemmas, as above).
+
+So the engine's PR reasoning is real, used, and checkable on this family,
+but its search order does not find the short proofs that exist: Buss &
+Thapen's short SPR proofs flip every edge around a cycle at once, a
+global move that a repair committing one literal at a time does not
+propose. This is a statement about the engine, not about PR⁻. A natural
+engine experiment is a cycle-flip repair for parity constraints, the
+parity analogue of the pigeon-swap symmetry repair on
+`frontier/tractable-families`.
 
 ## Paper 04's family: one-step PR certificates of a first move
 
