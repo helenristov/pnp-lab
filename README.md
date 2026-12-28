@@ -8,7 +8,9 @@ I started LockLab with a simple question. If checking a combination is easy, why
 >
 > **[5,403 verified flagship answers](solvers/frontier/consolidated/)** — **2,842** from Native-SCC and **2,561** from Unified-SCC. Every returned answer checked out. Both solvers agreed on all 2,561 records they shared.
 >
-> **[Frontier](solvers/frontier/) certified 38.8× as many inputs before search** — **543** compared with **14** for [Paper 06’s binary certification stage](research-papers/06/) alone. Frontier is a polynomial-time certifying solver for [seven structural families](#mathematical-procedures). It returns a checkable SAT assignment, an UNSAT refutation or `UNKNOWN`.
+> **[Frontier](solvers/frontier/) is a polynomial-time structural recognition and certification engine.** It combines [seven methods](#mathematical-procedures) to produce independently checkable SAT assignments or UNSAT refutations. If no decision is established, it returns `UNKNOWN` without general search.
+>
+> **38.8× improvement in structural certification coverage.** On the same 2,855 benchmark inputs, Frontier certified **543** cases compared with **14** for [Paper 06’s binary certification stage](research-papers/06/) alone. [View the results](solvers/frontier/results/runs.csv)
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
 [Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Compare solvers](#solver-guide) · [Run the solvers](#run) · [3-SAT families](#three-sat-families) · [Math procedures](#mathematical-procedures)
@@ -380,21 +382,23 @@ Call the binary candidate B. Its construction gives F ⇒ B. To prove B ⇒ F, c
 
 [Frontier](solvers/frontier/pipeline.py) first simplifies the formula using unit propagation, failed-literal tests, consequences shared by both values of a variable, and partial assignments that satisfy every clause they touch. It then splits the remaining formula into components that share no variables. **Different components can qualify under different methods.**
 
-The table describes the **remaining component** each method can certify. The [implementation](solvers/frontier/recognizers.py) tests Horn and dual Horn separately, so those two checks share one row here.
+**All seven methods can certify SAT. Six can also certify UNSAT.** Clause–variable matching can establish satisfiability only. If it fails to cover all clauses, the formula may still be satisfiable.
 
-| Method | Which 3-SAT inputs qualify? | How Frontier certifies the result |
-|---|---|---|
-| **1. 2-SAT** | Simplification leaves at most two literals per clause. For example, a forced false literal reduces a triple to a pair. | Strongly connected components in the implication graph yield a model or expose a literal that implies its own negation and vice versa. |
-| **2. Horn and dual Horn** | Every clause has at most one positive literal (Horn), or every clause has at most one negative literal (dual Horn). | Propagate forced values. A conflict proves UNSAT. Otherwise set the remaining variables false for Horn or true for dual Horn. |
-| **3. Renamable Horn** | A consistent choice of variables to complement makes every clause Horn. This includes the hidden Horn benchmark. | An auxiliary 2-SAT test finds the sign flips. Apply the Horn rule and undo the flips on the model. Failure to find a renaming only rules out this method. |
-| **4. LockLab binary coverage** | Triples may remain, but the binary clauses copied or derived from complementary pairs imply every triple. | [Paper 06](research-papers/06/) checks containment or implication as described in step 1. The equivalent binary formula has exactly the same models, so the SCC decision transfers. |
-| **5. Affine constraints (XOR)** | Each group of clauses on the same variables encodes an affine relation, as in the four triples encoding a three-variable parity equation. Frontier checks groups of up to six variables. | Gaussian elimination over GF(2) gives a model or identifies equations whose sum is the contradiction $0 = 1$. The fixed group-size limit bounds the local truth-table checks. |
-| **6. Clause–variable matching** | Each clause can be assigned a distinct variable that occurs in it. This includes some sparse 3-SAT formulas. | **SAT only.** A bipartite matching covering all clauses lets Frontier set each matched variable to satisfy its assigned clause. An incomplete matching leaves the decision open. |
-| **7. Bounded variable elimination** | The greedy elimination order stays within the configured limits. The tested banded 3-SAT families are examples. | Davis–Putnam resolution eliminates variables. An empty clause proves UNSAT. If elimination finishes consistently, reverse the steps to reconstruct a model. Exceeding a limit makes the method decline. |
+The columns show which outcomes each method can certify on a qualifying component. The [implementation](solvers/frontier/recognizers.py) checks Horn and dual Horn separately. They share one row here.
+
+| Method | SAT | UNSAT | Which components qualify? | How Frontier checks them |
+|---|:---:|:---:|---|---|
+| **1. 2-SAT** | Yes | Yes | Simplification leaves at most two literals per clause. For example, a forced false literal reduces a triple to a pair. | Strongly connected components in the implication graph yield a model or expose a literal that implies its own negation and vice versa. |
+| **2. Horn and dual Horn** | Yes | Yes | Every clause has at most one positive literal (Horn), or every clause has at most one negative literal (dual Horn). | Propagate forced values. A conflict proves UNSAT. Otherwise set the remaining variables false for Horn or true for dual Horn. |
+| **3. Renamable Horn** | Yes | Yes | A consistent choice of variables to complement makes every clause Horn. This includes the hidden Horn benchmark. | An auxiliary 2-SAT test finds the sign flips. Apply the Horn rule and undo the flips on the model. Failure to find a renaming only rules out this method. |
+| **4. LockLab binary coverage** | Yes | Yes | Triples may remain, but the binary clauses copied or derived from complementary pairs imply every triple. | [Paper 06](research-papers/06/) checks containment or implication as described in step 1. The equivalent binary formula has exactly the same models, so the SCC decision transfers. |
+| **5. Affine constraints (XOR)** | Yes | Yes | Each group of clauses on the same variables encodes an affine relation, as in the four triples encoding a three-variable parity equation. Frontier checks groups of up to six variables. | Gaussian elimination over GF(2) gives a model or identifies equations whose sum is the contradiction $0 = 1$. The fixed group-size limit bounds the local truth-table checks. |
+| **6. Clause–variable matching** | Yes | **No** | Each clause can be assigned a distinct variable that occurs in it. This includes some sparse 3-SAT formulas. | A bipartite matching covering all clauses lets Frontier set each matched variable to satisfy its assigned clause. An incomplete matching leaves the decision open. |
+| **7. Bounded variable elimination** | Yes | Yes | The greedy elimination order stays within the configured limits. The tested banded 3-SAT families are examples. | Davis–Putnam resolution eliminates variables. An empty clause proves UNSAT. If elimination finishes consistently, reverse the steps to reconstruct a model. Exceeding a limit makes the method decline. |
 
 **Elimination limits.** For a component starting with $m$ clauses, Frontier permits resolvents of at most 10 literals, a clause database of at most $3m + 500$ clauses and up to 400,000 resolution attempts. A narrow band or a good theoretical ordering alone does not guarantee that the implemented order will finish within these limits.
 
-**Combining the results.** One refuted component proves the entire formula UNSAT. For SAT, Frontier combines models from every component with the earlier assignments and checks the original clauses. If any component remains undecided and none proves a contradiction, Frontier returns `UNKNOWN`. The polynomial-time guarantee covers the recognition procedure, including that possible outcome.
+**Combining the results.** One refuted component proves the entire formula UNSAT. For SAT, Frontier combines models from every component with the earlier assignments and checks the original clauses. If any component remains undecided and none proves a contradiction, Frontier returns `UNKNOWN`. The polynomial-time bound applies to the recognition procedure, including runs that return `UNKNOWN`. The certificates verify individual answers. The runtime bound comes from analysis of the algorithms and their limits.
 
 **How to check the evidence.** The [independent checker](solvers/frontier/check.py) evaluates SAT assignments against the input. For UNSAT it checks reverse unit propagation steps and, when present, the source clauses and sum of the XOR equations. [Family results](#three-sat-families) · [Methods and references](solvers/frontier/#the-frontier-pipeline)
 
