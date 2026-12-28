@@ -2,7 +2,7 @@
 
 Builds a patched copy of solvers/engine/solver/locklab.cpp (the released
 source is not changed) that writes a DPR proof of every UNSAT answer. Each
-step of the engine becomes one proof line, as mapped in README.md:
+step of the engine becomes one proof line, as mapped in NOTES.md:
 
   * failed probes, common units, extracted binary clauses and closed search
     nodes: RUP lines;
@@ -15,7 +15,7 @@ RUP or PR:
 
   1. Gaussian elimination is off: extracted equations are dropped and no
      links are learned. Native's parity reasoning is not unit propagation,
-     and logging it needs another proof format (see README.md).
+     and logging it needs another proof format (see NOTES.md).
   2. Group flips are off (they are SR steps, not PR).
   3. Depth-1 repair checks are off by default. ProofSolver(depth1=True)
      runs them and logs each one as two RUP lemmas (the two sides of the

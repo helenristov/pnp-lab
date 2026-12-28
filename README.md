@@ -127,6 +127,14 @@ The foundational algorithms and earlier implementations remain available for rep
 
 > **Which solution counts are possible?** A connected strict 3-CNF formula on nine variables can have 341 or 352 satisfying assignments, but no count in between. The paper proves a sharp gap for every $n \ge 8$ and classifies all formulas attaining the lower endpoint.
 
+**Working paper 11** · [Checkable certificates for a repair-based SAT engine (PDF)](research-papers/11/LockLab-11-Checkable-Certificates.pdf) · [Notes and verification](research-papers/11/) · [Scripts and data](research-notes/repair-proofs/) · *Pending independent review*
+
+> **Standard proofs for LockLab's answers.** A proof-logging build of the existing Native engine writes every UNSAT answer as a DPR proof, with each repair as one propagation-redundant step. Two independent checkers verified proofs for all 1,025 benchmark UNSAT cases.
+
+**Working paper 12** · [Toward lower bounds for propagation redundancy without new variables (PDF)](research-papers/12/LockLab-12-Toward-PR-Lower-Bounds.pdf) · [Notes and verification](research-papers/12/) · [Proof notes and checks](research-notes/repair-proofs/) · *Pending independent review*
+
+> **Progress on an open problem in proof complexity.** No superpolynomial lower bound is known for PR without new variables. On random 4-regular 3-XOR systems, the paper proves an exponential lower bound when every non-RUP PR clause is narrow, extending a recent SPR⁻ result to PR steps.
+
 **Independent benchmark replay** · [R30 verification](research-supplements/r30/) · [Original verification package](research-supplements/r30/LockLab-R30-Independent-Verification.zip) · *Pending independent review*. Four contributed instances were checked against exhaustive assignments; both SCC solvers and checker backends certified the three SAT and one UNSAT decisions on the pinned pre-snapshot revision.
 
 **[Historical research supplements](research-supplements/)** · Original intermediate reports, proof sources and verification archives · [Open the interactive research hub](https://helenristov.github.io/pnp-lab/) · [Original HTML files](research-supplements/paper-09/).
@@ -209,6 +217,8 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 
 | Achievement | Key result |
 |---|---|
+| [Narrow PR lower bound](research-papers/12/) | On random 4-regular 3-XOR, every refutation that keeps the input clauses and whose non-RUP PR clauses have width at most (ln *n*)/25 − 2 needs **2<sup>Ω(*n*)</sup> lines**. Asymptotic; pending independent review. |
+| [Checked UNSAT proofs](research-papers/11/) | **All 1,025** benchmark UNSAT cases have DPR proofs from the engine's own reasoning, checked by two independent checkers; 1,008 are shorter than the stored Glucose proofs. |
 | [Three restricted costs](research-notes/LockLab-Note-47.pdf) | Conditional on Paper 04: one immediately satisfiable family combines linear affine representation costs, exponential resolution proof length and exponential search under a specified tree policy. Pending independent review. |
 | [Production-code verification](research-papers/09/) | Conditional search termination, scoped repair and independently replayable prototype refutations. The release recorded **786,432 binary decisions** in the snapshot release regression. Universal production correspondence remains open. |
 | [Search with model repair](research-papers/08/) | On a constructed UNSAT family, both solvers visit exactly $4\cdot 2^k+3$ main nodes with repair off or limited to pure variables, for $k$ blocks. One proof-backed repair leaves **three**. The five-variable core stays fixed. [Recorded results](research-papers/08/study-2/results.csv) |
@@ -418,6 +428,7 @@ In $F_k$, one variable can satisfy every clause. In $G_k$, one variable selects 
 - **Solver correctness.** Does every actual Python and C++ execution that returns UNSAT after certification fails follow the verified model? [Paper 07, Section 20](research-papers/07/LockLab-07-Formal-Verification.pdf#page=20) · [Paper 09 final audit](research-papers/09/studies/S42/LockLab-09-Study-42.pdf) · [Verification follow-up](research-papers/07/follow-up/)
 - **Independent verification.** Can independent reviewers confirm the proposed reductions and the assumptions behind the [resolution proof](research-notes/LockLab-Note-26.pdf)?
 - **Representation and decision time.** When does a limit on what a representation can preserve also constrain the time needed to decide satisfiability? The current bounds apply to specific representations. P versus NP remains open.
+- **PR without new variables.** Can the narrow-clause lower bound of [Paper 12](research-papers/12/) be extended to wider PR clauses, or to refutations that delete input clauses? A superpolynomial lower bound for PR⁻ remains open.
 - **Replication.** Does Native’s advantage on the 48 dense formulas persist on independently selected benchmarks and different time limits?
 
 ---

@@ -1,0 +1,439 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr,xurl}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={Toward lower bounds for propagation redundancy without new variables: exponential size for narrow PR refutations of random parity systems},
+  pdfsubject={LockLab working paper 12 pending independent review, 28 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Toward lower bounds for PR without new variables}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 12 pending review\enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vars}{\operatorname{vars}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\upto}{\vdash_1}
+\newcommand{\bd}{\partial}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\rp}[1]{\href{https://github.com/helenristov/pnp-lab/blob/research/repair-proofs/research-notes/repair-proofs/#1}{\nolinkurl{#1}}}
+\newcommand{\PRm}{\mathrm{PR}^{-}}
+\newcommand{\SPRm}{\mathrm{SPR}^{-}}
+\newcommand{\DPRm}{\mathrm{DPR}^{-}}
+\begin{document}
+\thispagestyle{opening}
+
+\pdfbookmark[1]{Toward lower bounds for propagation redundancy without new variables}{title}
+\begin{center}
+{\color{navy}\LARGE\bfseries Toward lower bounds for propagation\\[3pt] redundancy without new variables\par}
+\vspace{6pt}
+{\color{accent}\large\bfseries Exponential size for narrow PR refutations of random parity systems\par}
+\vspace{8pt}
+{\large Helena Ristov\par}
+\vspace{3pt}
+{\small\itshape LockLab \enspace$\cdot$\enspace Working paper 12 \enspace$\cdot$\enspace Pending independent review\par}
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.}
+Propagation redundancy (PR) lets a proof add clauses that are not implied by the formula, provided a witness assignment shows they preserve satisfiability. Without new variables, PR gives the proof system $\PRm$, for which no superpolynomial lower bound is known. Podgorski recently proved an exponential lower bound for its subsystem $\SPRm$ on random 4-regular 3-XOR systems, by simulating each redundancy step in resolution. We extend that simulation from SPR to PR. The cost of a step is governed by a decision tree we call a \emph{closing tree}, not by the witness's discrepancy. A witness that leaves only $u$ variables unassigned costs $2^u$, on any unsatisfiable formula. We then show that, on expanding full-rank parity systems, every PR step of a refutation whose clause is narrow has a witness at one of the two cheap ends. The key step is a bootstrap: the simulation stays cheap, which keeps unit propagation sound, which keeps the witnesses local, which keeps the simulation cheap. As a result, on Podgorski's random family, every $\DPRm$ refutation that never deletes an input clause, and whose PR clauses that are not RUP have width at most $(\ln n)/25-2$, needs $2^{cn-o(n)}$ lines. The bound is asymptotic. We also show that no unit clause is PR on a Tseitin formula over a cubic graph of girth at least 5, and that width-based criteria cannot work on random 3-CNF.
+\end{quotation}
+
+\section{Introduction}
+A clause $C$ is \emph{propagation redundant} (PR) for a CNF $\Gamma$ if some assignment $\tau$ satisfying $C$ makes every clause of $\Gamma$ restricted by $\tau$ derivable by unit propagation from $\Gamma$ restricted by $\neg C$~\cite{hkb17}. Adding PR clauses preserves satisfiability but not logical equivalence. Proof systems built on PR, even without new variables, have short refutations of the pigeonhole, parity and Tseitin formulas~\cite{hkb17,bt}. The system $\PRm$ (PR without new variables) has no known superpolynomial lower bound, and Heule, Kiesl and Biere list the size of its proofs for such formulas as open~\cite{hkb20}.
+
+Podgorski~\cite{p1} recently proved an exponential lower bound for $\SPRm$, the subsystem in which the witness assigns only the clause's own variables. His bound covers refutations that never delete an input clause (\emph{keep-$F$} refutations), on random 4-regular 3-XOR systems. His method simulates each SPR step in resolution, using input clauses that \emph{detect} the witness's flips. Through Buss and Thapen's simulation of PR by SPR at cost $2^d$, it also covers PR steps of small discrepancy $d$. That is the number of variables the witness assigns outside the clause~\cite{bt}. PR steps of large discrepancy are left open~\cite[Remark~3.4(3)]{p1}.
+
+\heading{Results} Our results, in order:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \textbf{A simulation of PR steps} (Section~\ref{sec:sim}). Podgorski's argument uses the SPR restriction in exactly one place. Replacing ``flip the changed variables'' by ``overwrite with the witness'' removes it. The cost of a step is then the size of a \emph{closing tree} (Definition~\ref{def:closing}). This answers his Remark~3.4(3): detection of the \emph{changed} set is the wrong hypothesis for PR, and overwrite detection is the right one. Two cases follow:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item witnesses that leave $u$ variables unassigned cost $2^u$, on any unsatisfiable formula (Corollary~\ref{cor:neartotal});
+\item witnesses of discrepancy $d$ cost $2^{d+a-1}$ on full-rank parity systems with equations of width at most $a$ (Corollary~\ref{cor:smalldisc}).
+\end{itemize}
+\item \textbf{Localization at every step} (Sections~\ref{sec:xor}--\ref{sec:main}). On expanding full-rank 3-XOR systems, a narrow PR clause at \emph{any} step of a keep-$F$ refutation has a witness at one of the two cheap ends, or is cheap for a simpler reason. Theorem~\ref{thm:main} turns this into a size lower bound.
+\item \textbf{The random family} (Section~\ref{sec:random}). The three expansion properties needed hold for Podgorski's random family. Theorem~\ref{thm:random} states the unconditional result.
+\item \textbf{Side results} (Section~\ref{sec:side}). No unit clause is PR on a Tseitin formula over a cubic graph of girth at least 5 (Theorem~\ref{thm:tseitin}). On random-like 3-CNF, narrow blocked clauses that are not RUP exist (Proposition~\ref{prop:blocked}), so width-based criteria for redundancy rules cannot give growing bounds there.
+\end{enumerate}
+
+\heading{The bootstrap} Localizing a witness needs unit propagation through the \emph{current} clause set to be sound: it must not refute small, locally consistent assignments. For the first step this is a property of the formula. Later, derived clauses could break it. But the simulation derives a subclause of every clause so far by resolution, cheaply as long as the steps so far were cheap. A propagation conflict would then yield a cheap resolution refutation of $F$ together with a small locally consistent assignment, which an expansion argument rules out. So each step stays cheap because the earlier ones were.
+
+\heading{Limits} The bound needs every non-RUP PR clause to be narrow, of width up to about $(\ln n)/25$. RUP clauses may be of any width. Like Podgorski's, it covers only keep-$F$ refutations, and it is asymptotic: its constant $c\approx1.13\cdot10^{-12}$ is his, and its width range is non-trivial only for $n\gtrsim10^{33}$. It does not apply to Tseitin formulas, which are not of full rank. Their short $\SPRm$ refutations~\cite{bt} flip cycles, which no single equation detects.
+
+\section{Preliminaries}\label{sec:prelim}
+Clauses are sets of literals, and $\vars(C)$ is the set of variables of $C$. For a clause $C$, $\alpha_C=\neg C$ is the assignment falsifying $C$. For a CNF $\Gamma$ and an assignment $\rho$, $\Gamma|_\rho$ removes the clauses $\rho$ satisfies and the literals it falsifies. $\Gamma\upto E$ means that unit propagation on $\Gamma$ from $\neg E$ reaches a conflict, so $E$ is \emph{RUP} for $\Gamma$.
+
+\begin{definition}
+A clause $C$ is \emph{PR} for $\Gamma$, with \emph{witness} $\tau$, if $\tau$ satisfies $C$ and $\Gamma|_{\alpha_C}\upto D|_\tau$ for every $D\in\Gamma$ not satisfied by $\tau$. It is \emph{SPR} if moreover $\dom\tau=\vars(C)$. The \emph{discrepancy} of $\tau$ is $|\dom\tau\setminus\vars(C)|$.
+\end{definition}
+
+A $\DPRm$ derivation from $F$ is a sequence $\Gamma_0=F,\Gamma_1,\dots$, using only variables of $F$. Each step adds a clause that is RUP or PR for the current set, or deletes a clause. It is \emph{keep-$F$} if it never deletes a clause of $F$, and its size is its number of additions. $\Res(G)$ is the least number of lines in a resolution refutation of $G$, and $w(G\vdash\bot)$ is the least width of one.
+
+\begin{lemma}[Unit propagation]\label{lem:up}
+Let $\Gamma,\Gamma^*$ be CNFs over $n$ variables.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] If $\Gamma|_{\alpha_C}\upto E$ for a clause $E$ on variables outside $\vars(C)$, then $\Gamma\upto C\vee E$.
+\item[(b)] If every clause of $\Gamma$ contains a clause of $\Gamma^*$, then $\Gamma\upto E$ implies $\Gamma^*\upto E$.
+\item[(c)] If $\Gamma^*\upto E$, then resolution derives a subclause of $E$ from $\Gamma^*$ in at most $n$ lines.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a)~Propagation on $\Gamma$ from $\alpha_C\cup\neg E$ performs every step of propagation on $\Gamma|_{\alpha_C}$ from $\neg E$. (b)~Under any partial assignment, a subclause of a unit or falsified clause is unit or falsified, so propagation on $\Gamma^*$ makes at least the same progress. (c)~Resolve the conflicting clause with the reasons of the propagated literals, in reverse order. Each line removes a propagated literal, and at most $n-|E|$ literals are propagated, so this ends in a subclause of $E$.
+\end{proof}
+
+\begin{lemma}[Size and width~\cite{bsw}]\label{lem:bsw}
+If $G$ is unsatisfiable with $N$ variables and $w(G\vdash\bot)\ge w(G)+1$, then $\Res(G)\ge\exp\bigl((w(G\vdash\bot)-w(G)-1)^2/(8N)\bigr)$.
+\end{lemma}
+This is Ben-Sasson and Wigderson's size--width relation, with the explicit constant of~\cite[Lemma~2.3]{p1}.
+
+\section{Simulating PR steps by resolution}\label{sec:sim}
+\begin{definition}[Closing tree]\label{def:closing}
+Let $C$ be PR for $\Gamma\supseteq F$ with witness $\tau$, and $\alpha=\alpha_C$. A \emph{closing tree} for $(C,\tau)$ is a decision tree, possibly adaptive, that queries variables outside $\vars(C)$. Each of its leaves, with path assignment $\beta$, must be closed in one of two ways:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(1)] $\alpha\cup\beta$ falsifies a clause of $F$; or
+\item[(2)] $\tau\cup\beta'$ falsifies a clause of $F$, where $\beta'$ is the restriction of $\beta$ to the variables outside $\dom\tau$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:s1}
+Let $\Gamma\supseteq F$, and let $\Gamma^*$ be derived from $F$ by resolution with every clause of $\Gamma$ containing a clause of $\Gamma^*$. If $C$ is PR for $\Gamma$ with a witness $\tau$ such that $(C,\tau)$ has a closing tree with $s$ leaves, then resolution derives a subclause of $C$ from $\Gamma^*$ in at most $s(n+1)$ lines.
+\end{lemma}
+\begin{proof}
+Take a leaf with path $\beta$, and write $\neg\beta$ for the clause falsified exactly by $\beta$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Closed by (1).} The falsified clause $D\in F\subseteq\Gamma^*$ lies inside $C\vee\neg\beta$.
+\item \emph{Closed by (2).} $D\in F$ is falsified by $\tau\cup\beta'$. Every literal of $D$ on $\dom\tau$ is false under $\tau$, so $\tau$ does not satisfy $D$, and $D|_\tau$ consists of literals of $D$ on $\dom\beta'$, all falsified by $\beta$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item If $D|_\tau$ is empty, then $\bot\in\Gamma|_\tau$, PR gives $\Gamma|_\alpha\upto\bot$, and so $\Gamma\upto C$.
+\item Otherwise PR gives $\Gamma|_\alpha\upto D|_\tau$, so $\Gamma\upto C\vee D|_\tau$ by Lemma~\ref{lem:up}(a), and $C\vee D|_\tau\subseteq C\vee\neg\beta$.
+\end{itemize}
+In either case $\Gamma^*\upto C\vee\neg\beta$ by Lemma~\ref{lem:up}(b), and Lemma~\ref{lem:up}(c) gives a subclause of $C\vee\neg\beta$ in at most $n$ lines.
+\end{itemize}
+Resolving up the tree takes at most $s-1$ further lines. At a node querying $y$, the two children give subclauses of $C\vee\neg\beta_0\vee y$ and $C\vee\neg\beta_0\vee\neg y$. Either one lacks its $y$-literal, or they clash only on $y$, since $C\vee\neg\beta_0$ is not tautological, and resolve. The root yields a subclause of $C$.
+\end{proof}
+
+\begin{theorem}\label{thm:s2}
+Let $F$ have $n$ variables and let $\Pi$ be a keep-$F$ $\DPRm$ refutation of $F$ with $S$ additions. If every non-RUP PR step of $\Pi$ has a witness with a closing tree of at most $s$ leaves, then $\Res(F)\le|F|+S\,s\,(n+1)$.
+\end{theorem}
+\begin{proof}
+Maintain $\Gamma^*$, starting from $F$, with every clause of the current $\Gamma_i$ containing a clause of $\Gamma^*$. A RUP step adding $C$ gives $\Gamma^*\upto C$ by Lemma~\ref{lem:up}(b), and a subclause of $C$ in at most $n$ lines by (c). PR steps are handled by Lemma~\ref{lem:s1}. Deletions remove only non-input clauses and cost nothing, since $\Gamma^*$ never shrinks. The final $\bot$ is added by a RUP step, so resolution derives $\bot$.
+\end{proof}
+
+\begin{corollary}[Near-total witnesses]\label{cor:neartotal}
+If $F$ is unsatisfiable and $\tau$ leaves $u$ variables of $F$ unassigned, then $(C,\tau)$ has a closing tree with $2^u$ leaves.
+\end{corollary}
+\begin{proof}
+Query the $u$ unassigned variables. At each leaf, $\tau\cup\beta'$ is total, so it falsifies a clause of $F$, and the leaf is closed by~(2).
+\end{proof}
+
+\begin{corollary}[Small discrepancy on full-rank systems]\label{cor:smalldisc}
+Let $F$ encode a linear system over $\mathbb F_2$ of full column rank, each equation by the clauses on its support, with supports of size at most $a$. If $\tau$ has discrepancy $d$, then $(C,\tau)$ has a closing tree with at most $2^{d+a-1}$ leaves.
+\end{corollary}
+\begin{proof}
+Let $Y=\dom\tau\setminus\vars(C)$ and query $Y$ first.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{The flip set.} For an assignment $\beta$ to $Y$, let $L_\beta$ be the set of variables of $\vars(C)\cup Y$ on which $\alpha\cup\beta$ and $\tau$ differ. It contains the clause variables that $\tau$ flips, which are nonempty because $\tau$ satisfies $C$.
+\item \emph{A detecting equation.} By full rank, some equation $j$ meets $L_\beta$ in an odd number of variables. Query its at most $a-1$ variables outside $\vars(C)\cup Y$.
+\item \emph{The leaf is closed.} Let $\sigma=\alpha\cup\beta\cup\beta''$ on the variables of $j$. If $\sigma$ violates $j$, the leaf is closed by~(1). Otherwise flipping $L_\beta$ turns $\sigma$ into $\tau\cup\beta''$ on those variables, and an odd number of flips violates $j$, so the leaf is closed by~(2).\qedhere
+\end{enumerate}
+\end{proof}
+
+Corollary~\ref{cor:smalldisc} recovers~\cite[Corollary~5.1(c)]{p1} directly, without first converting PR to SPR.
+
+\begin{remark}[Changed set versus overwrite]\label{rem:changed}
+For SPR witnesses, ``$\sigma$ with the flip set flipped'' and ``$\sigma$ overwritten by $\tau$'' coincide, so Definition~\ref{def:closing} generalizes Podgorski's detection hypothesis~\cite[Definition~3.1]{p1}. For PR he considers detection of the \emph{changed set}: the flipped variables together with those $\tau$ sets outside $C$. He shows by an example that it does not make a PR step sound relative to $F$~\cite[Remark~3.4(3)]{p1}. The example is $F=\{\neg x_4\vee\neg x_3\vee x_1,\ \neg x_2\vee x_3,\ x_4\}$ and $C=\neg x_4\vee x_1\vee x_3$, with $\tau=\{x_1{=}1,x_2{=}0,x_3{=}0,x_4{=}1\}$. There $\tau$ satisfies $F$, so overwrite detection fails, as it must, since $C$ is not implied by $F$. Detection of the changed set is the wrong hypothesis for PR. Overwrite detection is the right one, and with it the size bound does extend.
+\end{remark}
+
+\section{Expanding parity systems}\label{sec:xor}
+From here on, $F$ encodes a system of $m$ equations over $\mathbb F_2$, each on three variables, on $n$ variables. Each equation is written as the four clauses on its support. Two equations are \emph{adjacent} if they share a variable. For a set $J$ of equations:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $V(J)$ is the set of variables occurring in $J$;
+\item $\bd J$ is the set of variables occurring in exactly one equation of $J$;
+\item $\Sigma J$ is the sum of the equations of $J$.
+\end{itemize}
+The support of $\Sigma J$ is the set of variables occurring an odd number of times in $J$, so $\bd J\subseteq\supp\Sigma J$.
+
+\heading{Hypotheses} We use three expansion properties.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[\textbf{E0}$(L)$] Every set $J$ of at most $L$ equations has $|V(J)|\ge2|J|$. Since $3|J|\ge|\bd J|+2(|V(J)|-|\bd J|)$, this gives $|\bd J|\ge|J|$.
+\item[\textbf{E1}$(r,\varepsilon)$] Every set $J$ of at most $r$ equations has $|\bd J|\ge\varepsilon|J|$.
+\item[\textbf{E2}$(r,c_2)$] Every set $A$ of equations with $r<|A|\le m/2$ has at least $c_2|A|$ variables occurring both in $A$ and outside it.
+\end{itemize}
+
+\begin{definition}[Local consistency]
+A partial assignment $\pi$ is \emph{locally inconsistent} if some set $K$ of at most $r$ equations has $\supp\Sigma K\subseteq\dom\pi$ and $\pi$ violates $\Sigma K$. Otherwise $\pi$ is \emph{locally consistent}. A clause $C$ is \emph{locally implied} if $\alpha_C$ is locally inconsistent.
+\end{definition}
+
+\begin{lemma}[The lower bound for $F\wedge\pi$]\label{lem:n1}
+Assume E1$(r,\varepsilon)$. If $\pi$ is locally consistent, every resolution refutation of $F\wedge\pi$, with $\pi$ as unit clauses, has width at least $\varepsilon r/2-|\pi|$. So $\Res(F\wedge\pi)\ge\exp\bigl((\varepsilon r/2-|\pi|-4)^2/(8n)\bigr)$.
+\end{lemma}
+\begin{proof}
+For a clause $E$, let $\mu(E)$ be the least $|J|$ with $J\subseteq F$ and $J\wedge\pi\models E$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Axioms and resolution.} Axioms have $\mu\le1$, and $\mu$ is subadditive over resolution.
+\item \emph{The empty clause.} If $J\wedge\pi$ is unsatisfiable, linear algebra gives $K\subseteq J$ with $\supp\Sigma K\subseteq\dom\pi$ and $\Sigma K$ violated by $\pi$. So $\mu(\bot)>r$.
+\item \emph{A mid-size clause.} Hence some clause $E$ of the refutation has $r/2<\mu(E)\le r$. Take a minimal $J$, and let $x\in\bd J$ lie outside $\vars(E)\cup\dom\pi$, in the equation $e\in J$. By minimality, an assignment satisfies $J\setminus\{e\}$ and $\pi$ but falsifies $E$. Changing it at $x$ if needed satisfies $J\wedge\pi$ and still falsifies $E$, a contradiction.
+\end{itemize}
+So $\bd J\subseteq\vars(E)\cup\dom\pi$, and $|E|\ge\varepsilon|J|-|\pi|>\varepsilon r/2-|\pi|$. Lemma~\ref{lem:bsw} with initial width~3 gives the size bound.
+\end{proof}
+
+\begin{lemma}[Locally implied clauses are cheap]\label{lem:n2}
+Assume E0$(L)$ and E1$(r,\varepsilon)$. If $C$ has width $w\le\varepsilon L$ and is locally implied, then for any witness $\tau$ the pair $(C,\tau)$ has a closing tree with at most $2^{3w}$ leaves.
+\end{lemma}
+\begin{proof}
+Take $K$ with $|K|\le r$, $\supp\Sigma K\subseteq\vars(C)$ and $\alpha_C$ violating $\Sigma K$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{$K$ is small.} Since $\bd K\subseteq\vars(C)$, E1 gives $|K|\le w/\varepsilon\le L$. Then E0 gives $|K|\le|\bd K|\le w$, so $|V(K)|\le3w$.
+\item \emph{The tree.} Query $V(K)\setminus\vars(C)$. At each leaf, $\alpha_C\cup\beta$ assigns all of $V(K)$ and violates $\Sigma K$, so it violates an equation of $K$. The leaf is closed by~(1).\qedhere
+\end{itemize}
+\end{proof}
+
+Call $\Gamma\supseteq F$ \emph{$s$-sound} if unit propagation on $\Gamma$ refutes no locally consistent assignment of at most $s$ literals. In the \emph{equation graph}, two equations are joined once for each variable they share. It is 9-regular when every variable occurs in exactly four equations, as in Section~\ref{sec:random}.
+
+\begin{lemma}[Localization]\label{lem:n3}
+Assume E0$(L)$, E1$(r,\varepsilon)$ and E2$(r,c_2)$, with every variable in exactly four equations. Let $\Gamma\supseteq F$ be $(w+2)$-sound. Let $C$ of width $w$, with $(w+2)/\varepsilon\le L$, be PR for $\Gamma$ with witness $\tau$, and let $\alpha_C$ be locally consistent. Then:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(i)] \emph{Full equations.} $\tau$ satisfies every equation it assigns fully.
+\item[(ii)] \emph{Bad equations are near $C$.} Call an equation \emph{bad} if $\tau$ touches one of its clauses without satisfying it; every partly assigned equation is bad. Every bad equation is within distance $w+2$, in the equation graph, of an equation containing a variable of $C$. So the set $R$ of bad equations has $|R|\le N_w:=4w\cdot9^{w+3}$.
+\item[(iii)] \emph{Dichotomy.} If moreover $6N_w/\varepsilon\le r$ and $3N_w<c_2r$, then $\tau$ has discrepancy at most $\delta_w$ or leaves at most $\delta_w$ variables unassigned, where $\delta_w:=3N_w(1+3/\varepsilon)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $\alpha=\alpha_C$.
+
+(i)~If $\tau$ falsified an input clause, then $\bot\in\Gamma|_\tau$, and PR would make propagation from $\alpha$ conflict. That contradicts soundness, since $|\alpha|=w$.
+
+(ii)~Let $D$ be a clause of a bad equation $e$, touched but not satisfied by $\tau$. If $D|_\tau$ were empty, (i) would be contradicted. Otherwise PR says that propagation from $\pi=\alpha\cup\neg(D|_\tau)$, with at most $w+2$ literals, conflicts. By soundness $\pi$ is locally inconsistent, witnessed by some $K$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{A connected witness.} Components of $K$ have disjoint variables, so $\pi$ violates the sum of one connected component $K^*$, with $\supp\Sigma K^*\subseteq\dom\pi$. Since $|\bd K^*|\le w+2$, E1 gives $|K^*|\le L$, and then E0 gives $|K^*|\le w+2$.
+\item \emph{It reaches $e$.} Since $\alpha$ is locally consistent, $\supp\Sigma K^*\not\subseteq\vars(C)$. So it contains a variable of $D|_\tau$, which lies in $e$.
+\item \emph{It reaches $C$.} Suppose instead $\supp\Sigma K^*\subseteq\vars(D|_\tau)$, at most two variables of $e$. Then $|K^*|\le|\bd K^*|\le2$. A single equation has three variables in its support, so $K^*$ is two equations on four variables. If $e\notin K^*$, then $K^*\cup\{e\}$ is three equations on at most five variables, against E0. If $e\in K^*$, the other equation has a variable outside $e$ in the support. Either way this is impossible, so $\supp\Sigma K^*$ meets $\vars(C)$.
+\item \emph{Distance.} $K^*$ is connected with at most $w+2$ equations, so $e$ is within distance $w+2$ of an equation on a variable of $C$. There are at most $4w$ such equations and the graph is 9-regular, which bounds $|R|$.
+\end{itemize}
+
+(iii)~Outside $R$, an equation is untouched or fully assigned.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Components are uniform.} Two adjacent equations outside $R$ are both untouched or both full: a full equation touches its neighbours, and a touched equation outside $R$ is full. So each connected component of $F\setminus R$ is entirely untouched or entirely full.
+\item \emph{No middle-sized components.} A union $A$ of components with $|A|\le r$ has $\bd A\subseteq V(R)$, because a variable occurring once in $A$ has its other occurrences in $R$. So $|A|\le3|R|/\varepsilon$. Hence every component has at most $3|R|/\varepsilon$ equations or more than $r$. Adding small components one at a time, and using $6|R|/\varepsilon\le r$, shows that together they have at most $3|R|/\varepsilon$ equations.
+\item \emph{One large component.} If there were two large components, the smaller, $A$, would have $r<|A|\le m/2$. Its shared variables all lie in $V(R)$, at most $3|R|<c_2r$ of them, against E2. There is at least one, since $|R|$ is far below $m$.
+\item \emph{Conclusion.} If $\tau$ leaves the large component untouched, $\dom\tau$ lies within the variables of $R$ and of the small components, at most $\delta_w$ of them. If $\tau$ assigns it fully, the unassigned variables lie there.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{The main theorem}\label{sec:main}
+\begin{theorem}\label{thm:main}
+Let $F$ be an unsatisfiable 3-XOR system of full column rank on $n$ variables, with every variable in exactly four equations. Assume E0$(L)$, E1$(r,\varepsilon)$ and E2$(r,c_2)$. Let $w\ge1$ satisfy $(w+2)/\varepsilon\le L$, $6N_w/\varepsilon\le r$, $3N_w<c_2r$ and $\varepsilon r/2\ge w+6$. Set $T_w=\max(3w,\delta_w+2)$ and $\Res_w=\exp\bigl((\varepsilon r/2-w-6)^2/(8n)\bigr)$. Then every keep-$F$ $\DPRm$ refutation of $F$ whose non-RUP PR clauses all have width at most $w$ has at least
+\[
+\frac{\Res_w-|F|-n-w-2}{2^{T_w}(n+1)}
+\]
+lines.
+\end{theorem}
+\begin{proof}
+Run the simulation of Theorem~\ref{thm:s2}, with $R_i=|\Gamma^*|$ after step $i$ and $R_0=|F|$. By Lemma~\ref{lem:n1}, $\Res(F\wedge\pi)\ge\Res_w$ for every locally consistent $\pi$ with $|\pi|\le w+2$.
+
+\emph{Soundness while the simulation is cheap.} Suppose $R_i+n+w+2<\Res_w$, and that unit propagation on $\Gamma_i$ refutes a locally consistent $\pi$ with $|\pi|\le w+2$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item By Lemma~\ref{lem:up}(b), it refutes $\pi$ on $\Gamma^*$.
+\item By Lemma~\ref{lem:up}(c), resolution derives a subclause of $\neg\pi$ from $\Gamma^*$ in at most $n$ lines.
+\item Resolving with the units of $\pi$ refutes $F\wedge\pi$ in at most $R_i+n+w+2<\Res_w$ lines.
+\end{enumerate}
+This is a contradiction, so $\Gamma_i$ is $(w+2)$-sound.
+
+\emph{Each step is then cheap.} Let step $i+1$ add $C$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item If $C$ is RUP, it costs at most $n$ lines.
+\item If $C$ is a locally implied PR clause, Lemma~\ref{lem:n2} gives a closing tree with $2^{3w}$ leaves.
+\item Otherwise Lemma~\ref{lem:n3} applies. A witness of discrepancy at most $\delta_w$ has a closing tree with $2^{\delta_w+2}$ leaves (Corollary~\ref{cor:smalldisc}). One leaving at most $\delta_w$ variables unassigned has one with $2^{\delta_w}$ leaves (Corollary~\ref{cor:neartotal}).
+\end{itemize}
+By Lemma~\ref{lem:s1}, the step adds at most $2^{T_w}(n+1)$ lines.
+
+\emph{Counting.} Let $i_0$ be the first step with $R_{i_0}+n+w+2\ge\Res_w$, if there is one. All earlier steps are cheap, so $i_0\cdot2^{T_w}(n+1)\ge\Res_w-|F|-n-w-2$. If there is none, every step is cheap and $\Gamma^*$ refutes $F$. Then $|\Gamma^*|\ge\Res(F)\ge\Res_w$, taking $\pi=\emptyset$, and the same bound follows.
+\end{proof}
+
+The proof uses the hypothesis on PR clauses only through Lemmas~\ref{lem:n2} and~\ref{lem:n3}. RUP clauses may have any width, and clauses other than input clauses may be deleted.
+
+\section{Podgorski's random family}\label{sec:random}
+Let $3\mid n$ and $m=4n/3$. The random system $X_n$ of~\cite{p1} has $n$ variables with four sockets each and $m$ equations with three slots each. A uniform random perfect matching pairs the $4n$ slots with the $4n$ sockets, and the right-hand sides are independent and uniform. Its factor graph is \emph{simple} when no equation repeats a variable. This happens with probability bounded away from~0: it tends to $\e^{-3}$~\cite[Remark~5.2]{p1}, as in~\cite{boll}. Conditioned on simplicity, the factor graph is a uniform simple $(4,3)$-biregular bipartite graph~\cite[Section~4.1]{bdh}. Every statement below that holds with probability $1-o(1)$ unconditionally also holds with probability $1-o(1)$ conditioned on simplicity.
+
+\begin{proposition}[E0]\label{prop:e0}
+Let $L=\floor{(\ln n)/5}$. With probability $1-O(n^{-1/5}\log n)$, every set $J$ of at most $L$ equations of $X_n$ has $|V(J)|\ge2|J|$.
+\end{proposition}
+\begin{proof}
+If some $J$ with $|J|=t\le L$ has $|V(J)|\le2t-1$, then for large $n$ there is a set $V$ of exactly $v=2t-1$ variables containing $V(J)$. All $3t$ slots of $J$ are then matched to sockets of $V$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Counting candidates.} There are at most $(\e m/t)^t$ choices of $J$, at most $(\e n/v)^v$ choices of $V$, and at most $(4v)^{3t}$ injective maps from slots to sockets.
+\item \emph{One candidate.} A fixed set of $3t$ slot--socket pairs all occur with probability at most $(4n-3t)^{-3t}$.
+\item \emph{The expected number} of candidates is therefore at most
+\[
+\Bigl(\tfrac{4\e}{3}\Bigr)^t\,\e^{v}\,t^{-t}\,v^{3t-v}\,n^{v-2t}\,\Bigl(1-\tfrac{3t}{4n}\Bigr)^{-3t}\ \le\ \frac{2t\,C^t}{n}\,(1+o(1)),\qquad C=\frac{8\e^3}{3}\approx53.56,
+\]
+using $v=2t-1$, $v^{t+1}\le(2t)^{t+1}$ and $\e^v\le\e^{2t}$.
+\item \emph{Summing.} Over $t\le L$ the total is at most $2L\,C^L(1+o(1))/n$. Since $C^L\le n^{(\ln C)/5}=n^{0.797}$, Markov's inequality gives the claim.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[E1, after~{\cite[Lemma~4.2]{p1}}]\label{prop:e1}
+Let $\kappa=(4\e/3)(\e/1.6)^{1.6}\,1.6^3\approx34.66$ and $\varepsilon_P=(2\kappa)^{-5/2}\approx2.499\cdot10^{-5}$. With probability at least $1-(393/16+o(1))/n$, every set $S$ of equations of $X_n$ with $1\le|S|\le\varepsilon_Pn$ has at least $|S|/5$ variables exactly one of whose sockets is matched into $S$. On simple factor graphs these are the variables of $\bd S$, so E1$(\floor{\varepsilon_Pn},1/5)$ holds.
+\end{proposition}
+\begin{proof}[Proof sketch, following~\cite{p1}]
+Let $|S|=s$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Few variables.} Counting the $3s$ slots, fewer than $s/5$ such variables forces $|V(S)|\le t_s:=\floor{(3s+\lceil s/5\rceil-1)/2}<1.6s$.
+\item \emph{The probability for size $s$} is at most $P_s=\binom ms\binom n{t_s}(4t_s)_{3s}/(4n)_{3s}$.
+\item \emph{Small sizes.} Direct evaluation gives $P_1=(1/2+o(1))/n$ and $P_2=(385/16+o(1))/n$.
+\item \emph{Larger sizes.} For $s\ge3$, $P_s\le[\kappa(s/n)^{2/5}]^s\le2^{-s}$, since $\kappa\varepsilon_P^{2/5}=1/2$. Summing gives $O((\log n/n)^{6/5})+O(n^{-2})$.
+\end{itemize}
+We re-derived $\kappa$, the identity $\kappa\varepsilon_P^{2/5}=1/2$, and the coefficient $385/16$.
+\end{proof}
+
+\begin{proposition}[E2]\label{prop:e2}
+Let a simple $(4,3)$-biregular factor graph have biadjacency matrix with second singular value $\sigma_2$. Then every set $A$ of at most $m/2$ equations has at least $(12-\sigma_2^2)|A|/8$ variables occurring both in $A$ and outside it. For a uniform simple $(4,3)$-biregular graph, $\sigma_2\le\sqrt3+\sqrt2+o(1)$ asymptotically almost surely~\cite[Theorem~4(i)]{bdh}, so E2 holds with $c_2=(7-2\sqrt6)/8-o(1)\approx0.2626$, for all $|A|\le m/2$.
+\end{proposition}
+\begin{proof}
+Let $M$ be the $m\times n$ incidence matrix.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{The equation graph.} Its adjacency matrix is $MM^{\mathsf T}-3I$, symmetric and non-negative with row sums~9. Its second eigenvalue is $\lambda_2=\sigma_2^2-3$.
+\item \emph{Edges leaving $A$.} The standard spectral bound gives $e(A,\bar A)\ge(9-\lambda_2)|A||\bar A|/m\ge(12-\sigma_2^2)|A|/2$.
+\item \emph{Shared variables.} A variable with $k$ occurrences in $A$ contributes $k(4-k)\le4$ to $e(A,\bar A)$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}\label{lem:unsat}
+Conditioned on simplicity, $X_n$ is unsatisfiable and of full column rank with probability $1-o(1)$.
+\end{lemma}
+\begin{proof}
+Full column rank holds asymptotically almost surely by~\cite[Theorem~4(iii)]{bdh}, and also by~\cite[Lemma~4.1]{p1}. Given the matrix, the right-hand side is uniform, so the system is satisfiable with probability at most $2^{n-m}=2^{-n/3}$.
+\end{proof}
+
+\begin{theorem}\label{thm:random}
+Let $F$ be $X_n$ conditioned on simplicity, and let $w=\floor{(\ln n)/25}-2$. With probability $1-o(1)$, $F$ is unsatisfiable and has the following property. Every keep-$F$ $\DPRm$ refutation of $F$ whose non-RUP PR clauses all have width at most $w$ has at least $2^{cn-o(n)}$ lines, where $c=(\varepsilon_P/10)^2/(8\ln2)\approx1.13\cdot10^{-12}$.
+\end{theorem}
+\begin{proof}
+With probability $1-o(1)$, Lemma~\ref{lem:unsat} and Propositions~\ref{prop:e0}--\ref{prop:e2} all hold, with $L=\floor{(\ln n)/5}$, $r=\floor{\varepsilon_Pn}$, $\varepsilon=1/5$ and $c_2\ge0.26$. Check the hypotheses of Theorem~\ref{thm:main}:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $(w+2)/\varepsilon=5(w+2)\le L$;
+\item $N_w=4w\cdot9^{w+3}=n^{(\ln9)/25+o(1)}=n^{0.088+o(1)}$, which for large $n$ is below $r/30$ and $c_2r/3$;
+\item $T_w=\delta_w+2=48N_w+2=o(n)$.
+\end{itemize}
+Finally $\Res_w=\exp\bigl((r/10-w-6)^2/(8n)\bigr)=2^{cn-O(\log n)}$.
+\end{proof}
+
+\section{Two side results}\label{sec:side}
+\subsection{Units on Tseitin formulas}
+Let $G$ be a connected simple cubic graph with charges $\gamma(v)\in\{0,1\}$ of odd total. The Tseitin formula $T(G)$ has a variable per edge and, at each vertex, the four clauses forbidding the wrong parity.
+
+\begin{lemma}\label{lem:t0}
+Let $G$ have girth at least 5, and let $\beta$ assign at most three edges. Unit propagation on $T(G)$ from $\beta$ conflicts only if some vertex has all three of its edges assigned by $\beta$, with the wrong parity.
+\end{lemma}
+\begin{proof}
+Take a minimal propagation run reaching a conflict, and let $S$ be the $s$ vertices that propagate or conflict in it.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{A tree.} Each propagating vertex sets one edge, used by a later vertex of $S$. These $s-1$ edges form a tree on $S$.
+\item \emph{Counting edge ends.} The other $3s-2(s-1)=s+2$ edge ends at $S$ belong to edges of $\beta$, so $s+2\le2\cdot3$ and $s\le4$.
+\item \emph{Using the girth.} An edge of $\beta$ with both ends in $S$ would close a cycle of length at most $s\le4$ with the tree. So each $\beta$-edge has at most one end in $S$, which gives $s+2\le3$ and $s=1$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}\label{thm:tseitin}
+On a connected simple cubic graph of girth at least 5, no unit clause is PR with respect to the Tseitin formula.
+\end{theorem}
+\begin{proof}
+Let $C=(\ell)$ on edge $e$, with witness $\omega$, and $\alpha=\alpha_C$; then $\omega$ and $\alpha$ give $e$ opposite values. Lemma~\ref{lem:t0} shows $C$ is not RUP. If $\omega$ fully assigned a vertex with the wrong parity, it would falsify a clause, and PR would make $C$ RUP.
+
+Now let $v$ be a vertex with one or two of its edges assigned by $\omega$, and let $\pi$ be a completion of its free edges that gives $v$ the wrong parity together with $\omega$. This is the falsifying assignment of a clause $D$ of $v$ with $D|_\omega$ non-empty. PR requires propagation from $\alpha\cup\pi$, at most three edges, to conflict. By Lemma~\ref{lem:t0} some vertex $x$ then has all three edges in $\{e\}\cup F_v$, where $F_v$ is the set of free edges of $v$, with the wrong parity.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item If $x\ne v$, then $x$ shares at least two edges with $v$, which a simple graph does not allow.
+\item If $x=v$, then $e$ is the one edge of $v$ assigned by $\omega$. Under $\alpha\cup\pi$, $e$ is flipped relative to $\omega\cup\pi$, which had the wrong parity, so $v$ has the right parity. No conflict.
+\end{itemize}
+So no vertex is partly assigned. Since $G$ is connected and $e$ is assigned, $\omega$ assigns every edge with the right parity everywhere. That is a model of an unsatisfiable formula.
+\end{proof}
+
+A brute-force search over all witnesses on $K_4$, $K_{3,3}$ and the prism, of girth 3 and 4, also finds no PR unit (\rp{tseitin_pr_brute.py}). The same search finds width-2 clauses on the prism that are PR but not SPR.
+
+\subsection{Narrow blocked clauses on random-like 3-CNF}
+\begin{proposition}\label{prop:blocked}
+Let $G$ be a 3-CNF with no unit clauses and incidence girth greater than 6. Let $\ell$ be a literal and $r_1,\dots,r_k$ the clauses containing $\neg\ell$. Choose in each $r_i$ a literal $t_i$ on a variable other than that of $\ell$. Then $C=(\ell\vee\neg t_1\vee\dots\vee\neg t_k)$ has width $k+1$, is blocked on $\ell$ (hence RAT, hence SPR), and is not RUP.
+\end{proposition}
+\begin{proof}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Width.} The variables of the $t_i$ are distinct, since otherwise two clauses $r_i,r_j$ would form a 4-cycle.
+\item \emph{Blocked.} The resolvent of $C$ with $r_i$ on $\ell$ contains both $t_i$ and $\neg t_i$, so $C$ is blocked on $\ell$.
+\item \emph{Not RUP.} Under $\alpha_C$ the clauses $r_i$ are satisfied. Any other clause with two variables of $C$ would close a cycle of length at most 6. So every clause not satisfied by $\alpha_C$ keeps two free literals, and propagation does nothing.\qedhere
+\end{itemize}
+\end{proof}
+
+Condition~(N) in Podgorski's width criterion~\cite{p2} asks that narrow redundant clauses be RUP. When every literal occurs in a bounded number of clauses, Proposition~\ref{prop:blocked} breaks condition~(N) at constant width. So on random-like 3-CNF that criterion can give at most a constant width bound. On parity systems the same construction gives RUP clauses, because equations propagate as soon as two of their variables are set. This is one reason parity systems are the natural setting for Theorem~\ref{thm:main}.
+
+\section{Computational checks, limits and open questions}
+\heading{Checks} The arguments above are proofs; the scripts are sanity checks on small cases.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \rp{pr_simulation_check.py} builds the derivation of Corollary~\ref{cor:neartotal} for 7,296 pairs of a clause and a PR witness on small Tseitin and 3-XOR formulas. Every line of every derivation was checked by unit propagation.
+\item \rp{expansion_check.py} estimates $\lambda_2$ of the equation graph for $n$ up to 4,800, at 6.87--6.88, close to the limit $2+2\sqrt6\approx6.899$ of Proposition~\ref{prop:e2}.
+\end{itemize}
+
+\heading{Limits} We repeat them because they matter.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Narrow clauses only.} Only PR clauses of width up to about $(\ln n)/25$ are covered. The localization costs about $9^w$, so wider clauses need a different argument.
+\item \emph{Keep-$F$ only.} Deleting input clauses changes the picture~\cite[Remark~3.4(2)]{p1}.
+\item \emph{Asymptotic only.} The constants make the statement meaningful only for astronomically large $n$.
+\item \emph{Not for Tseitin.} Tseitin formulas are not of full rank, and Corollary~\ref{cor:smalldisc} fails for them, consistently with their short $\SPRm$ refutations.
+\end{itemize}
+
+\heading{Open questions}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Do witnesses with both large discrepancy and many unassigned variables, which have no small closing tree, ever help on these formulas?
+\item Can better expansion constants (in E0 or E1), or a sharper localization, extend the width range to $\Omega(\log n)$ with a reasonable constant, or beyond?
+\end{itemize}
+
+\section*{Acknowledgments}
+The results, proofs and computational checks in this paper were developed with substantial assistance from Claude (Anthropic), an AI assistant, which also drafted the text. The author reviewed the results and takes responsibility for the content.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{6pt}
+\bibitem{bsw}
+E.~Ben-Sasson and A.~Wigderson. Short proofs are narrow---resolution made simple. \emph{Journal of the ACM} 48(2):149--169, 2001.
+\bibitem{boll}
+B.~Bollob\'as. \emph{Random Graphs}, second edition. Cambridge University Press, 2001.
+\bibitem{bdh}
+G.~Brito, I.~Dumitriu and K.~D. Harris. Spectral gap in random bipartite biregular graphs and applications. \emph{Combinatorics, Probability and Computing}, 2022. \href{https://arxiv.org/abs/1804.07808}{arXiv:1804.07808}.
+\bibitem{bt}
+S.~Buss and N.~Thapen. DRAT and propagation redundancy proofs without new variables. \emph{Logical Methods in Computer Science} 17(2):12, 2021.
+\bibitem{hkb17}
+M.~J.~H. Heule, B.~Kiesl and A.~Biere. Short proofs without new variables. In \emph{CADE 2017}, LNCS 10395, pages 130--147. Springer, 2017.
+\bibitem{hkb20}
+M.~J.~H. Heule, B.~Kiesl and A.~Biere. Strong extension-free proof systems. \emph{Journal of Automated Reasoning} 64(3):533--554, 2020.
+\bibitem{p1}
+N.~Podgorski. Exponential lower bounds for subset propagation redundancy without new variables. Preprint v1.0, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24883939}{doi:10.5281/zenodo.24883939}. Not peer reviewed.
+\bibitem{p2}
+N.~Podgorski. A width lower bound for subset propagation redundancy refutations of Tseitin formulas. Preprint, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24883941}{doi:10.5281/zenodo.24883941}. Not peer reviewed.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,7 @@
 # Checkable certificates for a repair-based SAT engine: proof logging LockLab in DPR
 
+> **Superseded.** This is the earlier Markdown draft. The current version is [Working paper 11](../../research-papers/11/) ([PDF](../../research-papers/11/LockLab-11-Checkable-Certificates.pdf)).
+
 *Working draft, 28 December 2026. For a SAT-conference tool or
 experimental paper. Not reviewed. Every number below comes from the
 result files in this folder, which are named next to it. Author list to
@@ -96,7 +98,7 @@ because Gaussian elimination is off (§5.1).
 ## 3. From engine steps to proof lines
 
 The mapping is set out with source line references in
-[`README.md`](README.md), sections "How the engine commits a repair" and
+[`NOTES.md`](NOTES.md), sections "How the engine commits a repair" and
 "The mapping".
 
 | Engine step | Proof line |
@@ -197,7 +199,7 @@ lines; all of them were valid.
 * Almost all need no extra variables.
 * A few SATLIB, mixed and test-formula lines need one extra.
 
-**Everywhere + deep** (README, "Repairs inside the search"). On
+**Everywhere + deep** (NOTES.md, "Repairs inside the search"). On
 pigeonhole, repairs inside the search need real discrepancy.
 
 * **Exact search** ([`discrepancy-exact-summary.md`](discrepancy-exact-summary.md))

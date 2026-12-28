@@ -10,11 +10,11 @@
 \definecolor{ice}{HTML}{EDF6F5}
 \usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
  pdfauthor={Helena Ristov},pdftitle={Checkable certificates for a repair-based SAT engine},
- pdfsubject={LockLab working draft, pending independent review}]{hyperref}
+ pdfsubject={LockLab working paper 11 pending independent review, 28 December 2026}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\scshape\color{slate}Checkable certificates for a repair-based SAT engine}
 \fancyhead[R]{\small\scshape\color{slate}LockLab}
-\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working draft pending independent review\enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 11 pending review\enspace $\cdot$ \enspace 28 December 2026}
 \fancyfoot[R]{\small\bfseries\color{navy}\thepage}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
@@ -43,7 +43,7 @@
 {\LARGE\bfseries\color{navy}Checkable certificates for a\\[3pt]repair-based SAT engine}\\[7pt]
 {\large Proof logging LockLab's Native engine in DPR}\\[8pt]
 Helena Ristov\\[4pt]
-{\small\itshape LockLab \enspace $\cdot$ \enspace Working draft \enspace $\cdot$ \enspace Pending independent review}
+{\small\itshape LockLab \enspace $\cdot$ \enspace Working paper 11 \enspace $\cdot$ \enspace Pending independent review}
 \end{center}
 \begin{quotation}\small
 \textbf{Abstract.} LockLab's engine commits a value before splitting whenever it can show that any solution can be repaired to one with that value. Earlier LockLab papers gave the repair semantics and a Coq model, but no certificate in a standard format. An UNSAT answer could therefore not be checked by tools outside LockLab. We describe a proof-logging build of the existing engine that writes every UNSAT answer as a DPR proof. Each repair becomes one propagation-redundant (PR) line and all other reasoning becomes unit-propagation (RUP) lines. Two independent checkers verify the proofs: a new stand-alone checker and Heule's dpr-trim. All 1,025 SATLIB and mixed UNSAT cases of LockLab's benchmark now have independently checked proofs, including 767 repair steps, and on 1,008 of them the proof is shorter than the benchmark's stored Glucose proof. A variant that repairs inside the search produces PR steps that no SPR witness can replace. We report the cost of switching off Gaussian elimination to stay within DPR. We also report a separate cycle-flip prototype that gives checked polynomial-size proofs where the logged engine's are exponential.
@@ -74,7 +74,7 @@ On pigeonhole formulas its node counts equal the released engine's ($h=5$--$7$: 
 A DPR proof adds and deletes clauses. Each added clause must be RUP, or PR with a stated witness~[HKB]. PR generalizes RAT and blocked clauses. Following Buss and Thapen~[BT], the discrepancy of a witness is the number of variables it assigns outside its clause, and SPR is the case of discrepancy~0. dpr-trim~[DT] checks DPR proofs. \rp{check_dpr.py} is a second, independent implementation, strict about deletions and about the final empty clause.
 
 \section{From engine steps to proof lines}\label{sec:mapping}
-The full mapping, with source line references, is in \rp{README.md} (sections ``How the engine commits a repair'' and ``The mapping'').
+The full mapping, with source line references, is in \rp{NOTES.md} (sections ``How the engine commits a repair'' and ``The mapping'').
 \tabstart{ll}
 Engine step & Proof line\\\midrule
 Failed probe, common unit, binary, closed node & RUP\\
