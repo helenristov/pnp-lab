@@ -1,0 +1,10 @@
+case,build,n,status,nodes,solve_s,proof_lines,repair_lines,invalid,rup,d0,d1,d2,d3,dbig,max_written,max_min,inexact,dpr_trim
+x32-0,default,32,UNSAT,7,0.0,31,1,0,0,0,1,0,0,0,2,1,0,VERIFIED
+x32-1,default,32,UNSAT,3,0.0,55,6,0,0,4,2,0,0,0,1,1,0,VERIFIED
+x32-2,default,32,UNSAT,1,0.0,45,0,0,0,0,0,0,0,0,0,0,0,VERIFIED
+x64-0,default,64,UNSAT,31,0.0,189,0,0,0,0,0,0,0,0,0,0,0,VERIFIED
+x64-1,default,64,UNSAT,15,0.0,45,0,0,0,0,0,0,0,0,0,0,0,VERIFIED
+x64-2,default,64,UNSAT,31,0.0,93,0,0,0,0,0,0,0,0,0,0,0,VERIFIED
+x96-0,default,96,UNSAT,15,0.0,109,0,0,0,0,0,0,0,0,0,0,0,VERIFIED
+x96-1,default,96,UNSAT,191,0.0,765,0,0,0,0,0,0,0,0,0,0,0,VERIFIED
+x96-2,default,96,UNSAT,15,0.0,45,0,0,0,0,0,0,0,0,0,0,0,VERIFIED

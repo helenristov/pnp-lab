@@ -620,11 +620,155 @@ engine's choice.
 
 So the open territory is reachable by the engine's repairs (point 1), but
 on the formulas that matter for the open problem it barely uses it
-(point 3). Natural next measurements: random 3-SAT at larger *n*, to see
-whether that one line is the start of a trend; and families that are hard
-for SPR⁻ in the literature, such as random 3-XOR (with Gaussian elimination
-off), where the Podgorski preprint claims an SPR⁻ lower bound and PR⁻ with
-large discrepancy is exactly what it leaves open.
+(point 3). The next measurement, random 3-SAT at larger *n*, follows.
+
+### Random 3-SAT at larger *n*
+
+[`discrepancy_scale.py`](discrepancy_scale.py) runs the everywhere + deep
+variant with an unlimited check budget on 20 random 3-SAT formulas per size
+at ratio 4.26, *n* = 100 to 250, with a 15-minute limit per formula
+([`discrepancy-scale-summary.md`](discrepancy-scale-summary.md),
+[`discrepancy-scale.csv`](discrepancy-scale.csv)):
+
+| n | Solved (SAT / UNSAT) | Timeouts | Median nodes | Repair lines | Smallest witness: 0 extras | 1–3 | More than 3 | UNSAT proofs verified by dpr-trim |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 100 | 20 (14 / 6) | 0 | 28 | 2,089 | 99.62% | 8 | 0 | 6 of 6 |
+| 125 | 20 (11 / 9) | 0 | 80 | 6,754 | 99.36% | 42 | 1 | 9 of 9 |
+| 150 | 20 (10 / 10) | 0 | 158 | 16,411 | 99.57% | 71 | 0 | 10 of 10 |
+| 175 | 20 (12 / 8) | 0 | 485 | 39,357 | 99.56% | 174 | 0 | 8 of 8 |
+| 200 | 20 (13 / 7) | 0 | 504 | 71,819 | 99.67% | 237 | 0 | 7 of 7 |
+| 225 | 17 (13 / 4) | 3 | 2,287 | 136,884 | 99.66% | 456 | 7 | 4 of 4 |
+| 250 | 7 (7 / 0) | 13 | 1,729 | 52,840 | 99.60% | 208 | 1 | – |
+
+All 326,154 repair lines were valid. 31 minima are upper bounds, because
+the subset search was cut short; the lines needing more than 3 extras are
+among them, so their largest values (7 at *n* = 125, 5 at 225 and 250) are
+upper bounds too.
+
+**What this shows.** The share of repairs needing no extra variable stays
+flat at 99.4–99.7% from *n* = 100 to 250, while the number of repair lines
+grows about 65-fold. The lines needing more than 3 extras stay rare: 9 of
+326,154. So the one such line at *n* = 100 in the earlier run was not the
+start of a trend: on random 3-SAT, even repairs at every node stay almost
+entirely RAT-like as *n* grows. The search itself still grows quickly
+(median nodes 28 → about 2,000), consistent with the earlier finding that
+repairs do not change its growth. Two limits: the timeouts at *n* = 225 and
+250 fall mostly on formulas the run never decided, likely UNSAT ones, so
+the largest sizes under-sample UNSAT cases (none at 250); and 20 formulas
+per size is a small sample.
+
+### Random 3-XOR with Gaussian elimination off
+
+The Podgorski preprint claims an SPR⁻ lower bound on random 3-XOR, and
+PR⁻ with large discrepancy is exactly what it leaves open, so this is
+where large-discrepancy repairs would matter most.
+[`xor_scale.py`](xor_scale.py) generates random 3-XOR systems, keeps only
+unsatisfiable ones (checked by Gaussian elimination in Python), writes
+each equation as its 4 clauses, and runs both logging builds with
+elimination off ([`xor-scale-summary.md`](xor-scale-summary.md): density
+2, 10 systems per size, *n* = 12–48;
+[`xor-scale-probe-summary.md`](xor-scale-probe-summary.md): density 1,
+3 systems per size, *n* = 32–96, default build).
+
+| Setting | Systems | Refuted | Nodes: median (max) | Proof lines: per-size medians (max) | Repair lines | Needing > 3 extras | dpr-trim |
+|---|---:|---:|---:|---|---:|---:|---:|
+| Density 2, *n* = 12–48, default build | 90 | 90 | 1 (7) | 5–21 (47) | 110 | 1 | 90 of 90 |
+| Density 2, *n* = 12–48, everywhere + deep | 90 | 90 | 1 (1) | 5–38 (97) | 133 | 0 | 90 of 90 |
+| Density 1, *n* = 32–96, default build | 9 | 9 | 15 (191) | 45–109 (765) | 7 | 0 | 9 of 9 |
+
+**What this shows.** At sizes that can be run, random 3-XOR is **easy**
+even without Gaussian elimination: almost every system is refuted at the
+root by failed-literal probes and common units, in a few dozen lines (the
+logging build learns no links).
+At density 2, many equations share two variables, so adding two of them
+gives an equivalence between two variables, which failed-literal probing
+exploits. The
+unsatisfiable systems at density 1 tend to contain a small contradictory
+subsystem. The exponential lower bounds for resolution and the claimed
+SPR⁻ bound are asymptotic, and they do not show at these sizes. So the
+measurement cannot reach the regime the open problem is about, and the
+engine had no reason to make large-discrepancy steps (one line in 333
+needs more than 3 extras). The family that stays hard at small sizes is
+Tseitin formulas on random cubic graphs, where each variable is in exactly
+two equations; that measurement follows.
+
+### Tseitin formulas on random cubic graphs
+
+`xor_scale.py --family tseitin` builds odd-charge Tseitin formulas on random
+connected simple cubic graphs (one edge variable per edge, 4 clauses per
+vertex) and runs both logging builds with Gaussian elimination off: 6
+graphs per size, 8–32 vertices (12–48 variables), 5 minutes per formula
+([`xor-scale-tseitin-summary.md`](xor-scale-tseitin-summary.md)). These
+are hard for resolution from small sizes, they are the family on which
+Buss & Thapen give polynomial-size SPR⁻ refutations (Thm 4.10), and they
+are the subject of the Podgorski width preprint.
+
+| Variables | Default: nodes | Default: proof lines | Everywhere + deep: nodes | Everywhere + deep: proof lines | Its repair lines needing > 3 extras |
+|---:|---:|---:|---:|---:|---:|
+| 12 | 31 | 93 | 1 | 187 | 0 |
+| 18 | 127 | 381 | 1 | 871 | 0 |
+| 24 | 511 | 1,533 | 3 | 3,613 | 6 |
+| 30 | 2,047 | 6,909 | 11 | 14,245 | 12 |
+| 36 | 8,191 | 24,765 | 63 | 43,485 | 1,280 |
+| 42 | 32,767 | 123,901 | 255 | 236,541 | 384 (5 of 6 refuted) |
+| 48 | 131,071 | 425,997 | 767 | 691,181 | 1,024 (2 of 6 refuted) |
+
+(Medians per size; the last column is a total.) dpr-trim verified every
+proof of the 127 runs that finished; the other 5 runs, all of the variant, timed out.
+
+**Large-witness steps without SPR witnesses.**
+[`tseitin_spr.py`](tseitin_spr.py) took the variant's repair lines whose
+smallest sub-witness needs more than 3 extras (all 88 lines at 24–33
+variables, the first 300 at 36) and tried every assignment to the
+clause's own variables as a witness
+([`tseitin-spr-summary.md`](tseitin-spr-summary.md)):
+
+| Variables | Lines tested | Clause length | SPR witness found | No SPR witness |
+|---:|---:|---|---:|---:|
+| 24 | 6 | 2 | 0 | 6 |
+| 27 | 22 | 3 | 0 | 22 |
+| 30 | 12 | 3 | 0 | 12 |
+| 33 | 48 | 5 | 0 | 48 |
+| 36 | 300 | 6–10 | 156 | 144 |
+
+So 232 of these 388 steps are genuine PR steps: no witness on the
+clause's own variables works, so any witness needs at least one extra
+variable, and the engine's needs 4–11 (upper bounds). A scratch check of
+the 88 such steps at 24–33 variables then asked whether they are
+redundant for the **Tseitin formula itself**, without the proof's earlier
+lines. None is: none is RUP, none is PR with the engine's witness, and
+none has an SPR witness. They are PR only relative to the lemmas and
+path clauses written before them.
+
+**What this shows.**
+
+1. **The default build's search is exactly 2^(*n*/3+1) − 1 nodes**, the
+   textbook exponential behaviour of DPLL on Tseitin formulas. It makes no
+   repairs.
+2. **Repairs at every node cut the search 50–170-fold but not the proof.**
+   The variant's proofs are longer than the default build's and roughly
+   double with every 3 variables, like the default's. The deep checks
+   write a RUP lemma for every closed branch, so the work moves from
+   search nodes into proof lines (compare Paper 06 and Note 33: search
+   size and proof size are different measures). Buss & Thapen's
+   polynomial SPR⁻ refutations exist for this family, so the engine's PR
+   proofs are far from optimal here.
+3. **The engine does make PR steps that SPR cannot make, on the family
+   central to the SPR⁻ lower-bound work.** That is new compared with
+   pigeonhole, where the corresponding SPR⁻ proofs are well known. But
+   the steps are redundant only in the context of the engine's own
+   lemmas, not for the input formula, so they do not bear on the
+   preprint's statement that narrow non-RUP clauses have no SPR witness
+   for the Tseitin formula itself. Also, random cubic graphs with 16–24
+   vertices have small girth, while the preprint's results need large
+   girth.
+
+**Next.** Whether context-relative PR steps of this kind can make Tseitin
+proofs short is the PR⁻ question on this family. A useful measurement
+would be the shortest proof the engine's rules allow, not the proof its
+search order happens to write: for example, logging only the lemmas used
+in the final refutation (trimming with dpr-trim's core output) and
+measuring how proof size and discrepancy scale after trimming.
 
 ## Paper 04's family: one-step PR certificates of a first move
 
@@ -816,8 +960,8 @@ symmetry is a fragment of PR⁻: no rule introduces a new variable. Questions:
    depth-1 checks, cross-checked with dpr-trim and tested by corruption;
    the released repairs measured as RAT steps with discrepancy at most 1;
    the "everywhere + deep" variant logged, checked and measured (see
-   "Repairs inside the search"). Next: random 3-SAT at larger n, and
-   random 3-XOR with Gaussian elimination off.
+   "Repairs inside the search"). Random 3-SAT up to n = 250 measured
+   (still 99.4–99.7% at no extra variables). Next: random 3-XOR with Gaussian elimination off.
 3. Add guards, group flip and symmetry; move to VeriPB once Gaussian
    elimination is included.
 4. Run the LR-without-algebra engine on the families in question 3 and

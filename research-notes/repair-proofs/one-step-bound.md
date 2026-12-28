@@ -1,6 +1,7 @@
 # One PR step cannot certify a first move cheaply on Paper 04's family
 
-*Draft proof, 28 December 2026. Not independently reviewed. It uses only
+*Draft proof, 28 December 2026, with a targeted literature check the same
+day (see Remarks). Not independently reviewed. It uses only
 the four properties of Paper 04's Theorem 1, which is itself a working
 paper pending review.*
 
@@ -117,14 +118,51 @@ which contradicts Lemma 2. Hence |*W*| ≥ ⌊*n*/8⌋ + 1, and the discrepancy
   of discrepancy *d* can be simulated in SPR at cost up to 2^*d*, so the
   theorem says the cheap simulation route is closed for this step, not
   that every route is.
-* **Where the work is.** Lemma 1 is the only place the expansion and
-  girth are used, and it is short. The size bound comes entirely from
-  Paper 04's owner property. The mechanism is that when propagation from
-  a few literals is silent, the PR condition for a unit collapses to "the
-  witness is an autarky". That is close to the known description of PR
-  through conditional autarkies (Heule, Kiesl & Biere), and may be
-  folklore. I did not find it stated for this setting. Note 04's safe
-  groups are LockLab's own autarky notion.
+* **Where the work is, and what is known.** A targeted search
+  (28 December 2026) found:
+  * **The forward direction is known.** Kiesl, Heule & Biere (ATVA
+    2019, Theorems 16–18) show that a conditional autarky gives a
+    globally blocked clause, and that globally blocked clauses are PR.
+    In particular an autarky containing a literal is a PR witness for
+    that literal's unit. Lemma 2 is a partial **converse**: when
+    propagation from a few literals is silent, every PR witness for a
+    unit must be an autarky. I did not find this converse stated.
+  * **The method is known.** Lemma 1 is a standard locality argument:
+    from a few assigned literals, propagation stays local on formulas
+    with expansion and large girth. Podgorski's width preprint (Zenodo,
+    8 December 2026, not peer reviewed) uses the same kind of step for
+    Tseitin formulas (its Lemmas 4.2–4.3 and Proposition 4.4). It shows
+    that on large-girth graphs every narrow SPR clause is RUP, and calls
+    that a partial converse of Buss & Thapen's cycle-flip symmetry. Its
+    Theorem 3.1 is a general criterion, for both SPR and PR, turning
+    "narrow redundant clauses are RUP" into a width lower bound for
+    refutations that keep the input clauses. It recasts the strategy of
+    Buss & Thapen's RAT⁻ lower bound (their Theorem 5.3). The preprint
+    explicitly leaves PR witnesses that assign variables outside the
+    clause open.
+  * **What seems to be new here.** The setting and the quantity. Paper
+    04's formula is *satisfiable*, so a PR witness for (*x*ᵢ) always
+    exists (the model), and statements of the form "narrow PR clauses
+    are RUP" are false for it. The theorem instead bounds the witness
+    *size*: every witness is an all-ones autarky with more than ⌊*n*/8⌋
+    variables. That is a statement about exactly the large-discrepancy
+    witnesses the preprint and Buss & Thapen's Thm 20 leave out. I found
+    no published lower bound on PR witness size or discrepancy for any
+    family.
+  * **Suggested wording.** "Lemma 1 uses the standard locality of unit
+    propagation on expanding formulas of large girth, as in [Buss &
+    Thapen, Thm 5.3; Podgorski, Lemmas 4.2–4.3]. Lemma 2 is a partial
+    converse of the fact that autarkies give PR clauses [Kiesl, Heule &
+    Biere 2019, Thms 16–18]. The bound applies these to Paper 04's
+    owner property."
+  * **Not checked.** The search found no source stating Lemma 2, but a
+    folklore observation may sit unstated inside a proof. Before
+    claiming it, ask someone working on PR lower bounds.
+* **Toward refutations.** Podgorski's Theorem 3.1 suggests how a
+  refutation-level result could look: an unsatisfiable variant of Paper
+  04's family, with conditions (U), (N) and (W) checked for PR. The
+  obstacle is again (N) for PR: witnesses that reach outside the
+  clause, which is what this theorem controls on the satisfiable family.
 * **Not tight.** At *n* = 120 the measured minima are 85–96% of *n*, far
   above *n*/8. A stronger version would bound the smallest all-ones
   autarky containing *x*ᵢ. The extra rows' odd-sign pattern looks like
@@ -160,3 +198,27 @@ all-ones autarky.
 Measured by [`paper04_pr.py`](paper04_pr.py); the table above by a
 scratch check of the same formulas (seed 0, targets as in
 [`paper04-pr-bigcap-summary.md`](paper04-pr-bigcap-summary.md)).
+
+## Sources checked
+
+* B. Kiesl, M. J. H. Heule, A. Biere. Truth assignments as conditional
+  autarkies. *ATVA 2019*.
+  [PDF](https://www.cs.cmu.edu/~mheule/publications/ATVA19.pdf)
+  (Definition 5, Theorems 16–18).
+* N. Podgorski. A width lower bound for subset propagation redundancy
+  refutations of Tseitin formulas. Zenodo preprint v1.0, 8 December 2026,
+  not peer reviewed.
+  [PDF](https://zenodo.org/records/24883941/files/tseitin-spr-width-preprint-v1.0.pdf)
+  (Theorem 3.1, Lemmas 4.2–4.3, Proposition 4.4).
+* I. Bonacina, M. L. Bonet, A. Kolokolova, M. Lauria. Conditional
+  autarkies: hard formulas made easy. *SAT 2026*, LIPIcs.
+  [PDF](https://ilariobonacina.github.io/publications/2026-BBKL-sat.pdf)
+  (upper bounds for SBC⁻ with conditional autarkies; no witness-size
+  bounds).
+* S. Buss, N. Thapen. DRAT and propagation redundancy proofs without new
+  variables. *LMCS* 17(2), 2021. [arXiv:1909.00520](https://arxiv.org/abs/1909.00520)
+  (Lemma 1.21, Theorems 5.3 and 20).
+* A. Shah, J. Byrnes, J. Reeves, M. Heule. Learning short clauses via
+  conditional autarkies. *FMCAD 2025*.
+  [PDF](https://www.cs.cmu.edu/~jereeves/research/FMCAD25-paper.pdf)
+  (found by the search; not read).
