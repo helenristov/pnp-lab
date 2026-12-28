@@ -4,9 +4,11 @@
 
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 44 research notes.
 
-> **[Frontier](solvers/frontier/) is a polynomial-time certifying solver for the [seven structural families it recognizes](#mathematical-procedures).** It returns a checkable SAT assignment or UNSAT refutation when it can decide the input. Otherwise, it returns `UNKNOWN` without general search.
+> **[100% benchmark coverage](solvers/frontier/completion/)** across 23 families. All **2,855 records** have checked answers. The two flagship solvers covered 2,842 records, Frontier added seven, and a supplemental Glucose3 run resolved the final six.
 >
-> **38.8× as many inputs certified before search** — Frontier certified **543 of 2,855** benchmark inputs, compared with **14** for [Paper 06’s binary certification stage](research-papers/06/) alone. [See the benchmark results](#three-sat-families)
+> **[5,403 verified flagship answers](solvers/frontier/consolidated/)** — **2,842** from Native-SCC and **2,561** from Unified-SCC. Every returned answer checked out. Both solvers agreed on all 2,561 records they shared.
+>
+> **[Frontier](solvers/frontier/) certified 38.8× as many inputs before search** — **543** compared with **14** for [Paper 06’s binary certification stage](research-papers/06/) alone. Frontier is a polynomial-time certifying solver for [seven structural families](#mathematical-procedures). It returns a checkable SAT assignment, an UNSAT refutation or `UNKNOWN`.
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
 [Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Compare solvers](#solver-guide) · [Run the solvers](#run) · [3-SAT families](#three-sat-families) · [Math procedures](#mathematical-procedures)
