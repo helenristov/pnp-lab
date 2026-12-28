@@ -1,0 +1,10 @@
+experiments/hidden-links/instances/mixed1120.cnf SAT 11276 clauses satisfied
+experiments/hidden-links/instances/shuffled1152.cnf SAT 11520 clauses satisfied
+php5 UNSAT 157 proof lines, negative control rejected
+php6 UNSAT 944 proof lines, negative control rejected
+php7 UNSAT 7064 proof lines, negative control rejected
+php8 UNSAT 42310 proof lines, negative control rejected
+flagships 1534 SAT 1308 UNSAT
+frontier-only 3 SAT 4 UNSAT
+supplement 2 SAT 4 UNSAT
+Total: 1539 SAT, 1316 UNSAT

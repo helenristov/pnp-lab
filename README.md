@@ -48,9 +48,11 @@ I started LockLab with a simple question. If checking a combination is easy, why
 <a name="three-sat-families"></a>
 
 <details>
-<summary><strong>Recent 3-SAT families · 5,403 verified answers and scaling results</strong></summary>
+<summary><strong>Recent 3-SAT families · 100% combined benchmark coverage</strong></summary>
 
-**Every answer the two flagship solvers returned was correct on this benchmark.** Across 23 families, the solvers answered 2,842 of 2,855 inputs. They agreed on all 2,561 inputs both answered. Neither timed out or crashed.
+**All 2,855 benchmark records now have checked answers** across 23 families, including 1,539 SAT and 1,316 UNSAT. The two flagships covered 2,842 records, Frontier added seven, and a [supplemental Glucose3 run](solvers/frontier/completion/) resolved the final six.
+
+**All 5,403 flagship answers were correct.** The solvers agreed on all 2,561 inputs both answered. Neither timed out or crashed.
 
 | Solver | Checked SAT witnesses | Proof-backed UNSAT | Verified / answered | Skipped |
 |---|---:|---:|---:|---:|
@@ -73,42 +75,42 @@ The combined row counts each solver separately. Both skipped the same 13 inputs,
 *The measurements describe these runs. The mathematical bounds below apply to specific families and procedures. Independent review is pending.*
 
 <details>
-<summary><strong>Frontier coverage by family · 2,849 of 2,855 inputs verified</strong></summary>
+<summary><strong>Frontier coverage by family · 2,855 of 2,855 with supplemental verification</strong></summary>
 
-**The three solvers together covered 99.79% of benchmark records.** The two flagships covered 2,842 inputs. Frontier added seven that both skipped, including six 1,076-variable CNF files and the five-pigeons-in-four-holes case. **Six inputs went unanswered. Every returned verdict has checked evidence.**
+**Original coverage was 2,849 of 2,855.** Frontier added six 1,076-variable CNF records and the five-pigeons-in-four-holes case to the flagship results. Glucose3 supplied the last two assignments and four refutations. The original solver columns are unchanged.
 
 The [Frontier pipeline](solvers/frontier/#the-frontier-pipeline) certified **543** inputs without general search. Native-SCC answered **2,842** and Unified-SCC answered **2,561**. Each solver column shows **SAT / UNSAT** counts after proof reconciliation. A dash means no verdict from that solver. The final column counts each benchmark record once, even when several solvers agreed.
 
-| Family | Tested | Frontier | Native-SCC | Unified-SCC | Covered |
-|---|---:|---:|---:|---:|---:|
-| SATLIB uf50 / uuf50 | 2,000 | — | 1,000 / 1,000 | 1,000 / 1,000 | 2,000 |
-| Cubic-graph parity | 80 | 40 / 40 | 40 / 40 | 40 / 40 | 80 |
-| Parity with random triples | 80 | — | 55 / 25 | 55 / 25 | 80 |
-| Repository CNF files | 130 | 73 / 29 | 90 / 32 | 88 / 32 | 128 |
-| Random triples · 0.5 | 40 | 40 / 0 | 40 / 0 | 40 / 0 | 40 |
-| Random triples · 1.0 | 40 | 40 / 0 | 40 / 0 | 40 / 0 | 40 |
-| Random triples · 2.0 | 40 | — | 40 / 0 | 40 / 0 | 40 |
-| Random triples · 3.0 | 40 | — | 40 / 0 | 40 / 0 | 40 |
-| Random triples · 3.5 | 40 | — | 40 / 0 | 40 / 0 | 40 |
-| Random triples · 4.26 | 40 | — | 19 / 21 | 19 / 21 | 40 |
-| Random triples · 5.0 | 40 | — | 0 / 40 | 0 / 40 | 40 |
-| Hidden Horn | 40 | 38 / 2 | 38 / 2 | — | 40 |
-| 3-XOR · density 0.6 | 40 | 40 / 0 | 40 / 0 | — | 40 |
-| 3-XOR · density 0.95 | 40 | 10 / 30 | 10 / 30 | — | 40 |
-| Banded · ratio 3.0, width 8 | 40 | 34 / 6 | 34 / 6 | — | 40 |
-| Banded · ratio 4.26, width 8 | 40 | 0 / 40 | 0 / 40 | — | 40 |
-| Banded · ratio 4.26, width 14 | 40 | 0 / 40 | 0 / 40 | — | 40 |
-| Horn + XOR + banded | 40 | 8 / 32 | 8 / 32 | 0 / 1 | 40 |
-| Pigeonhole · 5 into 4 | 1 | 0 / 1 | — | — | 1 |
-| Pigeonhole · 6 into 5 | 1 | — | — | — | 0 |
-| Pigeonhole · 7 into 6 | 1 | — | — | — | 0 |
-| Pigeonhole · 8 into 7 | 1 | — | — | — | 0 |
-| Pigeonhole · 9 into 8 | 1 | — | — | — | 0 |
-| **Total** | **2,855** | **323 / 220** | **1,534 / 1,308** | **1,402 / 1,159** | **2,849** |
+| Family | Tested | Frontier | Native-SCC | Unified-SCC | Supplemental | Covered |
+|---|---:|---:|---:|---:|---:|---:|
+| SATLIB uf50 / uuf50 | 2,000 | — | 1,000 / 1,000 | 1,000 / 1,000 | — | 2,000 |
+| Cubic-graph parity | 80 | 40 / 40 | 40 / 40 | 40 / 40 | — | 80 |
+| Parity with random triples | 80 | — | 55 / 25 | 55 / 25 | — | 80 |
+| Repository CNF files | 130 | 73 / 29 | 90 / 32 | 88 / 32 | 2 / 0 | 130 |
+| Random triples · 0.5 | 40 | 40 / 0 | 40 / 0 | 40 / 0 | — | 40 |
+| Random triples · 1.0 | 40 | 40 / 0 | 40 / 0 | 40 / 0 | — | 40 |
+| Random triples · 2.0 | 40 | — | 40 / 0 | 40 / 0 | — | 40 |
+| Random triples · 3.0 | 40 | — | 40 / 0 | 40 / 0 | — | 40 |
+| Random triples · 3.5 | 40 | — | 40 / 0 | 40 / 0 | — | 40 |
+| Random triples · 4.26 | 40 | — | 19 / 21 | 19 / 21 | — | 40 |
+| Random triples · 5.0 | 40 | — | 0 / 40 | 0 / 40 | — | 40 |
+| Hidden Horn | 40 | 38 / 2 | 38 / 2 | — | — | 40 |
+| 3-XOR · density 0.6 | 40 | 40 / 0 | 40 / 0 | — | — | 40 |
+| 3-XOR · density 0.95 | 40 | 10 / 30 | 10 / 30 | — | — | 40 |
+| Banded · ratio 3.0, width 8 | 40 | 34 / 6 | 34 / 6 | — | — | 40 |
+| Banded · ratio 4.26, width 8 | 40 | 0 / 40 | 0 / 40 | — | — | 40 |
+| Banded · ratio 4.26, width 14 | 40 | 0 / 40 | 0 / 40 | — | — | 40 |
+| Horn + XOR + banded | 40 | 8 / 32 | 8 / 32 | 0 / 1 | — | 40 |
+| Pigeonhole · 5 into 4 | 1 | 0 / 1 | — | — | — | 1 |
+| Pigeonhole · 6 into 5 | 1 | — | — | — | 0 / 1 | 1 |
+| Pigeonhole · 7 into 6 | 1 | — | — | — | 0 / 1 | 1 |
+| Pigeonhole · 8 into 7 | 1 | — | — | — | 0 / 1 | 1 |
+| Pigeonhole · 9 into 8 | 1 | — | — | — | 0 / 1 | 1 |
+| **Total** | **2,855** | **323 / 220** | **1,534 / 1,308** | **1,402 / 1,159** | **2 / 4** | **2,855** |
 
 **Why the SATLIB counts differ.** Frontier returned `UNKNOWN` on all 2,000 inputs. Each flagship returned 1,000 checked assignments and 1,000 UNSAT verdicts supported by [Paper 11’s separate proof checks](research-notes/repair-proofs/crosscheck-summary.md). The [consolidated review](solvers/frontier/consolidated/) accounts for all 1,092 shared UNSAT records that originally lacked proof evidence.
 
-**Where coverage stops.** Both flagships skipped 13 inputs. Frontier returned `UNKNOWN` on six of those inputs, the repository files `mixed1120.cnf` and `shuffled1152.cnf` plus four long-clause pigeonhole instances. The 3-SAT encodings tested with symmetry repairs belong to a separate experiment.
+**The six supplemental decisions.** Both flagships skipped these inputs and Frontier returned `UNKNOWN`. The assignments for `mixed1120.cnf` and `shuffled1152.cnf` satisfied all 22,796 clauses. The external checker `drat-trim` verified the four refutations on the original long-clause pigeonhole formulas. The 3-SAT symmetry tests below use a different encoding. [Results and replay](solvers/frontier/completion/) · [Certificates](solvers/frontier/completion/evidence.tar.xz)
 
 [Frontier research](solvers/frontier/) · [Frontier records](solvers/frontier/results/runs.csv) · [Flagship records](solvers/frontier/results/flagships.csv) · [Proof manifest](solvers/frontier/consolidated/manifest.csv)
 

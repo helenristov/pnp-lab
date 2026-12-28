@@ -5,7 +5,9 @@
 Native-SCC and Unified-SCC, including their search engines, were run on
 2,855 formulas from 23 families, with a 10-second limit per call.
 
-**All 5,403 answers were correct and supported by checked evidence** across 2,842 of the 2,855 benchmark records. Both solvers answered 2,561 of those records and agreed on every one. Neither timed out or crashed. Skipped inputs are excluded from the accuracy totals.
+**Combined coverage reached 2,855 of 2,855 records (1,539 SAT and 1,316 UNSAT).** The flagships answered 2,842, and the Frontier pipeline added seven cases both flagships skipped. A [separate Glucose3 run](completion/) resolved the six remaining inputs with two checked assignments and four verified refutations. Frontier’s own result remains 543 decisions and 2,312 `UNKNOWN` outcomes. The historical tables below preserve each solver’s original results.
+
+**All 5,403 flagship answers were correct and supported by checked evidence** across 2,842 of the 2,855 benchmark records. Both solvers answered 2,561 of those records and agreed on every one. Neither timed out or crashed. Skipped inputs are excluded from the accuracy totals.
 
 | Solver | Checked SAT witnesses | Proof-backed UNSAT | Correct / answered | Skipped |
 |---|---:|---:|---:|---:|
