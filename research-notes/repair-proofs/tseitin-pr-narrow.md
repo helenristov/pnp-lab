@@ -211,4 +211,6 @@ Two of its points bear on this work:
   departure from α must be visible to propagation through original
   clauses near it. Flip detection handles assignment flips on the
   clause's variables; Lemmas T2–T3 also handle witnesses that assign
-  variables outside the clause.
+  variables outside the clause. [`pr-simulation.md`](pr-simulation.md)
+  extends its Theorem 3.2 to PR witnesses that are near-total or of
+  small discrepancy, the two ends of Lemma T3's dichotomy.
