@@ -5,7 +5,7 @@
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 44 research notes.
 
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
-[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Flagship solvers](#solver-guide) · [Run the solvers](#run) · [3-SAT families](#three-sat-families) · [Math procedures](#mathematical-procedures)
+[Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Compare solvers](#solver-guide) · [Run the solvers](#run) · [3-SAT families](#three-sat-families) · [Math procedures](#mathematical-procedures)
 
 <a name="research"></a>
 <a name="key-findings"></a>
@@ -68,7 +68,7 @@ The combined row counts each solver separately. Both skipped the same 13 inputs,
 
 #### What the family tests showed
 
-- **Structural recognition.** The separate frontier pipeline certified 543 inputs without general search, including all 280 hidden Horn, 3-XOR, banded and mixture cases. It returned `UNKNOWN` on 2,312.
+- **Structural recognition.** [Frontier certified 38.8× as many inputs](#solver-guide) as the binary certification stage alone, increasing coverage from 14 to 543 before general search.
 - **Scaling.** Native-SCC’s median time grew roughly linearly on hidden Horn, 3-XOR and banded inputs. On random 3-SAT at ratio 4.26, median search nodes doubled about every 20 variables over the tested range.
 - **Symmetry.** On the 10-hole pigeonhole encoding, the experimental Native build reduced search from 9,834,227 nodes to 11. Finding symmetries accounted for almost all of its runtime.
 
@@ -328,19 +328,26 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 <a name="solver-guide"></a>
 <a name="flagship-solvers"></a>
 
-## <img src="docs/section.svg" width="5" height="21" alt=""> Flagship solvers
+## <img src="docs/section.svg" width="5" height="21" alt=""> LockLab solvers
 
-LockLab's current flagship generation combines structural recognition, certified binary reduction, algebraic reasoning and model repair with general 3-SAT search when certification declines.
+**Native-SCC** is the primary solver for fast search. **Unified-SCC** provides a second engine for studying algebraic reasoning and model repair. **Frontier** identifies formulas it can certify without general search.
+
+**Frontier certified 38.8× as many inputs before search.** On the same 2,855 benchmark inputs, Frontier certified **543** decisions, including all **14** certified by [Paper 06’s binary certification stage](research-papers/06/) and **529 additional cases**. [Per-input results](solvers/frontier/results/runs.csv)
 
 <details>
-<summary><strong>Compare Native-SCC and Unified-SCC</strong></summary>
+<summary><strong>Compare Native-SCC, Unified-SCC and Frontier</strong></summary>
 
-| Solver | Role | 2-SAT | 3-SAT | Fallback engine limit |
-|---|---|---|---|---:|
-| **[Native-SCC](solvers/scc/native_scc.py)** | **Primary flagship** · Native C++ engine with optional equality rewriting | SCC | Certified SCC or Native search | 256 variables |
-| **[Unified-SCC](solvers/scc/unified_scc.py)** | **Companion flagship** · Unified algebraic and repair engine | SCC | Certified SCC or Unified search | 128 variables |
+| Solver | When to use it | How it works | Verified answers |
+|---|---|---|---:|
+| **[Native-SCC](solvers/scc/native_scc.py)** | Solve the widest range of inputs in this benchmark. | Tries binary certification, then uses the Native C++ search engine with optional equality rewriting. Fallback supports up to 256 variables. | 2,842 |
+| **[Unified-SCC](solvers/scc/unified_scc.py)** | Compare search decisions and study how parity reasoning and repairs affect branching. | Applies the same binary certification, then uses the Unified algebraic and repair engine. Fallback supports up to 128 variables. | 2,561 |
+| **[Frontier](solvers/frontier/)** | Obtain a checkable answer from recognized structure alone. | Combines seven recognition methods, including renamable Horn, XOR and bounded elimination. Returns a witness, a refutation or `UNKNOWN`. | 543 |
 
-**[Solver guide and examples](solvers/scc/) · [Run the solvers](#run) · [Mathematical proofs and verification](#flagship-guarantees) · [Performance comparisons](#solver-timings)**
+**What Frontier adds.** It certified all 280 hidden Horn, 3-XOR, banded and mixed-component inputs. It also decided seven inputs both flagships skipped. Its 543 decisions comprised 323 SAT witnesses and 220 UNSAT proofs. The other 2,312 inputs returned `UNKNOWN`.
+
+**How to read the counts.** Each solver saw the same 2,855 records. The flagship totals include fallback search and independently checked evidence. The 38.8× comparison uses only the 14 decisions from the shared binary stage. Timing comparisons appear separately below. [Results by family](#three-sat-families)
+
+[SCC guide](solvers/scc/) · [Frontier methods](solvers/frontier/#the-frontier-pipeline) · [Run the solvers](#run) · [Mathematical guarantees](#flagship-guarantees) · [Performance comparisons](#solver-timings)
 
 </details>
 
@@ -471,7 +478,7 @@ python3 -B research-notes/check.py
 <details>
 <summary><strong>Solver guides and reproduction instructions</strong></summary>
 
-[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Reproduce Paper 08](research-papers/08/CHECKS.md) · [Paper 09 verification index](research-papers/09/LockLab-09-Source-Index.md) · [Reproduce Paper 10](research-papers/10/#reproduction) · [Run guide](RUNNING.md)
+[Original solvers](solvers/) · [SCC solver guide](solvers/scc/) · [Run Frontier and its correctness tests](solvers/frontier/#reproduce) · [Reproduce Paper 06](research-papers/06/CHECKS.md) · [Reproduce Paper 07](research-papers/07/CHECKS.md) · [Reproduce Paper 08](research-papers/08/CHECKS.md) · [Paper 09 verification index](research-papers/09/LockLab-09-Source-Index.md) · [Reproduce Paper 10](research-papers/10/#reproduction) · [Run guide](RUNNING.md)
 
 </details>
 
