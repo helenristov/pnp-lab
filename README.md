@@ -50,6 +50,8 @@ I started LockLab with a simple question. If checking a combination is easy, why
 <details>
 <summary><strong>Recent 3-SAT families · Polynomial or exponential?</strong></summary>
 
+[Frontier solver findings](#frontier-solvers) · See how the flagships scaled on random and structured formulas and what changed with symmetry repairs.
+
 **The family and the procedure both matter.** A search node is one state the solver visits. A proof line is one step a checker reads. Neither count alone measures total running time. The results below come from the papers and their recorded runs.
 
 #### Where a mathematical bound applies
@@ -218,6 +220,30 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 ## <img src="docs/section.svg" width="5" height="21" alt=""> Flagship solvers
 
 LockLab's current flagship generation combines structural recognition, certified binary reduction, algebraic reasoning and model repair with general 3-SAT search when certification declines.
+
+<a name="frontier-solvers"></a>
+
+<details>
+<summary><strong>Frontier solver findings · 2,855 formulas, 23 families and a symmetry experiment</strong></summary>
+
+**Symmetry reduced Native’s search from 9,834,227 nodes to 11** on the 3-CNF encoding of 11 pigeons in 10 holes. Increasing the released solver’s repair budget alone left the node count unchanged. The experimental build recognized that pigeons are interchangeable. Finding those symmetries took 5.45 of its 5.49 seconds. The released solvers are unchanged. [Pigeonhole experiments](solvers/frontier/#do-model-repairs-help-on-pigeonhole) · [Variant data](solvers/frontier/results/pigeonhole-variants.csv)
+
+**What could be verified?** On the 2,855-formula benchmark, the two flagship solvers agreed on all 2,561 cases both answered. Neither timed out or crashed. Both lacked checked proofs for the same **1,092 UNSAT verdicts** in this run.
+
+| Solver | Answered | Checked | Unverified UNSAT | Skipped |
+|---|---:|---:|---:|---:|
+| Native-SCC | 2,842 | 1,750 | 1,092 | 13 |
+| Unified-SCC | 2,561 | 1,469 | 1,092 | 294 |
+
+The [separate frontier pipeline](solvers/frontier/#the-frontier-pipeline) recognizes structure and returns a checkable assignment or refutation. It decided **543 cases** (323 SAT and 220 UNSAT), including all 280 hidden Horn, 3-XOR, banded and mixture cases. It returned `UNKNOWN` on the remaining 2,312. For comparison, Paper 06’s binary certification step alone decided 14 cases before search.
+
+**How did search scale?** With 20 formulas per size, Native-SCC’s median search on random 3-SAT at 4.26 clauses per variable rose from **10.5 nodes at 50 variables to 11,277 at 250**. The fitted trend doubled about every 20 variables. Median time grew roughly linearly on hidden Horn, 3-XOR and banded inputs over that range. These measurements establish no asymptotic bound.
+
+Native-SCC finished faster than Kissat on **96 of 100** shared random formulas. All verdicts agreed. Kissat’s timings included process startup and file input, which mattered most on small cases.
+
+*Experimental results pending independent review.* [Full report and reproduction steps](solvers/frontier/) · [Flagship data](solvers/frontier/results/flagships.csv) · [Frontier data](solvers/frontier/results/runs.csv) · [Scaling and Kissat comparison](solvers/frontier/#scaling-test)
+
+</details>
 
 <details>
 <summary><strong>Compare Native-SCC and Unified-SCC</strong></summary>
