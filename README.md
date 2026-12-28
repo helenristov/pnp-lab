@@ -73,27 +73,44 @@ The combined row counts each solver separately. Both skipped the same 13 inputs,
 *The measurements describe these runs. The mathematical bounds below apply to specific families and procedures. Independent review is pending.*
 
 <details>
-<summary><strong>Frontier coverage by family</strong></summary>
+<summary><strong>Frontier coverage by family · 2,849 of 2,855 inputs verified</strong></summary>
 
-The [frontier pipeline](solvers/frontier/#the-frontier-pipeline) checks for known structure and returns `UNKNOWN` when it cannot certify a decision. Native-SCC and Unified-SCC can continue with general search within their engine limits. The benchmark includes repository controls and longer clauses alongside 3-SAT. [Per-formula data](solvers/frontier/results/runs.csv)
+**The three solvers together covered 99.79% of benchmark records.** The two flagships covered 2,842 inputs. Frontier added seven that both skipped, including six 1,076-variable CNF files and the five-pigeons-in-four-holes case. **Six inputs went unanswered. Every returned verdict has checked evidence.**
 
-| Family | Frontier decisions checked / tested | What the runs showed |
-|---|---:|---|
-| SATLIB uf50 and uuf50 | 0 / 2,000 | Each flagship reported 1,000 SAT and 1,000 UNSAT. |
-| Cubic-graph parity | 80 / 80 | Parity reasoning settled 40 SAT and 40 UNSAT instances. |
-| Parity with random triples | 0 / 80 | Both flagships returned 55 SAT and 25 UNSAT. The extra clauses obscured the parity structure. |
-| Random triples, ratios 0.5 and 1.0 | 80 / 80 | The pipeline found partial assignments satisfying every clause they touched. |
-| Random triples, ratios 2.0, 3.0 and 3.5 | 0 / 120 | Both flagships found solutions on all 120. |
-| Random triples, ratios 4.26 and 5.0 | 0 / 80 | At 4.26 both reported 19 SAT and 21 UNSAT. At 5.0 both reported 40 UNSAT. |
-| Hidden Horn | 40 / 40 | Renaming exposed Horn structure. Native-SCC returned 38 SAT and 2 UNSAT. |
-| Random 3-XOR, densities 0.6 and 0.95 | 80 / 80 | Linear equations over GF(2) settled 50 SAT and 30 UNSAT cases. |
-| Banded triples, windows 8 and 14 | 120 / 120 | Bounded elimination settled 34 SAT and 86 UNSAT cases. |
-| Horn, XOR and banded components combined | 40 / 40 | Splitting exposed three recognizable components. Native-SCC answered all 40. Unified-SCC certified one and skipped 39. |
-| Repository CNF files | 102 / 130 | Frontier decided six 1,076-variable inputs that both flagships skipped. |
-| Pigeonhole with long clauses | 1 / 5 | Frontier decided 5 pigeons in 4 holes. Both flagships skipped all five. The 3-CNF encoding is tested separately below. |
-| **Total** | **543 / 2,855** | **323 SAT, 220 UNSAT and 2,312 UNKNOWN.** The Paper 06 binary certification step alone decided 14. |
+The [Frontier pipeline](solvers/frontier/#the-frontier-pipeline) certified **543** inputs without general search. Native-SCC answered **2,842** and Unified-SCC answered **2,561**. Each solver column shows **SAT / UNSAT** counts after proof reconciliation. A dash means no verdict from that solver. The final column counts each benchmark record once, even when several solvers agreed.
 
-**Why the SATLIB totals differ.** Frontier returned `UNKNOWN` on all 2,000 SATLIB cases. The flagship solvers answered every one. In a separate experiment, [Paper 11’s Native logging build](research-notes/repair-proofs/crosscheck-summary.md) produced proofs for all 1,000 SATLIB UNSAT cases and 25 mixed UNSAT cases. Two checkers accepted them. These proofs establish the verdicts for those inputs. They do not certify the internal execution of the released solvers.
+| Family | Tested | Frontier | Native-SCC | Unified-SCC | Covered |
+|---|---:|---:|---:|---:|---:|
+| SATLIB uf50 / uuf50 | 2,000 | — | 1,000 / 1,000 | 1,000 / 1,000 | 2,000 |
+| Cubic-graph parity | 80 | 40 / 40 | 40 / 40 | 40 / 40 | 80 |
+| Parity with random triples | 80 | — | 55 / 25 | 55 / 25 | 80 |
+| Repository CNF files | 130 | 73 / 29 | 90 / 32 | 88 / 32 | 128 |
+| Random triples · 0.5 | 40 | 40 / 0 | 40 / 0 | 40 / 0 | 40 |
+| Random triples · 1.0 | 40 | 40 / 0 | 40 / 0 | 40 / 0 | 40 |
+| Random triples · 2.0 | 40 | — | 40 / 0 | 40 / 0 | 40 |
+| Random triples · 3.0 | 40 | — | 40 / 0 | 40 / 0 | 40 |
+| Random triples · 3.5 | 40 | — | 40 / 0 | 40 / 0 | 40 |
+| Random triples · 4.26 | 40 | — | 19 / 21 | 19 / 21 | 40 |
+| Random triples · 5.0 | 40 | — | 0 / 40 | 0 / 40 | 40 |
+| Hidden Horn | 40 | 38 / 2 | 38 / 2 | — | 40 |
+| 3-XOR · density 0.6 | 40 | 40 / 0 | 40 / 0 | — | 40 |
+| 3-XOR · density 0.95 | 40 | 10 / 30 | 10 / 30 | — | 40 |
+| Banded · ratio 3.0, width 8 | 40 | 34 / 6 | 34 / 6 | — | 40 |
+| Banded · ratio 4.26, width 8 | 40 | 0 / 40 | 0 / 40 | — | 40 |
+| Banded · ratio 4.26, width 14 | 40 | 0 / 40 | 0 / 40 | — | 40 |
+| Horn + XOR + banded | 40 | 8 / 32 | 8 / 32 | 0 / 1 | 40 |
+| Pigeonhole · 5 into 4 | 1 | 0 / 1 | — | — | 1 |
+| Pigeonhole · 6 into 5 | 1 | — | — | — | 0 |
+| Pigeonhole · 7 into 6 | 1 | — | — | — | 0 |
+| Pigeonhole · 8 into 7 | 1 | — | — | — | 0 |
+| Pigeonhole · 9 into 8 | 1 | — | — | — | 0 |
+| **Total** | **2,855** | **323 / 220** | **1,534 / 1,308** | **1,402 / 1,159** | **2,849** |
+
+**Why the SATLIB counts differ.** Frontier returned `UNKNOWN` on all 2,000 inputs. Each flagship returned 1,000 checked assignments and 1,000 UNSAT verdicts supported by [Paper 11’s separate proof checks](research-notes/repair-proofs/crosscheck-summary.md). The [consolidated review](solvers/frontier/consolidated/) accounts for all 1,092 shared UNSAT records that originally lacked proof evidence.
+
+**Where coverage stops.** Both flagships skipped 13 inputs. Frontier returned `UNKNOWN` on six of those inputs, the repository files `mixed1120.cnf` and `shuffled1152.cnf` plus four long-clause pigeonhole instances. The 3-SAT encodings tested with symmetry repairs belong to a separate experiment.
+
+[Frontier research](solvers/frontier/) · [Frontier records](solvers/frontier/results/runs.csv) · [Flagship records](solvers/frontier/results/flagships.csv) · [Proof manifest](solvers/frontier/consolidated/manifest.csv)
 
 </details>
 
