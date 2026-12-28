@@ -808,6 +808,53 @@ engine experiment is a cycle-flip repair for parity constraints, the
 parity analogue of the pigeon-swap symmetry repair on
 `frontier/tractable-families`.
 
+**A cycle-flip repair.** [`cycle_flip.py`](cycle_flip.py) prototypes
+that move as a standalone proof generator (in Python, not in the C++
+engine). Flipping every edge around a cycle keeps every vertex parity,
+so a model with an edge set to 1 can be repaired by flipping a cycle
+through it: the edge can be committed to 0. In engine terms this is a
+group flip whose toggle set is a cycle. The prover peels degree-1
+vertices by unit propagation, picks a shortest cycle (counting paths
+through degree-2 vertices as one edge), and logs the flip as in Buss &
+Thapen's Theorem 4.10: one SPR line per consistent assignment of the
+cycle (2^(m−1) for a cycle of *m* paths), then RUP shortenings and
+resolvents down to the unit. It uses no new variables and deletes only
+its own intermediate lemmas. Same graphs and seeds as above
+([`cycle-flip-summary.md`](cycle-flip-summary.md); medians of 6 graphs;
+added lines):
+
+| Vertices | Variables | Cycle-flip proof lines | of which SPR | Cycle flips | Longest cycle (paths / edges) | Default build lines (from above) |
+|---:|---:|---:|---:|---:|---|---:|
+| 8 | 12 | 42 | 8 | 5 | 4 / 7 | 47 |
+| 16 | 24 | 106 | 26 | 9 | 4 / 13 | 759 |
+| 24 | 36 | 220 | 66 | 13 | 5 / 19 | 12,383 |
+| 32 | 48 | 408 | 130 | 17 | 6 / 20 | ~426,000 (full proof) |
+| 64 | 96 | 1,310 | 456 | 33 | 6 / 38 | – |
+| 96 | 144 | 3,164 | 1,084 | 49 | 7 / 45 | – |
+| 128 | 192 | 6,234 | 2,128 | 65 | 7 / 75 | – |
+
+All 96 proofs, 8 to 128 vertices, passed both checkers, and each took
+under 0.2 seconds to generate. The number of flips is always
+*N*/2 + 1, the number of independent cycles of a cubic graph. Proof size
+grows polynomially: doubling the graph from 64 to 128 vertices roughly
+quintuples the proof, while the search-based proofs grow by a factor of
+about 2 for every 2 vertices. At 36 variables the cycle-flip proof is 56
+times shorter than the default build's; at 48 variables, about 1,000
+times shorter.
+
+**What this shows.** The engine's repair framework can produce the short
+proofs that its current search misses, once the repair proposes the
+right move. The check side is already there: a cycle flip changes only
+satisfied clauses into satisfied clauses, which is what the Native
+engine's group-flip check verifies. What is missing in the engine is
+the proposal: finding a short cycle in the parity structure it already
+extracts for Gaussian elimination. This is the parity counterpart of the
+pigeon-swap result on `frontier/tractable-families`. It is not a new
+proof-complexity result: polynomial SPR proofs of Tseitin formulas are
+Buss & Thapen's theorem, and this is a working implementation of it,
+checked end to end. Moving it into `locklab.cpp` is the next engine
+step.
+
 ## Paper 04's family: one-step PR certificates of a first move
 
 Paper 04 samples a strict 3-CNF on *n* variables with 36*n* rows, whose
