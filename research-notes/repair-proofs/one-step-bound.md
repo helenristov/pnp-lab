@@ -451,6 +451,80 @@ Paper 04 is itself about one-step substitutions (constants and copies
 *x*ᵢ ↦ ±*y*), and its owner and new-clause counts look like the right tool;
 I have not connected them to the SR condition.
 
+## Why condition (N) fails at constant width on this family
+
+The plan above aims at condition (N) for clause widths that grow with
+*n*, since (N) up to width 3 gives Podgorski's criterion nothing beyond
+the formula's own width. The counting part of Lemma 1 does extend with
+expansion: from *a* assumed literals, fewer than 4*a*/3 rows fire, and
+a conflict exhibits a connected set of fewer than 4(*a* − 1)/3 rows
+whose propagation resolvent lies in ¬*A* (same proof, with Paper 04's
+expansion in place of the forest count). But (N) itself is false at a
+small constant width, for a simple reason.
+
+**Proposition 11 (narrow blocked clauses that are not RUP).** Let *G*
+be a 3-CNF with no unit clauses and incidence girth > 6. Let ℓ be a
+literal, let *r*₁, …, *r*ₖ be the rows containing ¬ℓ, and pick in each
+*r*ᵢ a literal *t*ᵢ on a variable other than that of ℓ. Then
+
+  *C* = (ℓ ∨ ¬*t*₁ ∨ … ∨ ¬*t*ₖ)
+
+is a non-tautological clause of width *k* + 1 that is blocked on ℓ,
+hence RAT, and is SPR with a witness on its own variables, but is not
+RUP.
+
+*Proof.* The variables of the *t*ᵢ are distinct: two rows *r*ᵢ, *r*ⱼ
+sharing a variable besides ℓ's would form a 4-cycle. Each resolvent of
+*C* with *r*ᵢ on ℓ contains *t*ᵢ and ¬*t*ᵢ, so *C* is blocked on ℓ, and
+blocked clauses are RAT. The assignment setting ℓ and every *t*ᵢ true
+satisfies *C* and every *r*ᵢ, and is an SPR witness. For RUP, let
+α = ¬*C*. The rows *r*ᵢ contain ¬ℓ, which α makes true. Any other row
+with two variables of *C* would share two variables with some *r*ᵢ
+(a 4-cycle) or join two of the *t*ᵢ variables (a 6-cycle through
+*r*ᵢ and *r*ⱼ). So every row not satisfied by α keeps at least two
+unassigned literals, unit propagation from α does nothing, and *C* is
+not RUP. ∎
+
+In Paper 04's family every variable has eight owned rows with each sign,
+so every literal occurs negatively in at least 8 rows, and typically in
+about 46 to 62. With girth > 10, Proposition 11 gives non-RUP clauses
+that are RAT and SPR at width *k* + 1 for every literal, so (N) fails
+for RAT, SPR and PR from width about min *k* + 1 ≥ 9, a constant.
+Adding the all-negative row does not change this. Checked on sampled
+formulas by [`blocked_check.py`](blocked_check.py), 6 literals per size:
+
+| n | Width (median) | PR on *F*′ | RUP on *F*′ | Rows holding two of *C*'s variables (median) | After removing them: PR | RUP |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1,000 | 54 | 6 of 6 | 6 of 6 | 293 of 36,000 | 6 of 6 | 0 of 6 |
+| 4,000 | 50 | 6 of 6 | 4 of 6 | 56 of 144,001 | 6 of 6 | 0 of 6 |
+
+At sampled sizes short cycles make most of these clauses RUP, as with
+Lemma 1. The offending rows are exactly those Proposition 11's girth
+condition excludes, their number falls quickly with *n*, and with them
+removed every clause is PR and none is RUP.
+
+**What this means.** Podgorski's criterion gives a width lower bound
+of at most about that constant for keep-*F* refutations of *F*′, so the
+route of the previous sections cannot give a growing bound on this
+family, however the remaining cases are settled. The obstruction is
+not special to Paper 04: it applies to any formula with bounded literal
+occurrences and no propagation between a literal's neighbours, which is
+the typical situation in random 3-CNF. On Tseitin formulas the same
+construction gives RUP clauses, because parity constraints propagate
+as soon as a vertex's other edges are set; that is why Podgorski can
+reach width of order log *N* there.
+
+Theorems 1–3 and Proposition 10 are unaffected: they concern units and
+clauses of width at most 3, below this threshold. What changes is the
+direction. For random-like families, narrow redundant clauses are
+cheap, and a PR⁻ lower bound would need a different measure than
+"narrow redundant clauses are trivial". For Tseitin formulas the open
+part of Podgorski's result is PR itself, where witnesses may assign
+variables outside the clause, and that is the kind of witness Lemma 2's
+autarky argument controls. [`tseitin-pr-narrow.md`](tseitin-pr-narrow.md)
+takes that up: no unit clause is PR on a Tseitin formula, and witnesses
+for wider clauses are local.
+
 ## Remarks
 
 * **Scope.** This is about *one* PR step whose clause is a unit, added

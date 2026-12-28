@@ -1,0 +1,8 @@
+K4 (girth 3), width 1: 12 clauses, RUP 0, PR but not RUP 0, SPR but not RUP 0
+K4 (girth 3), width 2: 60 clauses, RUP 0, PR but not RUP 60, SPR but not RUP 60, fewest extra witness variables 0; e.g. [1, 6] with witness [1]
+K4 (girth 3), width 3: 160 clauses, RUP 144, PR but not RUP 16, SPR but not RUP 16, fewest extra witness variables 0; e.g. [1, 2, -3] with witness [1, 2]
+K3,3 (girth 4), width 1: 18 clauses, RUP 0, PR but not RUP 0, SPR but not RUP 0
+K3,3 (girth 4), width 2: 144 clauses, RUP 0, PR but not RUP 0, SPR but not RUP 0
+K3,3 (girth 4), width 3: 672 clauses, RUP 24, PR but not RUP 624, SPR but not RUP 624, fewest extra witness variables 0; e.g. [1, 5, 9] with witness [1]
+prism (girth 3), width 1: 18 clauses, RUP 0, PR but not RUP 0, SPR but not RUP 0
+prism (girth 3), width 2: 144 clauses, RUP 0, PR but not RUP 96, SPR but not RUP 0, fewest extra witness variables 3; e.g. [1, 2] with witness [1, 2, -3, -7, 9]
