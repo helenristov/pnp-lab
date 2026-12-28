@@ -920,10 +920,13 @@ cap raised to 120 extras):
    discrepancy Ω(*n*)**. A draft proof is in
    [`one-step-bound.md`](one-step-bound.md): from Paper 04's Theorem 1
    properties, every PR witness for (*x*ᵢ) is an all-ones autarky with
-   more than ⌊*n*/8⌋ variables, so (*x*ᵢ) is neither RAT nor SPR. It is a
-   statement about one step, not a proof-size lower bound, and it applies
-   only where Paper 04's properties hold, which is far beyond the sizes
-   that can be sampled. Two other natural extensions are substitution
+   more than ⌊*n*/8⌋ variables, so (*x*ᵢ) is neither RAT nor SPR. With
+   high probability the bound is exact: the only witness is the full
+   model, of discrepancy *n* − 1 (Theorem 2 and Lemma 6). On an
+   unsatisfiable variant, *F* plus one all-negative row, no unit clause
+   is PR at all (Theorem 3). These are statements about one step, not
+   proof-size lower bounds, and they apply only where Paper 04's
+   properties hold, which is far beyond the sizes that can be sampled. Two other natural extensions are substitution
    moves (*x*ᵢ ↦ ±*x*ⱼ, which are SR steps) and sparser variants of the
    family, on which propagation is weaker at feasible sizes.
 
@@ -1023,9 +1026,10 @@ symmetry is a fragment of PR⁻: no rule introduces a new variable. Questions:
      substitution exponential in resolution). *Measured* (see "Paper 04's
      family"): one PR step needs a witness covering most of the model,
      while at feasible sizes a few RUP lemmas suffice. The one-step bound
-     (discrepancy ≥ ⌊*n*/8⌋) is drafted in `one-step-bound.md`, pending
-     review. Next: tighten it toward the measured 85–96%, extend it to
-     short clauses and to SR substitution moves, and test sparser variants.
+     in `one-step-bound.md`, pending review, is now exact (discrepancy
+     *n* − 1 with high probability), and on an unsatisfiable variant no
+     unit clause is PR. Next: extend that to clauses of width 2–3 and to
+     SR substitution moves, then check Podgorski's conditions (U) and (W).
    * Note 12's expander parity family: Note 12's tree-like bound is
      Θ(n) depth for the RAT-like step. How long are the logged proofs
      with algebra off? This tests what LR finds, not a PR⁻ lower bound:

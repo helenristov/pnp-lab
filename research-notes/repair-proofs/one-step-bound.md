@@ -2,9 +2,10 @@
 
 *Draft proof, 28 December 2026, with a targeted literature check the same
 day (see Remarks), strengthened the same day to Theorem 2, with its random hypothesis
-proved in Lemma 6. Not independently reviewed. Theorem 1 here uses only
-the four properties of Paper 04's Theorem 1, which is itself a working
-paper pending review.*
+proved in Lemma 6, and extended the same day to an unsatisfiable variant
+(Theorem 3). Not independently reviewed. Everything rests on properties
+of Paper 04's Theorem 1, which is itself a working paper pending
+review.*
 
 ## Statement
 
@@ -13,20 +14,22 @@ for each *i*, rows of the two owned types
 
   *A*ᵢ = (*x*ᵢ ∨ ¬*x*ⱼ ∨ ¬*x*ₖ),  *B*ᵢ = (¬*x*ᵢ ∨ *x*ⱼ ∨ ¬*x*ₖ),
 
-plus extra rows with an odd number of positive literals. Assume *F*
-satisfies, for some δ > 0 with δ*n* ≥ 4:
+plus extra rows with an odd number of positive literals. Paper 04's
+Theorem 1 gives four properties; the proofs below use the last three:
 
 1. **(Expansion)** every set *S* of 1 ≤ *t* ≤ δ*n* rows touches more than
-   7*t*/4 variables;
+   7*t*/4 variables (not needed here; an earlier draft used it in
+   Lemma 1, but girth suffices);
 2. **(Girth)** the clause–variable incidence graph has girth greater than
-   4, so no two rows share two variables (Paper 04 gives girth > 10);
+   8, so no cycle uses four or fewer rows, and in particular no two rows
+   share two variables (Paper 04 gives girth > 10);
 3. **(Owners)** every *U* ⊆ [*n*] with 1 ≤ |*U*| ≤ ⌊*n*/8⌋ contains an
    owner *u* with a *B*ᵤ row whose two partners lie outside *U* (Paper 04
    gives two such rows of each type);
 4. **(Uniqueness)** all-ones is the only model of *F*.
 
 Paper 04's Theorem 1 shows that these hold with probability 1 − o(1)
-after deleting at most ⌊√*n*⌋ rows on short cycles (δ = 2⁻⁵⁶).
+after deleting at most ⌊√*n*⌋ rows on short cycles.
 
 > **Theorem 1.** For every *i*, every PR witness ω for adding the unit
 > clause (*x*ᵢ) to *F* sets all its variables to 1, and sets more than
@@ -54,20 +57,25 @@ conflict.
 implying rows *r*₁, *r*₂, … in order. When *r*ₚ fires, all its literals
 but one are false under *A* and the earlier implied literals, so it adds
 at most one new variable. Hence the first *p* implying rows touch at most
-|*A*| + *p* variables. If at least four rows fire, apply expansion
-(4 ≤ δ*n*) to the first four: they touch more than 7 variables, but at
-most |*A*| + 4 ≤ 7. So at most 3 rows fire.
+|*A*| + *p* variables.
 
-Suppose a conflict occurs: some row *r* is false. Let *S* be the fired
-rows together with *r*. Then |*S*| = *p* + 1 ≤ 4 ≤ δ*n*, and *S* touches at
-most |*A*| + *p* variables, since *r* adds none. Expansion gives
-7(*p* + 1)/4 < |*A*| + *p*, that is, 3*p* < 4|*A*| − 7.
+**Forest count.** Any *t* ≤ 4 rows form a forest in the incidence
+graph, since a cycle through them would use at most 4 rows and so have
+length at most 8. If the rows touch *v* variables, the forest has *t* + *v*
+vertices, *c* ≥ 1 components and 3*t* edges, and a forest has as many
+edges as vertices minus components, so 3*t* = *t* + *v* − *c* and
+*v* = 2*t* + *c* ≥ 2*t* + 1.
+
+If at least four rows fire, the first four touch at least 9 variables,
+but at most |*A*| + 4 ≤ 7. So at most 3 rows fire. Suppose a conflict
+occurs: some row *r* is false. Let *S* be the fired rows together with
+*r*. Then |*S*| = *p* + 1 ≤ 4, and *S* touches at most |*A*| + *p*
+variables, since *r* adds none. The forest count gives
+2(*p* + 1) + 1 ≤ |*A*| + *p*, that is, *p* ≤ |*A*| − 3.
 
 * |*A*| ≤ 2: no *p* ≥ 0 satisfies this, so there is no conflict.
-* |*A*| = 3: *p* ≤ 1. If *p* = 1, the two rows of *S* touch at most 4
-  variables between them. With 6 literal slots, they share at least 2
-  variables, which girth rules out. So *p* = 0: the row *r* is false under
-  *A* alone, and its three variables are those of *A*. ∎
+* |*A*| = 3: *p* = 0, so the row *r* is false under *A* alone, and its
+  three variables are those of *A*. ∎
 
 **Corollary.** Let *c* be a row that does not contain the literal *x*ᵢ.
 Let *R* be what remains of *c* after deleting a set of its variables that
@@ -144,7 +152,7 @@ row. For the upper bound, let *U* be the complement, with
 *A*ᵤ = (*x*ᵤ ∨ ¬*x*ⱼ ∨ ¬*x*ₖ) with *j*, *k* ∉ *U*, so *j* ∈ *W*, and the edge
 *j* → *u* leaves *W*. ∎
 
-> **Theorem 2.** Assume properties 1–4, with property 3 for both types,
+> **Theorem 2.** Assume properties 2–4, with property 3 for both types,
 > and (5) (proved for Paper 04's random formulas in Lemma 6): *D* has no closed set *W* with ⌊*n*/8⌋ < |*W*| < *n* − ⌊*n*/8⌋.
 > Then for every *i* the only PR witness for (*x*ᵢ) is the model itself:
 > all *n* variables set to 1. Its discrepancy is exactly *n* − 1, and the
@@ -206,11 +214,11 @@ deletion step is accounted for the same way. The constants are
 recomputed in [`closure_check.py`](closure_check.py).
 
 > **Corollary 2.** With probability 1 − *o*(1), Paper 04's formula (after
-> its deletion step) satisfies every hypothesis of Theorem 2 except
-> δ*n* ≥ 4. So once *n* ≥ 2⁵⁸, for every *i* the only PR witness for
-> (*x*ᵢ) is the full model, of discrepancy *n* − 1.
+> its deletion step) satisfies every hypothesis of Theorem 2. So for all
+> large *n*, for every *i* the only PR witness for (*x*ᵢ) is the full
+> model, of discrepancy *n* − 1.
 
-*Proof.* Paper 04's Theorem 1 gives properties 1–4, with two external
+*Proof.* Paper 04's Theorem 1 gives properties 2–4, with two external
 rows of each type, with probability 1 − *o*(1) after the deletion of at
 most ⌊√*n*⌋ rows. Lemma 6 gives (5) on the same draws with probability
 1 − *o*(1), after any such deletion. Intersect. ∎
@@ -229,14 +237,65 @@ all-ones autarky containing any *x*ᵢ is the full model. What fails at
 these sizes is Lemma 1, which is why the measured minimal witnesses
 (58–96% of the variables) are smaller and are not autarkies.
 
+## An unsatisfiable variant: no unit clause is PR
+
+Add to *F* a nonempty set *N* of rows with no positive literal, such as
+one row (¬*x*ₐ ∨ ¬*x*_b ∨ ¬*x*_c), and let *F*′ = *F* ∪ *N*. All-ones is
+*F*'s only model and falsifies every row of *N*, so *F*′ is
+unsatisfiable. It is the kind of formula a refutation lower bound is
+about.
+
+Lemmas 1 and 2 and the corollary use nothing about *F* except that it
+has no unit clauses and incidence girth > 8. Their proofs also work for
+a unit (ℓ) of either sign, with *x*ᵢ replaced by ℓ: Lemma 2 needs only
+that a row not satisfied by ω does not contain ℓ.
+
+> **Theorem 3.** Let *F* satisfy properties 3 (for both types) and 4 and
+> hypothesis (5), and let *F*′ = *F* ∪ *N* have incidence girth > 8. Then
+> no unit clause, (*x*ᵢ) or (¬*x*ᵢ), is PR with respect to *F*′. In
+> particular none is RUP, RAT or SPR, so a PR⁻ refutation of *F*′
+> cannot begin by adding a unit clause.
+
+*Proof.* Let ω be a PR witness for (ℓ) with respect to *F*′. By Lemma 2
+applied to *F*′, ω is an autarky of *F*′. It touches only rows of *F*′,
+and the rows of *F* among them are satisfied, so ω is an autarky of *F*,
+and by Lemma 3 it is all ones on *W* = dom(ω). If ℓ = ¬*x*ᵢ, then
+ω(*x*ᵢ) = 0, a contradiction. If ℓ = *x*ᵢ, then *W* contains *i* and is
+closed in *D* by Lemma 4. (Rows of *N* have no positive literal and add
+no edges, so *D* is the same for *F* and *F*′.) By Lemma 5 and (5), *W*
+is every variable. Then ω touches the rows of *N* and, setting all
+their variables to 1, falsifies them, contradicting that ω is an
+autarky of *F*′. ∎
+
+Theorem 2 said that on *F* the only witness is the model. On *F*′ there
+is no model, and so there is no witness. This is condition (N) of
+Podgorski's criterion, "narrow redundant clauses are RUP", at width 1,
+in its strongest form: no width-1 clause is redundant at all.
+
+**Probability.** Take *N* to be one all-negative row on a uniform
+triple, independent of *F*. Properties 3 and 4 and hypothesis (5) are
+about *F* alone and hold with probability 1 − *o*(1) (Corollary 2). The
+new row creates a cycle of at most 4 rows only if two of its variables
+are joined in *F* by a path through at most 3 rows. For a fixed
+variable, the expected number of variables reached that way is bounded
+by a constant independent of *n*, since each variable lies in a bounded
+expected number of rows. So this happens with probability *O*(1/*n*),
+and with probability 1 − *o*(1) every hypothesis of Theorem 3 holds.
+
+**What this does not give.** Theorem 3 controls a first step that adds
+a unit. A refutation can begin with a clause of width 2 or more, and
+after its first lemma the formula is no longer *F*′. The next section's
+width-2 and width-3 analysis is the natural continuation, since
+Podgorski's criterion needs (N) up to the width it is meant to bound.
+
 ## Short clauses and substitution steps: how far the argument reaches
 
-**Lemma 1 for up to five literals.** With girth > 10 and δ*n* ≥ 7,
-the counting in Lemma 1 extends. As there, at most 6 rows fire, and a
-conflict from *A* involves *p* fired rows and one falsified row with
-7(*p* + 1)/4 < |*A*| + *p*, so *p* ≤ 4. These *p* + 1 ≤ 5 rows form a
-forest in the incidence graph (a cycle needs at least 6 rows), so they
-touch 2(*p* + 1) + *c* variables, with *c* ≥ 1 components, while at most
+**Lemma 1 for up to five literals.** With girth > 10, the forest
+count in Lemma 1 extends to any 5 rows (a cycle needs at least 6). If
+five rows fire, they touch at least 11 variables but at most
+|*A*| + 5 ≤ 10, so at most 4 fire. A conflict from *A* then involves *p*
+fired rows and one falsified row, *p* + 1 ≤ 5 rows touching
+2(*p* + 1) + *c* variables, with *c* ≥ 1 components, while at most
 |*A*| + *p* are available. So *p* ≤ |*A*| − 3, and for |*A*| ≤ 5:
 
 > unit propagation from *A* conflicts exactly when ¬*A* contains a
@@ -326,7 +385,8 @@ I have not connected them to the SR condition.
   * **Not checked.** The search found no source stating Lemma 2, but a
     folklore observation may sit unstated inside a proof. Before
     claiming it, ask someone working on PR lower bounds.
-* **Toward refutations.** Podgorski's Theorem 3.1 suggests how a
+* **Toward refutations.** Theorem 3 is the first piece: on the
+  unsatisfiable variant *F*′, no unit clause is redundant. Podgorski's Theorem 3.1 suggests how a
   refutation-level result could look: an unsatisfiable variant of Paper
   04's family, with conditions (U), (N) and (W) checked for PR. The
   obstacle is again (N) for PR: witnesses that reach outside the
@@ -339,8 +399,10 @@ I have not connected them to the SR condition.
 
 ## What the computation shows
 
-The theorem needs δ*n* ≥ 4, so *n* ≥ 2⁵⁸. The formulas that can be
-sampled are far from that regime. Checked on one formula per size, with 4
+The theorems need girth > 8 after deleting at most ⌊√*n*⌋ rows. At
+sampled sizes a formula has thousands of variable pairs in two rows
+(4-cycles), and the expected number of short cycles is a large constant,
+so the regime is still far beyond the formulas that can be sampled. Checked on one formula per size, with 4
 targets each, without short-cycle deletion:
 
 | n | Remainders *R* (\|*R*\| = 2) that are RUP from *F* ∧ ¬*x*ᵢ | Variable pairs in two or more rows (4-cycles) | Minimal witness: all ones | an autarky |
