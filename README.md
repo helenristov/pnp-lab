@@ -48,28 +48,38 @@ I started LockLab with a simple question. If checking a combination is easy, why
 <a name="three-sat-families"></a>
 
 <details>
-<summary><strong>Recent 3-SAT families · Polynomial or exponential?</strong></summary>
+<summary><strong>Recent 3-SAT families · 5,403 verified answers and scaling results</strong></summary>
 
-**Which families scale well?** The SCC solvers have polynomial guarantees for certified binary reductions and specific repair families. In the scaling tests, Native-SCC’s time grew roughly linearly on three structured families. On random 3-SAT at ratio 4.26, its median search doubled about every 20 variables. These measurements describe the tested sizes only.
+**Every answer the two flagship solvers returned was correct on this benchmark.** Across 23 families, the solvers answered 2,842 of 2,855 inputs. They agreed on all 2,561 inputs both answered. Neither timed out or crashed.
 
-**How to read the results.** A decision counts an answer, a node counts a search state and a line counts a proof step. Fewer nodes can still take more time. The tables distinguish mathematical bounds, benchmark observations and proof checks. Working papers and experiments are pending independent review.
+| Solver | Checked SAT witnesses | Proof-backed UNSAT | Verified / answered | Skipped |
+|---|---:|---:|---:|---:|
+| Native-SCC | 1,534 | 1,308 | **2,842 / 2,842** | 13 |
+| Unified-SCC | 1,402 | 1,159 | **2,561 / 2,561** | 294 |
+| **Combined** | **2,936** | **2,467** | **5,403 / 5,403** | **307** |
 
-#### Where a mathematical bound applies
+The combined row counts each solver separately. Both skipped the same 13 inputs, and Unified-SCC skipped 281 more. A checked assignment establishes SAT. A checked refutation establishes UNSAT for that input.
 
-| 3-SAT family | Classification | Scope of the result |
-|---|---|---|
-| [Triples certified equivalent to 2-SAT](research-papers/06/) | **Polynomial decision time** | Both SCC solvers certified 10,927 strict inputs each. Direct coverage accounted for 4,303 and implication checks for 6,624. The guarantee covers accepted inputs. |
-| [Unate triples and the fixed-core constructions](research-papers/08/) | **Polynomial work with repair** | Paper 08 gives an upper bound of $O(L^4)$ word operations for its first three theorems. Here $L$ includes input length and declared variables. With repair disabled, the negative pure-target construction has at least $2^k$ leaves for $k$ blocks. |
-| [Mixed-sign blocks without pure literals](research-papers/08/study-2/results.csv) | **Exponential search without repair, polynomial work with repair** | On the negative family $S_k^-$, the specified policies visit $4 \cdot 2^k + 3$ main nodes with repair off or limited to pure targets. Full repair takes one main node and at most cubic work in the stated model. At 126 variables the counts were **131,075 → 3 → 1** for no repair, the first repair only and full repair. |
-| [Random 4-regular 3-XOR encoded as triples](research-papers/12/) | **Exponential proof length under restrictions** | Paper 12 claims a high-probability asymptotic lower bound on simple instances. Proofs must retain all inputs, introduce no variables and limit non-RUP PR clauses to width $\lfloor (\ln n)/25 \rfloor - 2$. This bound concerns proof length. |
+**Zero unresolved UNSAT records.** Of the 1,092 shared records that lacked proof evidence in the original comparison, Paper 11 covered 1,025 directly and one through an identical SATLIB example. The remaining 66 records represented 63 distinct formulas. Glucose3 generated 63 proofs and all three checkers accepted every proof. These checks establish the verdicts. Full verification of the released solvers’ execution remains open.
 
-#### Frontier coverage by family
+[Frontier research](solvers/frontier/) · [Original benchmark](solvers/frontier/results/flagships.csv) · [Consolidated results](solvers/frontier/consolidated/) · [Proof archive](solvers/frontier/consolidated/certificates.zip) · [Replay instructions](solvers/frontier/consolidated/#replay-the-new-proofs)
 
-The [frontier pipeline](solvers/frontier/#the-frontier-pipeline) checks for known structure and returns `UNKNOWN` when it cannot certify a decision. Native-SCC and Unified-SCC can continue with general search within their engine limits. The full benchmark includes repository controls and longer clauses alongside 3-SAT.
+#### What the family tests showed
+
+- **Structural recognition.** The separate frontier pipeline certified 543 inputs without general search, including all 280 hidden Horn, 3-XOR, banded and mixture cases. It returned `UNKNOWN` on 2,312.
+- **Scaling.** Native-SCC’s median time grew roughly linearly on hidden Horn, 3-XOR and banded inputs. On random 3-SAT at ratio 4.26, median search nodes doubled about every 20 variables over the tested range.
+- **Symmetry.** On the 10-hole pigeonhole encoding, the experimental Native build reduced search from 9,834,227 nodes to 11. Finding symmetries accounted for almost all of its runtime.
+
+*The measurements describe these runs. The mathematical bounds below apply to specific families and procedures. Independent review is pending.*
+
+<details>
+<summary><strong>Frontier coverage by family</strong></summary>
+
+The [frontier pipeline](solvers/frontier/#the-frontier-pipeline) checks for known structure and returns `UNKNOWN` when it cannot certify a decision. Native-SCC and Unified-SCC can continue with general search within their engine limits. The benchmark includes repository controls and longer clauses alongside 3-SAT. [Per-formula data](solvers/frontier/results/runs.csv)
 
 | Family | Frontier decisions checked / tested | What the runs showed |
 |---|---:|---|
-| SATLIB uf50 and uuf50 | 0 / 2,000 | Both flagships answered all 2,000, split evenly between SAT and UNSAT. See the separate proof check below. |
+| SATLIB uf50 and uuf50 | 0 / 2,000 | Each flagship reported 1,000 SAT and 1,000 UNSAT. |
 | Cubic-graph parity | 80 / 80 | Parity reasoning settled 40 SAT and 40 UNSAT instances. |
 | Parity with random triples | 0 / 80 | Both flagships returned 55 SAT and 25 UNSAT. The extra clauses obscured the parity structure. |
 | Random triples, ratios 0.5 and 1.0 | 80 / 80 | The pipeline found partial assignments satisfying every clause they touched. |
@@ -85,9 +95,22 @@ The [frontier pipeline](solvers/frontier/#the-frontier-pipeline) checks for know
 
 **Why the SATLIB totals differ.** Frontier returned `UNKNOWN` on all 2,000 SATLIB cases. The flagship solvers answered every one. In a separate experiment, [Paper 11’s Native logging build](research-notes/repair-proofs/crosscheck-summary.md) produced proofs for all 1,000 SATLIB UNSAT cases and 25 mixed UNSAT cases. Two checkers accepted them. These proofs establish the verdicts for those inputs. They do not certify the internal execution of the released solvers.
 
-**All 1,092 previously unverified UNSAT records now have proof evidence.** Paper 11 covered 1,025 direct matches and one duplicate SATLIB example. The other 66 records represented 63 unique formulas. Glucose generated 63 new refutations and three checkers accepted all 63. [Original run](solvers/frontier/results/flagships.csv) · [Reconciliation and replay](solvers/frontier/consolidated/) · [Frontier data](solvers/frontier/results/runs.csv) · [Per-solver totals](#frontier-solvers)
+</details>
 
-#### How search scaled
+<details>
+<summary><strong>Polynomial or exponential? Mathematical bounds by family</strong></summary>
+
+| 3-SAT family | Classification | Scope of the result |
+|---|---|---|
+| [Triples certified equivalent to 2-SAT](research-papers/06/) | **Polynomial decision time** | Both SCC solvers certified 10,927 strict inputs each. Direct coverage accounted for 4,303 and implication checks for 6,624. The guarantee covers accepted inputs. |
+| [Unate triples and the fixed-core constructions](research-papers/08/) | **Polynomial work with repair** | Paper 08 gives an upper bound of $O(L^4)$ word operations for its first three theorems. Here $L$ includes input length and declared variables. With repair disabled, the negative pure-target construction has at least $2^k$ leaves for $k$ blocks. |
+| [Mixed-sign blocks without pure literals](research-papers/08/study-2/results.csv) | **Exponential search without repair, polynomial work with repair** | On the negative family $S_k^-$, the specified policies visit $4 \cdot 2^k + 3$ main nodes with repair off or limited to pure targets. Full repair takes one main node and at most cubic work in the stated model. At 126 variables the counts were **131,075 → 3 → 1** for no repair, the first repair only and full repair. |
+| [Random 4-regular 3-XOR encoded as triples](research-papers/12/) | **Exponential proof length under restrictions** | Paper 12 claims a high-probability asymptotic lower bound on simple instances. Proofs must retain all inputs, introduce no variables and limit non-RUP PR clauses to width $\lfloor (\ln n)/25 \rfloor - 2$. This bound concerns proof length. |
+
+</details>
+
+<details>
+<summary><strong>Scaling data and Kissat comparison</strong></summary>
 
 Native-SCC medians over 20 seeded formulas at each of nine sizes, from 50 to 250 variables. Times are milliseconds per formula. [All sizes and fitted trends](solvers/frontier/#scaling-test) · [Recorded runs](solvers/frontier/results/scaling.csv)
 
@@ -100,7 +123,10 @@ Native-SCC medians over 20 seeded formulas at each of nine sizes, from 50 to 250
 
 Unified-SCC’s random median rose from 8 to 129 nodes over its tested range of 50–125 variables. [Kissat and Native-SCC](solvers/frontier/#kissat-on-the-same-random-formulas) agreed on all 100 shared random inputs. Native-SCC finished faster on 96. Kissat’s time included process startup and file input. Only Kissat was tested above 250 variables in this comparison.
 
-#### Pigeonhole encoded as 3-SAT
+</details>
+
+<details>
+<summary><strong>Pigeonhole and experimental symmetry repairs</strong></summary>
 
 **At 10 holes, the released Native engine visited 9,834,227 nodes. The experimental symmetry build visited 11.** Larger root repair budgets had no effect from five holes onward. Deeper repairs throughout search reduced node counts but did not consistently improve runtime.
 
@@ -110,9 +136,12 @@ Unified-SCC’s random median rose from 8 to 129 nodes over its tested range of 
 | Native, 10 holes | 9,834,227 nodes | 11 nodes, 5.49 s total |
 | Native, 11 holes | Timed out | 11 nodes, 7.92 s total |
 
-At 11 holes, finding symmetries took 7.89 seconds. Both test builds matched brute force on all 3,004 small-case answers. The same approach saved no search nodes on the sampled random, hidden Horn, banded or XOR inputs. These are experimental builds. The measurements supply no general polynomial bound. [Variant results](solvers/frontier/results/pigeonhole-variants.csv) · [Symmetry controls](solvers/frontier/results/symmetry-random.csv) · [Test description](solvers/frontier/#a-symmetry-repair)
+Finding symmetries took 5.45 of 5.49 seconds at 10 holes and 7.89 of 7.92 seconds at 11 holes. Both test builds matched brute force on all 3,004 small-case answers. The same approach saved no search nodes on the sampled random, hidden Horn, banded or XOR inputs. These are experimental builds. The measurements supply no general polynomial bound. [Pigeonhole experiments](solvers/frontier/#do-model-repairs-help-on-pigeonhole) · [Variant results](solvers/frontier/results/pigeonhole-variants.csv) · [Symmetry controls](solvers/frontier/results/symmetry-random.csv) · [Test description](solvers/frontier/#a-symmetry-repair)
 
-#### What the recent proof checks measured
+</details>
+
+<details>
+<summary><strong>Paper 11 proof checks</strong></summary>
 
 | Test family | Observed result | Interpretation |
 |---|---|---|
@@ -122,7 +151,10 @@ At 11 holes, finding symmetries took 7.89 seconds. Both test builds matched brut
 | [Parity benchmark](research-notes/repair-proofs/proofs-summary.md) | The logging build verified 20 of 40 within 120 seconds each. The other 20 timed out. | The released engine retains Gaussian elimination and decided all 40 without search. |
 | [SATLIB and mixed proofs](research-papers/11/) | On 1,008 of 1,025 cases, the logging build added fewer lines than the stored Glucose proof. | 33,775 versus 67,600 added lines in total. Line counts alone do not measure verification time. |
 
-#### Earlier comparisons and controls
+</details>
+
+<details>
+<summary><strong>Earlier comparisons and controls</strong></summary>
 
 | Family | Recorded outcome | Scope |
 |---|---|---|
@@ -131,6 +163,8 @@ At 11 holes, finding symmetries took 7.89 seconds. Both test builds matched brut
 | [Hidden parity](research-notes/LockLab-Note-30.pdf) | Rewriting raised completions from 1,054 to 1,120 on one panel. On another 1,776 cases it added none and raised mean time 24.4% on common finishes. | The benefit depended on the input panel. |
 | [OnePair and concealed encodings](research-notes/LockLab-Note-39.pdf) | Checking 16 patterns recovered 80 SAT and 80 UNSAT verdicts. Preprocessing avoided residual enumeration on 480 concealed encodings. | A smaller candidate set alone does not guarantee faster execution. |
 | [Clause-order controls](research-notes/LockLab-Note-39.pdf#page=8) | One formula required between 0 and 65,535 splits across orderings. | A search-policy effect on the same logical input. |
+
+</details>
 
 </details>
 
@@ -278,33 +312,6 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 ## <img src="docs/section.svg" width="5" height="21" alt=""> Flagship solvers
 
 LockLab's current flagship generation combines structural recognition, certified binary reduction, algebraic reasoning and model repair with general 3-SAT search when certification declines.
-
-<a name="frontier-solvers"></a>
-
-<details>
-<summary><strong>Frontier solver findings · 2,855 formulas, 23 families and a symmetry experiment</strong></summary>
-
-**Symmetry reduced Native’s search from 9,834,227 nodes to 11** on the 3-CNF encoding of 11 pigeons in 10 holes. Increasing the released solver’s repair budget alone left the node count unchanged. The experimental build recognized that pigeons are interchangeable. Finding those symmetries took 5.45 of its 5.49 seconds. The released solvers are unchanged. [Pigeonhole experiments](solvers/frontier/#do-model-repairs-help-on-pigeonhole) · [Variant data](solvers/frontier/results/pigeonhole-variants.csv)
-
-**All 5,403 answers were correct and supported by checked evidence** across 2,842 of the 2,855 benchmark records. Both solvers answered 2,561 of those records and agreed on every one. Neither timed out or crashed. Skipped inputs are excluded from the accuracy totals.
-
-| Solver | Checked SAT witnesses | Proof-backed UNSAT | Correct / answered | Skipped |
-|---|---:|---:|---:|---:|
-| Native-SCC | 1,534 | 1,308 | **2,842 / 2,842** | 13 |
-| Unified-SCC | 1,402 | 1,159 | **2,561 / 2,561** | 294 |
-| **Combined calls** | **2,936** | **2,467** | **5,403 / 5,403** | **307** |
-
-The original comparison matched 216 Native-SCC and 67 Unified-SCC UNSAT answers to checked proofs. The [consolidated review](solvers/frontier/consolidated/) covered the remaining 1,092 shared records. Independent proofs establish the answers on these inputs, without certifying every step of the released engines.
-
-The [separate frontier pipeline](solvers/frontier/#the-frontier-pipeline) recognizes structure and returns a checkable assignment or refutation. It decided **543 cases** (323 SAT and 220 UNSAT), including all 280 hidden Horn, 3-XOR, banded and mixture cases. It returned `UNKNOWN` on the remaining 2,312. For comparison, Paper 06’s binary certification step alone decided 14 cases before search.
-
-**How did search scale?** With 20 formulas per size, Native-SCC’s median search on random 3-SAT at 4.26 clauses per variable rose from **10.5 nodes at 50 variables to 11,277 at 250**. The fitted trend doubled about every 20 variables. Median time grew roughly linearly on hidden Horn, 3-XOR and banded inputs over that range. These measurements establish no asymptotic bound.
-
-Native-SCC finished faster than Kissat on **96 of 100** shared random formulas. All verdicts agreed. Kissat’s timings included process startup and file input, which mattered most on small cases.
-
-*Experimental results pending independent review.* [Full report and reproduction steps](solvers/frontier/) · [Flagship data](solvers/frontier/results/flagships.csv) · [Frontier data](solvers/frontier/results/runs.csv) · [Scaling and Kissat comparison](solvers/frontier/#scaling-test)
-
-</details>
 
 <details>
 <summary><strong>Compare Native-SCC and Unified-SCC</strong></summary>
