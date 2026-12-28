@@ -286,6 +286,8 @@ pigeonhole, which needs a proof system stronger than resolution.
 
 ## Reproduce
 
+**[Start with the 14 worked examples](worked-examples/)** to replay the SAT and UNSAT cases from the main README. Run `python3 -BS solvers/frontier/worked-examples/verify.py` from the repository root. The [standalone truth tables](worked-examples/truth_tables.py) check every assignment independently.
+
 Flagship run, on Linux or WSL with `g++` and Python development headers,
 under a minute on 6 workers:
 

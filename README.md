@@ -398,6 +398,10 @@ The columns show which outcomes each method can certify on a qualifying componen
 
 #### Worked examples · SAT witnesses and UNSAT certificates
 
+[Reproduce all 14 examples](solvers/frontier/worked-examples/) · [Verification script](solvers/frontier/worked-examples/verify.py) · [Independent truth tables](solvers/frontier/worked-examples/truth_tables.py)
+
+From the repository root, run `python3 -BS solvers/frontier/worked-examples/verify.py` to check both the named recognizers and the full pipeline. Add `--show` to inspect the witnesses and refutations.
+
 Each example shows what the named method can establish when applied directly. In a full run, simplification or an earlier recognizer may settle the same input first. A displayed literal on its own is a unit clause.
 
 <details>
