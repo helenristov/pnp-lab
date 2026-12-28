@@ -178,8 +178,37 @@ The general argument would follow Lemma T3's two cases:
 Neither is written out. If both go through for *w* < *cg*, then with
 Podgorski's (U) and (W) this would extend his width lower bound from
 SPR⁻ to PR⁻ refutations that keep the input clauses, his open case.
-Before relying on his preprint, its companion claim of a
-superpolynomial SPR⁻ size lower bound for Tseitin formulas needs
-reading: as summarized there, it seems at odds with Buss and Thapen's
-polynomial SPR⁻ refutations, which
-[`cycle_flip.py`](cycle_flip.py) reproduces.
+## The companion preprint, read
+
+Podgorski's companion preprint (Zenodo record 24883939, v1.0,
+8 December 2026, not peer reviewed; parts checked in Lean) does not
+conflict with Buss and Thapen. Its exponential SPR⁻ size bound is for
+**random 3-XOR systems in which every variable occurs exactly four
+times**, not for Tseitin formulas (its Theorem 1.1: with probability
+1 − *O*(1/*n*), every SPR⁻ refutation, and every DSPR⁻ refutation that
+keeps the input clauses, has 2^(*cn*) − *O*(log *n*) lines, with
+*c* ≈ 1.13·10⁻¹², vacuous below *n* ≈ 4.3·10¹³). Its method, "flip
+detection", needs every witness's flip set to be detected by one
+equation, which holds for full-rank systems and fails for Tseitin,
+whose cycle space supplies flips that preserve every equation. For
+Tseitin formulas it gives only that RAT⁻ refutations, and keep-*F*
+DSPR⁻ refutations whose non-RUP SPR clauses all have width below the
+girth, are exponentially long (its Corollary 6.3). Buss and Thapen's
+short refutations use SPR clauses of width at least the girth, so they
+escape it. My earlier summary of this as "a superpolynomial SPR⁻ bound
+for Tseitin" was wrong.
+
+Two of its points bear on this work:
+
+* **PR with small discrepancy is covered.** By Buss and Thapen's
+  simulation of discrepancy *d* at cost 2^*d*, a PR⁻ refutation of those
+  3-XOR systems whose witnesses all have discrepancy at most δ needs
+  2^(*cn* − δ − *O*(log *n*)) lines (its Corollary 5.1(c)). What is left
+  open for PR⁻ is exactly witnesses of **large discrepancy**, which is
+  the quantity Theorems 1–2 of [`one-step-bound.md`](one-step-bound.md)
+  bound from below and Proposition 10 constrains.
+* **Flip detection is close to Lemma T2.** Both say a witness's
+  departure from α must be visible to propagation through original
+  clauses near it. Flip detection handles assignment flips on the
+  clause's variables; Lemmas T2–T3 also handle witnesses that assign
+  variables outside the clause.

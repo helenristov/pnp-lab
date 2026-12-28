@@ -634,6 +634,13 @@ scratch check of the same formulas (seed 0, targets as in
 * S. Buss, N. Thapen. DRAT and propagation redundancy proofs without new
   variables. *LMCS* 17(2), 2021. [arXiv:1909.00520](https://arxiv.org/abs/1909.00520)
   (Lemma 1.21, Theorems 5.3 and 20).
+* N. Podgorski. Exponential lower bounds for subset propagation
+  redundancy without new variables. Zenodo preprint v1.0,
+  8 December 2026, not peer reviewed.
+  [Record](https://zenodo.org/records/24883939) (Theorem 1.1,
+  Corollaries 5.1 and 6.3: SPR⁻ and small-discrepancy PR⁻ bounds for
+  random 4-regular 3-XOR; see
+  [`tseitin-pr-narrow.md`](tseitin-pr-narrow.md)).
 * A. Shah, J. Byrnes, J. Reeves, M. Heule. Learning short clauses via
   conditional autarkies. *FMCAD 2025*.
   [PDF](https://www.cs.cmu.edu/~jereeves/research/FMCAD25-paper.pdf)
