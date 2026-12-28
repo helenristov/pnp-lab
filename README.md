@@ -4,6 +4,10 @@
 
 I started LockLab with a simple question. If checking a combination is easy, why can finding one be so hard? That lock analogy grew into a family of Boolean satisfiability (SAT) solvers and 44 research notes.
 
+> **[Frontier](solvers/frontier/) is a polynomial-time certifying solver for the [seven structural families it recognizes](#mathematical-procedures).** It returns a checkable SAT assignment or UNSAT refutation when it can decide the input. Otherwise, it returns `UNKNOWN` without general search.
+>
+> **38.8× as many inputs certified before search** — Frontier certified **543 of 2,855** benchmark inputs, compared with **14** for [Paper 06’s binary certification stage](research-papers/06/) alone. [See the benchmark results](#three-sat-families)
+
 <img src="docs/section.svg" width="4" height="15" alt=""> **Explore LockLab**<br>
 [Interactive lab](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Research & Findings](#research) · [Compare solvers](#solver-guide) · [Run the solvers](#run) · [3-SAT families](#three-sat-families) · [Math procedures](#mathematical-procedures)
 
@@ -330,9 +334,9 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> LockLab solvers
 
-**Native-SCC** is the primary solver for fast search. **Unified-SCC** provides a second engine for studying algebraic reasoning and model repair. **Frontier** identifies formulas it can certify without general search.
+**Native-SCC** is the primary solver for fast search. **Unified-SCC** provides a second engine for studying algebraic reasoning and model repair. **Frontier** certifies recognized structure in polynomial time and provides evidence for each decision.
 
-**Frontier certified 38.8× as many inputs before search.** On the same 2,855 benchmark inputs, Frontier certified **543** decisions, including all **14** certified by [Paper 06’s binary certification stage](research-papers/06/) and **529 additional cases**. [Per-input results](solvers/frontier/results/runs.csv)
+**How Frontier expanded coverage.** It retained all 14 binary-stage decisions and certified **529 additional inputs**. Its 543 decisions included 323 SAT witnesses and 220 UNSAT proofs. [Per-input results](solvers/frontier/results/runs.csv)
 
 <details>
 <summary><strong>Compare Native-SCC, Unified-SCC and Frontier</strong></summary>
@@ -343,7 +347,7 @@ Linear algebra recovers the unique solution in the proposed family. Certifying a
 | **[Unified-SCC](solvers/scc/unified_scc.py)** | Compare search decisions and study how parity reasoning and repairs affect branching. | Applies the same binary certification, then uses the Unified algebraic and repair engine. Fallback supports up to 128 variables. | 2,561 |
 | **[Frontier](solvers/frontier/)** | Obtain a checkable answer from recognized structure alone. | Combines seven recognition methods, including renamable Horn, XOR and bounded elimination. Returns a witness, a refutation or `UNKNOWN`. | 543 |
 
-**What Frontier adds.** It certified all 280 hidden Horn, 3-XOR, banded and mixed-component inputs. It also decided seven inputs both flagships skipped. Its 543 decisions comprised 323 SAT witnesses and 220 UNSAT proofs. The other 2,312 inputs returned `UNKNOWN`.
+**What Frontier adds.** It certified all 280 hidden Horn, 3-XOR, banded and mixed-component inputs. It also decided seven inputs both flagships skipped. Frontier returned `UNKNOWN` on 2,312 inputs.
 
 **How to read the counts.** Each solver saw the same 2,855 records. The flagship totals include fallback search and independently checked evidence. The 38.8× comparison uses only the 14 decisions from the shared binary stage. Timing comparisons appear separately below. [Results by family](#three-sat-families)
 
