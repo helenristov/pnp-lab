@@ -15,7 +15,10 @@ What started as an interactive experiment with Boolean locks grew into a researc
 | **100%** | **5,403** | **38.8×** |
 | 2,855 records across 23 families, including six supplemental decisions | Every answer returned by the two flagships checked out | 543 inputs certified before search, up from 14 |
 
-[Try the lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Compare solvers](#solver-guide) · [Polynomial-time guarantees](#three-sat-families) · [Reproduce the results](#run) · [Research status](#research-achievements)
+> ### ▶ [Open the interactive guide to the solvers](https://helenristov.github.io/pnp-lab/solver-guide.html)
+> Step through how Unified-SCC, Native-SCC and Frontier solve real formulas: hidden 2-SAT, hidden parity, Horn chaining, model repair, and a 22-variable formula where Frontier says UNKNOWN and both general solvers search. Every result is a recorded solver run, and every count is recomputed in your browser.
+
+[Interactive guide](https://helenristov.github.io/pnp-lab/solver-guide.html) · [Try the lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Compare solvers](#solver-guide) · [Polynomial-time guarantees](#three-sat-families) · [Reproduce the results](#run) · [Research status](#research-achievements)
 
 ---
 
@@ -35,7 +38,7 @@ In **Boolean satisfiability (SAT)**, the switches are variables, the rules are c
 
 The difference between checking a solution and finding one motivates one of computer science’s most famous open questions, **P versus NP**.
 
-[Explore the original interactive lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/)
+[Explore the original interactive lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · **[Then see how the solvers open it, step by step](https://helenristov.github.io/pnp-lab/solver-guide.html)**
 
 ---
 
@@ -243,6 +246,7 @@ Complete benchmark coverage establishes the recorded answers. Universal producti
 
 LockLab includes interactive experiments, mathematical walkthroughs, proof registers, source code and independent verification scripts.
 
+- **[Interactive guide to the solvers](https://helenristov.github.io/pnp-lab/solver-guide.html)**: architecture, 14 worked examples, a clause inspector and replays of both general solvers.
 - [Step through a branch](https://helenristov.github.io/pnp-lab/branch-walkthrough.html) to see how the solver preserves alternatives.
 - [Explore a learned equation](https://helenristov.github.io/pnp-lab/equation-branches.html) to see where it remains valid after a repair.
 - [Browse the proof register](https://helenristov.github.io/pnp-lab/proof-register.html) to examine the evidence behind the earlier execution studies.
