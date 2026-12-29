@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LockLab — An interactive guide to the solvers</title>
+<style>
+:root{--navy:#142f44;--teal:#065e63;--teal2:#0a7b81;--ice:#edf6f5;--slate:#455f70;--line:#d4e1e1;--bg:#f5f8f8;--ok:#1d7a46;--okbg:#e5f4ea;--bad:#a8322d;--badbg:#fbeaea;--warn:#8a5a00;--warnbg:#fdf3dc;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--navy);font:16.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--teal)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+header.top{background:var(--navy);color:#fff;padding:2.2rem 1.4rem 2rem}
+header.top .wrap{max-width:1180px;margin:auto}
+header.top a{color:#bfe7e3}
+header.top h1{margin:.4rem 0 .3rem;font:700 clamp(1.9rem,4.4vw,3rem)/1.12 Georgia,serif}
+header.top p{margin:.3rem 0;color:#d6ecea;max-width:52rem}
+.layout{max-width:1180px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:1.6rem;padding:1.4rem}
+.layout>*{min-width:0}
+p .mono{overflow-wrap:anywhere}
+nav.side{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto}
+nav.side ol{list-style:none;margin:0;padding:0;counter-reset:s}
+nav.side li a{display:block;padding:.45rem .7rem;border-left:3px solid transparent;color:var(--slate);text-decoration:none;font-size:.95rem;border-radius:0 6px 6px 0}
+nav.side li a:hover{background:var(--ice);color:var(--navy)}
+nav.side li a.active{border-left-color:var(--teal);background:#fff;color:var(--navy);font-weight:650}
+nav.side .hint{font-size:.82rem;color:var(--slate);margin:.9rem .7rem}
+main section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.5rem 1.6rem;margin-bottom:1.6rem}
+main section>h2{margin:0 0 .3rem;font:700 1.55rem/1.25 Georgia,serif}
+.kicker{color:var(--teal);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+h3{margin:1.4rem 0 .4rem;font-size:1.12rem}
+p{margin:.55rem 0}
+.lead{font-size:1.06rem;color:var(--slate)}
+table{border-collapse:collapse;width:100%;margin:.7rem 0;font-size:.94rem}
+th,td{border-bottom:1px solid var(--line);padding:.42rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--ice);font-weight:650}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.note{background:var(--ice);border-left:4px solid var(--teal);padding:.7rem .9rem;border-radius:0 6px 6px 0;margin:.9rem 0}
+.caution{background:var(--warnbg);border-left:4px solid #c98a12;padding:.7rem .9rem;border-radius:0 6px 6px 0;margin:.9rem 0}
+.pill{display:inline-block;padding:.05rem .55rem;border-radius:999px;font-size:.82rem;font-weight:650;white-space:nowrap}
+.sat{background:var(--okbg);color:var(--ok)}.unsat{background:var(--badbg);color:var(--bad)}.unk{background:var(--warnbg);color:var(--warn)}
+button,.btn{font:inherit;font-size:.92rem;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:.4rem .85rem;border-radius:6px;cursor:pointer}
+button:hover{background:var(--ice)}
+button.primary{background:var(--teal);color:#fff}
+button.primary:hover{background:#094a4e}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8ccac7;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 1rem}
+.tabs button{border-radius:999px}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+/* switches */
+.switches{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.sw{min-width:3.4rem;text-align:center;border:2px solid var(--line);border-radius:8px;padding:.35rem .4rem;background:#fff;cursor:pointer;user-select:none;font-weight:650}
+.sw small{display:block;font-weight:500;color:var(--slate);font-size:.75rem}
+.sw.on{border-color:var(--teal);background:var(--teal);color:#fff}
+.sw.on small{color:#cdeeed}
+.sw.fixed{outline:3px solid #c98a12}
+.sw.locked{cursor:default}
+/* clauses */
+.clauses{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0}
+.cl{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;padding:.2rem .45rem;border-radius:5px;border:1px solid var(--line);background:#fff}
+.cl.ok{background:var(--okbg);border-color:#9fd3b2}
+.cl.bad{background:var(--badbg);border-color:#e2a29f;color:var(--bad)}
+.cl.unit{background:var(--warnbg);border-color:#e4c27a}
+.cl.hl{outline:2px solid var(--navy)}
+.cl b{font-weight:700}
+/* flow diagrams */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;margin:1rem 0}
+.flow .box{border:1.5px solid var(--teal);background:#fff;border-radius:10px;padding:.55rem .9rem;text-align:center;min-width:14rem;max-width:30rem;cursor:pointer}
+.flow .box.alt{border-style:dashed;border-color:var(--slate)}
+.flow .box.end{background:var(--teal);color:#fff;border-color:var(--teal)}
+.flow .box.warn{background:var(--warnbg);border-color:#c98a12}
+.flow .box small{display:block;color:var(--slate);font-size:.82rem}
+.flow .box.end small{color:#d6ecea}
+.flow .box.active{box-shadow:0 0 0 4px #8ccac7}
+.flow .arrow{height:1.6rem;width:2px;background:var(--slate);position:relative}
+.flow .arrow::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top:8px solid var(--slate)}
+.flow .arrow span{position:absolute;left:10px;top:.1rem;font-size:.78rem;color:var(--slate);white-space:nowrap}
+.flow .split{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
+.flow .split>div{display:flex;flex-direction:column;align-items:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.2rem}
+.panel{border:1px solid var(--line);border-radius:8px;padding:1rem;background:#fff}
+.panel h4{margin:0 0 .4rem}
+.detail{min-height:3rem}
+/* stepper */
+.stepper{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:.8rem 0}
+.stepper .bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;background:var(--ice);padding:.5rem .8rem;flex-wrap:wrap}
+.stepper .bar .count{font-size:.88rem;color:var(--slate)}
+.stepper .body{padding:.9rem 1rem}
+.stepper .body h4{margin:.1rem 0 .4rem}
+.dots{display:flex;gap:4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#c3d3d3;display:block}
+.dots i.on{background:var(--teal)}
+.math{font-family:Georgia,serif;font-size:1.06rem;background:#fafcfc;border:1px solid var(--line);border-radius:6px;padding:.5rem .8rem;margin:.5rem 0;overflow-x:auto;white-space:nowrap}
+.trace{font-family:ui-monospace,Consolas,monospace;font-size:.84rem;background:#0f2433;color:#d7f0ee;border-radius:6px;padding:.6rem .8rem;margin:.5rem 0;white-space:pre-wrap}
+.matrix{border-collapse:collapse;font-family:ui-monospace,Consolas,monospace;margin:.5rem 0;width:auto}
+.matrix td,.matrix th{border:none;padding:.15rem .55rem;text-align:center}
+.matrix td.rhs{border-left:2px solid var(--slate)}
+.matrix tr.piv td{background:var(--ice)}
+.matrix tr.contra td{background:var(--badbg);color:var(--bad);font-weight:700}
+.tt td,.tt th{text-align:center;padding:.2rem .4rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+.tt tr.model td{background:var(--okbg)}
+.tt tr.cur td{outline:2px solid var(--navy)}
+.big{font:700 2rem/1.1 Georgia,serif;color:var(--teal)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:.8rem 0}
+.stat div{background:var(--ice);border-radius:8px;padding:.7rem .8rem}
+.stat b{display:block;font:700 1.45rem/1.2 Georgia,serif;color:var(--navy)}
+.stat span{font-size:.85rem;color:var(--slate)}
+svg text{font-family:system-ui,sans-serif}
+details{border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;margin:.6rem 0;background:#fff}
+details summary{cursor:pointer;font-weight:650}
+input[type=range]{width:min(100%,360px)}
+select{font:inherit;padding:.3rem .5rem;border-radius:6px;border:1px solid var(--line)}
+.legend{font-size:.85rem;color:var(--slate)}
+footer{max-width:1180px;margin:0 auto 2.5rem;padding:0 1.4rem;color:var(--slate);font-size:.9rem}
+@media (max-width:860px){.layout{grid-template-columns:1fr;padding:.8rem;gap:.8rem}nav.side{position:static;max-height:none}nav.side ol{display:flex;flex-wrap:wrap;gap:.2rem}nav.side li a{border-left:none;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}nav.side li a.active{border-bottom-color:var(--teal)}nav.side .hint{display:none}main section{padding:1.1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="https://github.com/helenristov/pnp-lab">LockLab repository</a>
+<h1>How LockLab's solvers work</h1>
+<p>An interactive guide to Unified-SCC, Native-SCC and Frontier, with worked examples you can step through, a 22-variable formula you can solve yourself, and the proof-complexity work that grew out of the solvers' repairs.</p>
+<p><small>Every solver result on this page was recorded by running the solvers from the repository's <code>main</code> branch. Every solution count and propagation step is recomputed live in your browser.</small></p>
+</div></header>
+
+<div class="layout">
+<nav class="side" aria-label="Sections"><ol>
+<li><a href="#lock">1 · The lock</a></li>
+<li><a href="#arch">2 · Architecture</a></li>
+<li><a href="#examples">3 · Worked examples</a></li>
+<li><a href="#lab">4 · Example lab</a></li>
+<li><a href="#repair">5 · Model repair</a></li>
+<li><a href="#case">6 · A harder formula</a></li>
+<li><a href="#inspector">7 · Clause inspector</a></li>
+<li><a href="#proofs">8 · Repairs as proofs</a></li>
+<li><a href="#open">9 · The open problem</a></li>
+<li><a href="#evidence">10 · Evidence and limits</a></li>
+</ol><p class="hint">Use the buttons in each section to step through the reasoning. Keyboard: ← and → move the stepper you last used.</p></nav>
+
+<main>
+<!-- 1 -->
+<section id="lock">
+<div class="kicker">Section 1</div>
+<h2>A lock with switches</h2>
+<p class="lead">If checking a combination is easy, why can finding one be so hard?</p>
+<p>A Boolean formula is a lock. Each variable is a switch that is on (1) or off (0). Each <em>clause</em> is a condition such as "x or not y or z", and a combination opens the lock only if every clause is true at once. <span class="pill sat">SAT</span> means some combination works; <span class="pill unsat">UNSAT</span> means none does.</p>
+<h3>Try it: a four-switch lock</h3>
+<p>This lock is the formula <span class="mono">(x₁ ∨ x₂) ∧ (¬x₁ ∨ x₃) ∧ (¬x₂ ∨ ¬x₃ ∨ x₄) ∧ (¬x₄ ∨ ¬x₁)</span>. Flip the switches; satisfied clauses turn green.</p>
+<div id="lock4"></div>
+<h3>How fast the search space grows</h3>
+<div class="row"><label for="nslider">Variables: <b id="nval">20</b></label><input id="nslider" type="range" min="1" max="256" value="20"></div>
+<div class="stat"><div><b id="ncomb">1,048,576</b><span>possible combinations, 2<sup>n</sup></span></div><div><b id="ntime">1 ms</b><span>to try them all at one billion per second</span></div></div>
+<p>Checking one combination takes a moment. Trying all of them stops being possible somewhere around 60–80 variables. LockLab studies when a formula's <em>structure</em> lets a solver avoid that enumeration, and how to prove its answers.</p>
+<div class="tablewrap"><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>x</td><td>switch on</td><td>∧</td><td>and</td></tr><tr><td>¬x</td><td>switch off</td><td>⊕</td><td>exclusive or (parity)</td></tr><tr><td>∨</td><td>or</td><td>DIMACS <code>-3</code></td><td>the literal ¬x₃</td></tr></tbody></table></div>
+</section>
+
+<!-- 2 -->
+<section id="arch">
+<div class="kicker">Section 2</div>
+<h2>Architecture of the three solvers</h2>
+<p class="lead">Two general solvers that always answer, and one structural solver that answers only when it can certify the answer cheaply.</p>
+<div class="tabs" role="tablist" id="archtabs">
+<button role="tab" aria-selected="true" data-t="scc">Unified-SCC and Native-SCC</button>
+<button role="tab" aria-selected="false" data-t="fr">Frontier</button>
+<button role="tab" aria-selected="false" data-t="log">Proof-logging build</button>
+</div>
+<div id="arch-scc" class="archpane">
+<div class="cols">
+<div><div class="flow" data-flow="scc">
+<div class="box" data-k="input">Input 3-CNF formula<small>clauses of up to three literals</small></div>
+<div class="arrow"></div>
+<div class="box" data-k="cover">Binary coverage certification<small>is the formula equivalent to a 2-CNF?</small></div>
+<div class="split">
+<div><div class="arrow"><span>certified</span></div><div class="box" data-k="scc">2-SAT by strongly connected components<small>linear time</small></div><div class="arrow"></div><div class="box end" data-k="ans">SAT with key, or UNSAT<small>no search</small></div></div>
+<div><div class="arrow"><span>declined</span></div><div class="box alt" data-k="engine">Original engine<small>Unified (Python) or Native (C++)</small></div><div class="arrow"></div><div class="box" data-k="extract">Extract binary consequences, signed links and parity equations</div><div class="arrow"></div><div class="box" data-k="algebra">Propagation and GF(2) algebra</div><div class="arrow"><span>undecided</span></div><div class="box" data-k="search">Probing, repair and branching</div><div class="arrow"></div><div class="box end" data-k="ans2">SAT with verified key, or UNSAT</div></div>
+</div></div></div>
+<div class="panel"><h4 id="scc-dt">Click a box</h4><div class="detail" id="scc-dd">Each box in the diagram explains one stage. The two solvers share the certification stage and differ in the engine behind it.</div></div>
+</div>
+<h3>The engines' mechanisms</h3>
+<div class="tablewrap"><table><thead><tr><th>Mechanism</th><th>What it establishes</th></tr></thead><tbody>
+<tr><td>Unit propagation</td><td>A clause with one open literal forces that literal.</td></tr>
+<tr><td>Binary consequences</td><td>Two-literal clauses implied by the three-literal ones.</td></tr>
+<tr><td>Signed links</td><td>Pairs of variables that must be equal or opposite.</td></tr>
+<tr><td>Parity extraction</td><td>Groups of four clauses that together say x ⊕ y ⊕ z = c.</td></tr>
+<tr><td>Algebraic reduction</td><td>Gaussian elimination over GF(2); a row 0 = 1 proves UNSAT.</td></tr>
+<tr><td>Failed-literal probing</td><td>If trying ℓ propagates to a conflict, ¬ℓ is forced.</td></tr>
+<tr><td>Common implications</td><td>A literal implied by both ℓ and ¬ℓ is forced.</td></tr>
+<tr><td>Model repair</td><td>Any solution can be changed into one with this value, so the opposite value can be dropped (Section 5).</td></tr>
+<tr><td>Branching</td><td>Try one value and keep the other as an alternative.</td></tr>
+</tbody></table></div>
+</div>
+<div id="arch-fr" class="archpane" hidden>
+<div class="cols">
+<div><div class="flow" data-flow="fr">
+<div class="box" data-k="in">Input formula</div><div class="arrow"></div>
+<div class="box" data-k="simp">Simplification<small>units · failed literals · common consequences · autarkies</small></div><div class="arrow"></div>
+<div class="box" data-k="split">Split into independent components</div><div class="arrow"></div>
+<div class="box" data-k="rec">Try each recognizer on each component<small>2-SAT · Horn · dual Horn · renamable Horn · binary coverage · affine · matched · bounded elimination</small></div>
+<div class="split">
+<div><div class="arrow"><span>all recognized</span></div><div class="box end" data-k="cert">SAT or UNSAT with a certificate<small>checked by check.py</small></div></div>
+<div><div class="arrow"><span>any declined</span></div><div class="box warn" data-k="unk">UNKNOWN<small>no search, no claim</small></div></div>
+</div></div></div>
+<div class="panel"><h4 id="fr-dt">Click a box</h4><div class="detail" id="fr-dd">Frontier never searches. It answers only when every component falls into a family with a known polynomial-time procedure, and every answer carries a certificate.</div></div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Recognizer</th><th>Family</th><th>Procedure</th><th>Certifies</th></tr></thead><tbody>
+<tr><td>2-SAT</td><td>at most two literals per clause</td><td>implication graph, SCCs</td><td>SAT and UNSAT</td></tr>
+<tr><td>Horn / dual Horn</td><td>at most one positive (negative) literal</td><td>forward chaining</td><td>SAT and UNSAT</td></tr>
+<tr><td>Renamable Horn</td><td>Horn after flipping some variables</td><td>find the renaming, then chain</td><td>SAT and UNSAT</td></tr>
+<tr><td>Binary coverage</td><td>equivalent to its complementary-pair 2-CNF (Paper 06)</td><td>coverage check, then SCCs</td><td>SAT and UNSAT</td></tr>
+<tr><td>Affine (XOR)</td><td>every clause group is a parity constraint</td><td>Gaussian elimination over GF(2)</td><td>SAT and UNSAT</td></tr>
+<tr><td>Matched</td><td>each clause gets its own variable</td><td>bipartite matching (Hall's condition)</td><td>SAT only</td></tr>
+<tr><td>Bounded elimination</td><td>Davis–Putnam elimination stays narrow</td><td>elimination with caps (width 10)</td><td>SAT and UNSAT</td></tr>
+</tbody></table></div>
+<p class="legend">Every stage has caps that keep its running time polynomial, so the guarantees hold under those caps. Matching can certify SAT but never UNSAT: a failed matching does not show that no solution exists.</p>
+</div>
+<div id="arch-log" class="archpane" hidden>
+<p>The proof-logging build (Working paper 11) is not a new solver. It is the released Native engine compiled with logging added, so every UNSAT answer comes with a proof that tools outside LockLab can check.</p>
+<div class="flow">
+<div class="box">Native engine, patched copy<small>the released source is not changed</small></div><div class="arrow"></div>
+<div class="box">Each repair → one PR line · everything else → RUP lines</div><div class="arrow"></div>
+<div class="box">DPR proof file</div>
+<div class="split"><div><div class="arrow"></div><div class="box end">check_dpr.py<small>stand-alone checker, imports nothing from the solvers</small></div></div><div><div class="arrow"></div><div class="box end">dpr-trim<small>Heule's independent checker</small></div></div></div>
+</div>
+<p>To stay inside the DPR format, the logging build switches off four features: Gaussian elimination, group flips, depth-1 checks (by default) and the pair pass. Section 8 shows what a repair looks like as a proof line.</p>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="examples">
+<div class="kicker">Section 3</div>
+<h2>Worked examples</h2>
+<p class="lead">Five small formulas from Frontier's published examples. Each one shows a different kind of structure, and all three solvers decide each one without branching.</p>
+<div class="tabs" role="tablist" id="extabs">
+<button role="tab" aria-selected="true" data-e="A">A · Hidden 2-SAT</button>
+<button role="tab" aria-selected="false" data-e="B">B · Hidden contradiction</button>
+<button role="tab" aria-selected="false" data-e="C">C · Hidden parity</button>
+<button role="tab" aria-selected="false" data-e="D">D · Parity contradiction</button>
+<button role="tab" aria-selected="false" data-e="E">E · Horn chaining</button>
+</div>
+<div id="exbody"></div>
+</section>
+
+<!-- 4 -->
+<section id="lab">
+<div class="kicker">Section 4</div>
+<h2>Example lab: all 14 Frontier examples</h2>
+<p>Pick any of Frontier's 14 published examples, one SAT and one UNSAT input per method. The truth table is computed in your browser. The solver columns are recorded runs. In the repository, <code>verify.py</code> checks all 14 with both the named recognizer and the full pipeline: <b>PASS: 14 examples, 28 certificate checks</b>.</p>
+<div class="row"><label for="labsel">Example</label><select id="labsel"></select></div>
+<div id="labbody"></div>
+</section>
+
+<!-- 5 -->
+<section id="repair">
+<div class="kicker">Section 5</div>
+<h2>Model repair: keeping a solution, not every solution</h2>
+<p class="lead">A repair shows that <em>any</em> solution can be changed into one with a chosen value. The solver can then commit to that value even though it is not forced.</p>
+<p>Take the formula <span class="mono">F = (x ∨ y)</span>. It has three solutions: 01, 10 and 11. We would like to search only among solutions with x = 1. Solution 01 is lost, but it can be <em>repaired</em>: setting x to 1 gives 11, still a solution.</p>
+<div class="cols">
+<div class="panel"><h4>Click a solution to repair it</h4><div id="toyrepair"></div></div>
+<div class="panel"><h4>What changed</h4><table><tbody><tr><td>Solutions of F</td><td class="num">3</td></tr><tr><td>Solutions of F ∧ x</td><td class="num">2</td></tr><tr><td>Whole solution set preserved?</td><td>No</td></tr><tr><td>Satisfiability preserved?</td><td><b>Yes</b></td></tr></tbody></table>
+<p>So SAT(F) ⇔ SAT(F ∧ x), although F does not imply x.</p></div>
+</div>
+<h3>Four ways to fix a value</h3>
+<div class="tablewrap"><table><thead><tr><th>Operation</th><th>What it shows</th><th>Statement</th><th>Can the alternative be dropped?</th></tr></thead><tbody>
+<tr><td>Logical deduction</td><td>every solution has this value</td><td class="mono">F ⊨ x</td><td>Yes</td></tr>
+<tr><td>Failed literal</td><td>the opposite value propagates to a conflict</td><td class="mono">F ∧ ¬x ⊢₁ ⊥</td><td>Yes</td></tr>
+<tr><td>Model repair</td><td>every solution can be changed to have this value</td><td class="mono">SAT(F) ⇔ SAT(F ∧ x)</td><td>Yes, though solutions are lost</td></tr>
+<tr><td>Branching</td><td>nothing yet; try one side first</td><td class="mono">SAT(F) = SAT(F∧x) ∨ SAT(F∧¬x)</td><td>No, the other side is kept</td></tr>
+</tbody></table></div>
+<p>Repair is the step that changes the solution count while keeping the answer. Section 6 shows it on a real formula, where it discards 12 of 25 solutions. Section 8 shows how a repair becomes a checkable proof line.</p>
+</section>
+
+<!-- 6 -->
+<section id="case">
+<div class="kicker">Section 6</div>
+<h2>A harder formula: Frontier says UNKNOWN, the general solvers search</h2>
+<p class="lead">A strict 3-SAT formula with 22 variables and 75 clauses. Frontier's structural methods decline, so it answers UNKNOWN. Unified-SCC and Native-SCC both find the same solution after one repair and a few branches, taking different paths.</p>
+<div class="stat">
+<div><b>4,194,304</b><span>assignments</span></div><div><b id="c-models">25</b><span>satisfying assignments</span></div><div><b>3 / 5</b><span>search nodes, Unified-SCC / Native-SCC</span></div><div><b>1</b><span>repair, in both solvers</span></div>
+</div>
+<div class="row"><button id="enum22" class="primary">Re-count all 4,194,304 assignments in your browser</button><span id="enum22out" class="legend">The counts on this page use the 25 solutions found by exhaustive enumeration. This button repeats that enumeration here.</span></div>
+<details><summary>The formula in DIMACS format (75 clauses)</summary><div class="row" style="margin:.5rem 0"><button id="dl22">Download f22.cnf</button></div><pre class="trace" id="dimacs22" style="max-height:18rem;overflow:auto"></pre></details>
+<div class="tablewrap"><table><thead><tr><th>Recorded result</th><th>Frontier</th><th>Unified-SCC</th><th>Native-SCC</th></tr></thead><tbody>
+<tr><td>Answer</td><td><span class="pill unk">UNKNOWN</span></td><td><span class="pill sat">SAT</span></td><td><span class="pill sat">SAT</span></td></tr>
+<tr><td>Repairs</td><td>1 autarky</td><td>1 single repair</td><td>1 single repair</td></tr>
+<tr><td>Search nodes / splits</td><td>no search</td><td class="num">3 / 2</td><td class="num">5 / 4</td></tr>
+<tr><td>Failed trials</td><td>—</td><td class="num">0</td><td class="num">2</td></tr>
+<tr><td>Probes / repair proof checks</td><td>—</td><td class="num">50 / 20</td><td class="num">51 / 20</td></tr>
+<tr><td>Maximum depth</td><td>—</td><td class="num">2</td><td class="num">4</td></tr>
+<tr><td>Key</td><td>—</td><td class="mono" colspan="2">0111110110111110110111 (both)</td></tr>
+</tbody></table></div>
+<div class="tabs" role="tablist" id="casetabs">
+<button role="tab" aria-selected="true" data-c="fr">Frontier</button>
+<button role="tab" aria-selected="false" data-c="uni">Unified-SCC replay</button>
+<button role="tab" aria-selected="false" data-c="nat">Native-SCC replay</button>
+<button role="tab" aria-selected="false" data-c="cmp">Compare</button>
+</div>
+<div id="casebody"></div>
+</section>
+
+<!-- 7 -->
+<section id="inspector">
+<div class="kicker">Section 7</div>
+<h2>Clause inspector</h2>
+<p>Set the 22 switches yourself. Click a switch to cycle it through unset → 1 → 0. Clauses turn green when satisfied, red when violated and amber when only one literal is left open (a <em>unit</em>). "Propagate" applies unit propagation until nothing more is forced.</p>
+<div class="row"><button id="insp-prop" class="primary">Propagate</button><button id="insp-clear">Clear</button><button id="insp-key">Load the solvers' key</button><button id="insp-uni">Load Unified's path (x22=1, x2=1, x16=0)</button><button id="insp-probe">…then probe x4=1</button></div>
+<div id="insp-sw" class="switches"></div>
+<div id="insp-status" class="note"></div>
+<div id="insp-cl" class="clauses"></div>
+<div id="insp-log" class="trace" hidden></div>
+</section>
+
+<!-- 8 -->
+<section id="proofs">
+<div class="kicker">Section 8 · Working paper 11</div>
+<h2>Repairs as proofs</h2>
+<p class="lead">A "no solution" answer is only as good as its evidence. The proof-logging build turns every step of the engine into a line that an independent checker can verify.</p>
+<p>Proof complexity has a name for model repair: <b>redundancy</b>. A clause may be added to a formula even though it does not follow from it, as long as adding it cannot turn a satisfiable formula into an unsatisfiable one. The most general standard rule is <b>propagation redundancy (PR)</b>. A PR line names the clause together with a <em>witness</em>, the repair that shows the clause is safe to add.</p>
+<h3>The repair of x₂₂ as a proof line</h3>
+<p>In Section 6, both solvers fix x₂₂ = 1 by repair. Variable x₂₂ occurs only in clause 75, <span class="mono">(x₂₂ ∨ x₁ ∨ x₂)</span>, and only positively. Adding the unit clause <span class="mono">(x₂₂)</span> is safe, with witness "set x₂₂ = 1". No clause contains ¬x₂₂, so the repair can never break a clause. In DPR notation this is the line</p>
+<div class="trace">22 0          ← add the clause (x22); first literal 22, witness x22 = 1</div>
+<p>A checker verifies it without trusting LockLab: for every clause the witness touches but does not satisfy, it checks a unit-propagation condition. Here the witness satisfies every clause it touches, so there is nothing more to check.</p>
+<div class="tablewrap"><table><thead><tr><th>Engine step</th><th>Proof rule</th></tr></thead><tbody>
+<tr><td>Single repair</td><td>RAT, a special case of PR</td></tr>
+<tr><td>Block overwrite repair</td><td>PR with a propagation witness</td></tr>
+<tr><td>Group flip</td><td>SR, outside DPR (switched off when logging)</td></tr>
+<tr><td>Everything else: propagation, probing, branching, conflicts</td><td>RUP lines</td></tr>
+</tbody></table></div>
+<div class="stat"><div><b>1,025</b><span>benchmark UNSAT cases with independently checked proofs</span></div><div><b>767</b><span>repair steps written as PR lines</span></div><div><b>1,008</b><span>proofs shorter than the stored Glucose proofs</span></div><div><b>2</b><span>independent checkers: check_dpr.py and dpr-trim</span></div></div>
+<p>Read the paper: <a href="https://github.com/helenristov/pnp-lab/blob/research/repair-proofs/research-papers/11/LockLab-11-Checkable-Certificates.pdf">Working paper 11 · Checkable certificates for a repair-based SAT engine</a> (pending independent review).</p>
+</section>
+
+<!-- 9 -->
+<section id="open">
+<div class="kicker">Section 9 · Working paper 12</div>
+<h2>The open problem: how strong are repair proofs?</h2>
+<p class="lead">Writing repairs down as proof rules raises a precise question: are there formulas where even PR proofs must be exponentially long?</p>
+<p>For ordinary <b>resolution</b>, the answer has been yes since the 1980s: random parity systems and Tseitin formulas need exponentially long refutations. PR is much stronger. With PR, pigeonhole and Tseitin formulas have short proofs even without new variables. Whether PR without new variables (<b>PR⁻</b>) has <em>any</em> superpolynomial lower bound is an open problem.</p>
+<div class="flow">
+<div class="box">Resolution<small>exponential lower bounds known</small></div><div class="arrow"><span>weaker than</span></div>
+<div class="box">RAT⁻<small>exponential lower bound known</small></div><div class="arrow"><span>weaker than</span></div>
+<div class="box">SPR⁻<small>exponential bound in a recent preprint (Podgorski, not peer reviewed)</small></div><div class="arrow"><span>weaker than</span></div>
+<div class="box warn">PR⁻<small>open · Paper 12 proves a bound for narrow PR clauses</small></div>
+</div>
+<h3>What Paper 12 proves</h3>
+<p>On random systems of parity equations (each equation on three variables, each variable in four equations), consider any PR⁻ refutation that never deletes an input clause. If every PR clause that is not plainly implied (not RUP) has at most about (ln n)/25 literals, the refutation needs 2<sup>Ω(n)</sup> lines.</p>
+<div class="stepper" id="p12"></div>
+<div class="caution"><b>Limits, stated plainly.</b> The bound covers narrow PR clauses only, and only refutations that keep the input clauses. It is asymptotic: the constant is about 10⁻¹² and the width range is non-trivial only for astronomically large n. It does not apply to Tseitin formulas. Paper 12 and the preprint it builds on are both unreviewed. It is progress toward the open problem, not a solution, and it says nothing about P versus NP.</div>
+<p>Read the paper: <a href="https://github.com/helenristov/pnp-lab/blob/research/repair-proofs/research-papers/12/LockLab-12-Toward-PR-Lower-Bounds.pdf">Working paper 12 · Toward lower bounds for propagation redundancy without new variables</a>.</p>
+</section>
+
+<!-- 10 -->
+<section id="evidence">
+<div class="kicker">Section 10</div>
+<h2>Evidence and limits</h2>
+<div class="stat">
+<div><b>5,403</b><span>verified benchmark answers from Unified-SCC and Native-SCC combined</span></div>
+<div><b>100%</b><span>combined benchmark coverage</span></div>
+<div><b>38.8×</b><span>more inputs certified before search by Frontier (543 vs 14 of 2,855 records)</span></div>
+<div><b>14 / 28</b><span>Frontier worked examples / certificate checks passed</span></div>
+</div>
+<h3>What was checked for this page</h3>
+<div class="tablewrap"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td>All three solvers on the 14 Frontier examples</td><td>42 answers, all agreeing with the truth tables</td></tr>
+<tr><td>Frontier's <code>verify.py</code> and <code>truth_tables.py</code></td><td>PASS: 14 examples, 28 certificate checks; 14 truth tables</td></tr>
+<tr><td>22-variable formula, exhaustive enumeration</td><td>25 solutions; 12 with x₂₂ = 0 and 13 with x₂₂ = 1</td></tr>
+<tr><td>Engine traces for the 22-variable formula</td><td>Unified splits on x₂ then x₁₆; Native splits on x₁₄, x₁₀, x₁₈, x₂₀</td></tr>
+<tr><td>Probes and failed trials in the replays</td><td>Reconstructed from the engines' counters and checked by unit propagation on this page</td></tr>
+</tbody></table></div>
+<h3>What these results do and do not show</h3>
+<ul>
+<li>Search-node counts exclude probing, repair checks and propagation. They are not running times.</li>
+<li>Shallow search on one formula is not a polynomial-time guarantee for its family.</li>
+<li>Frontier's UNKNOWN means its configured methods declined. It does not mean the formula is hard.</li>
+<li>Polynomial-time guarantees apply to the recognized families, under the stated caps. No polynomial-time guarantee is claimed for general 3-SAT, and P versus NP remains open.</li>
+<li>All LockLab working papers are pending independent review.</li>
+</ul>
+<h3>Run it yourself</h3>
+<div class="trace">git clone https://github.com/helenristov/pnp-lab.git && cd pnp-lab
+python3 -BS solvers/frontier/worked-examples/verify.py
+python3 -BS solvers/scc/unified_scc.py solvers/frontier/worked-examples/affine-sat.dimacs --json
+python3 -BS solvers/scc/native_scc.py f22.cnf --json      # the formula from Section 6</div>
+<p><a href="https://github.com/helenristov/pnp-lab">Repository</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc">Unified-SCC and Native-SCC</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/frontier">Frontier</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/frontier/worked-examples">The 14 worked examples</a> · <a href="https://github.com/helenristov/pnp-lab/tree/main/research-papers">Working papers</a></p>
+</section>
+</main>
+</div>
+<footer>LockLab · Helena Ristov · Interactive guide, 28 December 2026 · Working research pending independent review. Built with assistance from Claude (Anthropic).</footer>
+
+<script>
+"use strict";
+const EX14 = {"affine-sat":{"n":4,"rows":[[1,2,-3],[1,-2,3],[-1,2,3],[-1,-2,-3],[1,2,4],[1,-2,-4],[-1,2,-4],[-1,-2,4],[3,4],[-3,-4]],"u":["SAT","0001",0,0,["Joined x3 XOR x4 = 1 from binary clauses.","Extracted 2 triple parity equations and 0 binary consequences.","Algebra produced a complete key. All original clauses passed."]],"nt":["SAT","0001",0,0,["Joined x3 XOR x4 = 1 from binary clauses.","Extracted 2 triple parity equations and 0 binary consequences.","Algebra produced a complete key. All original clauses passed."]],"f":["SAT","affine (XOR)"]},"affine-unsat":{"n":4,"rows":[[1,2,-3],[1,-2,3],[-1,2,3],[-1,-2,-3],[1,2,4],[1,-2,-4],[-1,2,-4],[-1,-2,4],[3,-4],[-3,4]],"u":["UNSAT",null,0,0,["Joined x3 XOR x4 = 0 from binary clauses.","Extracted 2 triple parity equations and 0 binary consequences.","Elimination derived 0 = 1. No key exists."]],"nt":["UNSAT",null,0,0,["Joined x3 XOR x4 = 0 from binary clauses.","Extracted 2 triple parity equations and 0 binary consequences.","Elimination derived 0 = 1. No key exists."]],"f":["UNSAT","affine (XOR)"]},"binary_coverage-sat":{"n":3,"rows":[[1,2,3],[1,2,-3],[-1,2,3],[-1,2,-3],[1,-2,3],[1,-2,-3]],"u":["SAT","110",0,0,["Certified by direct coverage. 2-SAT implication graph with 4 components. No search required."]],"nt":["SAT","110",0,0,["Joined x1 XOR x2 = 0 from binary clauses.","Extracted 0 triple parity equations and 7 binary consequences.","Parity candidate failed. Keep equations active through search.","A trial produced a verified key."]],"f":["SAT","LockLab binary coverage"]},"binary_coverage-unsat":{"n":3,"rows":[[1,2,3],[1,2,-3],[-1,2,3],[-1,2,-3],[1,-2,3],[1,-2,-3],[-1,-2,3],[-1,-2,-3]],"u":["UNSAT",null,0,0,["Certified by direct coverage. 2-SAT implication graph with 1 components. No search required."]],"nt":["UNSAT",null,0,0,["Joined x1 XOR x2 = 0 from binary clauses.","Joined x1 XOR x2 = 1 from binary clauses.","Joined x1 XOR x3 = 0 from binary clauses.","Joined x1 XOR x3 = 1 from binary clauses.","Joined x2 XOR x3 = 0 from binary clauses.","Joined x2 XOR x3 = 1 from binary clauses.","Extracted 2 triple parity equations and 12 binary consequences.","Elimination derived 0 = 1. No key exists."]],"f":["UNSAT","LockLab binary coverage"]},"dual_horn-sat":{"n":3,"rows":[[-1],[-2],[1,2,-3]],"u":["SAT","000",1,0,["Extracted 0 triple parity equations and 0 binary consequences.","Verified a key in direct search."]],"nt":["SAT","000",1,0,["Extracted 0 triple parity equations and 0 binary consequences.","Verified a key in direct search."]],"f":["SAT","simplification"]},"dual_horn-unsat":{"n":3,"rows":[[-1],[-2],[1,2,-3],[3]],"u":["UNSAT",null,0,0,["Extracted 0 triple parity equations and 0 binary consequences."]],"nt":["UNSAT",null,0,0,["Extracted 0 triple parity equations and 0 binary consequences."]],"f":["UNSAT","simplification"]},"elimination-sat":{"n":3,"rows":[[1,2,-3],[1,-2,3],[1,-2,-3],[-1,2,3],[-1,2,-3],[-1,-2,3],[-1,-2,-3]],"u":["SAT","000",0,0,["Certified by direct coverage. 2-SAT implication graph with 2 components. No search required."]],"nt":["SAT","000",0,0,["Joined x1 XOR x2 = 0 from binary clauses.","Joined x1 XOR x3 = 0 from binary clauses.","Joined x2 XOR x3 = 0 from binary clauses.","Extracted 1 triple parity equations and 9 binary consequences.","Algebra produced a complete key. All original clauses passed."]],"f":["SAT","LockLab binary coverage"]},"elimination-unsat":{"n":3,"rows":[[1,2,3],[1,2,-3],[1,-2,3],[1,-2,-3],[-1,2,3],[-1,2,-3],[-1,-2,3],[-1,-2,-3]],"u":["UNSAT",null,0,0,["Certified by direct coverage. 2-SAT implication graph with 1 components. No search required."]],"nt":["UNSAT",null,0,0,["Joined x1 XOR x2 = 0 from binary clauses.","Joined x1 XOR x2 = 1 from binary clauses.","Joined x1 XOR x3 = 0 from binary clauses.","Joined x1 XOR x3 = 1 from binary clauses.","Joined x2 XOR x3 = 0 from binary clauses.","Joined x2 XOR x3 = 1 from binary clauses.","Extracted 2 triple parity equations and 12 binary consequences.","Elimination derived 0 = 1. No key exists."]],"f":["UNSAT","LockLab binary coverage"]},"horn-sat":{"n":3,"rows":[[1],[2],[-1,-2,3]],"u":["SAT","111",1,0,["Extracted 0 triple parity equations and 0 binary consequences.","Verified a key in direct search."]],"nt":["SAT","111",1,0,["Extracted 0 triple parity equations and 0 binary consequences.","Verified a key in direct search."]],"f":["SAT","simplification"]},"horn-unsat":{"n":3,"rows":[[1],[2],[-1,-2,3],[-3]],"u":["UNSAT",null,0,0,["Extracted 0 triple parity equations and 0 binary consequences."]],"nt":["UNSAT",null,0,0,["Extracted 0 triple parity equations and 0 binary consequences."]],"f":["UNSAT","simplification"]},"renamable_horn-sat":{"n":4,"rows":[[1,2,3],[-1,-3,-4],[-1],[-2]],"u":["SAT","0010",1,0,["Extracted 0 triple parity equations and 0 binary consequences.","Verified a key in direct search."]],"nt":["SAT","0010",1,0,["Extracted 0 triple parity equations and 0 binary consequences.","Verified a key in direct search."]],"f":["SAT","simplification"]},"renamable_horn-unsat":{"n":4,"rows":[[1,2,3],[-1,-3,-4],[-1],[-2],[-3]],"u":["UNSAT",null,0,0,["Extracted 0 triple parity equations and 0 binary consequences."]],"nt":["UNSAT",null,0,0,["Extracted 0 triple parity equations and 0 binary consequences."]],"f":["UNSAT","simplification"]},"two_sat-sat":{"n":2,"rows":[[1,2],[-1,2],[1,-2]],"u":["SAT","11",0,0,["2-SAT implication graph with 2 components. No search required."]],"nt":["SAT","11",0,0,["Joined x1 XOR x2 = 0 from binary clauses.","Extracted 0 triple parity equations and 0 binary consequences.","Parity candidate failed. Keep equations active through search.","A trial produced a verified key."]],"f":["SAT","simplification"]},"two_sat-unsat":{"n":2,"rows":[[1,2],[-1,2],[1,-2],[-1,-2]],"u":["UNSAT",null,0,0,["2-SAT implication graph with 1 components. No search required."]],"nt":["UNSAT",null,0,0,["Joined x1 XOR x2 = 0 from binary clauses.","Joined x1 XOR x2 = 1 from binary clauses.","Extracted 0 triple parity equations and 0 binary consequences.","Elimination derived 0 = 1. No key exists."]],"f":["UNSAT","simplification"]}};
+const F22 = "p cnf 22 75\n20 -17 4 0\n-6 7 12 0\n-17 9 15 0\n-17 -20 -1 0\n-15 5 14 0\n-14 -1 -18 0\n-7 -11 -2 0\n13 -19 -16 0\n20 6 14 0\n-20 -4 8 0\n-16 -5 21 0\n1 10 18 0\n-6 -12 4 0\n-14 -8 11 0\n7 -5 -10 0\n-18 20 16 0\n-3 -13 2 0\n16 -17 5 0\n17 -9 -15 0\n-8 10 6 0\n4 -9 5 0\n-4 20 -8 0\n-7 2 -5 0\n3 -15 -7 0\n6 -8 4 0\n19 10 11 0\n7 3 -6 0\n-8 15 -3 0\n2 18 -13 0\n16 9 -21 0\n-1 -13 4 0\n13 16 -2 0\n21 -4 -5 0\n-2 -12 -19 0\n-7 -11 1 0\n17 2 -14 0\n12 -7 -1 0\n4 -8 -21 0\n9 -13 20 0\n14 10 8 0\n-16 14 -2 0\n8 6 1 0\n-20 12 11 0\n-10 3 -20 0\n-10 -1 -7 0\n6 1 -18 0\n-1 11 13 0\n-16 18 15 0\n-21 18 1 0\n16 3 -21 0\n-12 2 -14 0\n-7 -14 -19 0\n-7 3 -11 0\n4 10 3 0\n17 13 -3 0\n-20 5 -11 0\n-16 -7 -1 0\n8 -19 18 0\n-6 15 -2 0\n6 8 2 0\n-7 -4 -21 0\n-4 17 -13 0\n-11 -10 -14 0\n2 -10 1 0\n-9 14 -7 0\n19 14 -4 0\n3 -11 -5 0\n9 -11 -10 0\n20 -9 -17 0\n-2 -19 15 0\n2 13 -21 0\n8 12 5 0\n18 7 -16 0\n2 18 11 0\n22 1 2 0\n";
+const M22 = ["0111011001010111100000", "0111010001010111110000", "0111011001010111110000", "0111010000110111110000", "0111010001010111110010", "0111010000110111110010", "0111110000110111110010", "0111110110111110110110", "0111110100110111110110", "0111110110110111110110", "0111110100111111110110", "0111110110111111110110", "0111011001010111100001", "0111010001010111110001", "0111011001010111110001", "0111010000110111110001", "0001011100010000011101", "0111010001010111110011", "0111010000110111110011", "0111110000110111110011", "0111110110111110110111", "0111110100110111110111", "0111110110110111110111", "0111110100111111110111", "0111110110111111110111"];
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.innerHTML = html; return e; };
+const fmt = n => n.toLocaleString("en-US");
+const SUB = "₀₁₂₃₄₅₆₇₈₉";
+const sub = n => String(n).split("").map(d => SUB[d]).join("");
+const NAMES = {1: "x", 2: "y", 3: "z", 4: "w"};
+function litName(l, named) { const v = Math.abs(l); const b = named && NAMES[v] ? NAMES[v] : "x" + sub(v); return (l < 0 ? "¬" : "") + b; }
+function clauseStr(c, named) { return "(" + c.map(l => litName(l, named)).join(" ∨ ") + ")"; }
+
+/* ---------- logic core ---------- */
+// assignment: array index 1..n with 1, 0 or undefined
+function clauseState(c, a) { let open = 0, lastOpen = 0; for (const l of c) { const v = a[Math.abs(l)]; if (v === undefined) { open++; lastOpen = l; } else if ((v === 1) === (l > 0)) return {s: "sat"}; } if (open === 0) return {s: "bad"}; if (open === 1) return {s: "unit", lit: lastOpen}; return {s: "open"}; }
+function propagate(rows, a0) { const a = a0.slice(); const trail = []; for (;;) { let changed = false; for (let i = 0; i < rows.length; i++) { const st = clauseState(rows[i], a); if (st.s === "bad") return {a, trail, conflict: i}; if (st.s === "unit") { a[Math.abs(st.lit)] = st.lit > 0 ? 1 : 0; trail.push({v: Math.abs(st.lit), val: st.lit > 0 ? 1 : 0, clause: i}); changed = true; } } if (!changed) return {a, trail, conflict: -1}; } }
+function models(n, rows) { const out = []; for (let m = 0; m < (1 << n); m++) { const a = [0]; for (let i = 0; i < n; i++) a.push((m >> i) & 1); if (rows.every(c => clauseState(c, a).s === "sat")) out.push(a); } return out; }
+const keyStr = (a, n) => { let s = ""; for (let i = 1; i <= n; i++) s += a[i]; return s; };
+
+/* ---------- section 1 ---------- */
+(function lock() {
+  const rows = [[1, 2], [-1, 3], [-2, -3, 4], [-4, -1]];
+  const a = [0, 0, 0, 0, 0]; const box = $("#lock4");
+  const sw = el("div", {class: "switches"}); const cl = el("div", {class: "clauses"}); const st = el("p");
+  box.append(sw, cl, st);
+  function draw() {
+    sw.innerHTML = ""; for (let i = 1; i <= 4; i++) { const b = el("button", {class: "sw" + (a[i] ? " on" : ""), "aria-pressed": a[i] ? "true" : "false"}, "x" + sub(i) + "<small>" + a[i] + "</small>"); b.onclick = () => { a[i] ^= 1; draw(); }; sw.append(b); }
+    cl.innerHTML = ""; let ok = 0; rows.forEach(c => { const s = clauseState(c, a).s; if (s === "sat") ok++; cl.append(el("span", {class: "cl " + (s === "sat" ? "ok" : "bad")}, clauseStr(c))); });
+    const ms = models(4, rows).length;
+    st.innerHTML = ok === 4 ? `<span class="pill sat">Unlocked</span> All four clauses hold. This lock has ${ms} working combinations out of 16.` : `${ok} of 4 clauses hold. Keep flipping: ${ms} of the 16 combinations work.`;
+  }
+  draw();
+  const s = $("#nslider");
+  function upd() { const n = +s.value; $("#nval").textContent = n; const big = 2n ** BigInt(n); $("#ncomb").textContent = n <= 60 ? fmt(Number(big)) : (Math.pow(2, n)).toExponential(2).replace("e+", " × 10^"); const sec = Math.pow(2, n) / 1e9; let t; if (sec < 1e-3) t = "under 1 ms"; else if (sec < 1) t = Math.round(sec * 1000) + " ms"; else if (sec < 3600) t = Math.round(sec) + " seconds"; else if (sec < 86400 * 365) t = Math.round(sec / 3600) + " hours"; else { const y = sec / (86400 * 365); t = y < 1e6 ? fmt(Math.round(y)) + " years" : y.toExponential(1).replace("e+", " × 10^") + " years"; } $("#ntime").textContent = t; }
+  s.oninput = upd; upd();
+})();
+
+/* ---------- tabs helper ---------- */
+function tabs(container, attr, onSelect) { const bs = $$("button", container); bs.forEach(b => b.onclick = () => { bs.forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false")); onSelect(b.dataset[attr]); }); }
+
+/* ---------- section 2 ---------- */
+const ARCH = {
+  input: ["Input", "A CNF formula with clauses of up to three literals. Both solvers accept the same DIMACS files."],
+  cover: ["Binary coverage certification (Paper 06)", "Find every pair of three-literal clauses that differ only in the sign of one variable, such as (x∨y∨z) and (x∨y∨¬z). Each pair implies a two-literal clause, here (x∨y). If every original clause contains one of these binary clauses, possibly after one extra implication check, the formula is <em>equivalent</em> to the 2-CNF and can be decided exactly by 2-SAT. Finding a few binary consequences is not enough: coverage of every clause is what makes it an equivalence."],
+  scc: ["2-SAT by strongly connected components", "Each binary clause (a∨b) gives two implications, ¬a→b and ¬b→a. The formula is UNSAT exactly when some variable and its negation lie in the same strongly connected component. Otherwise a key is read off from the component order. This runs in linear time."],
+  ans: ["Answer without search", "Certified inputs are decided with zero search nodes. Paper 06 reports 10,927 strict 3-SAT inputs per solver decided this way."],
+  engine: ["The original engines", "When certification declines, Unified-SCC hands the formula to the original Unified engine (Python) and Native-SCC to the Native engine (C++, packed 256-bit clause representation). Same ideas, different heuristics, so they can take different search paths, as Section 6 shows."],
+  extract: ["Extraction", "Read off binary consequences, signed links (x = y or x ≠ y) and parity equations hidden in groups of four clauses."],
+  algebra: ["Propagation and algebra", "Unit propagation plus Gaussian elimination over GF(2). If elimination produces a complete key, it is checked against every original clause. If it produces 0 = 1, the formula is UNSAT."],
+  search: ["Probing, repair and branching", "Failed-literal probing, common implications, model repairs (single, block, guarded, symmetry) and finally branching. Repairs are checked by small proofs before they are used."],
+  ans2: ["Verified answer", "SAT answers carry a key checked against every original clause. UNSAT answers can be logged as DPR proofs with the proof-logging build (Section 8)."],
+  in: ["Input", "Any CNF formula."],
+  simp: ["Simplification", "Unit propagation; failed-literal probing (if ℓ propagates to a conflict, learn ¬ℓ); common consequences (if ℓ and ¬ℓ both imply u, learn u); propagation autarkies (if the closure of ℓ satisfies every clause it touches, fix it; this is LockLab's 'safe group' and a form of model repair)."],
+  split: ["Components", "Split the remaining clauses into groups that share no variables, and decide each one separately."],
+  rec: ["Recognizers", "Each component is offered to the recognizers in turn. Each has a polynomial-time procedure for its family, with caps such as width 10 for bounded elimination."],
+  cert: ["Certified answer", "SAT answers carry a full assignment. UNSAT answers carry RUP lemmas ending in the empty clause, or parity equations adding up to 0 = 1. check.py verifies both and shares no code with the pipeline."],
+  unk: ["UNKNOWN", "Some component fell outside every recognized family. Frontier does not search, so it makes no claim. UNKNOWN is not evidence of hardness."]
+};
+function wireFlow(name, dt, dd) { $$(`.flow[data-flow=${name}] .box`).forEach(b => { b.tabIndex = 0; const go = () => { $$(`.flow[data-flow=${name}] .box`).forEach(x => x.classList.remove("active")); b.classList.add("active"); const [t, d] = ARCH[b.dataset.k]; $(dt).textContent = t; $(dd).innerHTML = d; }; b.onclick = go; b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; }); }
+wireFlow("scc", "#scc-dt", "#scc-dd"); wireFlow("fr", "#fr-dt", "#fr-dd");
+tabs($("#archtabs"), "t", t => { $$(".archpane").forEach(p => p.hidden = p.id !== "arch-" + t); });
+
+/* ---------- stepper ---------- */
+let activeStepper = null;
+function stepper(host, steps, onStep) {
+  host.classList.add("stepper"); host.innerHTML = "";
+  const bar = el("div", {class: "bar"}); const body = el("div", {class: "body", "aria-live": "polite"});
+  const prev = el("button", {}, "← Back"), next = el("button", {class: "primary"}, "Next →"), cnt = el("span", {class: "count"}), dots = el("div", {class: "dots"});
+  const left = el("div", {class: "row"}); left.append(prev, next); bar.append(left, dots, cnt); host.append(bar, body);
+  let i = 0; const api = {go(k) { i = Math.max(0, Math.min(steps.length - 1, k)); const s = steps[i]; body.innerHTML = `<h4>${s.t}</h4>` + s.h; cnt.textContent = `Step ${i + 1} of ${steps.length}`; prev.disabled = i === 0; next.disabled = i === steps.length - 1; dots.innerHTML = steps.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join(""); if (onStep) onStep(i, body); }, prev() { api.go(i - 1); }, next() { api.go(i + 1); }};
+  prev.onclick = () => { activeStepper = api; api.prev(); }; next.onclick = () => { activeStepper = api; api.next(); };
+  host.onclick = () => { activeStepper = api; };
+  api.go(0); return api;
+}
+document.addEventListener("keydown", e => { if (!activeStepper || ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return; if (e.key === "ArrowRight") activeStepper.next(); if (e.key === "ArrowLeft") activeStepper.prev(); });
+
+/* ---------- implication graph ---------- */
+function sccs(n, bins) {
+  const N = 2 * n, idx = l => l > 0 ? 2 * (l - 1) : 2 * (-l - 1) + 1, lit = i => (i % 2 ? -1 : 1) * (Math.floor(i / 2) + 1);
+  const adj = Array.from({length: N}, () => []); const edges = [];
+  for (const [a, b] of bins) { adj[idx(-a)].push(idx(b)); adj[idx(-b)].push(idx(a)); edges.push([-a, b], [-b, a]); }
+  let t = 0; const ix = Array(N).fill(-1), low = Array(N).fill(0), on = Array(N).fill(false), st = [], comp = Array(N).fill(-1); let c = 0;
+  function dfs(v) { ix[v] = low[v] = t++; st.push(v); on[v] = true; for (const w of adj[v]) { if (ix[w] < 0) { dfs(w); low[v] = Math.min(low[v], low[w]); } else if (on[w]) low[v] = Math.min(low[v], ix[w]); } if (low[v] === ix[v]) { let w; do { w = st.pop(); on[w] = false; comp[w] = c; } while (w !== v); c++; } }
+  for (let v = 0; v < N; v++) if (ix[v] < 0) dfs(v);
+  const compOf = l => comp[idx(l)];
+  return {edges, compOf, count: c, lit};
+}
+function graphSVG(n, bins, named) {
+  const g = sccs(n, bins); const lits = []; for (let v = 1; v <= n; v++) lits.push(v, -v);
+  const W = 360, H = 300, cx = W / 2, cy = H / 2, R = 105; const pos = {};
+  lits.forEach((l, i) => { const ang = -Math.PI / 2 + 2 * Math.PI * i / lits.length; pos[l] = [cx + R * Math.cos(ang), cy + R * Math.sin(ang)]; });
+  const palette = ["#065e63", "#b5652b", "#5b4b8a", "#2d6fa3", "#8a3b5c", "#6b7d1f"]; const cmap = {}; let k = 0;
+  lits.forEach(l => { const c = g.compOf(l); if (!(c in cmap)) cmap[c] = palette[k++ % palette.length]; });
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:420px" role="img" aria-label="Implication graph"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#7b8f99"/></marker></defs>`;
+  const seen = new Set();
+  for (const [a, b] of g.edges) { const key = a + ">" + b; if (seen.has(key) || a === b) continue; seen.add(key); const [x1, y1] = pos[a], [x2, y2] = pos[b]; const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1; const bend = seen.has(b + ">" + a) ? 14 : 0; const mx = (x1 + x2) / 2 - dy / L * bend, my = (y1 + y2) / 2 + dx / L * bend; const r = 19; const sx = x1 + dx / L * r, sy = y1 + dy / L * r, ex = x2 - dx / L * r, ey = y2 - dy / L * r; s += `<path d="M${sx},${sy} Q${mx},${my} ${ex},${ey}" fill="none" stroke="#9fb1b8" stroke-width="1.4" marker-end="url(#ah)"/>`; }
+  lits.forEach(l => { const [x, y] = pos[l]; const col = cmap[g.compOf(l)]; s += `<circle cx="${x}" cy="${y}" r="18" fill="${col}"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${litName(l, named)}</text>`; });
+  s += "</svg>";
+  let unsat = false; for (let v = 1; v <= n; v++) if (g.compOf(v) === g.compOf(-v)) unsat = true;
+  return {svg: s, unsat, count: g.count};
+}
+function coverage(rows) {
+  const out = [], src = []; const key = c => c.slice().sort((a, b) => a - b).join(",");
+  for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) { const a = rows[i], b = rows[j]; if (a.length !== 3 || b.length !== 3) continue; const clash = a.filter(l => b.includes(-l)); if (clash.length !== 1) continue; const rest = a.filter(l => l !== clash[0]); if (rest.every(l => b.includes(l))) { const k = key(rest); if (!out.some(c => key(c) === k)) { out.push(rest); src.push([i + 1, j + 1]); } } }
+  const covered = rows.map(c => out.some(bn => bn.every(l => c.includes(l))));
+  return {bins: out, src, covered};
+}
+function truthTable(n, rows, named, highlight) {
+  const ms = new Set(models(n, rows).map(a => keyStr(a, n)));
+  let h = `<div class="tablewrap"><table class="tt" style="width:auto"><thead><tr>`; for (let v = 1; v <= n; v++) h += `<th>${litName(v, named)}</th>`; h += `<th>clauses violated</th><th></th></tr></thead><tbody>`;
+  for (let m = 0; m < (1 << n); m++) { const a = [0]; for (let i = n - 1; i >= 0; i--) a[n - i] = (m >> i) & 1; const k = keyStr(a, n); const bad = rows.map((c, i) => clauseState(c, a).s === "bad" ? i + 1 : 0).filter(Boolean); h += `<tr class="${ms.has(k) ? "model" : ""}${highlight === k ? " cur" : ""}">` + k.split("").map(c => `<td>${c}</td>`).join("") + `<td>${bad.length ? bad.join(", ") : "—"}</td><td>${ms.has(k) ? "✓" : ""}</td></tr>`; }
+  return h + "</tbody></table></div>";
+}
+
+/* ---------- section 3 ---------- */
+const EXS = {
+  A: {file: "binary_coverage-sat", title: "Hidden 2-SAT inside 3-SAT"},
+  B: {file: "binary_coverage-unsat", title: "A contradiction hidden inside 3-SAT"},
+  C: {file: "affine-sat", title: "Hidden parity equations"},
+  D: {file: "affine-unsat", title: "A parity contradiction"},
+  E: {file: "horn-sat", title: "Horn chaining", alt: "horn-unsat"}
+};
+function resultTable(files) {
+  let h = `<div class="tablewrap"><table><thead><tr><th>Input</th><th>Unified-SCC</th><th>Native-SCC</th><th>Frontier</th></tr></thead><tbody>`;
+  for (const f of files) { const e = EX14[f]; const pill = s => `<span class="pill ${s === "SAT" ? "sat" : s === "UNSAT" ? "unsat" : "unk"}">${s}</span>`; h += `<tr><td><code>${f}</code></td><td>${pill(e.u[0])} ${e.u[1] ? "<span class=mono>" + e.u[1] + "</span>" : ""}<br><small>${e.u[2]} node${e.u[2] === 1 ? "" : "s"}, ${e.u[3]} split${e.u[3] === 1 ? "" : "s"}</small></td><td>${pill(e.nt[0])} ${e.nt[1] ? "<span class=mono>" + e.nt[1] + "</span>" : ""}<br><small>${e.nt[2]} node${e.nt[2] === 1 ? "" : "s"}, ${e.nt[3]} split${e.nt[3] === 1 ? "" : "s"}</small></td><td>${pill(e.f[0])}<br><small>${e.f[1] || ""}</small></td></tr>`; }
+  h += `</tbody></table></div>`;
+  for (const f of files) { const e = EX14[f]; h += `<details><summary>Recorded traces for <code>${f}</code></summary><p class="legend">Unified-SCC</p><div class="trace">${e.u[4].join("\n")}</div><p class="legend">Native engine (its own trace; Native-SCC runs the certification stage first)</p><div class="trace">${e.nt[4].join("\n") || "(no trace lines)"}</div></details>`; }
+  return h;
+}
+function formulaBlock(rows, named) { return `<div class="clauses">${rows.map((c, i) => `<span class="cl"><b>${i + 1}</b> ${clauseStr(c, named)}</span>`).join("")}</div>`; }
+function buildExample(k) {
+  const host = $("#exbody"); host.innerHTML = ""; const E = EXS[k], d = EX14[E.file], rows = d.rows, n = d.n;
+  host.append(el("h3", {}, `Example ${k} · ${E.title}`));
+  host.append(el("div", {}, `<p>${n} variables, ${rows.length} clauses, ${1 << n} assignments. Variables are named ${[...Array(n)].map((_, i) => litName(i + 1, true)).join(", ")}.</p>` + formulaBlock(rows, true)));
+  const st = el("div"); host.append(st); let steps;
+  if (k === "A" || k === "B") {
+    const cv = coverage(rows); const g = graphSVG(n, cv.bins, true);
+    const pair = cv.src[0]; const bin0 = cv.bins[0];
+    steps = [
+      {t: "1 · Spot complementary pairs", h: `<p>Clauses ${pair[0]} and ${pair[1]}, ${clauseStr(rows[pair[0] - 1], true)} and ${clauseStr(rows[pair[1] - 1], true)}, differ only in the sign of one variable. Whichever value that variable takes, one of the two clauses still needs one of the other two literals to be true. Together they imply</p><div class="math">${clauseStr(rows[pair[0] - 1], true)} ∧ ${clauseStr(rows[pair[1] - 1], true)} ⟹ ${clauseStr(bin0, true)}</div>`},
+      {t: "2 · Recover every binary consequence", h: `<p>Every complementary pair gives one binary clause. This formula has <b>${cv.bins.length}</b> different ones:</p><div class="tablewrap"><table><thead><tr><th>Clauses</th><th>Binary clause</th></tr></thead><tbody>${cv.bins.map((b, i) => `<tr><td>${cv.src[i].join(" and ")}</td><td class="mono">${clauseStr(b, true)}</td></tr>`).join("")}</tbody></table></div><p class="legend">These are the same ${cv.bins.length} binary clauses Unified-SCC reported in its JSON output.</p>`},
+      {t: "3 · Check coverage", h: `<p>The step that makes this an <em>equivalence</em>: every original clause must contain one of the binary clauses, so the 2-CNF implies the whole formula. The binary clauses are implied by the formula, so the two are equivalent.</p><div class="clauses">${rows.map((c, i) => `<span class="cl ${cv.covered[i] ? "ok" : "bad"}"><b>${i + 1}</b> ${clauseStr(c, true)} ${cv.covered[i] ? "✓" : "✗"}</span>`).join("")}</div><p>${cv.covered.every(Boolean) ? "All clauses are covered directly. The formula is a 2-SAT formula in disguise." : "Some clauses are not covered directly; the solver would need an extra implication check."}</p>`},
+      {t: "4 · Build the implication graph", h: `<p>Each binary clause (a ∨ b) becomes two arrows, ¬a → b and ¬b → a. Colours mark strongly connected components: groups of literals that all imply one another. This graph has <b>${g.count}</b> component${g.count === 1 ? "" : "s"}.</p>${g.svg}`},
+      {t: "5 · Read off the answer", h: g.unsat ? `<p>A variable and its negation share a component, so each implies the other. Setting it either way forces the opposite value: no assignment works.</p><div class="math">x ⟹ ¬x and ¬x ⟹ x &nbsp;⟹&nbsp; <b>UNSAT</b></div><p>The solver proved there is no key without trying the ${1 << n} combinations.</p>` : `<p>No variable shares a component with its negation, so the formula is satisfiable. Reading the components in reverse topological order gives a key. The truth table confirms which assignments work:</p>${truthTable(n, rows, true, EX14[E.file].u[1])}`},
+      {t: "6 · What the solvers recorded", h: resultTable([E.file])}
+    ];
+  } else if (k === "C" || k === "D") {
+    const eqs = [{v: [1, 2, 3], c: 0}, {v: [1, 2, 4], c: 1}, {v: [3, 4], c: k === "C" ? 1 : 0}];
+    const mat = rs => `<table class="matrix"><thead><tr><th>x</th><th>y</th><th>z</th><th>w</th><th></th></tr></thead><tbody>${rs.map(r => `<tr class="${r.cls || ""}">${[1, 2, 3, 4].map(v => `<td>${r.v.includes(v) ? 1 : 0}</td>`).join("")}<td class="rhs">${r.c}</td></tr>`).join("")}</tbody></table>`;
+    const r12 = {v: [3, 4], c: 1, cls: "piv"};
+    const forb = [0, 1, 2, 3].map(i => rows[i]).map(c => c.map(l => l < 0 ? 1 : 0).join(""));
+    steps = [
+      {t: "1 · Look at the first four clauses", h: `<p>Each clause forbids exactly one assignment of x, y, z: the one making all its literals false.</p><div class="tablewrap"><table><thead><tr><th>Clause</th><th>Forbids xyz</th><th>Ones</th></tr></thead><tbody>${[0, 1, 2, 3].map(i => `<tr><td class="mono">${clauseStr(rows[i], true)}</td><td class="mono">${forb[i]}</td><td>${forb[i].split("").filter(c => c === "1").length}</td></tr>`).join("")}</tbody></table></div><p>Every forbidden pattern has an odd number of ones. What is left is exactly the even ones, so the four clauses together say</p><div class="math">x ⊕ y ⊕ z = 0</div>`},
+      {t: "2 · The rest of the formula", h: `<p>Clauses 5–8 forbid the even patterns of x, y, w, so they say <span class="mono">x ⊕ y ⊕ w = 1</span>. The last two clauses, ${clauseStr(rows[8], true)} ∧ ${clauseStr(rows[9], true)}, say z and w are ${k === "C" ? "different" : "equal"}: <span class="mono">z ⊕ w = ${k === "C" ? 1 : 0}</span>.</p><p>Ten clauses have become three linear equations over GF(2), where 1 + 1 = 0:</p>${mat(eqs)}`},
+      {t: "3 · Eliminate", h: `<p>Add the first two rows. x and y appear twice and cancel:</p><div class="math">(x + y + z) + (x + y + w) = z + w,&nbsp;&nbsp; 0 + 1 = 1</div>${mat([eqs[0], eqs[1], r12, eqs[2]])}<p>The derived row says <span class="mono">z ⊕ w = 1</span>. ${k === "C" ? "It agrees with the third equation, so the system is consistent." : "The third equation says <span class='mono'>z ⊕ w = 0</span>."}</p>`},
+      k === "C" ? {t: "4 · Read off a solution", h: `<p>Two variables are free. Choose x = 0 and y = 0. Then the first equation gives z = 0 and the second gives w = 1: the key <b class="mono">0001</b>. The truth table shows all four solutions, one for each choice of x and y:</p>${truthTable(n, rows, true, "0001")}`}
+        : {t: "4 · 0 = 1", h: `<p>Add the derived row and the third equation:</p><div class="math">(z + w) + (z + w) = 0,&nbsp;&nbsp; 1 + 0 = 1 &nbsp;⟹&nbsp; <b>0 = 1</b></div>${mat([r12, {v: [3, 4], c: 0}, {v: [], c: 1, cls: "contra"}])}<p>The equations are inconsistent, so no assignment satisfies the formula. The three rows used are an XOR certificate that anyone can check by adding them up. Frontier returns exactly this kind of certificate.</p>${truthTable(n, rows, true)}`},
+      {t: "5 · What the solvers recorded", h: resultTable([E.file]) + `<p>The Unified trace shows the same reasoning: it joins z ⊕ w from the two binary clauses, extracts the two parity equations from the three-literal clauses, and eliminates.</p>`}
+    ];
+  } else {
+    const rows2 = EX14[E.alt].rows;
+    steps = [
+      {t: "1 · Horn clauses are rules", h: `<p>A Horn clause has at most one positive literal, so it reads as a rule. Clause 3, ${clauseStr(rows[2], true)}, means</p><div class="math">(x ∧ y) ⟹ z</div><p>Clauses 1 and 2 are the facts x and y.</p>`},
+      {t: "2 · Chain forward", h: (() => { const p = propagate(rows, [0]); return `<p>Unit propagation fires the facts, then the rule:</p><div class="tablewrap"><table><thead><tr><th>Step</th><th>Clause</th><th>Forced</th></tr></thead><tbody>${p.trail.map((s, i) => `<tr><td>${i + 1}</td><td class="mono">${clauseStr(rows[s.clause], true)}</td><td class="mono">${litName(s.v, true)} = ${s.val}</td></tr>`).join("")}</tbody></table></div><p>Every clause is now satisfied: the key is <b class="mono">111</b>. Forward chaining never guesses, so it runs in linear time.</p>`; })()},
+      {t: "3 · Add one more fact: ¬z", h: (() => { const p = propagate(rows2, [0]); return `<p>The second input adds the clause ${clauseStr(rows2[3], true)}.</p>${formulaBlock(rows2, true)}<p>Propagation now derives both z = 1 (from the rule) and z = 0 (from the new clause):</p><div class="math">${p.conflict >= 0 ? `clause ${p.conflict + 1}, ${clauseStr(rows2[p.conflict], true)}, is violated ⟹ <b>UNSAT</b>` : ""}</div>`; })()},
+      {t: "4 · What the solvers recorded", h: resultTable([E.file, E.alt]) + `<p>Here Frontier decides both inputs during simplification, by unit propagation alone. Its separate Horn recognizer accepts them too: <code>verify.py</code> runs both. The general engines' single node on the SAT input is the root of the search, with no branching.</p>`}
+    ];
+  }
+  stepper(st, steps);
+}
+tabs($("#extabs"), "e", buildExample); buildExample("A");
+
+/* ---------- section 4 ---------- */
+(function lab() {
+  const sel = $("#labsel"); const order = ["two_sat", "horn", "dual_horn", "renamable_horn", "binary_coverage", "affine", "elimination"];
+  const label = {two_sat: "2-SAT", horn: "Horn", dual_horn: "Dual Horn", renamable_horn: "Renamable Horn", binary_coverage: "Binary coverage", affine: "Affine (XOR)", elimination: "Bounded elimination"};
+  for (const o of order) for (const s of ["sat", "unsat"]) { const f = o + "-" + s; sel.append(el("option", {value: f}, `${label[o]} · ${s.toUpperCase()}`)); }
+  function show() { const f = sel.value, d = EX14[f]; const host = $("#labbody"); const ms = models(d.n, d.rows); const named = d.n <= 4;
+    const a = [0]; const sw = el("div", {class: "switches"}), cl = el("div", {class: "clauses"}), info = el("p");
+    function draw() { sw.innerHTML = ""; for (let i = 1; i <= d.n; i++) { if (a[i] === undefined) a[i] = 0; const b = el("button", {class: "sw" + (a[i] ? " on" : "")}, litName(i, named) + "<small>" + a[i] + "</small>"); b.onclick = () => { a[i] ^= 1; draw(); }; sw.append(b); } cl.innerHTML = ""; let ok = 0; d.rows.forEach((c, i) => { const s = clauseState(c, a).s; if (s === "sat") ok++; cl.append(el("span", {class: "cl " + (s === "sat" ? "ok" : "bad")}, `<b>${i + 1}</b> ${clauseStr(c, named)}`)); }); info.innerHTML = `${ok} of ${d.rows.length} clauses hold for <span class="mono">${keyStr(a, d.n)}</span>. The formula has <b>${ms.length}</b> solution${ms.length === 1 ? "" : "s"} out of ${1 << d.n}${ms.length ? ": " + ms.map(m => keyStr(m, d.n)).sort().map(k => `<span class="mono">${k}</span>`).join(", ") : ""}.`; }
+    host.innerHTML = ""; host.append(el("p", {class: "legend"}, `Toggle the switches to test assignments.`), sw, info, cl); draw();
+    host.append(el("div", {}, resultTable([f])));
+  }
+  sel.onchange = show; show();
+})();
+
+/* ---------- section 5 ---------- */
+(function toy() {
+  const host = $("#toyrepair"); const sols = ["01", "10", "11"]; const box = el("div", {class: "row"}); const out = el("p", {}, "Click a solution.");
+  sols.forEach(s => { const b = el("button", {}, `x=${s[0]}, y=${s[1]}`); b.onclick = () => { const r = "1" + s[1]; out.innerHTML = s[0] === "1" ? `<span class="mono">${s}</span> already has x = 1, so it stays as it is. It is a solution of F ∧ x.` : `Repair <span class="mono">${s}</span> → <span class="mono">${r}</span>. Setting x = 1 cannot break (x ∨ y), because x appears only positively. <span class="pill sat">${r} is still a solution</span>`; }; box.append(b); });
+  host.append(box, out);
+})();
+
+/* ---------- section 6 ---------- */
+const R22 = F22.trim().split("\n").filter(l => l && !"pc".includes(l[0])).map(l => l.trim().split(/\s+/).map(Number).slice(0, -1));
+$("#dimacs22").textContent = F22.trim();
+$("#dl22").onclick = () => { const u = URL.createObjectURL(new Blob([F22.trim() + "\n"], {type: "text/plain"})); const a = el("a", {href: u, download: "f22.cnf"}); document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(u); };
+const MOD22 = M22.map(s => [0, ...s.split("").map(Number)]);
+const count22 = cond => MOD22.filter(m => Object.entries(cond).every(([v, b]) => m[v] === b)).length;
+$("#enum22").onclick = () => {
+  const out = $("#enum22out"); out.textContent = "Enumerating…"; const btn = $("#enum22"); btn.disabled = true;
+  setTimeout(() => { const t0 = performance.now(); const P = R22.map(c => c.reduce((m, l) => l > 0 ? m | (1 << (l - 1)) : m, 0)), N = R22.map(c => c.reduce((m, l) => l < 0 ? m | (1 << (-l - 1)) : m, 0)); const found = []; const total = 1 << 22;
+    for (let a = 0; a < total; a++) { let ok = true; for (let i = 0; i < P.length; i++) { if ((a & P[i]) === 0 && (N[i] & ~a) === 0) { ok = false; break; } } if (ok) found.push(a); }
+    const strs = found.map(a => { let s = ""; for (let i = 0; i < 22; i++) s += (a >> i) & 1; return s; }).sort(); const same = JSON.stringify(strs) === JSON.stringify(M22.slice().sort());
+    const x22 = found.filter(a => (a >> 21) & 1).length;
+    out.innerHTML = `Checked ${fmt(total)} assignments in ${Math.round(performance.now() - t0)} ms: <b>${found.length}</b> satisfying (${found.length - x22} with x₂₂ = 0, ${x22} with x₂₂ = 1). ${same ? '<span class="pill sat">matches the recorded list</span>' : '<span class="pill unsat">differs from the recorded list</span>'}`; btn.disabled = false; }, 30);
+};
+function asg(cond) { const a = [0]; for (const [v, b] of Object.entries(cond)) a[+v] = b; return a; }
+function forcedRows(cond, extra) { const p = propagate(R22, asg({...cond, ...(extra || {})})); return p; }
+function trailTable(p, skip) { const rows = p.trail.slice(skip || 0); if (!rows.length) return "<p>No literals are forced.</p>"; return `<div class="tablewrap"><table><thead><tr><th>#</th><th>Clause</th><th>Forced</th></tr></thead><tbody>${rows.map((s, i) => `<tr><td>${i + 1}</td><td class="mono">${s.clause + 1}: ${clauseStr(R22[s.clause])}</td><td class="mono">x${sub(s.v)} = ${s.val}</td></tr>`).join("")}</tbody></table></div>`; }
+function remainBar(c, total) { return `<div class="row" style="margin:.4rem 0"><div style="flex:1;min-width:180px;max-width:420px;height:12px;background:#e3ecec;border-radius:6px;overflow:hidden"><div style="width:${Math.max(2, 100 * c / total)}%;height:100%;background:var(--teal)"></div></div><span><b>${c}</b> of ${total} solutions ${c === 1 ? "remains" : "remain"}</span></div>`; }
+function sw22(cond, forced) { let h = '<div class="switches">'; for (let v = 1; v <= 22; v++) { const val = cond[v] !== undefined ? cond[v] : forced && forced[v] !== undefined ? forced[v] : undefined; h += `<span class="sw locked ${val === 1 ? "on" : ""} ${cond[v] !== undefined ? "fixed" : ""}">x${sub(v)}<small>${val === undefined ? "·" : val}</small></span>`; } return h + '</div><p class="legend">Outlined switches are decisions or repairs; filled switches are on. Values shown without an outline were forced by propagation.</p>'; }
+function caseFrontier() {
+  return [
+    {t: "1 · Simplification", h: `<p>Frontier looks for anything forced. It finds no units, failed literals or common consequences, but it finds one <b>autarky</b>: x₂₂ occurs only in clause 75, ${clauseStr(R22[74])}, and only positively. Setting x₂₂ = 1 satisfies every clause it touches and affects nothing else, so Frontier fixes it and removes clause 75.</p><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Variables</td><td class="num">22</td><td class="num">21</td></tr><tr><td>Clauses</td><td class="num">75</td><td class="num">74</td></tr><tr><td>Solutions</td><td class="num">25</td><td class="num">${count22({22: 1})}</td></tr></tbody></table>`},
+    {t: "2 · Recognition", h: `<p>The remaining 74 clauses form one component. Frontier offers it to every recognizer:</p><div class="tablewrap"><table><tbody><tr><td>2-SAT</td><td>declined: clauses have three literals</td></tr><tr><td>Binary coverage</td><td>declined: no two clauses form a complementary pair, so there is nothing to cover with</td></tr><tr><td>Horn, dual Horn</td><td>declined: clause 9 has three positive literals, clause 4 three negative ones</td></tr><tr><td>Renamable Horn</td><td>declined: no flipping of variables makes every clause Horn</td></tr><tr><td>Affine (XOR)</td><td>declined: no parity groups</td></tr><tr><td>Matched</td><td>not applicable: 74 clauses need 74 distinct variables, only 21 remain</td></tr><tr><td>Bounded elimination</td><td>declined: elimination ran into one of its caps (clause width 10, clause count, or resolution steps)</td></tr></tbody></table></div>`},
+    {t: "3 · UNKNOWN", h: `<div class="trace">status              UNKNOWN
+autarkies found     1   (x22 = 1)
+residual component  21 variables, 74 clauses
+recognizers         none accepted</div><p>That is the intended behaviour: Frontier simplified what it could, certified nothing it could not, and made no claim about the rest. UNKNOWN is not evidence that the formula is hard. Both general solvers decide it with a few branches.</p>`}
+  ];
+}
+function caseUnified() {
+  const s0 = {22: 1}, s1 = {22: 1, 2: 1}, s2 = {22: 1, 2: 1, 16: 0}; const p2 = forcedRows(s2); const forced2 = p2.a; const p3 = forcedRows({...s2, 13: 1}, {4: 1});
+  const binaries = [6, 31, 33, 40].map(i => R22[i]).map(c => c.filter(l => l !== -2));
+  return [
+    {t: "Trace", h: `<p>The Unified engine's own trace for this formula:</p><div class="trace">${EX22T.u.join("\n")}</div><p>The following steps replay it. The repair and both splits come from this trace. The probe and propagation chain are reconstructed from the engine's counters and checked live by unit propagation on this page.</p>`},
+    {t: "1 · Repair x₂₂ = 1", h: `<p>Certification declines and extraction finds nothing: no parity equations, no binary consequences. Then the engine finds a single repair. Take any solution with x₂₂ = 0 and set x₂₂ = 1. Only clause 75 contains x₂₂, positively, so no clause can break:</p><div class="math">SAT(F) ⇔ SAT(F ∧ x₂₂)</div>${remainBar(count22(s0), 25)}<p>Twelve valid solutions are discarded, so x₂₂ = 1 is not forced. The repair only guarantees that a solution remains.</p>${sw22(s0)}`},
+    {t: "2 · Branch x₂ = 1", h: `<p>Now a real decision: the engine tries x₂ = 1 and keeps x₂ = 0 as an alternative. Clauses containing ¬x₂ shrink to two literals:</p><div class="clauses">${binaries.map(c => `<span class="cl unit">${clauseStr(c)}</span>`).join("")}</div>${remainBar(count22(s1), 25)}<p class="legend">The engine does not know this count; it is computed here from the 25 solutions.</p>${sw22(s1)}`},
+    {t: "3 · Branch x₁₆ = 0", h: `<p>Second decision, x₁₆ = 0. The shrunk clause 32, (x₁₃ ∨ x₁₆), now forces x₁₃ = 1:</p>${trailTable(p2)}${remainBar(count22(s2), 25)}<p>Exactly one solution is left, and the engine still has to find it.</p>${sw22(s2, forced2)}`},
+    {t: "4 · Probe x₄ = 1", h: `<p>Trying x₄ = 1 sets off a chain of ${p3.trail.length} more deductions that assigns every remaining variable without a conflict (computed live):</p>${trailTable(p3)}${sw22(s2, p3.a)}`},
+    {t: "5 · Verified key", h: `<p>The assignment is checked against all 75 original clauses.</p><div class="math">${keyStr(p3.a, 22)} &nbsp; ${R22.every(c => clauseState(c, p3.a).s === "sat") ? "✓ all 75 clauses satisfied" : "✗"}</div><p>Search used 3 nodes (root, x₂, x₁₆) and 2 splits, at depth 2.</p>`}
+  ];
+}
+function caseNative() {
+  const path = [{22: 1}, {22: 1, 14: 1}, {22: 1, 14: 1, 10: 0}, {22: 1, 14: 1, 10: 0, 18: 1}];
+  const p3 = forcedRows(path[3]); const t7 = forcedRows(path[3], {7: 1}); const base4 = {...path[3], 1: 0, 6: 1, 7: 0, 20: 1}; const p4 = forcedRows(base4); const t17 = forcedRows(base4, {17: 0}); const p5 = forcedRows({...base4, 17: 1, 16: 0});
+  return [
+    {t: "Trace", h: `<p>The Native engine's own trace for this formula:</p><div class="trace">${EX22T.n.join("\n")}</div><p>The repair and the four splits come from this trace. Native's counters also record 2 failed trials. The steps below show which trials fail, checked live by unit propagation.</p>`},
+    {t: "1 · Repair x₂₂ = 1", h: `<p>The same single repair as Unified.</p>${remainBar(count22(path[0]), 25)}`},
+    {t: "2 · Branch x₁₄ = 1", h: `<p>Native's heuristics rank variables differently and pick x₁₄. Clause 6, ${clauseStr(R22[5])}, shrinks to (¬x₁ ∨ ¬x₁₈).</p>${remainBar(count22(path[1]), 25)}`},
+    {t: "3 · Branch x₁₀ = 0", h: `<p>Clause 12, ${clauseStr(R22[11])}, shrinks to (x₁ ∨ x₁₈). With (¬x₁ ∨ ¬x₁₈) from the last step, x₁ and x₁₈ must now be opposite: <span class="mono">x₁ ⊕ x₁₈ = 1</span>.</p>${remainBar(count22(path[2]), 25)}`},
+    {t: "4 · Branch x₁₈ = 1", h: `<p>The parity link forces x₁ = 0, and then clause 46 forces x₆ = 1:</p>${trailTable(p3)}${remainBar(count22(path[3]), 25)}${sw22(path[3], p3.a)}`},
+    {t: "5 · Failed trial x₇ = 1", h: `<p>Trying x₇ = 1 leads to a conflict ${t7.conflict >= 0 ? `in clause ${t7.conflict + 1}, ${clauseStr(R22[t7.conflict])}` : ""}. So under the current choices x₇ = 0 is forced, with no new branch:</p><div class="math">G ∧ x₇ ⊢₁ ⊥ &nbsp;⟹&nbsp; G ⊨ ¬x₇</div><p class="legend">${t7.conflict >= 0 ? "Conflict confirmed by unit propagation on this page." : "Not confirmed by this page's propagation order."}</p>`},
+    {t: "6 · Branch x₂₀ = 1", h: `<p>Fourth decision. Propagation now fixes ten more variables:</p>${trailTable(p4)}${remainBar(count22({...path[3], 20: 1}), 25)}`},
+    {t: "7 · Failed trial x₁₇ = 0", h: `<p>Trying x₁₇ = 0 ${t17.conflict >= 0 ? `conflicts in clause ${t17.conflict + 1}, ${clauseStr(R22[t17.conflict])}` : "does not conflict here"}. So x₁₇ = 1.</p>`},
+    {t: "8 · Probe x₁₆ = 0 and verify", h: `<p>The final probe completes the assignment:</p><div class="math">${keyStr(p5.a, 22)} &nbsp; ${p5.conflict < 0 && R22.every(c => clauseState(c, p5.a).s === "sat") ? "✓ all 75 clauses satisfied" : "✗"}</div><p>5 nodes (root and four decisions), 4 splits, depth 4, 2 failed trials: the same key as Unified, by a different route.</p>`}
+  ];
+}
+const EX22T = {"u": ["Extracted 0 triple parity equations and 0 binary consequences.", "Single repair permits dial 22 = 1", "Split on dial 2 at depth 0", "Split on dial 16 at depth 1", "A trial produced a verified key."], "n": ["Extracted 0 triple parity equations and 0 binary consequences.", "Single repair permits dial 22 = 1", "Split on dial 14 at depth 0", "Split on dial 10 at depth 1", "Split on dial 18 at depth 2", "Split on dial 20 at depth 3", "A trial produced a verified key."]};
+function buildCase(t) {
+  const host = $("#casebody"); host.innerHTML = ""; const d = el("div"); host.append(d);
+  if (t === "fr") stepper(d, caseFrontier());
+  if (t === "uni") stepper(d, caseUnified());
+  if (t === "nat") stepper(d, caseNative());
+  if (t === "cmp") d.outerHTML = `<div class="cols"><div class="panel"><h4>Unified-SCC</h4><div class="flow"><div class="box">25 solutions</div><div class="arrow"><span>repair x₂₂=1</span></div><div class="box">${count22({22: 1})} remain</div><div class="arrow"><span>branch x₂=1</span></div><div class="box">${count22({22: 1, 2: 1})} remain</div><div class="arrow"><span>branch x₁₆=0 → x₁₃=1</span></div><div class="box">${count22({22: 1, 2: 1, 16: 0})} remains</div><div class="arrow"><span>probe x₄=1</span></div><div class="box end">SAT · verified</div></div></div><div class="panel"><h4>Native-SCC</h4><div class="flow"><div class="box">25 solutions</div><div class="arrow"><span>repair x₂₂=1</span></div><div class="box">${count22({22: 1})} remain</div><div class="arrow"><span>branch x₁₄=1</span></div><div class="box">${count22({22: 1, 14: 1})} remain</div><div class="arrow"><span>branch x₁₀=0</span></div><div class="box">${count22({22: 1, 14: 1, 10: 0})} remain</div><div class="arrow"><span>branch x₁₈=1; x₇=1 fails</span></div><div class="box">${count22({22: 1, 14: 1, 10: 0, 18: 1, 7: 0})} remain</div><div class="arrow"><span>branch x₂₀=1; x₁₇=0 fails</span></div><div class="box">${count22({22: 1, 14: 1, 10: 0, 18: 1, 7: 0, 20: 1, 17: 1})} remain</div><div class="arrow"><span>probe x₁₆=0</span></div><div class="box end">SAT · verified</div></div></div></div><p>Both end at <span class="mono">0111110110111110110111</span>, one of 25 solutions. Branches on the successful path take the key's values, because neither search backtracked: nodes = splits + 1 in both runs.</p>`;
+}
+tabs($("#casetabs"), "c", buildCase); buildCase("fr");
+
+/* ---------- section 7 ---------- */
+(function inspector() {
+  let a = [0]; let fixed = {}; const sw = $("#insp-sw"), cl = $("#insp-cl"), stx = $("#insp-status"), log = $("#insp-log");
+  function draw() { sw.innerHTML = ""; for (let v = 1; v <= 22; v++) { const val = a[v]; const b = el("button", {class: "sw" + (val === 1 ? " on" : "") + (fixed[v] ? " fixed" : ""), title: "cycle unset → 1 → 0"}, "x" + sub(v) + "<small>" + (val === undefined ? "·" : val) + "</small>"); b.onclick = () => { a[v] = a[v] === undefined ? 1 : a[v] === 1 ? 0 : undefined; if (a[v] === undefined) delete fixed[v]; else fixed[v] = 1; log.hidden = true; draw(); }; sw.append(b); }
+    cl.innerHTML = ""; const c = {sat: 0, bad: 0, unit: 0, open: 0}; R22.forEach((r, i) => { const s = clauseState(r, a).s; c[s]++; cl.append(el("span", {class: "cl " + (s === "sat" ? "ok" : s === "bad" ? "bad" : s === "unit" ? "unit" : "")}, `<b>${i + 1}</b> ${clauseStr(r)}`)); });
+    const set = a.slice(1).filter(x => x !== undefined).length; const consistent = MOD22.filter(m => { for (let v = 1; v <= 22; v++) if (a[v] !== undefined && m[v] !== a[v]) return false; return true; }).length;
+    stx.innerHTML = `<b>${set}</b> of 22 set · <span class="pill sat">${c.sat} satisfied</span> <span class="pill unsat">${c.bad} violated</span> <span class="pill unk">${c.unit} unit</span> ${c.open} open · <b>${consistent}</b> of the 25 solutions agree with these switches.` + (c.sat === 75 ? ` <span class="pill sat">Lock open</span>` : "");
+  }
+  $("#insp-prop").onclick = () => { const p = propagate(R22, a); a = p.a; log.hidden = false; log.textContent = (p.trail.length ? p.trail.map(s => `clause ${String(s.clause + 1).padStart(2)}  forces  x${s.v} = ${s.val}`).join("\n") : "Nothing is forced.") + (p.conflict >= 0 ? `\nCONFLICT in clause ${p.conflict + 1}` : ""); draw(); };
+  $("#insp-clear").onclick = () => { a = [0]; fixed = {}; log.hidden = true; draw(); };
+  $("#insp-key").onclick = () => { a = [0, ..."0111110110111110110111".split("").map(Number)]; fixed = {}; log.hidden = true; draw(); };
+  $("#insp-uni").onclick = () => { a = asg({22: 1, 2: 1, 16: 0}); fixed = {22: 1, 2: 1, 16: 1}; log.hidden = true; draw(); };
+  $("#insp-probe").onclick = () => { a = asg({22: 1, 2: 1, 16: 0, 13: 1, 4: 1}); fixed = {22: 1, 2: 1, 16: 1, 4: 1}; $("#insp-prop").click(); };
+  draw();
+})();
+
+/* ---------- section 9 ---------- */
+stepper($("#p12"), [
+  {t: "1 · Simulate each PR step in resolution", h: `<p>Resolution cannot add PR clauses, but it can derive something at least as strong, at a cost. The cost of simulating one PR step is the size of a <b>closing tree</b>: a small decision tree over the variables outside the clause whose every leaf is closed by an input clause. Witnesses that assign almost everything, or almost nothing beyond the clause, have small closing trees.</p>`},
+  {t: "2 · Narrow clauses have local witnesses", h: `<p>On expanding parity systems, a narrow PR clause's witness can only disturb equations near the clause. So every witness is at one of the two cheap ends, or the clause is cheap for a simpler reason, and its closing tree stays small.</p>`},
+  {t: "3 · The bootstrap", h: `<p>Step 2 needs unit propagation to stay <em>sound</em> as clauses are added. The trick: while the simulation is still cheap, unsound propagation would give a cheap resolution refutation, which expansion rules out. So each step stays cheap because the earlier ones were.</p><div class="math">cheap so far ⟹ propagation sound ⟹ witnesses local ⟹ next step cheap</div>`},
+  {t: "4 · Conclusion", h: `<p>Resolution needs 2<sup>Ω(n)</sup> lines on these formulas, and simulating each narrow PR step costs at most a 2<sup>o(n)</sup> factor, so the PR⁻ refutation must itself have 2<sup>Ω(n)</sup> lines. The three expansion properties needed hold with high probability for Podgorski's random family.</p>`}
+]);
+
+/* ---------- nav highlight ---------- */
+const links = $$("nav.side a"); const obs = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id)); }); }, {rootMargin: "-40% 0px -55% 0px"});
+$$("main section").forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
