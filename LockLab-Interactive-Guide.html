@@ -1,0 +1,2083 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LockLab · Inside the solvers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#1c303b;font:16px/1.6 system-ui,sans-serif;--t:#006c65;--l:#d7e1df;--d:#112535}aside{position:fixed;inset:0 auto 0 0;width:248px;background:var(--d);color:white;padding:34px 20px;overflow:auto}a{color:var(--t);text-underline-offset:4px}aside a{display:block;text-decoration:none;color:#c4d4de;font-size:14px;padding:12px;border-radius:8px;margin:4px 0}aside a.active,aside a:hover{color:#84efe0;background:#204552}aside small{color:#8faaba;display:block;margin:36px 12px 10px}.brand{font-size:26px;font-weight:720;letter-spacing:-1px;margin:0 12px}.brand span{color:#74e7d6}main{margin-left:248px;padding:38px 5vw 90px;max-width:1450px}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}header{padding-bottom:22px;border-bottom:1px solid var(--l)}small,.label{font:bold 11px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.4px;color:var(--t)}section{display:none}section.live{display:block}h1,h2,h3,p{margin:0 0 14px}h1{font:normal clamp(35px,4vw,60px)/1.1 Georgia;letter-spacing:-1.6px;margin:30px 0 16px}h2{font:normal 29px/1.22 Georgia;margin-top:30px}h3{font-size:18px}p{max-width:78ch}.lead{font-size:18px;color:#456071}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}.grid>*{min-width:0}.card,details,.note{border:1px solid var(--l);border-radius:15px;background:white;padding:22px;margin:16px 0}.grid>.card{margin:0}.note{background:#e0f2ed;border:none;border-left:4px solid var(--t);border-radius:5px}.dark{background:var(--d);color:white;border:0}.dark small{color:#87e7dc}.big{font:normal 40px Georgia;display:block;margin:12px 0}button,select,.btn{display:inline-block;border:1px solid #b7ccc9;background:white;color:var(--d);border-radius:8px;padding:10px 14px;font:600 14px system-ui;cursor:pointer;text-decoration:none;max-width:100%}button:hover,.btn:hover{border-color:var(--t);background:#e6f7f5;color:#174343}button.on,.btn,button.primary{background:var(--t);color:white;border-color:var(--t)}button:disabled{opacity:.45;cursor:default}input{accent-color:var(--t);width:100%}summary{font-weight:650;cursor:pointer}details[open] summary{margin-bottom:15px}.wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:white;margin:12px 0}td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--l)}th{background:#e6eeef;font-size:13px}code,pre,.math{font:15px/1.75 ui-monospace,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#132935;color:#dcfaf7;padding:16px;border-radius:10px;max-height:420px;overflow:auto}.math{font-size:17px;background:#edf3f5;padding:12px;margin:12px 0;border-radius:8px}.ok{color:#006755}.bad{color:#a53645}.dim{color:#577080;font-size:14px}.bits{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.bits button{min-width:45px;padding:7px}.bits b{font-size:20px;display:block}.flow{text-align:center}.node{display:block;padding:10px;border-radius:8px;border:1px solid #c9d9dc;background:#eff4f7;font-size:14px;font-weight:600}.arrow{color:#65808b;font-weight:bold;display:block}.green{background:#daf4eb;color:#005e51}.amber{background:#fff0d2;color:#834900}.purple{background:#efebfb;color:#614285}.flow .grid{margin:0;gap:8px}svg{width:100%;max-height:270px}.pick{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0}.pick button{font-size:13px}.pick .current{outline:2px solid #92c6c2;outline-offset:2px}.cl{padding:8px;border-bottom:1px solid var(--l);font:15px/1.6 monospace}.cl span{display:inline-block;min-width:50px}.scroll{max-height:420px;overflow:auto}.bar{background:#395461;border-radius:8px;overflow:hidden;margin:16px 0}.bar div{height:9px;background:#74e7d6}footer{margin-top:36px;border-top:1px solid var(--l);padding-top:18px}nav{display:block}
+@media(max-width:900px){aside{position:sticky;top:0;width:100%;padding:7px 10px;z-index:5}.brand{font-size:19px}aside small,aside>a{display:none}nav{display:flex;overflow-x:auto}nav a{white-space:nowrap;padding:7px 10px;font-size:13px;margin:0}main{margin:0;padding:20px 4vw 60px}.grid{grid-template-columns:1fr}.flow .grid{grid-template-columns:1fr 1fr}.card,details{padding:16px}td,th{padding:7px}.math{font-size:15px}}
+@media print{aside,header,footer,button,input{display:none!important}main{margin:0;padding:0}section{display:block!important;break-before:page}.scroll,pre{max-height:none}.dark{background:white;color:black}}
+.map{max-height:none;display:block;margin:0 auto;max-width:500px}.flow h3{margin-top:6px}.down{line-height:28px;font-size:24px;color:#567487}.stage{width:100%;max-width:320px;font-size:15px;line-height:1.35;padding:11px;border:1px solid #9aafbd}.stage:hover,.stage:focus-visible,.chosen{outline:3px solid #1eb8ac;outline-offset:2px}.chartgrid{grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr))}.jumpbar{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.jumpbar button{font-size:13px}.diagramhead{scroll-margin-top:105px}@media(max-width:540px){.chartgrid .card{padding:9px}.chartgrid .map{font-size:16px}}@media print{.stage{display:inline-block!important;print-color-adjust:exact}.chartgrid .card{break-inside:avoid}}#read{max-width:900px}.reading{max-width:790px;margin:22px auto;background:white;padding:clamp(16px,3.6vw,48px);border-radius:14px;border:1px solid var(--l);overflow-wrap:anywhere}.reading p{line-height:1.72}.reading h2{margin:10px 0 18px;font-size:clamp(26px,3vw,37px)}.reading h3{border-top:1px solid var(--l);padding-top:20px;margin-top:28px;color:#21555b}.reading .pick{margin-bottom:22px}.reading .displayeq{background:#eff5f5;overflow:auto;padding:16px 12px;border-radius:8px;border-left:3px solid #72b9af}.displayeq math{width:max-content;min-width:100%;font-size:1.13em}.reading math{font-family:math,"Cambria Math","STIX Two Math",serif}.reading td{min-width:86px}.reading td math{white-space:nowrap}.bookfigure{max-width:520px;margin:24px auto}.endread{margin-top:32px;padding-top:20px;border-top:1px solid var(--l)}#toc a{display:block;text-decoration:none;padding:10px 2px;border-bottom:1px solid var(--l);font-size:15px}#toc a:hover{text-decoration:underline}#toc a[hidden]{display:none}.reading[hidden],#indexpane[hidden]{display:none}#lookup{padding:13px 16px;font:inherit;background:white;border:1px solid #a8bfbe;border-radius:9px;margin:6px 0}#jumpLesson{width:100%;margin:10px 0}.booklink{display:inline-block;margin:4px 0 12px;font-weight:600;font-size:14px}#read .card small{display:block;margin-bottom:10px}.reading .cl{font-size:inherit}.reading pre{font-size:14px}.reading .wrap{margin-bottom:14px}.reading tr:nth-child(even){background:#f4f8f7}@media print{.reading[hidden]{display:block}.booklink,#jumpLesson,#indexpane,.endread{display:none}.reading{break-before:page;border:0}.displayeq{break-inside:avoid}}@media(max-width:600px){.reading{font-size:15px}.reading .displayeq{padding:12px 6px;font-size:14px}} </style>
+<aside><div class=brand>Lock<span>Lab</span></div><small>Interactive field guide</small><nav id=nav></nav><small>Research materials</small><a href="https://github.com/helenristov/pnp-lab">GitHub repository ↗</a></aside>
+<main><header><small id=chap></small><a href="#read" style="font-size:14px">Full walkthroughs</a><span class=dim>Helena Ristov · LockLab</span></header>
+<section id=start><h1>Inside the SAT solvers</h1><p class=lead>How can a solver discard 12 correct answers and still solve the problem? Start with three switches, then follow two different paths through the same 75 clauses.</p>
+<div class=grid><div class="card dark"><small>01 / Try a Boolean lock</small><span class=big id=score></span><p>Each switch is a variable. Turn on enough switches to make every clause true.</p><div id=lock class=bits></div><div id=conditions></div><br><button onclick="lockBits='000';lock()">Reset switches</button></div>
+<div class=card><small>02 / Follow a solver</small><h2>One formula, three outcomes</h2><p>Frontier stops at a width bound. Unified-SCC and Native-SCC reach the same key after two and four main search splits.</p><a class=btn href=#replay>Explore the 22-variable case →</a><p style="margin-top:15px"><a href=#examples>Start with the 14 small examples</a><br><a href="#architecture">Browse all six diagrams →</a><br><a href="#read"><b>Read both full walkthroughs →</b></a></p></div></div>
+<h2>How to read a formula</h2><p>Each variable is a switch. A literal is a variable or its negation. A clause is true if any of its literals is true. A formula in conjunctive normal form (CNF) requires every clause to hold. In the large example every clause has exactly three literals.</p>
+<div id=legend></div><p><b>SAT</b> means at least one key works. <b>UNSAT</b> means no possible key works. <b>UNKNOWN</b> means the procedure has reached neither conclusion. One failed key only rules out that key.</p>
+<div class=card><small>Why search grows quickly</small><span id=space class=big style="font-size:25px;overflow-wrap:anywhere"></span><input aria-label="Number of switches" id=size type=range min=1 max=256 value=22 oninput="space()"><p id=power></p><div class=pick id=sizes></div></div>
+<p class=dim>This offline guide replays recorded decisions. Its switches, clause checks, truth tables and optional exhaustive count run in your browser. It does not run the compiled solvers.</p></section>
+<section id=architecture><h1>Three solver architectures</h1><p class=lead>All three look for structure. Their paths diverge when a formula cannot be certified as an equivalent 2-SAT instance.</p>
+<a href="#read" class=booklink>Browse the 17 full lessons →</a><div class=jumpbar><button onclick="window.scrollTo(0,0)">Solver architecture</button><button onclick="$('implicationTitle').scrollIntoView()">Implication graphs ↓</button><button onclick="$('recordedTitle').scrollIntoView()">Successful paths ↓</button></div>
+<h2>How each solver decides</h2><div class="grid chartgrid"><div class="card flow"><small>Diagram 01</small><h3>Frontier</h3><div id=front></div></div><div class="card flow"><small>Diagram 02</small><h3>Unified-SCC &amp; Native-SCC</h3><div id=general></div></div></div>
+<p>Frontier applies bounded procedures to each remaining independent component. A contradiction in one component proves UNSAT. SAT requires a key for every component. If a component remains undecided and none is contradictory, the result is UNKNOWN.</p>
+<p>Both SCC solvers first try to establish equivalence to a binary formula. Success permits a graph decision. Otherwise each calls its own engine. Unified supports up to 128 variables in this fallback. Native uses a packed C++ representation supporting up to 256. Both fallbacks accept clauses of width at most three, subject to implementation limits.</p>
+<h2 class=diagramhead id=implicationTitle>How implications reveal a contradiction</h2><p>Here x and y denote x₁ and x₂. Follow each arrow as an implication. An SCC is a group of vertices that can all reach one another.</p>
+<div class="grid chartgrid"><div class="card flow"><small>Diagram 03</small><h3>SAT · Two connected pairs</h3><div id=goodGraph></div><p>x and y imply each other. The clause x ∨ y rules out both being false. Both must be true.</p><a href="#examples" onclick="choose(4)">Try the SAT example →</a></div>
+<div class="card flow"><small>Diagram 04</small><h3>UNSAT · A contradiction cycle</h3><div id=badGraph></div><p>Adding ¬x ∨ ¬y closes this cycle. It takes x to ¬x and back, proving a contradiction. Only the edges needed for this proof are shown.</p><a href="#examples" onclick="choose(4);variant(1)">Try the UNSAT example →</a></div></div>
+<h2 class=diagramhead id=recordedTitle>Two paths to the same key</h2><p>Choose any box to open that step in the replay. These diagrams follow the 75-clause example. Counts come from independent enumeration, and the 17 deductions show one valid reconstruction.</p>
+<div class="grid chartgrid"><div class="card flow"><small>Diagram 05</small><h3>Unified-SCC</h3><div id=unifiedMap></div></div><div class="card flow"><small>Diagram 06</small><h3>Native-SCC</h3><div id=nativeMap></div></div></div>
+<p class=dim>Purple marks a repair, amber a branch, blue a probe, red a contradiction and green a verified key. A failed trial rules out a value within the current branch.</p>
+<h2>What the general engines do</h2><div id=ops></div>
+<h2>When does polynomial time apply?</h2><p>Frontier’s seven decision methods below can establish SAT and UNSAT within their recognition conditions. Its bounded procedure may always decline. Each row opens a pair of small examples.</p><div id=methods></div>
+<details><summary>Why matching can certify SAT on its own, but cannot certify UNSAT</summary>Connect each clause to every variable it mentions. Hall’s marriage theorem says a distinct representative exists for each clause exactly when every subset S of clauses has at least |S| neighboring variables. Assign each representative to satisfy its own clause. A failed matching only rules out this construction. For example, (x) ∧ (y) ∧ (x ∨ y) has three clauses and two variables, yet 11 satisfies all three. Matching can also support partial simplification.</details>
+<div class=note>Unrestricted random 3-SAT, arbitrary mixed constraints and inputs outside the recognition bounds have no general polynomial-time solving guarantee here. An UNKNOWN result alone says nothing about the intrinsic difficulty of the formula.</div></section>
+<section id=examples><h1>Fourteen worked examples</h1><p>Select a method and change the expected outcome. Toggle bits or select a truth-table row to see which clauses pass. Each example uses the original repository fixture.</p>
+<div class=row><select id=method aria-label="Recognition method" onchange="example()"></select><div class=pick><button id=sat onclick="variant(0)">SAT example</button><button id=unsat onclick="variant(1)">UNSAT example</button></div></div>
+<a class=booklink id=exampleRead href="#read">Read the full derivation →</a><div class=grid><div class=card><small id=fixture></small><div class=bits id=switches></div><div id=smallrows></div><p id=smallscore></p><button onclick="exbits='0'.repeat(exbits.length);paint()">Reset</button></div><div class=card id=lesson></div></div>
+<div id=more></div><details open><summary>Exhaustive truth table</summary><div id=truth class=pick></div><div id=valid></div></details>
+<details><summary>Recorded results for the six cross-solver demonstrations</summary><div id=six></div>All six answers agreed with exhaustive truth tables. Unified-SCC and Native-SCC each visited one search node on Horn SAT and zero on the other five. Neither made a main search split. Frontier’s full pipeline resolved both Horn fixtures during simplification. The named recognizer is also tested separately.</details></section>
+<section id=replay><h1>One lock, three paths</h1><p class=lead>22 variables · 75 three-literal clauses · 4,194,304 possible keys · 25 solutions</p><p>This teaching formula combines 74 interconnected clauses with a deliberately simple final clause. Select a solver and step through its recorded path. The model counts come from independent enumeration and were unavailable to the engines.</p>
+<a class=booklink href="#read-10">Read the entire 22-variable experiment →</a><div class=pick id=paths></div><div class=pick id=steps></div><a class=booklink id=replayRead></a>
+<div class=grid><div class=card aria-live=polite><small id=phase></small><h2 id=action></h2><p id=reason></p><div class=row><button id=prev onclick="step(-1)">← Back</button><button onclick="go(0)">Restart</button><button class=primary id=next onclick="step(1)">Next →</button></div></div>
+<div class="card dark"><small>Compatible solutions</small><span class=big id=remain></span><div class=bar><div id=fill></div></div><div id=assign></div><p id=hint></p></div></div>
+<div class=card><small>Recorded path · choose any step</small><div id=path class=flow></div></div>
+<details><summary>Inspect the compatible keys for this step</summary><p>Select a key to check it against all 75 clauses.</p><div id=keys class=pick></div></details>
+<h2>How repair discards 12 solutions</h2><div class=math>C₇₅ = (x₂₂ ∨ x₁ ∨ x₂)</div><p>Only this clause mentions x₂₂. For any satisfying assignment A, let R(A) keep every switch except x₂₂, which it sets to 1. The other 74 clauses stay unchanged and the last becomes true. Conversely, any key satisfying the restricted formula satisfies the original.</p><div class=math>SAT(F) ⇔ SAT(F ∧ x₂₂)</div><p>Twelve solutions have x₂₂ = 0 and thirteen have x₂₂ = 1. Each of the twelve has a partner with its last bit set. This preserves existence while changing both the count and the solution set.</p><div class=card id=pair></div>
+<details><summary>Smaller analogy · repair a two-switch lock</summary>The clause x ∨ y has keys 01, 10 and 11. Setting x to 1 maps 01 to 11 while 10 and 11 stay fixed. The restricted problem has two keys. Since 01 originally worked, x was never forced. This illustrates repair. The SCC checker can already solve this binary example directly.</details>
+<h2>What each move proves</h2><div id=moves></div><h2>Compare the recorded runs</h2><div id=results></div>
+<p>Probes temporarily test values. Main splits keep an alternative available if the selected branch fails. Repair proof splits occur inside a separate justification attempt. A node count excludes much of the work and cannot be converted directly into a speedup.</p>
+<details><summary>Unified-SCC trace and Native-SCC diagnostic record</summary><pre>Unified-SCC
+Extracted 0 triple parity equations and 0 binary consequences.
+Single repair permits dial 22 = 1
+Split on dial 2 at depth 0
+Split on dial 16 at depth 1
+A trial produced a verified key.
+
+Native-SCC · summarized from temporary diagnostics
+Repair 22=1 → split 14=1 → split 10=0 → split 18=1
+Trial 7=1 fails → split 20=1 → trial 17=0 fails
+Probe 16=0 → verified SAT</pre>Initial extraction found no triple parity equations or binary consequences in either general engine. The replay reports selected events, omitting routine probes. The clause demonstrations are valid hand reconstructions. Their ordering can differ from the implementation.</details>
+<a href=#deductions class=btn>Follow the 17 deductions →</a></section>
+<section id=deductions><h1>From one probe to a key</h1><p>Unified has repaired x₂₂ = 1 and selected x₂ = 1, x₁₆ = 0. Clause 32 reduces to x₁₃, forcing it true. Now probe x₄ = 1. Each following clause has two false literals and just one way left to satisfy it.</p>
+<div class=card><div class=row><small id=dcount></small><button onclick="ded(0)">Restart</button></div><input type=range min=0 max=17 value=0 aria-label="Number of deductions" id=dslider oninput="ded(+this.value)"><div id=dex aria-live=polite></div><div class=row><button id=db onclick="ded(di-1)">← Previous</button><button id=dn class=primary onclick="ded(di+1)">Deduce next →</button></div></div>
+<div id=dtable></div><p class=dim>This is one valid propagation order reconstructed from the original clauses. Each row is checked against the preceding values in the browser.</p><a class=btn href=#inspect>Check the complete key →</a></section>
+<section id=inspect><h1>Check all 75 clauses</h1><p>Start with the key both engines found. Flip a switch to see which clauses break. The first bit corresponds to x₁. Green switches are on.</p><div class=card><div class=row><small id=total></small><button onclick="loadKey(witness)">Solver key</button><button onclick="loadKey('0'.repeat(22))">All off</button></div><div class=bits id=bigbits></div><code id=word></code></div><div class=row><select id=filter aria-label="Clause filter" onchange="inspect()"><option>All clauses</option><option>Failed only</option><option>Passed only</option></select><select id=variable aria-label="Variable filter" onchange="inspect()"><option value=0>Any variable</option></select><button onclick="downloadCNF()">Save DIMACS</button></div>
+<div id=clauses class="card scroll"></div><details><summary>Complete DIMACS input</summary>Each line after the header gives a clause. A negative integer means negation. Zero ends the clause.<pre id=raw></pre></details>
+<div class=card><h3>Independently recount all solutions</h3><p>Test every 22-bit key locally and compare the complete set with the 25 embedded keys. This brute-force exercise is separate from solver execution.</p><button id=countbtn onclick="recount()">Check 4,194,304 keys</button><p id=countout aria-live=polite></p></div></section>
+<section id=evidence><h1>What the results establish</h1><p class=lead>Answer verification, benchmark coverage and polynomial-time guarantees answer different questions.</p><div class=grid><div class="card dark"><small>Checked flagship answers</small><span class=big>5,403</span>2,936 SAT witnesses and 2,467 proof-backed UNSAT answers. A record can contribute one answer from each solver.</div><div class=card><small>Combined benchmark coverage</small><span class=big>100%</span>2,855 records across 23 families. The flagships covered 2,842, Frontier added seven, and a separate Glucose3 run completed six.</div></div><div id=bench></div>
+<h2>Where the 38.8× comes from</h2><p>On the reported comparison, Frontier certified all 14 records recognized by Paper 06’s binary stage plus 529 more, reaching 543. Dividing 543 by 14 gives about 38.8. This measures coverage, not speed. Frontier returned UNKNOWN on 2,312 records. The complete set includes 1,539 SAT and 1,316 UNSAT records.</p>
+<p>The original comparison left 1,092 shared UNSAT records to reconcile with proof evidence. A checked proof for the same formula establishes its answer. It does not verify every instruction executed by either engine.</p>
+<div class=note>On the published random 3-SAT scaling test at ratio 4.26, Native’s median search nodes rose from 10.5 to 11,277 between 50 and 250 variables. This is an empirical trend. Neither a worst-case lower bound nor a universal polynomial guarantee follows from a finite benchmark. P versus NP remains open.</div>
+<h2>Reproduce the small demonstrations</h2><p>From the repository root, use Python 3 to run the standard-library checks. The first script enumerates the small truth tables. The second checks each named recognizer and the pipeline, for 28 certificate checks on 14 fixtures.</p>
+<pre>python3 -BS solvers/frontier/worked-examples/truth_tables.py
+python3 -BS solvers/frontier/worked-examples/verify.py</pre>
+<p>Source snapshot <code>59d2d69980ced4243f3cd9e6e82caacbe59c5b28</code>. The project’s research results are pending independent review.</p><p>The 22-variable teaching case is separate. Its exact input is available in the clause inspector. Its recorded runs used the Python SCC checker and compiled fallback engines. Diagnostic logging was added to local copies to observe branch values.</p><div id=refs></div></section>
+<section id=read><div id=indexpane><h1>Full walkthroughs</h1><p class=lead>Read both experiments in order, or find a specific equation, solver decision or clause. Each lesson links back to the interactive guide.</p><label for=lookup><small>Search all 17 lessons</small></label><input id=lookup type=search placeholder="Try parity, Clause 32 or failed trial" oninput="filterLessons()"><span id=foundtext class=dim aria-live=polite></span><div class=grid id=toc><div class=card><small>Part I · From switches to solvers</small><div id=toc1></div></div><div class=card><small>Part II · Inside the 75-clause case</small><div id=toc2></div></div></div></div>
+<div id=readingbar><a href="#read">← All lessons &amp; search</a><select id=jumpLesson aria-label="Choose a lesson" onchange="location.hash='read-'+this.value"></select></div><article id="lesson0" class="reading"><small>Part 1 · Lesson 1 of 17</small><h2>Understanding Boolean locks</h2><div class="pick"><a class="btn" href="#start" onclick="">Open the Boolean lock ↗</a></div><div class=note>Use x, y, z and w for switches 1, 2, 3 and 4. The interactive examples use numbered variables.</div><p>Let’s walk through <strong>how LockLab’s three solvers actually solve Boolean formulas</strong>, starting with simple examples and progressing to more interesting mathematical structures.</p>
+<p>The recorded tests ran repository examples through <strong>Unified-SCC, Native-SCC and Frontier</strong>. The results below are actual solver results, accompanied by the mathematics explaining how they arrive at their answers.</p>
+<p>All 14 of Frontier’s published examples also passed their 28 certificate verification checks.</p>
+<p>Imagine a combination lock with four switches.</p>
+<p>Each switch can be either on or off.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Possible values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub></semantics></math></td>
+<td>0 or 1</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub></semantics></math></td>
+<td>0 or 1</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub></semantics></math></td>
+<td>0 or 1</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>4</mn></msub></semantics></math></td>
+<td>0 or 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></mrow></semantics></math> possible combinations.</p>
+<p>The challenge grows extraordinarily quickly.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Variables</th>
+<th>Possible assignments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>1,024</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>1,048,576</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>1.126 quadrillion</td>
+</tr>
+<tr class="odd">
+<td>100</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.27</mn><mo>×</mo><msup><mn>10</mn><mn>30</mn></msup></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>256</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.16</mn><mo>×</mo><msup><mn>10</mn><mn>77</mn></msup></mrow></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>LockLab investigates when mathematical structure allows the solver to avoid exploring this enormous space.</p>
+<h3>Reading the formulas</h3>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math></td>
+<td>Switch is on</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi></mrow></semantics></math></td>
+<td>Switch is off</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∨</mi></semantics></math></td>
+<td>OR</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∧</mi></semantics></math></td>
+<td>AND</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⊕</mi></semantics></math></td>
+<td>Exclusive OR</td>
+</tr>
+<tr class="even">
+<td>SAT</td>
+<td>At least one solution exists</td>
+</tr>
+<tr class="odd">
+<td>UNSAT</td>
+<td>No solution exists</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each clause represents a condition that must be satisfied. Every clause must be true simultaneously.</p>
+<div class="row endread"><a href="#read">Contents</a><a href="#read-2">Next lesson →</a></div></article><article id="lesson1" class="reading"><small>Part 1 · Lesson 2 of 17</small><h2>A · Hidden 2-SAT inside 3-SAT</h2><div class="pick"><a class="btn" href="#examples" onclick="choose(4)">Open interactive examples ↗</a></div>
+<p>Consider this actual LockLab benchmark example.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>F</mi><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable></semantics></math></p>
+<p>We have three variables, six clauses and eight possible assignments.</p>
+<p>Every clause contains three literals. On the surface, this is a 3-SAT formula.</p>
+<h3>Step 1 — Recognize complementary clauses</h3>
+<p>Look at the first two clauses.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>Notice that the only difference is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi></semantics></math>.</p>
+<p>Suppose both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi></semantics></math> are false.</p>
+<p>The first clause requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow></semantics></math>.</p>
+<p>The second clause requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></semantics></math>.</p>
+<p>That is impossible.</p>
+<p>Consequently, at least one of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi></semantics></math> must be true.</p>
+<p>We have established the equivalence</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≡</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></menclose></semantics></math></p>
+<p>This eliminates the dependency on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi></semantics></math> for that pair.</p>
+<h3>Step 2 — Recover the binary formula</h3>
+<p>Applying the same reasoning to the remaining pairs gives us the following.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Original clauses</th>
+<th>Equivalent condition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clauses 1 and 2</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∨</mo><mi>y</mi></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Clauses 3 and 4</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Clauses 5 and 6</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi></mrow></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>Our original six-clause 3-SAT formula becomes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></menclose></semantics></math></p>
+<p>We now have a 2-SAT formula.</p>
+<p>The solver’s binary coverage procedure checks that the recovered binary constraints are sufficient to account for the original formula.</p>
+<p>This is important because discovering a few binary consequences alone would not establish equivalence.</p>
+<h3>Step 3 — Construct the implication graph</h3>
+<p>A binary clause can be translated into logical implications.</p>
+<p>For example,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∨</mo><mi>y</mi></mrow></semantics></math></p>
+<p>means</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>⇒</mo><mi>y</mi></mrow></semantics></math></p>
+<p>and</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>y</mi><mo>⇒</mo><mi>x</mi></mrow></semantics></math></p>
+<p>The solver constructs these relationships.</p>
+<div class="wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Binary clause</th>
+<th>Implication 1</th>
+<th>Implication 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∨</mo><mi>y</mi></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>→</mo><mi>y</mi></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>y</mi><mo>→</mo><mi>x</mi></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>y</mi></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>y</mi><mo>→</mo><mo>¬</mo><mi>x</mi></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>→</mo><mo>¬</mo><mi>y</mi></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>→</mo><mi>x</mi></mrow></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Step 4 — Identify strongly connected components</h3>
+<div class="bookfigure flow" data-map="goodGraph">
+
+</div>
+<p>A strongly connected component, or SCC, is a group of vertices that can all reach one another.</p>
+<p>Here, we find that</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⇔</mo><mi>y</mi></mrow></semantics></math></p>
+<p>and</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>⇔</mo><mo>¬</mo><mi>y</mi></mrow></semantics></math></p>
+<p>Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></semantics></math> would force contradictory values for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi></semantics></math>.</p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>The value of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi></semantics></math> is unrestricted.</p>
+<h3>Step 5 — Return and verify the answer</h3>
+<p>Both assignments work.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi></semantics></math></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>✅ SAT</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>✅ SAT</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Actual LockLab execution</h3>
+<div class="wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Solver</th>
+<th>Result</th>
+<th>Assignment</th>
+<th>Search nodes</th>
+<th>Branch splits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unified-SCC</td>
+<td>SAT</td>
+<td><code>110</code></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Native-SCC</td>
+<td>SAT</td>
+<td><code>110</code></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Frontier</td>
+<td>SAT</td>
+<td><code>110</code></td>
+<td>No general search</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>All three solvers solved this 3-SAT formula structurally.</strong></p>
+<p>The SCC computation itself runs in linear time in the size of the implication graph, and LockLab’s binary certification procedure runs in polynomial time.</p>
+<div class="row endread"><a href="#read-1">← Previous lesson</a><a href="#read">Contents</a><a href="#read-3">Next lesson →</a></div></article><article id="lesson2" class="reading"><small>Part 1 · Lesson 3 of 17</small><h2>B · Proving a contradiction</h2><div class="pick"><a class="btn" href="#examples" onclick="choose(4);variant(1)">Open interactive examples ↗</a></div>
+<p>Let’s take the previous formula and add two more clauses.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>These produce another binary condition.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi></mrow></semantics></math></p>
+<p>Our recovered formula now contains four conditions.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>F</mi><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable></semantics></math></p>
+<p>Think about what each clause prohibits.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Clause</th>
+<th>Assignment prohibited</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∨</mo><mi>y</mi></mrow></semantics></math></td>
+<td>00</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi></mrow></semantics></math></td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi></mrow></semantics></math></td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi></mrow></semantics></math></td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every possible assignment to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow></semantics></math> is prohibited.</p>
+<p>The SCC solver can establish this through the implication graph.</p>
+<h3>The contradiction</h3>
+<div class="bookfigure flow" data-map="badGraph">
+
+</div>
+<p>We have established both</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⇒</mo><mo>¬</mo><mi>x</mi></mrow></semantics></math></p>
+<p>and</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>⇒</mo><mi>x</mi></mrow></semantics></math></p>
+<p>A variable and its negation belong to the same strongly connected component.</p>
+<p>That is a mathematical certificate of unsatisfiability for 2-SAT.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mtext mathvariant="normal">UNSAT</mtext></menclose></semantics></math></p>
+<h3>Actual LockLab execution</h3>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Solver</th>
+<th>Result</th>
+<th>Search nodes</th>
+<th>Branch splits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unified-SCC</td>
+<td>UNSAT</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Native-SCC</td>
+<td>UNSAT</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Frontier</td>
+<td>UNSAT</td>
+<td>No general search</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full recovered implication graph in Unified-SCC contained a single strongly connected component.</p>
+<p><strong>The solver proved that no key exists without enumerating the eight possible keys.</strong></p>
+<p>This is particularly significant because proving that no solution exists can be substantially more difficult than verifying a proposed solution.</p>
+<div class="row endread"><a href="#read-2">← Previous lesson</a><a href="#read">Contents</a><a href="#read-4">Next lesson →</a></div></article><article id="lesson3" class="reading"><small>Part 1 · Lesson 4 of 17</small><h2>C · Solving with linear algebra</h2><div class="pick"><a class="btn" href="#examples" onclick="choose(5)">Open interactive examples ↗</a></div>
+<p>This is one of the most interesting parts of LockLab.</p>
+<p>Consider another actual example from the repository.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>F</mi><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>∨</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>z</mi><mo>∨</mo><mo>¬</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable></semantics></math></p>
+<p>There are four variables and ten clauses.</p>
+<p>The binary coverage checker cannot certify this entire formula as 2-SAT.</p>
+<p>However, another mathematical structure is present.</p>
+<h3>Step 1 — Examine the first four clauses</h3>
+<p>The first four clauses individually prohibit the following assignments.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Clause</th>
+<th>Prohibited <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi><mi>z</mi></mrow></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi></mrow></semantics></math></td>
+<td>001</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mi>z</mi></mrow></semantics></math></td>
+<td>010</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo>∨</mo><mi>z</mi></mrow></semantics></math></td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>z</mi></mrow></semantics></math></td>
+<td>111</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice something interesting.</p>
+<p>Every prohibited assignment contains an odd number of ones.</p>
+<p>The remaining assignments are</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi></semantics></math></th>
+<th>Number of ones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>These four clauses collectively represent one equation.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>x</mi><mo>⊕</mo><mi>y</mi><mo>⊕</mo><mi>z</mi><mo>=</mo><mn>0</mn></mrow></menclose></semantics></math></p>
+<p>This is an even-parity constraint.</p>
+<h3>Step 2 — Identify the remaining equations</h3>
+<p>The next four clauses represent odd parity.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⊕</mo><mi>y</mi><mo>⊕</mo><mi>w</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>The final two clauses require <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi></semantics></math> to have opposite values.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>⊕</mo><mi>w</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>We have transformed ten Boolean clauses into three linear equations over the binary field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">F</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math>.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>w</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>z</mi><mo>+</mo><mi>w</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1</mn></mtd></mtr></mtable><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow></semantics></math></p>
+<h3>Step 3 — Construct the matrix</h3>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></p>
+<p>Binary arithmetic has a useful property.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow></semantics></math></p>
+<p>Consequently, adding the first two equations cancels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi></semantics></math>.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>w</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>z</mi><mo>+</mo><mi>w</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1</mn></mtd></mtr></mtable></semantics></math></p>
+<p>This agrees with the third equation.</p>
+<p>The system is consistent.</p>
+<h3>Step 4 — Recover a satisfying assignment</h3>
+<p>Choose</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p>The first equation gives</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p>The second equation gives</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>Our solution is therefore</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mn>0001</mn></menclose></semantics></math></p>
+<p>There are exactly four satisfying assignments.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Assignment</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0001</code></td>
+<td>✅ SAT</td>
+</tr>
+<tr class="even">
+<td><code>0110</code></td>
+<td>✅ SAT</td>
+</tr>
+<tr class="odd">
+<td><code>1010</code></td>
+<td>✅ SAT</td>
+</tr>
+<tr class="even">
+<td><code>1101</code></td>
+<td>✅ SAT</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Actual LockLab execution</h3>
+<div class="wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Solver</th>
+<th>Result</th>
+<th>Assignment</th>
+<th>Search nodes</th>
+<th>Branch splits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unified-SCC</td>
+<td>SAT</td>
+<td><code>0001</code></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Native-SCC</td>
+<td>SAT</td>
+<td><code>0001</code></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Frontier</td>
+<td>SAT</td>
+<td><code>0001</code></td>
+<td>No general search</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unified-SCC produced the following execution trace.</p>
+<pre class="plaintext"><code>Joined x3 XOR x4 = 1 from binary clauses.
+Extracted 2 triple parity equations and 0 binary consequences.
+Algebra produced a complete key. All original clauses passed.</code></pre>
+<p>This is particularly interesting because <strong>the initial SCC certification failed, yet both general solvers still solved the formula algebraically without branching.</strong></p>
+<p>Frontier independently recognized the affine structure.</p>
+<div class="row endread"><a href="#read-3">← Previous lesson</a><a href="#read">Contents</a><a href="#read-5">Next lesson →</a></div></article><article id="lesson4" class="reading"><small>Part 1 · Lesson 5 of 17</small><h2>D · Proving UNSAT with XOR</h2><div class="pick"><a class="btn" href="#examples" onclick="choose(5);variant(1)">Open interactive examples ↗</a></div>
+<p>Let’s change only the final two clauses in the previous example.</p>
+<p>Instead of requiring <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi></semantics></math> to have opposite values, we require them to be equal.</p>
+<p>Our system becomes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>⊕</mo><mi>y</mi><mo>⊕</mo><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>⊕</mo><mi>y</mi><mo>⊕</mo><mi>w</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>z</mi><mo>⊕</mo><mi>w</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn></mtd></mtr></mtable></semantics></math></p>
+<p>Add the first two equations.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>⊕</mo><mi>w</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>But our third equation requires</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>⊕</mo><mi>w</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p>Adding these together produces</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mn>0</mn><mo>=</mo><mn>1</mn></mrow></menclose></semantics></math></p>
+<p>This is impossible.</p>
+<p>The formula must be unsatisfiable.</p>
+<h3>Actual LockLab execution</h3>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Solver</th>
+<th>Result</th>
+<th>Search nodes</th>
+<th>Branch splits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unified-SCC</td>
+<td>UNSAT</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Native-SCC</td>
+<td>UNSAT</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Frontier</td>
+<td>UNSAT</td>
+<td>No general search</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unified-SCC produced this trace.</p>
+<pre class="plaintext"><code>Joined x3 XOR x4 = 0 from binary clauses.
+Extracted 2 triple parity equations and 0 binary consequences.
+Elimination derived 0 = 1. No key exists.</code></pre>
+<p>Both Unified-SCC and Native-SCC recorded one algebraic conflict.</p>
+<p>Frontier generated an independently checkable XOR contradiction.</p>
+<p><strong>The impossibility is established through linear algebra.</strong></p>
+<p>Gaussian elimination provides a polynomial-time procedure for these affine systems.</p>
+<div class="row endread"><a href="#read-4">← Previous lesson</a><a href="#read">Contents</a><a href="#read-6">Next lesson →</a></div></article><article id="lesson5" class="reading"><small>Part 1 · Lesson 6 of 17</small><h2>E · Frontier and Horn formulas</h2><div class="pick"><a class="btn" href="#examples" onclick="choose(1)">Open interactive examples ↗</a></div><p>Frontier has a different purpose from the two general solvers.</p>
+<p>It investigates whether a formula belongs to a structure for which an established polynomial-time procedure can produce a certified answer.</p>
+<div class="bookfigure flow" data-map="front">
+
+</div>
+<p>The following table summarizes the mathematical ideas behind Frontier’s structural recognition.</p>
+<div class="wrap"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Recognition method</th>
+<th>Mathematical procedure</th>
+<th>SAT</th>
+<th>UNSAT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2-SAT</td>
+<td>Implication graph and SCCs</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Binary coverage</td>
+<td>Certified reduction to 2-SAT</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>Horn</td>
+<td>Forward chaining</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Dual-Horn</td>
+<td>Complementation and forward chaining</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>Renamable Horn</td>
+<td>Variable complementation and Horn solving</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Affine</td>
+<td>Gaussian elimination over GF(2)</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>Bounded elimination</td>
+<td>Restricted variable elimination</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p>Frontier also uses simplification techniques, including clause–variable matching for satisfiable portions of formulas. Matching alone cannot establish UNSAT.</p>
+<p>The polynomial-time guarantees apply under the corresponding recognition conditions and configured bounds.</p>
+<h2>Example E — Horn formulas</h2>
+<p>Consider</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>x</mi><mo>∧</mo><mi>y</mi><mo>∧</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>x</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo>∨</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></p>
+<p>The third clause is equivalent to</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∧</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mi>z</mi></mrow></semantics></math></p>
+<p>The solver can reason directly.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Deduction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></semantics></math> is required</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow></semantics></math> is required</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Both premises are true</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow></semantics></math> is required</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>All clauses are satisfied</td>
+</tr>
+</tbody>
+</table></div>
+<p>The answer is</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mn>111</mn></menclose></semantics></math></p>
+<p>Now add one more condition.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>z</mi></mrow></semantics></math></p>
+<p>We have simultaneously established</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>and</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p>Therefore, the formula is UNSAT.</p>
+<h3>Actual execution</h3>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>Unified-SCC</th>
+<th>Native-SCC</th>
+<th>Frontier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original</td>
+<td>SAT <code>111</code></td>
+<td>SAT <code>111</code></td>
+<td>SAT <code>111</code></td>
+</tr>
+<tr class="even">
+<td>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>z</mi></mrow></semantics></math></td>
+<td>UNSAT</td>
+<td>UNSAT</td>
+<td>UNSAT</td>
+</tr>
+</tbody>
+</table></div>
+<p>Frontier resolved both examples during its initial simplification stage. The separate Horn recognizer also passed the repository’s verification tests.</p>
+<div class="row endread"><a href="#read-5">← Previous lesson</a><a href="#read">Contents</a><a href="#read-7">Next lesson →</a></div></article><article id="lesson6" class="reading"><small>Part 1 · Lesson 7 of 17</small><h2>General search and model repair</h2><div class="pick"><a class="btn" href="#architecture" onclick="">Open the diagrams ↗</a></div><p>These two solvers have additional capabilities when structural certification declines.</p>
+<p>Their overall architecture can be understood through the following simplified diagram.</p>
+<div class="bookfigure flow" data-map="general">
+
+</div>
+<p>Their original engines combine several mechanisms.</p>
+<div class="wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Mechanism</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unit propagation</td>
+<td>Determine values that are logically required</td>
+</tr>
+<tr class="even">
+<td>Binary consequences</td>
+<td>Discover relationships between variables</td>
+</tr>
+<tr class="odd">
+<td>Signed links</td>
+<td>Identify variables that must agree or disagree</td>
+</tr>
+<tr class="even">
+<td>Parity extraction</td>
+<td>Discover hidden XOR equations</td>
+</tr>
+<tr class="odd">
+<td>Algebraic reduction</td>
+<td>Simplify equations and detect contradictions</td>
+</tr>
+<tr class="even">
+<td>Failed-literal probing</td>
+<td>Determine whether a proposed value leads to contradiction</td>
+</tr>
+<tr class="odd">
+<td>Common implications</td>
+<td>Discover conclusions shared by both possible values</td>
+</tr>
+<tr class="even">
+<td>Model repair</td>
+<td>Transform assignments under justified repair conditions</td>
+</tr>
+<tr class="odd">
+<td>Branching</td>
+<td>Explore alternatives when deductions are insufficient</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unified-SCC uses the Unified engine. Native-SCC uses the optimized Native engine, with its packed representation and native execution machinery.</p>
+<p>The SCC certification stage is shared conceptually by both.</p>
+<h2>What makes model repair interesting?</h2>
+<p>Consider a simple formula.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∨</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></p>
+<p>Its satisfying assignments are</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>01</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>10</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>11</mn></mrow></semantics></math></p>
+<p>Suppose we want to restrict our attention to assignments with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></semantics></math>.</p>
+<p>The satisfying assignment <code>01</code> would ordinarily be excluded.</p>
+<p>However, we can transform it into <code>11</code>, which still satisfies the formula.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Original assignment</th>
+<th>Repaired assignment</th>
+<th>Valid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01</td>
+<td>11</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>10</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>11</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p>Therefore, for this formula, we can establish</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is satisfiable</mtext></mrow><mo>⇔</mo><mi>F</mi><mo>∧</mo><mi>x</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is satisfiable</mtext></mrow></mrow></semantics></math></p>
+<p>Even though <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> is not logically forced.</p>
+<p>This is a small mathematical illustration of the principle behind model repair. The actual solver would handle this particular binary formula through SCC certification.</p>
+<p>The distinction is important to LockLab’s research.</p>
+<div class="wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Before repair</th>
+<th>After restricting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Number of solutions</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Complete solution set preserved</td>
+<td>—</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Satisfiability preserved</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A solver can sometimes discard valid solutions while preserving the existence of a solution.</strong></p>
+<p>This is one of the central mathematical distinctions explored in your research.</p>
+<div class="row endread"><a href="#read-6">← Previous lesson</a><a href="#read">Contents</a><a href="#read-8">Next lesson →</a></div></article><article id="lesson7" class="reading"><small>Part 1 · Lesson 8 of 17</small><h2>Six examples, 18 checked answers</h2><div class="pick"><a class="btn" href="#examples" onclick="">Open interactive examples ↗</a></div><div class=note>These six cross-solver runs form a subset of the fourteen published Frontier examples.</div><p>These are the six formulas I ran through all three solvers.</p>
+<div class="wrap"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>Variables</th>
+<th>Clauses</th>
+<th>Unified-SCC</th>
+<th>Native-SCC</th>
+<th>Frontier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Binary coverage SAT</td>
+<td>3</td>
+<td>6</td>
+<td>SAT</td>
+<td>SAT</td>
+<td>SAT</td>
+</tr>
+<tr class="even">
+<td>Binary coverage UNSAT</td>
+<td>3</td>
+<td>8</td>
+<td>UNSAT</td>
+<td>UNSAT</td>
+<td>UNSAT</td>
+</tr>
+<tr class="odd">
+<td>Affine SAT</td>
+<td>4</td>
+<td>10</td>
+<td>SAT</td>
+<td>SAT</td>
+<td>SAT</td>
+</tr>
+<tr class="even">
+<td>Affine UNSAT</td>
+<td>4</td>
+<td>10</td>
+<td>UNSAT</td>
+<td>UNSAT</td>
+<td>UNSAT</td>
+</tr>
+<tr class="odd">
+<td>Horn SAT</td>
+<td>3</td>
+<td>3</td>
+<td>SAT</td>
+<td>SAT</td>
+<td>SAT</td>
+</tr>
+<tr class="even">
+<td>Horn UNSAT</td>
+<td>3</td>
+<td>4</td>
+<td>UNSAT</td>
+<td>UNSAT</td>
+<td>UNSAT</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Verification metric</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Solver answers across these examples</td>
+<td><strong>18</strong></td>
+</tr>
+<tr class="even">
+<td>Correct answers against exhaustive truth tables</td>
+<td><strong>18/18</strong></td>
+</tr>
+<tr class="odd">
+<td>Incorrect answers</td>
+<td><strong>0</strong></td>
+</tr>
+<tr class="even">
+<td>Branch splits by Unified-SCC</td>
+<td><strong>0</strong></td>
+</tr>
+<tr class="odd">
+<td>Branch splits by Native-SCC</td>
+<td><strong>0</strong></td>
+</tr>
+<tr class="even">
+<td>Frontier published examples verified</td>
+<td><strong>14/14</strong></td>
+</tr>
+<tr class="odd">
+<td>Frontier certificate checks passed</td>
+<td><strong>28/28</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The two general engines each visited one search node on the satisfiable Horn example, without splitting into alternative branches.</p>
+<p>These small demonstrations establish the behavior on these particular inputs. The broader complexity guarantees come from the mathematics applicable to the recognized families.</p>
+<div class="row endread"><a href="#read-7">← Previous lesson</a><a href="#read">Contents</a><a href="#read-9">Next lesson →</a></div></article><article id="lesson8" class="reading"><small>Part 1 · Lesson 9 of 17</small><h2>What the results establish</h2><div class="pick"><a class="btn" href="#evidence" onclick="">Open benchmark evidence ↗</a></div><div class=note>Coverage includes the additional Glucose3 checks on six records. The two flagship totals count calls, including cases answered by both.</div><p>The most interesting aspect of this research is that the same underlying Boolean problem can have several very different mathematical representations.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Representation</th>
+<th>Mathematical tool</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Boolean clauses</td>
+<td>Propositional logic</td>
+</tr>
+<tr class="even">
+<td>Variable dependencies</td>
+<td>Graph theory</td>
+</tr>
+<tr class="odd">
+<td>Hidden parity</td>
+<td>Linear algebra</td>
+</tr>
+<tr class="even">
+<td>Horn implications</td>
+<td>Deductive closure</td>
+</tr>
+<tr class="odd">
+<td>Clause–variable relationships</td>
+<td>Bipartite matching</td>
+</tr>
+<tr class="even">
+<td>Restricted elimination</td>
+<td>Resolution</td>
+</tr>
+<tr class="odd">
+<td>Solution transformations</td>
+<td>Model repair</td>
+</tr>
+</tbody>
+</table></div>
+<p>A formula that appears complicated in one representation can become straightforward in another.</p>
+<p>That helps explain the significance of the larger results.</p>
+<ul>
+<li><strong>5,403 verified benchmark answers</strong> from Unified-SCC and Native-SCC.</li>
+<li><strong>100% consolidated benchmark coverage</strong> after resolving the remaining instances.</li>
+<li><strong>38.8× improvement in structural certification coverage</strong> through Frontier.</li>
+<li><strong>Polynomial-time decision procedures</strong> for recognized structural families.</li>
+<li><strong>Independently checkable evidence</strong> for both satisfiable and unsatisfiable results.</li>
+</ul>
+<p>The distinction between benchmark success and a mathematical complexity guarantee remains essential. LockLab has demonstrated substantial structural and experimental results. A universal polynomial-time guarantee for unrestricted 3-SAT remains unestablished.</p>
+<h3>Repository and reproducibility</h3>
+<ul>
+<li><a href="https://github.com/helenristov/pnp-lab">LockLab research repository</a></li>
+<li><a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/scc">Unified-SCC and Native-SCC source code</a></li>
+<li><a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/frontier">Frontier source code</a></li>
+<li><a href="https://github.com/helenristov/pnp-lab/tree/main/solvers/frontier/worked-examples">All 14 mathematical examples and verification scripts</a></li>
+</ul>
+<p>The beauty of these examples is that you can follow the mathematics by hand, execute the implementation, and independently verify the resulting answer.</p>
+<div class="row endread"><a href="#read-8">← Previous lesson</a><a href="#read">Contents</a><a href="#read-10">Next lesson →</a></div></article><article id="lesson9" class="reading"><small>Part 2 · Lesson 10 of 17</small><h2>The 22-variable experiment</h2><div class="pick"><a class="btn" href="#replay" onclick="pi=1;go(0)">Open the solver replay ↗</a></div><div class=note>The counts of compatible solutions in this lesson come from independent enumeration. The solvers did not use these counts to choose branches.</div><p>This example shows why <strong>Frontier, Unified-SCC and Native-SCC are complementary solvers.</strong></p>
+<p>The experiment used a generated strict 3-SAT formula. Diagnostic copies of the engines recorded the decisions. An independent enumeration checked all assignments.</p>
+<p>Both general solvers used model repair and branching. Interestingly, they followed <strong>different paths to exactly the same solution.</strong></p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Variables</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>Clauses</td>
+<td>75</td>
+</tr>
+<tr class="odd">
+<td>Literals per clause</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Possible assignments</td>
+<td>4,194,304</td>
+</tr>
+<tr class="odd">
+<td>Actual satisfying assignments</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>Percentage of assignments satisfying the formula</td>
+<td>0.000596%</td>
+</tr>
+<tr class="odd">
+<td>Hidden binary consequences extracted initially</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Hidden parity equations extracted initially</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Actual solver results</h3>
+<div class="wrap"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Frontier</th>
+<th>Unified-SCC</th>
+<th>Native-SCC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Result</strong></td>
+<td>🟠 UNKNOWN</td>
+<td>🟢 SAT</td>
+<td>🟢 SAT</td>
+</tr>
+<tr class="even">
+<td>Single-variable repairs</td>
+<td>1 autarky</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Search nodes</td>
+<td>—</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Search branch splits</td>
+<td>—</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Probes</td>
+<td>—</td>
+<td>50</td>
+<td>51</td>
+</tr>
+<tr class="even">
+<td>Failed trials in general search</td>
+<td>—</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Repair proof checks</td>
+<td>—</td>
+<td>20</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Repair proof splits</td>
+<td>—</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Maximum search depth</td>
+<td>—</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Verified assignment</td>
+<td>—</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both general solvers returned</p>
+<pre class="plaintext"><code>0111110110111110110111</code></pre>
+<p>Every one of the 75 original clauses was independently checked against this assignment.</p>
+<div class="row endread"><a href="#read-9">← Previous lesson</a><a href="#read">Contents</a><a href="#read-11">Next lesson →</a></div></article><article id="lesson10" class="reading"><small>Part 2 · Lesson 11 of 17</small><h2>All 75 clauses</h2><div class="pick"><a class="btn" href="#inspect" onclick="loadKey(witness)">Open the clause inspector ↗</a></div><p>The formula begins as follows.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>F</mi><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>20</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>17</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>4</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>6</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>7</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>12</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>17</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>9</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>15</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>17</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>20</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>15</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>5</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>14</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>14</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>18</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>7</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>11</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>13</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>19</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>16</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>20</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>6</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>14</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>20</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>4</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>8</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mi>⋯</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>∧</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>22</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable></semantics></math></p>
+<details>
+<summary>
+<strong>Expand to view all 75 clauses in DIMACS format</strong>
+</summary>
+<p>Positive numbers represent variables, negative numbers represent negated variables, and zero terminates each clause.</p>
+<pre class="plaintext"><code>p cnf 22 75
+20 -17 4 0
+-6 7 12 0
+-17 9 15 0
+-17 -20 -1 0
+-15 5 14 0
+-14 -1 -18 0
+-7 -11 -2 0
+13 -19 -16 0
+20 6 14 0
+-20 -4 8 0
+-16 -5 21 0
+1 10 18 0
+-6 -12 4 0
+-14 -8 11 0
+7 -5 -10 0
+-18 20 16 0
+-3 -13 2 0
+16 -17 5 0
+17 -9 -15 0
+-8 10 6 0
+4 -9 5 0
+-4 20 -8 0
+-7 2 -5 0
+3 -15 -7 0
+6 -8 4 0
+19 10 11 0
+7 3 -6 0
+-8 15 -3 0
+2 18 -13 0
+16 9 -21 0
+-1 -13 4 0
+13 16 -2 0
+21 -4 -5 0
+-2 -12 -19 0
+-7 -11 1 0
+17 2 -14 0
+12 -7 -1 0
+4 -8 -21 0
+9 -13 20 0
+14 10 8 0
+-16 14 -2 0
+8 6 1 0
+-20 12 11 0
+-10 3 -20 0
+-10 -1 -7 0
+6 1 -18 0
+-1 11 13 0
+-16 18 15 0
+-21 18 1 0
+16 3 -21 0
+-12 2 -14 0
+-7 -14 -19 0
+-7 3 -11 0
+4 10 3 0
+17 13 -3 0
+-20 5 -11 0
+-16 -7 -1 0
+8 -19 18 0
+-6 15 -2 0
+6 8 2 0
+-7 -4 -21 0
+-4 17 -13 0
+-11 -10 -14 0
+2 -10 1 0
+-9 14 -7 0
+19 14 -4 0
+3 -11 -5 0
+9 -11 -10 0
+20 -9 -17 0
+-2 -19 15 0
+2 13 -21 0
+8 12 5 0
+18 7 -16 0
+2 18 11 0
+22 1 2 0</code></pre>
+</details>
+<p>The example was deliberately constructed with a final clause that makes the first model repair easy to understand. The other 74 clauses form a substantially more complicated interconnected problem.</p>
+<div class="row endread"><a href="#read-10">← Previous lesson</a><a href="#read">Contents</a><a href="#read-12">Next lesson →</a></div></article><article id="lesson11" class="reading"><small>Part 2 · Lesson 12 of 17</small><h2>Where Frontier stops</h2><div class="pick"><a class="btn" href="#replay" onclick="pi=0;go(0)">Open the solver replay ↗</a></div><p>Frontier first investigates whether the formula has enough recognizable mathematical structure to solve it using its restricted polynomial-time procedures.</p>
+<h2>Step 1 — Simplification</h2>
+<p>Frontier examines the formula for immediate deductions.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Procedure</th>
+<th>Actual finding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unit propagation</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Failed literals</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Common consequences</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Autarkies</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Variables removed through autarky</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>It discovers something special about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>22</mn></msub></semantics></math>.</p>
+<p>This variable occurs in exactly one clause.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>75</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>22</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></p>
+<p>It occurs positively and never negatively.</p>
+<p>Therefore, setting</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>22</mn></msub><mo>=</mo><mn>1</mn></mrow></menclose></semantics></math></p>
+<p>satisfies this entire clause without affecting any other clause.</p>
+<p>This is a simple example of an <strong>autarky</strong>, a partial assignment that satisfies every clause it touches.</p>
+<p>Frontier can safely remove the last clause.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Variables</td>
+<td>22</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Clauses</td>
+<td>75</td>
+<td>74</td>
+</tr>
+<tr class="odd">
+<td>Unrestricted candidate assignments</td>
+<td>4,194,304</td>
+<td>2,097,152</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Step 2 — Structural recognition</h2>
+<p>Frontier now investigates the remaining 74 clauses.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Recognition method</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2-SAT</td>
+<td>❌ Remaining clauses contain three literals</td>
+</tr>
+<tr class="even">
+<td>Binary coverage</td>
+<td>❌ Complete binary coverage unavailable</td>
+</tr>
+<tr class="odd">
+<td>Horn</td>
+<td>❌ Recognition declined</td>
+</tr>
+<tr class="even">
+<td>Dual-Horn</td>
+<td>❌ Recognition declined</td>
+</tr>
+<tr class="odd">
+<td>Renamable Horn</td>
+<td>❌ Recognition declined</td>
+</tr>
+<tr class="even">
+<td>Affine/XOR</td>
+<td>❌ Recognition declined</td>
+</tr>
+<tr class="odd">
+<td>Bounded elimination</td>
+<td>❌ Width limit exceeded</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last finding is particularly interesting.</p>
+<p>Frontier’s configured elimination width limit is</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mo>max</mo></msub><mo>=</mo><mn>10</mn></mrow></semantics></math></p>
+<p>During elimination, the implementation encountered a resolvent containing 11 literals.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mo>&gt;</mo><mn>10</mn></mrow></semantics></math></p>
+<p>Consequently, the elimination recognizer stopped.</p>
+<p>This establishes that the configured elimination procedure exceeded its bound on this execution. It does not establish that every possible elimination ordering would exceed that bound.</p>
+<h3>Frontier’s actual result</h3>
+<pre class="plaintext"><code>Status                   UNKNOWN
+Autarkies found          1
+Residual variables       21
+Residual clauses         74
+Successful recognizers   0</code></pre>
+<p>Frontier has successfully simplified part of the problem. It cannot certify the remaining component through its configured methods.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mtext mathvariant="normal">UNKNOWN</mtext></menclose></semantics></math></p>
+<p>This is exactly the behavior Frontier was designed to provide.</p>
+<div class="row endread"><a href="#read-11">← Previous lesson</a><a href="#read">Contents</a><a href="#read-13">Next lesson →</a></div></article><article id="lesson12" class="reading"><small>Part 2 · Lesson 13 of 17</small><h2>Unified-SCC, step by step</h2><div class="pick"><a class="btn" href="#replay" onclick="pi=1;go(0)">Open the solver replay ↗</a><a class=btn href="#deductions">Follow all 17 deductions ↗</a></div><div class=note>The recorded decisions are distinguished from a hand reconstruction of propagation. Several valid deduction orders are possible.</div><p>Unified-SCC begins by looking for certified 2-SAT structure.</p>
+<p>That certification declines.</p>
+<p>The general Unified engine then examines the formula for binary and algebraic relationships.</p>
+<p>Its actual execution trace reads</p>
+<pre class="plaintext"><code>Extracted 0 triple parity equations and 0 binary consequences.
+Single repair permits dial 22 = 1
+Split on dial 2 at depth 0
+Split on dial 16 at depth 1
+A trial produced a verified key.</code></pre>
+<p>Let’s unpack what happened mathematically.</p>
+<h2>Step 1 — Model repair</h2>
+<p>Unified discovers the same opportunity involving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>22</mn></msub></semantics></math>.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>22</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>However, the model-repair interpretation is particularly important.</p>
+<p>Suppose we have a satisfying assignment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi></semantics></math> in which</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>22</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p>Define a repair operation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi></semantics></math> that changes only this variable.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>=</mo><mn>22</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>A</mi><mi>i</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>≠</mo><mn>22</mn></mtd></mtr></mtable></mrow></mrow></semantics></math></p>
+<p>Because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>22</mn></msub></semantics></math> never occurs negatively, changing it to 1 cannot invalidate any existing satisfied clause.</p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>⟹</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>This establishes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo>SAT</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇔</mo><mo>SAT</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo>∧</mo><msub><mi>x</mi><mn>22</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></menclose></semantics></math></p>
+<h3>Here is the surprising part</h3>
+<p>Independent exhaustive enumeration found the following.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>Number of satisfying assignments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original formula</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>22</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>22</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>After model repair restriction</td>
+<td>13</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The solver safely excluded 12 valid solutions.</strong></p>
+<p>It preserved the existence of a solution while changing the solution count.</p>
+<p>This is a concrete demonstration of one of LockLab’s central research distinctions.</p>
+<ul>
+<li>Complete solution-set preservation is unnecessary for this decision.</li>
+<li>Model-count preservation is unnecessary.</li>
+<li>Satisfiability preservation is sufficient.</li>
+</ul>
+<p>Also notice that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>22</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math> was never logically forced. Twelve valid assignments contradict that claim.</p>
+<p>The repair establishes that the solver can safely commit to it.</p>
+<hr />
+<h2>Step 2 — First branch</h2>
+<p>After the repair, Unified chooses</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></menclose></semantics></math></p>
+<p>This is a search decision.</p>
+<p>Unlike the repair, it has not established that the alternative can safely be discarded.</p>
+<p>If the selected branch fails, the solver must retain the ability to explore the other branch.</p>
+<p>Consider some clauses containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub></semantics></math>.</p>
+<h3>Clause 7</h3>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>7</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>11</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>Substitute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math>.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>7</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>11</mn></msub><mo>∨</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>This simplifies to</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo>¬</mo><msub><mi>x</mi><mn>7</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>11</mn></msub></mrow></menclose></semantics></math></p>
+<h3>Clause 32</h3>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>13</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>16</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>becomes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>13</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>16</mn></msub></mrow></menclose></semantics></math></p>
+<h3>Clause 34</h3>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>2</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>12</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>19</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>becomes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo>¬</mo><msub><mi>x</mi><mn>12</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>19</mn></msub></mrow></menclose></semantics></math></p>
+<h3>Clause 41</h3>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>16</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>14</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>becomes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo>¬</mo><msub><mi>x</mi><mn>16</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>14</mn></msub></mrow></menclose></semantics></math></p>
+<p>A single decision has exposed several binary relationships that were previously embedded in three-literal clauses.</p>
+<p>Independent enumeration reveals that this branch contains 12 of the remaining 13 solutions.</p>
+<p>The solver did not know that count when making its decision.</p>
+<hr />
+<h2>Step 3 — Second branch</h2>
+<p>Unified next selects</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>16</mn></msub><mo>=</mo><mn>0</mn></mrow></menclose></semantics></math></p>
+<p>Recall the condition derived from Clause 32.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>13</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>16</mn></msub></mrow></semantics></math></p>
+<p>Substituting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>16</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math> gives</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>13</mn></msub><mo>∨</mo><mn>0</mn></mrow></semantics></math></p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>13</mn></msub><mo>=</mo><mn>1</mn></mrow></menclose></semantics></math></p>
+<p>This is a logically forced deduction within the current branch.</p>
+<p>We now have four assignments.</p>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Value</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>22</mn></msub></semantics></math></td>
+<td>1</td>
+<td>Model repair</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub></semantics></math></td>
+<td>1</td>
+<td>Branch decision</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>16</mn></msub></semantics></math></td>
+<td>0</td>
+<td>Branch decision</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>13</mn></msub></semantics></math></td>
+<td>1</td>
+<td>Logical propagation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Something extraordinary has happened.</p>
+<p>Independent enumeration shows that these restrictions leave <strong>exactly one satisfying assignment</strong>.</p>
+<p>The solver still needs to discover it.</p>
+<hr />
+<h2>Step 4 — A successful probe</h2>
+<p>Unified tests</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>4</mn></msub><mo>=</mo><mn>1</mn></mrow></menclose></semantics></math></p>
+<p>This activates a chain of logical deductions.</p>
+<p>The following is a hand reconstruction of a valid propagation sequence using the original clauses.</p>
+<h3>Deduction 1</h3>
+<p>Clause 62 is</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>4</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>17</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>13</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>Substitute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>4</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>13</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math>.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>∨</mo><msub><mi>x</mi><mn>17</mn></msub><mo>∨</mo><mn>0</mn></mrow></semantics></math></p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>17</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<h3>Deduction 2</h3>
+<p>Clause 18 is</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>16</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>17</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>5</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>Substitute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>16</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>17</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math>.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>∨</mo><mn>0</mn><mo>∨</mo><msub><mi>x</mi><mn>5</mn></msub></mrow></semantics></math></p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>5</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<h3>Deduction 3</h3>
+<p>Clause 33 is</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>21</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>4</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>5</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>21</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<h3>Deduction 4</h3>
+<p>Clause 30 is</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>16</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>9</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>21</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>9</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<h3>Deduction 5</h3>
+<p>Clause 50 is</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>16</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>3</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>21</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>The deductions continue until every variable is assigned.</p>
+<h3>The complete propagation sequence</h3>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Clause</th>
+<th>Forced assignment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>62</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>17</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>18</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>5</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>33</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>21</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>30</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>9</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>50</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>61</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>7</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>15</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>10</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>69</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>20</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>4</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>10</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>8</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>12</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>18</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>20</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>6</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>2</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>12</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>28</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>15</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>34</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>19</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>26</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>11</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>66</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>14</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>One successful probe permitted 17 further deductions in this reconstruction.</p>
+<h3>Unified-SCC’s successful path</h3>
+<div class="bookfigure flow" data-map="unifiedMap">
+
+</div>
+<p>The solution counts in this diagram come from independent enumeration.</p>
+<div class="row endread"><a href="#read-12">← Previous lesson</a><a href="#read">Contents</a><a href="#read-14">Next lesson →</a></div></article><article id="lesson13" class="reading"><small>Part 2 · Lesson 14 of 17</small><h2>Native-SCC, step by step</h2><div class="pick"><a class="btn" href="#replay" onclick="pi=2;go(0)">Open the solver replay ↗</a></div><div class=note>The Native trace summarizes the local diagnostic logging. The intermediate clause calculations explain its decisions.</div><p>Native-SCC takes a different route because its variable-ranking decisions differ on this example.</p>
+<p>The experiment added temporary diagnostic logging to a local copy of the Native engine to observe the actual choices.</p>
+<p>The successful execution followed this sequence.</p>
+<pre class="plaintext"><code>Single repair       x22 = 1
+Branch              x14 = 1
+Branch              x10 = 0
+Branch              x18 = 1
+Failed trial        x7  = 1
+Forced              x7  = 0
+Branch              x20 = 1
+Failed trial        x17 = 0
+Forced              x17 = 1
+Successful probe    x16 = 0
+Verified SAT</code></pre>
+<h2>Step 1 — Model repair</h2>
+<p>Just like Unified, Native establishes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>22</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>This leaves 13 satisfying assignments.</p>
+<h2>Step 2 — First branch</h2>
+<p>Native selects</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>14</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>Consider Clause 6.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>14</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>18</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>It becomes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>18</mn></msub></mrow></semantics></math></p>
+<p>The branch contains 12 satisfying assignments.</p>
+<h2>Step 3 — Second branch</h2>
+<p>Native selects</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>10</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p>Consider Clause 12.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>10</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>18</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>It becomes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>18</mn></msub></mrow></semantics></math></p>
+<p>Combined with the previous binary condition, this establishes</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>18</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>18</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></p>
+<p>These two variables must have opposite values.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>⊕</mo><msub><mi>x</mi><mn>18</mn></msub><mo>=</mo><mn>1</mn></mrow></menclose></semantics></math></p>
+<p>There are now eight satisfying assignments remaining in the selected branch.</p>
+<h2>Step 4 — Third branch</h2>
+<p>Native selects</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>18</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>The preceding relationship forces</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p>Now examine Clause 46.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>6</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>18</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></p>
+<p>Substitute the known values.</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>6</mn></msub><mo>∨</mo><mn>0</mn><mo>∨</mo><mn>0</mn></mrow></semantics></math></p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>6</mn></msub><mo>=</mo><mn>1</mn></mrow></menclose></semantics></math></p>
+<h2>Step 5 — Failed-literal probing</h2>
+<p>Native temporarily tests</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>7</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>Its propagation procedure produces a contradiction.</p>
+<p>Therefore, within the current branch,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>7</mn></msub><mo>=</mo><mn>0</mn></mrow></menclose></semantics></math></p>
+<p>This is called failed-literal probing.</p>
+<p>Mathematically, if the current conditions are represented by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi></semantics></math>, the solver has established</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>∧</mo><msub><mi>x</mi><mn>7</mn></msub><mo>⇒</mo><mi>⊥</mi></mrow></semantics></math></p>
+<p>Consequently,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>⇒</mo><mo>¬</mo><msub><mi>x</mi><mn>7</mn></msub></mrow></semantics></math></p>
+<p>The failed trial has supplied useful mathematical information.</p>
+<p>The solver can now commit to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>7</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math> without creating another main search split.</p>
+<h2>Step 6 — Fourth branch</h2>
+<p>Native selects</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>20</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p>
+<p>Five satisfying assignments remain within this branch.</p>
+<h2>Step 7 — Another failed trial</h2>
+<p>Native tests</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>17</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p>This again produces a contradiction.</p>
+<p>Therefore,</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>x</mi><mn>17</mn></msub><mo>=</mo><mn>1</mn></mrow></menclose></semantics></math></p>
+<h2>Step 8 — The successful probe</h2>
+<p>Native tests</p>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>16</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p>The engine produces a complete satisfying assignment and verifies it against the original formula.</p>
+<h3>Native-SCC’s successful path</h3>
+<div class="bookfigure flow" data-map="nativeMap">
+
+</div>
+<div class="row endread"><a href="#read-13">← Previous lesson</a><a href="#read">Contents</a><a href="#read-15">Next lesson →</a></div></article><article id="lesson14" class="reading"><small>Part 2 · Lesson 15 of 17</small><h2>Comparing the two paths</h2><div class="pick"><a class="btn" href="#architecture" onclick="">Open the diagrams ↗</a></div><p>This is perhaps the most fascinating part of the experiment.</p>
+<div class="wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Unified-SCC</th>
+<th>Native-SCC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Repair</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>22</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>22</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>First branch</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>14</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Second branch</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>16</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>10</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Third branch</td>
+<td>—</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>18</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Failed trial</td>
+<td>—</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>7</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Fourth branch</td>
+<td>—</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>20</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Failed trial</td>
+<td>—</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>17</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Successful probe</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>4</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>16</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Final assignment</td>
+<td><code>0111110110111110110111</code></td>
+<td><code>0111110110111110110111</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Despite selecting different variables, both solvers converged on the same satisfying assignment out of the 25 available.</p>
+<h2>The final key</h2>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Value</th>
+<th>Variable</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub></semantics></math></td>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>12</mn></msub></semantics></math></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub></semantics></math></td>
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>13</mn></msub></semantics></math></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub></semantics></math></td>
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>14</mn></msub></semantics></math></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>4</mn></msub></semantics></math></td>
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>15</mn></msub></semantics></math></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>5</mn></msub></semantics></math></td>
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>16</mn></msub></semantics></math></td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>6</mn></msub></semantics></math></td>
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>17</mn></msub></semantics></math></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>7</mn></msub></semantics></math></td>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>18</mn></msub></semantics></math></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>8</mn></msub></semantics></math></td>
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>19</mn></msub></semantics></math></td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>9</mn></msub></semantics></math></td>
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>20</mn></msub></semantics></math></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>10</mn></msub></semantics></math></td>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>21</mn></msub></semantics></math></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>11</mn></msub></semantics></math></td>
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>22</mn></msub></semantics></math></td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>75 out of 75 clauses satisfied.</strong></p>
+<div class="row endread"><a href="#read-14">← Previous lesson</a><a href="#read">Contents</a><a href="#read-16">Next lesson →</a></div></article><article id="lesson15" class="reading"><small>Part 2 · Lesson 16 of 17</small><h2>Repair, deduction and branching</h2><div class="pick"><a class="btn" href="#replay" onclick="">Open the solver replay ↗</a></div><div class=note>In these statements F denotes the formula under the current branch commitments.</div><p>This example illustrates four fundamentally different mathematical operations happening inside LockLab.</p>
+<div class="wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Example</th>
+<th>What has been established</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Model repair</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>22</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+<td>Existing solutions can be transformed to satisfy this restriction.</td>
+</tr>
+<tr class="even">
+<td><strong>Logical deduction</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>13</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+<td>Every solution under the current conditions must satisfy this value.</td>
+</tr>
+<tr class="odd">
+<td><strong>Failed-literal probing</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>7</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></td>
+<td>The opposite value produces a contradiction under current conditions.</td>
+</tr>
+<tr class="even">
+<td><strong>Branching</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></td>
+<td>The solver explores one possibility while retaining the alternative.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The differences matter mathematically.</p>
+<h3>Model repair</h3>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>SAT</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇔</mo><mo>SAT</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo>∧</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></p>
+<h3>Forced assignment</h3>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>⊨</mo><mi>x</mi></mrow></semantics></math></p>
+<h3>Failed-literal reasoning</h3>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>∧</mo><mo>¬</mo><mi>x</mi><mo>⊨</mo><mi>⊥</mi></mrow></semantics></math></p>
+<h3>Branching</h3>
+<p class="displayeq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>SAT</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>SAT</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo>∧</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∨</mo><mo>SAT</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo>∧</mo><mo>¬</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></p>
+<p>Here G is the formula under the current branch decisions. The first three operations can justify restricting the remaining search. Branching introduces alternative subproblems.</p>
+<div class="row endread"><a href="#read-15">← Previous lesson</a><a href="#read">Contents</a><a href="#read-17">Next lesson →</a></div></article><article id="lesson16" class="reading"><small>Part 2 · Lesson 17 of 17</small><h2>Lessons from the experiment</h2><div class="pick"><a class="btn" href="#evidence" onclick="">Open benchmark evidence ↗</a></div><p>I would highlight four findings.</p>
+<h3>① Frontier’s UNKNOWN is meaningful</h3>
+<p>Frontier encountered a formula outside the reach of its configured structural certification procedures.</p>
+<p>Both general solvers nevertheless solved it with shallow search.</p>
+<p>An <code>UNKNOWN</code> result does not establish computational hardness.</p>
+<h3>② Model repair genuinely changes the solution space</h3>
+<p>The original formula had 25 solutions.</p>
+<p>The repaired restriction retained 13.</p>
+<p>The existence of a solution was preserved even though <strong>48% of the original satisfying assignments were excluded.</strong></p>
+<p>This directly illustrates your research on satisfiability-preserving transformations.</p>
+<h3>③ Mathematical structure can emerge during search</h3>
+<p>The original formula yielded no initial triple parity equations or extracted binary consequences in Unified.</p>
+<p>After assignments were introduced, binary constraints and forced relationships became visible.</p>
+<p>The mathematical representation of the remaining problem changed as the solver progressed.</p>
+<h3>④ Both solvers avoided exhaustive enumeration</h3>
+<div class="wrap"><table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Total possible assignments</td>
+<td>4,194,304</td>
+</tr>
+<tr class="even">
+<td>Actual solutions</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Unified-SCC main search nodes</td>
+<td><strong>3</strong></td>
+</tr>
+<tr class="even">
+<td>Native-SCC main search nodes</td>
+<td><strong>5</strong></td>
+</tr>
+<tr class="odd">
+<td>Verified answers</td>
+<td><strong>2/2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The node counts exclude probing, repair validation, propagation and other internal work. They should not be interpreted as a direct runtime speedup over exhaustive enumeration.</p>
+<p>Likewise, the observed shallow search does not establish a polynomial-time guarantee for this family.</p>
+<hr />
+<p><strong>What I find most compelling about this example is that it brings together several strands of LockLab’s research in a single formula.</strong> Structural recognition, satisfiability preservation, model repair, implication discovery, failed-literal reasoning, branching and independent verification all have observable roles.</p>
+<div class="row endread"><a href="#read-16">← Previous lesson</a><a href="#read">Contents</a></div></article></section><footer class=row><a id=before></a><a id=after></a></footer></main>
+<script>
+const [F,models,fixtures]=[[[20, -17, 4], [-6, 7, 12], [-17, 9, 15], [-17, -20, -1], [-15, 5, 14], [-14, -1, -18], [-7, -11, -2], [13, -19, -16], [20, 6, 14], [-20, -4, 8], [-16, -5, 21], [1, 10, 18], [-6, -12, 4], [-14, -8, 11], [7, -5, -10], [-18, 20, 16], [-3, -13, 2], [16, -17, 5], [17, -9, -15], [-8, 10, 6], [4, -9, 5], [-4, 20, -8], [-7, 2, -5], [3, -15, -7], [6, -8, 4], [19, 10, 11], [7, 3, -6], [-8, 15, -3], [2, 18, -13], [16, 9, -21], [-1, -13, 4], [13, 16, -2], [21, -4, -5], [-2, -12, -19], [-7, -11, 1], [17, 2, -14], [12, -7, -1], [4, -8, -21], [9, -13, 20], [14, 10, 8], [-16, 14, -2], [8, 6, 1], [-20, 12, 11], [-10, 3, -20], [-10, -1, -7], [6, 1, -18], [-1, 11, 13], [-16, 18, 15], [-21, 18, 1], [16, 3, -21], [-12, 2, -14], [-7, -14, -19], [-7, 3, -11], [4, 10, 3], [17, 13, -3], [-20, 5, -11], [-16, -7, -1], [8, -19, 18], [-6, 15, -2], [6, 8, 2], [-7, -4, -21], [-4, 17, -13], [-11, -10, -14], [2, -10, 1], [-9, 14, -7], [19, 14, -4], [3, -11, -5], [9, -11, -10], [20, -9, -17], [-2, -19, 15], [2, 13, -21], [8, 12, 5], [18, 7, -16], [2, 18, 11], [22, 1, 2]], ["0111011001010111100000", "0111010001010111110000", "0111011001010111110000", "0111010000110111110000", "0111010001010111110010", "0111010000110111110010", "0111110000110111110010", "0111110110111110110110", "0111110100110111110110", "0111110110110111110110", "0111110100111111110110", "0111110110111111110110", "0111011001010111100001", "0111010001010111110001", "0111011001010111110001", "0111010000110111110001", "0001011100010000011101", "0111010001010111110011", "0111010000110111110011", "0111110000110111110011", "0111110110111110110111", "0111110100110111110111", "0111110110110111110111", "0111110100111111110111", "0111110110111111110111"], [[2, [[1, 2], [-1, 2], [1, -2]]], [2, [[1, 2], [-1, 2], [1, -2], [-1, -2]]], [3, [[1], [2], [-1, -2, 3]]], [3, [[1], [2], [-1, -2, 3], [-3]]], [3, [[-1], [-2], [1, 2, -3]]], [3, [[-1], [-2], [1, 2, -3], [3]]], [4, [[1, 2, 3], [-1, -3, -4], [-1], [-2]]], [4, [[1, 2, 3], [-1, -3, -4], [-1], [-2], [-3]]], [3, [[1, 2, 3], [1, 2, -3], [-1, 2, 3], [-1, 2, -3], [1, -2, 3], [1, -2, -3]]], [3, [[1, 2, 3], [1, 2, -3], [-1, 2, 3], [-1, 2, -3], [1, -2, 3], [1, -2, -3], [-1, -2, 3], [-1, -2, -3]]], [4, [[1, 2, -3], [1, -2, 3], [-1, 2, 3], [-1, -2, -3], [1, 2, 4], [1, -2, -4], [-1, 2, -4], [-1, -2, 4], [3, 4], [-3, -4]]], [4, [[1, 2, -3], [1, -2, 3], [-1, 2, 3], [-1, -2, -3], [1, 2, 4], [1, -2, -4], [-1, 2, -4], [-1, -2, 4], [3, -4], [-3, 4]]], [3, [[1, 2, -3], [1, -2, 3], [1, -2, -3], [-1, 2, 3], [-1, 2, -3], [-1, -2, 3], [-1, -2, -3]]], [3, [[1, 2, 3], [1, 2, -3], [1, -2, 3], [1, -2, -3], [-1, 2, 3], [-1, 2, -3], [-1, -2, 3], [-1, -2, -3]]]]]
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).innerHTML=s, join=a=>a.join(''), names=['First steps','Architecture','14 examples','Solver replay','17 deductions','Clause inspector','Evidence & code','Full walkthroughs'],pages=[...document.querySelectorAll('section')].map(s=>s.id)
+put('nav',join(names.map((n,i)=>'<a href="#'+pages[i]+'">0'+(i+1)+'　'+n+'</a>')))
+function route(){let hash=location.hash.slice(1),num=Number(hash.split('-')[1]),reading=hash.startsWith('read-')&&Number.isInteger(num)&&num>=1&&num<=17;let i=Math.max(0,pages.indexOf(reading?'read':hash));$('readingbar').hidden=!reading;$('indexpane').hidden=reading;lessons.forEach((el,j)=>el.hidden=j+1!==num);if(reading)$('jumpLesson').value=num;pages.forEach((p,j)=>{$(p).classList.toggle('live',i==j);$('nav').children[j].classList.toggle('active',i==j)});put('chap','0'+(i+1)+' / 08　'+names[i]);for(let [id,k] of [['before',i-1],['after',i+1]]){$(id).href='#'+pages[k];put(id,names[k]?(k<i?'← ':'')+names[k]+(k>i?' →':''):'')}$('nav').scrollLeft=$('nav').children[i].offsetLeft-15;window.scrollTo(0,0)}
+onhashchange=route
+const sub=i=>String(i).split('').map(v=>'₀₁₂₃₄₅₆₇₈₉'[v]).join(''),x=i=>'x'+sub(Math.abs(i)),lit=i=>(i<0?'¬':'')+x(i),cl=c=>'('+c.map(lit).join(' ∨ ')+')',hit=(i,b)=>b[Math.abs(i)-1]==(i>0?'1':'0'),pass=(c,b)=>c.some(i=>hit(i,b)),flip=(s,i)=>s.slice(0,i)+(s[i]=='0'?1:0)+s.slice(i+1)
+function bits(id,s,fn){put(id,join([...s].map((b,i)=>'<button aria-pressed="'+(b==1)+'" class="'+(b==1?'on':'')+'" onclick="'+fn+'('+i+')">'+x(i+1)+'<b>'+b+'</b></button>')))}
+function table(id,rows){put(id,'<div class=wrap><table>'+join(rows.map((r,i)=>'<tr>'+join(r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>'))+'</tr>'))+'</table></div>')}
+function rows(f,b){return join(f.map((c,i)=>'<div class="cl '+(pass(c,b)?'ok':'bad')+'">'+(pass(c,b)?'✓ ':'× ')+cl(c)+'</div>'))}
+let lockBits='000'
+function toggleLock(i){lockBits=flip(lockBits,i);lock()}
+function lock(){let f=fixtures[8][1],n=f.filter(c=>pass(c,lockBits)).length;bits('lock',lockBits,'toggleLock');put('score',n==6?'Unlocked!':n+' / 6 true');put('conditions',join(f.map(c=>'<div style="color:'+(pass(c,lockBits)?'#84efdd':'#ffb3b7')+'">'+(pass(c,lockBits)?'✓ ':'× ')+cl(c)+'</div>')))}
+function space(){let n=+$('size').value;put('space',(2n**BigInt(n)).toLocaleString('en-US'));put('power',n+' switches give 2<sup>'+n+'</sup> possible keys. Each additional switch doubles the count.')}
+put('sizes',join([4,10,20,22,50,100,256].map(n=>'<button onclick="sizeSet('+n+')">'+n+'</button>')))
+function sizeSet(n){$('size').value=n;space()}
+table('legend',[['Symbol','Meaning'],['x₁ / ¬x₁','Switch 1 is on / off'],['∨  OR','At least one input is true'],['∧  AND','Every input is true'],['⊕  XOR','An odd number of inputs are true'],['⇒ / ⇔','Implies / equivalent to']])
+const node=(s,c='')=>'<div class="node '+c+'">'+s+'</div>',arr='<span class=arrow>↓</span>',fork=(a,b)=>'<div class=grid><div>'+a+'</div><div>'+b+'</div></div>'
+const colors={ink:'#163246',teal:'#087f78',red:'#a12c46',violet:'#67397c',blue:'#20558a',gold:'#925a0e',light:'#edf3f8'}
+function chart(id,w,h,title,body){
+return '<svg class="map" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'"><defs><marker id="'+id+'end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#526f80"/></marker></defs>'+body+'</svg>'}
+function wire(id,d){return '<path d="'+d+'" fill="none" stroke="#526f80" stroke-width="2" stroke-linejoin="round" marker-end="url(#'+id+'end)"/>'}
+function titleAt(x,y,t){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#425867" font-size="14" font-weight="650">'+t+'</text>'}
+function box(x,y,w,h,t,c='light',diamond=false){
+let r=w/2,q=h/2
+return '<g transform="translate('+x+' '+y+')">'+(diamond?'<polygon points="0,-'+q+' '+r+',0 0,'+q+' -'+r+',0"':'<rect x="-'+r+'" y="-'+q+'" width="'+w+'" height="'+h+'" rx="10"')+' fill="'+colors[c]+'" stroke="'+(c=='light'?'#94adbf':colors[c])+'"/>'+join(t.split('|').map((s,i)=>'<text text-anchor="middle" y="'+(5+(i-(t.split('|').length-1)/2)*19)+'" font-size="15" font-weight="600" fill="'+(c=='light'?'#183c50':'white')+'">'+s+'</text>'))+'</g>'}
+function architectureMaps(){
+let a=d=>wire('fr',d),b=d=>wire('gn',d)
+put('front',chart('fr',430,630,'Frontier decision flow',a('M215 61V98')+a('M215 156V198')+a('M116 246H81V538')+a('M215 294V332')+a('M215 388V421')+a('M215 511V522H105V538')+a('M325 466H351V538')+
+titleAt(57,268,'Yes')+titleAt(239,318,'No')+titleAt(172,516,'Yes')+titleAt(377,485,'No')+
+box(215,36,238,50,'Input Boolean formula','ink')+box(215,127,276,58,'Simplification and|propagation')+box(215,246,198,96,'Already|decided?','light',true)+box(215,360,250,56,'Structural recognition')+box(215,466,220,90,'Recognized|and decided?','light',true)+box(105,575,202,74,'Checkable SAT or|UNSAT answer','teal')+box(351,575,146,74,'UNKNOWN','gold')))
+put('general',chart('gn',430,737,'SCC decision and fallback search loop',b('M205 56V85')+b('M205 135V161')+b('M114 204H68V278')+b('M205 247V278')+b('M257 330V365')+b('M257 427V462')+b('M257 524V552')+b('M257 638V678')+b('M68 330V703H160')+b('M346 595H365V647')+b('M423 676H427V493H386')+
+titleAt(64,194,'Yes')+titleAt(229,266,'No')+titleAt(235,661,'Yes')+titleAt(385,621,'No')+
+box(205,31,211,50,'Input formula','ink')+box(205,110,285,50,'Binary coverage certification')+box(205,204,182,86,'Certified?','light',true)+box(68,304,122,52,'SCC|decision','teal')+box(257,304,216,52,'Original solving engine')+box(257,396,258,62,'Extract logical and|algebraic relationships')+box(257,493,258,62,'Propagation and|algebraic reduction')+box(257,595,178,86,'Decided?','light',true)+box(233,703,146,50,'SAT or UNSAT','teal')+box(366,676,114,58,'Probe, repair|or branch','gold')))
+}
+function implications(u){
+let id=u?'contra':'agree',w=d=>wire(id,d)
+if(u)return chart(id,360,205,'Contradiction cycle from x to y to not x to not y and back to x',w('M83 46H275')+w('M306 71V134')+w('M277 159H85')+w('M54 134V71')+box(54,46,58,50,'x','red')+box(306,46,58,50,'y','violet')+box(306,159,58,50,'¬x','red')+box(54,159,58,50,'¬y','violet'))
+return chart(id,360,205,'Two strongly connected pairs with one-way implications from negatives to positives',w('M83 38H275')+w('M277 55H85')+w('M83 151H275')+w('M277 168H85')+w('M54 134V71')+w('M306 134V71')+box(54,46,58,50,'y','teal')+box(306,46,58,50,'x','teal')+box(54,159,58,50,'¬x','violet')+box(306,159,58,50,'¬y','violet'))
+}
+const diagramPaths=[
+[['22 variables · 75 clauses|25 satisfying assignments','ink',0],['Model repair|x₂₂ = 1','violet',1],['13 satisfying assignments','light',1],['Branch on x₂ = 1','gold',2],['12 satisfying assignments','light',2],['Branch on x₁₆ = 0','gold',3],['Forced x₁₃ = 1|1 satisfying assignment','light',3],['Probe x₄ = 1','blue',4],['17 further deductions','light',4],['SAT · All 75 clauses verified','teal',5]],
+[['25 satisfying assignments','ink',0],['Repair x₂₂ = 1|13 remain','violet',1],['Branch x₁₄ = 1|12 remain','gold',2],['Branch x₁₀ = 0|8 remain','gold',3],['Branch x₁₈ = 1|8 remain','gold',4],['Trial x₇ = 1','blue',5],['Contradiction|Force x₇ = 0','red',5],['Branch x₂₀ = 1|5 remain','gold',6],['Trial x₁₇ = 0','blue',7],['Contradiction|Force x₁₇ = 1','red',7],['Probe x₁₆ = 0','blue',8],['SAT · Verified assignment','teal',9]]]
+function drawSteps(i,active=false){return join(diagramPaths[i-1].map(([v,c,j],k)=>(k?'<div class="down" aria-hidden="true">↓</div>':'')+'<button class="stage '+(active&&si==j?'chosen':'')+'" style="background:'+colors[c]+';color:'+(c=='light'?'#17364a':'white')+'" onclick="jump('+i+','+j+')">'+v.replace('|','<br>')+'</button>'))}
+function jump(i,j){pi=i;go(j);location.hash='replay';window.scrollTo(0,0)}
+architectureMaps()
+put('goodGraph',implications(false));put('badGraph',implications(true));put('unifiedMap',drawSteps(1));put('nativeMap',drawSteps(2))
+table('ops',[['Mechanism','Purpose'],['Unit propagation','Satisfy the sole remaining literal of a clause.'],['Binary consequences','Expose implications between two literals.'],['Signed links','Identify variables that agree or disagree.'],['Parity and elimination','Combine XOR equations to derive values or a conflict.'],['Probing','Test a value. A contradiction rules it out locally.'],['Common implications','Retain deductions reached under both values.'],['Repair','Prove that solutions can be transformed before committing.'],['Branching','Search one alternative and retain the other if needed.']])
+const methods=['2-SAT','Horn','Dual-Horn','Renamable Horn','Binary coverage','Affine / XOR','Bounded elimination'],math=['Implication graph and strongly connected components','Forward chaining with at most one positive literal per clause','Complement variables and apply Horn reasoning','Find consistent variable flips via 2-SAT, then solve Horn','Certify equivalence to recovered 2-CNF','Recognize complete parity blocks and eliminate over GF(2)','Davis–Putnam resolution within width, growth and work bounds']
+table('methods',[['Method','Procedure','Decisions'],...methods.map((m,i)=>['<a href="#examples" onclick="choose('+i+')">'+m+'</a>',math[i],'SAT / UNSAT'])])
+put('method',join(methods.map((s,i)=>'<option value='+i+'>'+s+'</option>')))
+let mode=0,exbits=''
+function choose(i){$('method').value=i;variant(0)}
+function variant(v){mode=v;example()}
+function graph(u){let pts=[[64,48],[296,48],[64,175],[296,175]],edges=[[0,1],[1,0],[2,3],[3,2],[2,1],[3,0]];if(u)edges.push([0,3],[1,2])
+return '<svg viewBox="0 0 360 222" role="img" aria-label="Implication graph. '+(u?'All literals are mutually reachable':'The positive pair and negative pair form separate components')+'"><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#50687b"/></marker></defs>'+join(edges.map(([a,b])=>{let [h,k]=pts[a],[l,m]=pts[b],d=Math.hypot(l-h,m-k),p=(l-h)/d,q=(m-k)/d;return '<line x1="'+(h+31*p-7*q)+'" y1="'+(k+31*q+7*p)+'" x2="'+(l-33*p-7*q)+'" y2="'+(m-33*q+7*p)+'" stroke="#50687b" stroke-width="2" marker-end="url(#tip)"/>'}))+join(pts.map(([h,k],i)=>'<circle cx="'+h+'" cy="'+k+'" r="30" fill="'+(u?'#9a3342':i<2?'#006c65':'#60417c')+'"/><text x="'+h+'" y="'+(k+6)+'" fill="white" text-anchor="middle">'+['x₁','x₂','¬x₁','¬x₂'][i]+'</text>'))+'</svg>'}
+function example(){let i=+$('method').value,[n,f]=fixtures[2*i+mode];exbits='0'.repeat(n);let lesson=[2+mode,6,6,6,2+mode,4+mode,6][i];$('exampleRead').href='#read-'+lesson;put('exampleRead',([1,4,5].includes(i)?'Read the full derivation':'Read the related solver overview')+' →');$('sat').className=mode?'':'on';$('unsat').className=mode?'on':'';put('fixture',n+' variables · '+f.length+' clauses');let s='',t=''
+if(i==0||i==4){s=(i==4?'Each pair (a ∨ b ∨ x₃) ∧ (a ∨ b ∨ ¬x₃) reduces to a ∨ b. If a and b are both false, x₃ must be both true and false. Here every clause is covered. ':'')+'Each a ∨ b gives ¬a ⇒ b and ¬b ⇒ a. In a strongly connected component every vertex can reach every other.'+graph(mode)+(mode?'The extra ¬x₁ ∨ ¬x₂ creates the cycle x₁ → x₂ → ¬x₁ → ¬x₂ → x₁. A variable and its negation in one component prove UNSAT.':'x₁ and x₂ must agree. The first clause rules out 00, leaving 11.'+(i==4?' Either x₃ works.':''));t='<div class=note>Graph shown for the sufficient binary subset on x₁ and x₂. The full binary-coverage run reported '+(mode?'one component.':'four components including the two free x₃ literals.')+' Graph processing takes linear time in vertices plus edges after binary certification.</div>'}
+if(i==1)s='Start with the facts x₁ = x₂ = 1. Clause 3 says x₁ ∧ x₂ ⇒ x₃. Forward chaining forces x₃ = 1. '+(mode?'The added ¬x₃ contradicts that conclusion.':'All clauses now hold for 111.')
+if(i==2)s='Complement all variables to obtain a Horn problem. In the original notation x₁ = x₂ = 0 leaves ¬x₃ in clause 3. '+(mode?'The added x₃ is impossible.':'The resulting key is 000.')
+if(i==3)s='Complement x₁ and x₂. The first two clauses now have at most one positive literal each. In the original formula ¬x₁ and ¬x₂ force x₃ through clause 1. '+(mode?'The added ¬x₃ contradicts that fact.':'Either value of x₄ works.')
+if(i==5){s='The first four clauses forbid 001, 010, 100 and 111 on the first triple. All have odd parity. The next four require odd parity on x₁, x₂, x₄.<div class=math>x₁ ⊕ x₂ ⊕ x₃ = 0<br>x₁ ⊕ x₂ ⊕ x₄ = 1<br>x₃ ⊕ x₄ = '+(1-mode)+'</div>Adding rows 1 and 2 cancels repeated terms because 1 ⊕ 1 = 0. This gives x₃ ⊕ x₄ = 1. '+(mode?'Row 3 now gives the contradiction 0 = 1.':'Row 3 agrees. Choose x₁ = x₂ = 0 to obtain 0001.');t='<details open><summary>Gaussian elimination over the binary field</summary><pre>1 1 1 0 | 0\n1 1 0 1 | 1\n0 0 1 1 | '+(1-mode)+'\n\nR₁ ⊕ R₂ ⊕ R₃\n0 0 0 0 | '+mode+'</pre>Both SCC checkers declined the full binary reduction. Each fallback extracted two triple equations and joined the binary pair. '+(mode?'Elimination produced one algebraic conflict.':'Algebra produced a complete checked key.')+'</details>'}
+if(i==6)s='Resolve clauses of the form (A ∨ x) and (B ∨ ¬x) to obtain A ∨ B. Eliminate a variable by retaining all required resolvents, then reconstruct a model in reverse if consistent. '+(mode?'All eight triples occur. Pairing on x₃ produces four binary clauses. Eliminating x₂ gives x₁ and ¬x₁, then the empty clause.':'Each clause forbids a different triple. The single missing clause would forbid 000, so 000 survives.')
+put('lesson','<h3>'+methods[i]+'</h3>'+s);put('more',t);paint()}
+function exflip(i){exbits=flip(exbits,i);paint()}
+function paint(){let [n,f]=fixtures[2*+$('method').value+mode],v=[];bits('switches',exbits,'exflip');put('smallrows',rows(f,exbits));put('smallscore',f.every(c=>pass(c,exbits))?'✓ This key satisfies the formula.':'This key fails at least one clause.');put('truth',join(Array.from({length:2**n},(_,i)=>{let b=i.toString(2).padStart(n,'0'),ok=f.every(c=>pass(c,b));if(ok)v.push(b);return '<button class="'+(b==exbits?'current ':'')+(ok?'ok':'bad')+'" onclick="exbits=this.dataset.bits;paint()" data-bits="'+b+'">'+b+(ok?' ✓':' ×')+'</button>'})));put('valid',v.length?'SAT · '+v.length+' working keys — '+v.join(', '):'UNSAT · Every possible key fails.')}
+table('six',[['Fixture','Unified','Native','Frontier'],...['Binary coverage','Affine','Horn'].flatMap((s,i)=>[[''+s+' SAT',...Array(3).fill(['110','0001','111'][i])],[s+' UNSAT',...Array(3).fill('UNSAT')]])])
+const start=['Input','75 original clauses','No unit clause forces an initial value. Only 25 of 4,194,304 keys work, about 0.000596%.',[]],repair=['Repair','x₂₂ = 1','The only occurrence of x₂₂ is positive in clause 75. Setting it true leaves the first 74 clauses intact.',[22]],done=['Verified','75 of 75 clauses pass','The solver checks its complete key against the original formula. Open the clause inspector to flip any bit.',[]],witness='0111110110111110110111'
+const paths=[[start,repair,['Recognition','21 variables · 74 clauses','No units, failed literals or common consequences were found. The remaining component is outside the accepted binary, Horn, renamable, dual-Horn and affine tests.',[]],['Bound','Width 11 exceeds 10','A resolvent reached 11 literals under this elimination ordering. The configured limit is 10. Another ordering could behave differently.',[]],['UNKNOWN','Frontier stops','One component remains undecided. Thirteen solutions still exist after the autarky. That count comes from our separate check.',[]]],
+[start,repair,['Branch','x₂ = 1','Clauses 7, 32, 34 and 41 become (¬x₇ ∨ ¬x₁₁), (x₁₃ ∨ x₁₆), (¬x₁₂ ∨ ¬x₁₉) and (¬x₁₆ ∨ x₁₄). The alternative x₂ = 0 remains available.',[2]],['Branch','x₁₆ = 0','Clause 32 now forces x₁₃ = 1. Just one satisfying key remains in this branch, although most switches are still unset.',[-16,13]],['Probe','x₄ = 1','Clause 62 forces x₁₇. A chain of 17 deductions completes the key. See the next chapter for each clause.',[4]],done],
+[start,repair,['Branch','x₁₄ = 1','Clause 6 becomes ¬x₁ ∨ ¬x₁₈. At least one must be off.',[14]],['Branch','x₁₀ = 0','Clause 12 becomes x₁ ∨ x₁₈. Together these two conditions mean x₁ ⊕ x₁₈ = 1.',[-10]],['Branch','x₁₈ = 1','Clause 6 forces x₁ = 0. Clause 46 then forces x₆ = 1. All eight compatible models already have x₁₈ on.',[18,-1,6]],['Failed trial','x₇ = 1 fails','Propagation finds a contradiction. Under these decisions x₇ must be 0. This deduction uses no new main search split.',[-7]],['Branch','x₂₀ = 1','This choice leaves five compatible keys. The solver can return to the other branch if necessary.',[20]],['Failed trial','x₁₇ = 0 fails','The temporary setting leads to a contradiction. Commit to x₁₇ = 1 within this branch.',[17]],['Probe','x₁₆ = 0','The probe produces a complete key. Only one of the five compatible keys has x₁₆ off.',[-16]],done]]
+const labels=['Frontier','Unified-SCC','Native-SCC'];let pi=1,si=0
+function step(d){go(si+d)}
+function go(k){$('replayRead').href='#read-'+(pi+12);put('replayRead','Read the '+labels[pi]+' walkthrough →');let p=paths[pi];si=Math.max(0,Math.min(p.length-1,k));let [a,b,c]=p[si],fixed=p.slice(0,si+1).flatMap(r=>r[3]),left=models.filter(s=>fixed.every(i=>hit(i,s)))
+put('paths',join(labels.map((v,i)=>'<button class="'+(pi==i?'on':'')+'" onclick="pi='+i+';go(0)">'+v+'</button>')))
+put('steps',join(p.map((r,i)=>'<button class="'+(si==i?'on':'')+'" onclick="go('+i+')">'+(i+1)+'</button>')))
+put('phase',labels[pi]+' · '+a+' · '+(si+1)+' / '+p.length);put('action',b);put('reason',c);put('remain',left.length+' / 25');$('fill').style.width=left.length*4+'%';put('assign',a=='Verified'?witness:fixed.map(i=>x(i)+' = '+Number(i>0)).join(' · ')||'No commitments yet');put('hint',a=='Verified'?'<a style="color:#8aeee1" href="#inspect" onclick="loadKey(witness)">Verify the key →</a>':'Selected assignments along this path. Counts include every compatible complete key.');$('prev').disabled=!si;$('next').disabled=si==p.length-1
+put('path',pi?drawSteps(pi,true):join(p.map(([t,v],i)=>(i?arr:'')+'<button style="width:100%" class="'+(i==si?'on':t=='Branch'?'amber':t=='Repair'?'purple':'')+'" onclick="jump(0,'+i+')">'+t+' · '+v+'</button>')))
+put('keys',join(left.map(s=>'<button data-key="'+s+'" onclick="loadKey(this.dataset.key);location.hash=\'inspect\'">'+s+'</button>')))}
+let partner=0
+function pair(){let s=models.filter(k=>k.endsWith('0'))[partner];put('pair','<small>Repair pair '+(partner+1)+' / 12</small><div class=math>'+s.slice(0,-1)+'<b class=bad>0</b><br>↓ Change only x₂₂<br>'+s.slice(0,-1)+'<b class=ok>1</b></div>Both keys pass all clauses. <button onclick="partner=(partner+1)%12;pair()">Next pair →</button>')}
+table('moves',[['Move','Justification','Example'],['Repair','Every solution can be mapped to one satisfying the restriction.','x₂₂ = 1'],['Deduction','Every solution in this branch has the value.','x₁₃ = 1'],['Failed probe','G ∧ x₇ gives a contradiction, so G implies ¬x₇.','Native, x₇ = 0'],['Branch','SAT(G) ⇔ SAT(G ∧ x) or SAT(G ∧ ¬x).','Unified, x₂ = 1']])
+table('results',[['Metric',...labels],['Result','UNKNOWN','SAT','SAT'],['Repair','1 autarky',1,1],['Main nodes','—',3,5],['Main splits','—',2,4],['Probes in general engine','—',50,51],['Failed trials','—',0,2],['Repair proof checks','—',20,20],['Repair proof splits','—',4,4],['Max depth','—',2,4],['Verified assignment','—','75 / 75','75 / 75']])
+const seq=[62,18,33,30,50,61,15,69,4,10,12,20,2,28,34,26,66];let di=0
+function ded(k){di=k;$('dslider').value=k;$('db').disabled=!k;$('dn').disabled=k==17;put('dcount',k+' / 17 deductions · '+(k+5)+' / 22 switches assigned');let s=[22,2,-16,13,4],r=[['Step','Clause','Original','Forced']];put('dex','<div class=math>x₂₂ = 1 · x₂ = 1 · x₁₆ = 0 · x₁₃ = 1 · x₄ = 1</div>Begin with clause 62.')
+for(let j=0;j<17;j++){let id=seq[j],c=F[id-1],a=c.filter(i=>!s.includes(-i));if(a.length!=1||s.includes(a[0]))throw Error('Invalid step');let v=a[0],out=x(v)+' = '+Number(v>0);if(j==k-1)put('dex','Clause '+id+'<div class=math>'+cl(c)+'<br>→ '+c.map(i=>i==v?lit(i):'0').join(' ∨ ')+'<br>→ '+out+'</div>');s.push(v);r.push([j+1,id,cl(c),j<k?out:'—'])}
+if(k==17){if(!s.every(i=>hit(i,witness)))throw Error('key');$('dex').innerHTML+='<b class=ok>Complete key · '+witness+'</b>'}table('dtable',r)}
+let word=witness
+function loadKey(s){word=s;$('filter').selectedIndex=0;$('variable').value=0;inspect()}
+function change(i){word=flip(word,i);inspect()}
+for(let i=1;i<=22;i++)$('variable').add(new Option(x(i),i))
+function inspect(){let a=$('filter').selectedIndex,v=+$('variable').value;bits('bigbits',word,'change');put('word',word);let n=F.filter(c=>pass(c,word)).length;put('total',n+' / 75 pass · '+(n==75?'SAT witness':'Key fails'));put('clauses',join(F.map((c,j)=>{let b=pass(c,word);return (v&&!c.some(i=>Math.abs(i)==v))||(a==1&&b)||(a==2&&!b)?'':'<div class="cl '+(b?'ok':'bad')+'"><span>'+(b?'✓':'×')+' '+(j+1)+'</span>'+cl(c)+' → '+c.map(i=>+hit(i,word)).join(' ∨ ')+'</div>'}))||'No clauses match the selected filters.')}
+$('raw').textContent='p cnf 22 75\n'+F.map(c=>c.join(' ')+' 0\n').join('')
+function downloadCNF(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('raw').textContent],{type:'text/plain'}));a.download='LockLab-22-75.cnf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function recount(){let i=0,keys=[],masks=F.map(c=>c.reduce(([p,q],l)=>l>0?[p|1<<(l-1),q]:[p,q|1<<(-l-1)],[0,0]));$('countbtn').disabled=true
+function batch(){let end=i+65536;outer:for(;i<end;i++){for(let j=0;j<75;j++)if(!(i&masks[j][0])&&!(~i&masks[j][1]))continue outer;keys.push(i.toString(2).padStart(22,'0').split('').reverse().join(''))}
+put('countout',i.toLocaleString('en-US')+' tested · '+keys.length+' solutions');if(i<4194304)setTimeout(batch,1);else{$('countbtn').disabled=false;$('countout').textContent+=keys.slice().sort().join()==models.slice().sort().join()?' · Exact set verified ✓':' · Mismatch'}}batch()}
+table('bench',[['Solver','Checked SAT','Proof-backed UNSAT','Answered','Skipped'],['Unified-SCC','1,402','1,159','2,561',294],['Native-SCC','1,534','1,308','2,842',13],['Calls','2,936','2,467','5,403',307]])
+put('refs',join([['Project overview',''],['SCC engines','solvers/scc'],['Frontier research and benchmark tables','solvers/frontier'],['14 fixtures and verification scripts','solvers/frontier/worked-examples'],['Consolidated evidence','solvers/frontier/consolidated'],['Final six records','solvers/frontier/completion']].map(([a,b])=>'<p><a href="https://github.com/helenristov/pnp-lab/tree/main/'+b+'">'+a+' ↗</a></p>')))
+const lessons=[...document.querySelectorAll('.reading')]
+document.querySelectorAll('.bookfigure').forEach(el=>{let id=el.dataset.map;el.innerHTML=$(id).innerHTML.replaceAll(id==='front'?'frend':id==='general'?'gnend':id==='goodGraph'?'agreeend':'contraend','reader'+id)})
+lessons.forEach((el,j)=>{let no=j+1,title=el.querySelector('h2').textContent;let link=document.createElement('a');link.href='#read-'+no;link.textContent=String(no).padStart(2,'0')+'　'+title;$('toc'+(j<9?1:2)).append(link);$('jumpLesson').add(new Option(no+' / 17   '+title,no))})
+function filterLessons(){let q=$('lookup').value.trim().toLowerCase(),n=0;document.querySelectorAll('#toc a').forEach((a,i)=>{a.hidden=!lessons[i].textContent.toLowerCase().includes(q);n+=Number(!a.hidden)});put('foundtext',!q?'':n+' matching lesson'+(n==1?'':'s'))}
+lock();space();choose(4);go(0);pair();ded(0);inspect();route()
+</script></html>
