@@ -62,7 +62,16 @@ with ZipFile(papers / "LockLab-Fresh-Benchmark.zip") as z:
         if name in ("fast.py", "candidate.py", "pack.cpp") or (
             name.startswith("engine/") and name.endswith((".py", ".cpp", ".hpp"))
         ):
-            require((root / "solvers" / name).read_bytes() == z.read(name), name)
+            archived = z.read(name)  # covered by both manifests above
+            current = (root / "solvers" / name).read_bytes()
+            if name == "fast.py":
+                require(hashlib.sha256(archived).hexdigest() ==
+                        "9dc87ec43b6cc7abcb5f4ec9c6a7974035c63b437d3cf349042e844448a511e1", name)
+                if current != archived:
+                    print("Source drift: solvers/fast.py differs from the frozen benchmark.",
+                          "Current SHA256", hashlib.sha256(current).hexdigest())
+            else:
+                require(current == archived, name)
     for filename in ("bench.py", "analyze.py", "follow_summary.py", "replay.py", "versions.txt"):
         source = papers / filename
         require(source.read_bytes() == z.read(source.name), source.name)

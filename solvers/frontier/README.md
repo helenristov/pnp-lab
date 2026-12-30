@@ -28,6 +28,16 @@ The original comparison matched 216 Native-SCC and 67 Unified-SCC UNSAT answers 
   every 20 variables. On hidden Horn, XOR and banded formulas its time grew
   close to linearly.
 
+## Matching archived and current inputs
+
+The ordered JSON encoding of `[n, clauses]` with compact separators is hashed with SHA-256.
+The digest column in `results/runs.csv` was added retrospectively after replaying all
+2,855 records and checking all decided cases. The original timing fields are unchanged.
+These hashes bind future comparisons to this reconstruction. They cannot establish
+what bytes a historical run read. Regenerate older, digest-free ledgers with
+`python3 solvers/frontier/measure.py` before using them with the flagship runner.
+The join assumes a trusted results file. A digest alone does not authenticate a verdict.
+
 ## How answers were checked
 
 * **SAT ("here is a solution"):** the returned assignment is checked against
@@ -50,8 +60,7 @@ The original comparison matched 216 Native-SCC and 67 Unified-SCC UNSAT answers 
   the other the equations add up to `0 = 1`.
 * **Mixed** (80). The same kind of parity equations plus `7n/4` random
   3-clauses, which hide the parity structure.
-* **Repository CNF files** (130). Every `.cnf` file in the repository outside
-  `archive/`, from the research notes and experiments.
+* **Repository CNF files** (130). Of 132 non-archive CNFs, the loader admits 130. Both rank-10 inputs have 3,102 variables and exceed the 2,000-variable limit.
 
 **New families added for these tests**
 
@@ -123,8 +132,7 @@ literals. Per-formula data: [flagships.csv](results/flagships.csv).
 
 * **Correct wherever checkable.** Over 2,842 Native-SCC answers and 2,561
   Unified-SCC answers, none was shown wrong.
-* **Fast at these sizes.** Every family was answered well within the time
-  limit, including random 3-SAT at the 4.26 threshold.
+* **Fast at these sizes.** Returned answers were within the time limit, including random 3-SAT at ratio 4.26. Both flagships skipped all five long-clause pigeonhole records.
 * **Not evidence of polynomial time on its own.** This table runs each family
   at one size. The scaling test below measures growth.
 * **Follow-up completed.** Paper 11 covered 1,026 records including an alias. Three checkers accepted 63 new refutations covering the remaining 66 records. [Proof archive and replay](consolidated/)

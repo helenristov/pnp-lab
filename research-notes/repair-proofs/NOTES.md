@@ -319,7 +319,7 @@ the root, as released. Its node counts on pigeonhole (h = 5–7: 125, 765,
 **Tests against brute force.** 5,000 random formulas with up to 12
 variables, mixing 1-, 2- and 3-clauses, plus pigeonhole h = 2–7:
 
-* every answer matched brute force; every SAT key satisfied the formula;
+* all 5,000 random answers matched brute force and six pigeonhole answers matched preset UNSAT labels; every SAT key satisfied the formula;
 * all 2,538 UNSAT proofs passed the checker;
 * on SAT runs, the repair lines written before the key was found (168 PR
   lines in 78 runs) all passed, and adding them kept every formula
@@ -331,18 +331,20 @@ variables, mixing 1-, 2- and 3-clauses, plus pigeonhole h = 2–7:
 **The benchmark's UNSAT cases** (`benchmarks/data`, 1,065 cases, timeout
 2 minutes for solving plus checking):
 
-| Family | Cases | Proof verified | Timeouts | Median proof lines | Repair (PR/RAT) lines | Cases with a repair |
+| Family | Cases | Proof verified | Timeouts | Median proof lines | Repair (PR/RAT) lines | Positive engine repair count |
 |---|---:|---:|---:|---:|---:|---:|
 | SATLIB (50 variables) | 1,000 | 1,000 | 0 | 31 | 763 | 199 |
 | Mixed | 25 | 25 | 0 | 53 | 4 | 2 |
-| Parity | 40 | 20 | 20 | 12,287 | 0 | 0 |
+| Parity | 40 | 20 | 20 | 6,591 | 0 | 0 |
 
 So every SATLIB and mixed UNSAT answer now has an independently checked
-proof, including 767 repair steps, all checked as PR lines. The parity cases show the cost of
+proof, including 767 PR lines (454 SATLIB cases and 3 Mixed cases), all checked as PR lines. The parity cases show the cost of
 turning Gaussian elimination off: the engine needs 511 nodes with 24
 variables and 8,191 with 36 (2⁹ − 1 and 2¹³ − 1), with proofs of up to
 about 24,600 lines, and all 20 cases with 48 or 60 variables time out. The released engine decides them all without
 search. Logging the elimination itself (VeriPB, below) is the way to keep it.
+
+The median uses the midpoint for even samples. For provenance and the distinction between engine counters and logged lines, see the [review record](../../REVIEW-5-12.md).
 
 ### Cross-check with dpr-trim
 
@@ -398,7 +400,7 @@ proof can still be valid, for example when a dropped lemma was not needed,
 so acceptance alone is not an error; what matters is whether the checkers
 catch the invalid ones and agree.
 
-| Tampering | Copies | Both reject | Both accept | Only check_dpr.py accepts | Only dpr-trim accepts | dpr-trim misreads file |
+| Tampering | Copies | Both reject | Both accept | Only check_dpr.py accepts | Only dpr-trim accepts | dpr-trim DERIVATION |
 |---|---:|---:|---:|---:|---:|---:|
 | Flip one witness literal of a repair line | 382 | 370 | 12 | 0 | 0 | 0 |
 | Remove a repair line's witness | 457 | 6 | 451 | 0 | 0 | 0 |
@@ -408,7 +410,7 @@ catch the invalid ones and agree.
 | Remove the final empty clause | 3,563 | 0 | 0 | 0 | 3,563 | 0 |
 
 * **check_dpr.py never accepted a tampered proof that dpr-trim rejected.**
-* Every difference goes the other way and comes from dpr-trim's documented
+* Strict-mode differences go the other way. Relevant factors include dpr-trim's documented
   conventions, which make it more permissive but remain sound: it ignores
   deletions of one-literal clauses and of clauses that are the reason for a
   top-level assignment, it stops at the first top-level conflict (so it
@@ -416,16 +418,12 @@ catch the invalid ones and agree.
   first literal it tries every other literal (dpr-trim.c, lines 924–979,
   and its "RAT check on proof pivot failed" warning). `check(…,
   drat_trim=True)` imitates these rules for comparison; it is approximate
-  (53 disagreements remain, now in the other direction, from dpr-trim's
-  exact choice of reason clauses).
-* In 98 cases dropping the first line made dpr-trim read the text file as
-  its binary format; it then reported no refutation, and check_dpr.py
-  rejected the proof too.
-* **Removing a repair's witness rarely matters:** in 451 of 457 cases the
-  repair clause is still accepted as RUP or as RAT on its first literal.
-  So on these formulas the root repairs are essentially RAT steps, as
-  predicted for random 3-CNF in question 1 below; the long block witnesses
-  are not needed.
+  (53 copies accepted in compatibility mode were rejected by dpr-trim).
+  With deletions removed, compatibility accepts 52. The exception is
+  uuf50-0381 literal-swap. The archived 98 timing-only errors correspond
+  to DERIVATION statuses on replay, which do not establish refutation.
+* Both checkers accepted 451 of 457 copies after removing an entire witness.
+  This result does not measure single-literal removal.
 
 ### LockLab's own constructed families
 

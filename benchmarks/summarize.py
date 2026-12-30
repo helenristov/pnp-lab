@@ -88,7 +88,13 @@ def aggregate(out, destination=None, quiet=False):
     tpl=HERE/'report-template.html'
     if tpl.exists():
         payload=json.dumps(dict(names=NAMES,cases=result,reps=reps,timeout=timeout),separators=(',',':'))
-        (target/'Lock-Lab-Scorecard.html').write_text(tpl.read_text(encoding='utf8').replace('/*PAYLOAD*/',payload),encoding='utf8',newline='\n')
+        template = tpl.read_text(encoding='utf8')
+        if reps != 5:
+            template = template.replace('<span id="rounds">five</span> rounds',
+                                        f'<span id="rounds">{reps}</span> round' + ('s' if reps != 1 else ''))
+        (target/'Lock-Lab-Scorecard.html').write_text(template.replace(
+            'in each of @@ROUNDS@@ rounds.', 'in each of five rounds.' if reps == 5 else
+            ('in one round.' if reps == 1 else f'in each of {reps} rounds.')).replace('/*PAYLOAD*/',payload),encoding='utf8',newline='\n')
     if quiet:return
     for row in summaries:
         if row['group'] in ('All','SATLIB','Parity','Mixed'):

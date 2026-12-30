@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
-from measure import tasks          # noqa: E402
+from measure import tasks, input_digest          # noqa: E402
 from check import check            # noqa: E402
 
 SOLVERS = ("Native-SCC", "Unified-SCC")
@@ -84,11 +84,34 @@ class Slot:
         self.proc.join(5)
 
 
+def indexed(rows):
+    saved = {}
+    for row in rows:
+        key = (row["group"], row["family"], row["name"])
+        if key in saved:
+            raise ValueError(f"duplicate Frontier result: {key}")
+        saved[key] = row
+    return saved
+
+
+def matched(saved, task):
+    group, family, name, n, rows = task
+    key = (group, family, name)
+    row = saved.get(key)
+    if row is None:
+        return {}
+    if (row["n"], row["m"], row.get("input_sha256")) != (
+            str(n), str(len(rows)), input_digest(n, rows)):
+        raise ValueError(f"Frontier input mismatch: {key}. Regenerate with measure.py")
+    return row
+
+
 def frontier_verdicts(name):
     path = HERE / "results" / f"{name}.csv"
     if not path.exists():
         return {}
-    return {(r["group"], r["family"], r["name"]): r for r in csv.DictReader(open(path))}
+    with path.open(newline="") as stream:
+        return indexed(csv.DictReader(stream))
 
 
 def main():
@@ -100,6 +123,9 @@ def main():
 
     work = tasks(args.quick)
     frontier = frontier_verdicts("quick" if args.quick else "runs")
+    if len({t[:3] for t in work}) != len(work):
+        raise ValueError("duplicate task identity")
+    verified = [matched(frontier, task) for task in work]
     jobs = queue.Queue()
     for i, t in enumerate(work):
         for s in SOLVERS:
@@ -132,9 +158,9 @@ def main():
 
     rows_out = []
     for i, (group, family, name, n, rows) in enumerate(work):
-        f = frontier.get((group, family, name), {})
+        f = verified[i]
         row = dict(group=group, family=family, name=name, n=n, m=len(rows),
-                   frontier=f.get("frontier", ""))
+                   input_sha256=input_digest(n, rows), frontier=f.get("frontier", ""))
         statuses = {}
         for s in SOLVERS:
             kind, status, key, secs = results[(i, s)]
@@ -143,6 +169,8 @@ def main():
                 if status == "SAT":
                     try:
                         check(n, rows, dict(status="SAT", key=key))
+                        if f.get("frontier") == "UNSAT":
+                            raise ValueError(f"checked key contradicts saved proof: {name}")
                         note = "key checked"
                     except AssertionError as exc:
                         verdict, note = "WRONG", f"key fails: {exc}"

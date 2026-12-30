@@ -9,6 +9,7 @@ Baseline: the flagship certification step alone (solve_certified, Paper 06).
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import statistics
 import sys
@@ -91,6 +92,11 @@ def tasks(quick):
     return out
 
 
+def input_digest(n, clauses):
+    """Hash the variable count and ordered clauses, including literal order."""
+    return hashlib.sha256(json.dumps([n, clauses], separators=(",", ":")).encode()).hexdigest()
+
+
 def run(task):
     group, family, name, n, clauses = task
     t = perf_counter()
@@ -101,7 +107,7 @@ def run(task):
         baseline = "not applicable"
     base_s = perf_counter() - t
     row = dict(group=group, family=family, name=name, n=n, m=len(clauses),
-               baseline=baseline, baseline_ms=round(1000 * base_s, 3))
+               input_sha256=input_digest(n, clauses), baseline=baseline, baseline_ms=round(1000 * base_s, 3))
     for label, kwargs in (("frontier", {}), ("no_elim", dict(order=NO_ELIM))):
         answer = solve(n, clauses, **kwargs)
         if answer["status"] != "UNKNOWN":

@@ -11,8 +11,8 @@ export function partialClauseValues(clause,bits) {
 export function validateFormula(n, clauses) {
   return Number.isInteger(n) && n >= MIN_VARS && n <= MAX_VARS &&
     Array.isArray(clauses) && clauses.length <= MAX_CLAUSES &&
-    clauses.every(c => Array.isArray(c) && c.length === 3 &&
-      c.every(l => Number.isInteger(l) && Math.abs(l) >= 1 && Math.abs(l) <= n) &&
+    Array.from(clauses).every(c => Array.isArray(c) && c.length === 3 &&
+      Array.from(c).every(l => Number.isInteger(l) && Math.abs(l) >= 1 && Math.abs(l) <= n) &&
       new Set(c.map(Math.abs)).size === 3);
 }
 export function assignmentAt(n, index) {
@@ -24,7 +24,7 @@ export function solve(n, clauses) {
   let literalChecks=0;
   for (let i=0; i<total; i++) {
     const bits = assignmentAt(n, i);
-    if (clauses.every(c => c.some(l => {literalChecks++;return literalValue(l,bits)}))) {
+    if (Array.from(clauses).every(c => c.some(l => {literalChecks++;return literalValue(l,bits)}))) {
       return {satisfiable:true,bits,attempts:i+1,total,literalChecks};
     }
   }
@@ -130,3 +130,6 @@ export function shortcutFilterGroups(coreEnabled,linkedEnabled) {
     return {prefix,total:512,allowed:coreBlocked?0:linkRestricts?1:512,excludedBy:coreBlocked?'C'+(i+1):linkRestricts?'C8–C16':null};
   });
 }
+
+// One check per rule in the tutorial family.
+export const verificationCost = n => n + 4;

@@ -80,19 +80,25 @@ class _DB:
 
 
 def check(n, rows, answer):
+    if not __debug__:
+        raise RuntimeError("certificate checking requires assertions (remove -O/-OO)")
+    assert type(n) is int and n >= 0, "bad variable count"
+    rows = [tuple(row) for row in rows]
     for row in rows:
         assert all(type(x) is int and 1 <= abs(x) <= n for x in row), "bad literal"
     status = answer["status"]
     if status == "SAT":
         key = answer["key"]
-        assert len(key) == n
+        assert type(key) is str and len(key) == n and set(key) <= {"0", "1"}, "bad SAT key"
         for row in rows:
             assert any((key[abs(x) - 1] == "1") == (x > 0) for x in row), f"unsatisfied {row}"
         return
     assert status == "UNSAT", "only SAT and UNSAT answers can be checked"
     db = _DB(rows)
     proof = answer["proof"]
+    assert isinstance(proof, (tuple, list))
     for lemma in proof:
+        assert isinstance(lemma, (tuple, list))
         assert all(type(x) is int and 1 <= abs(x) <= n for x in lemma)
         assert db.conflicts([-x for x in lemma]), f"lemma {lemma} is not RUP"
         db.add(lemma)
@@ -103,7 +109,13 @@ def check(n, rows, answer):
     total_vars, total_rhs = set(), 0
     for eq in xor["equations"]:
         vs, rhs = eq["vars"], eq["rhs"]
-        sources = [frozenset(c) for c in eq["clauses"]]
+        assert isinstance(vs, (list, tuple)), "bad XOR variable list"
+        assert all(type(v) is int and 1 <= v <= n for v in vs), "bad XOR variable"
+        assert len(set(vs)) == len(vs), "repeated XOR variable"
+        assert type(rhs) is int and rhs in (0, 1), "bad XOR right-hand side"
+        raw = [tuple(c) for c in eq["clauses"]]
+        assert all(type(v) is int and 1 <= abs(v) <= n for c in raw for v in c)
+        sources = [frozenset(c) for c in raw]
         assert all(c in db.members for c in sources), "XOR source clause not derived"
         scope = sorted(set(vs) | {abs(x) for c in sources for x in c})
         assert len(scope) <= 8, "equation scope too wide to check exhaustively"

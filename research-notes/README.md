@@ -86,6 +86,8 @@ Legacy filenames remain available for earlier citations and checksum verificatio
 
 ## Reproduction
 
+[Path map for preserved editions](Path-map.md)
+
 [Flagship solvers](../solvers/) · [Claim review addendum](REVIEW.md) · [Checksums](SHA256SUMS) · [Roadmap](../ROADMAP.md)
 
 Notes 32–35 combine eight reports. Each ZIP preserves its original source, input data or generators, methods and recorded results. The HTML reports are standalone downloads. Some reports describe the repository before publication. The validation in Note 32 also tests the Note 33 budget change.
