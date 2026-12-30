@@ -128,7 +128,7 @@ checked by dpr-trim in forward mode (`-f -w`).
 * **Brute-force test**
   ([`test_proofs.py`](test_proofs.py)). 5,000 random formulas with up to
   12 variables, plus pigeonhole *h* = 2–7:
-  * every answer matched brute force;
+  * all 5,000 random answers matched brute force and six pigeonhole answers matched preset UNSAT labels;
   * all 2,538 UNSAT proofs passed;
   * on SAT runs, all 168 repair lines written before the solution was
     found passed, and adding them kept each formula satisfiable, as PR
@@ -141,7 +141,7 @@ checked by dpr-trim in forward mode (`-f -w`).
 |---|---:|---:|---:|---:|---:|
 | SATLIB, 50 variables | 1,000 | 1,000 | 0 | 31 | 763 |
 | Mixed | 25 | 25 | 0 | 53 | 4 |
-| Parity | 40 | 20 | 20 | 12,287 | 0 |
+| Parity | 40 | 20 | 20 | 6,591 | 0 |
 
   The parity timeouts are the cost of switching Gaussian elimination
   off. The released engine decides all 40 without search. The logging
@@ -164,17 +164,10 @@ checked by dpr-trim in forward mode (`-f -w`).
   * `check_dpr.py` never accepted a copy that dpr-trim rejected.
   * Every disagreement went the other way: dpr-trim accepted copies that
     `check_dpr.py` rejected.
-  * Those cases come from dpr-trim's documented conventions. It ignores
-    deletions of unit and reason clauses, stops at the first top-level
-    conflict, and tries RAT on every literal.
-  * With `check_dpr.py` set to follow the same conventions, 53
-    disagreements remain. None of them is an unsound acceptance: in every
-    one, removing all deletions gives a proof that `check_dpr.py` also
-    accepts.
-* **A caveat on the corruption test.** Dropping a witness literal usually
-  leaves a valid witness: both checkers accepted 451 of 457 such copies.
-  This shows how much slack the engine's witnesses have, not a gap in
-  checking.
+  * Compatibility mode accepted 53 copies explicitly rejected by dpr-trim.
+    Removing deletions gave 52 acceptances in that mode. The remaining
+    exception was uuf50-0381 literal-swap. See the corrected Paper 11.
+  * Both accepted 451 of 457 copies with the entire witness dropped.
 
 ### 5.3 Proof size
 

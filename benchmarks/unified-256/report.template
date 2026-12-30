@@ -137,7 +137,7 @@ function plot(n,p){
 }
 el('size').innerHTML=ids.map(n=>'<option value="'+n+'">'+n+' variables</option>').join('');
 el('legend').innerHTML=rivals.map((r,j)=>'<span><i class="dot" style="--color:'+colors[r]+';'+(j==2?'border-radius:1px':'')+'"></i>'+names[r]+'</span>').join('');
-el('method').innerHTML='<strong>How to read the timing.</strong> '+(DATA.runs*999*4).toLocaleString('en-US')+' solves, '+DATA.runs+' runs per solver and formula, no timeout. Each block ran the four solvers in randomized order on one pinned CPU. Nine blocks could run concurrently. The primary clock counts process CPU time. Measurement includes input conversion, initialization, search and key extraction from in-memory clauses. Compilation, file access and independent checks are outside the timer. Unified also checks a returned key internally.';
+el('method').innerHTML='<strong>How to read the timing.</strong> '+(DATA.runs*999*4).toLocaleString('en-US')+' solves, '+DATA.runs+' @@RUNWORD@@ per solver and formula, no timeout. Each block ran the four solvers in randomized order on one pinned CPU. @@CONCURRENCY@@ The primary clock counts process CPU time. Measurement includes input conversion, initialization, search and key extraction from in-memory clauses. Compilation, file access and independent checks are outside the timer. Unified also checks a returned key internally.';
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{label=b.dataset.filter;draw()});
 el('deadline').innerHTML=[10,20,50,100,200,500,1000,2000,5000].map(v=>'<option value="'+v+'">'+(v<1000?v+' ms':v/1000+' s')+'</option>').join('');
 el('deadline').value=1000;

@@ -10,11 +10,11 @@
 \definecolor{ice}{HTML}{EDF6F5}
 \usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
  pdfauthor={Helena Ristov},pdftitle={Checkable certificates for a repair-based SAT engine},
- pdfsubject={LockLab working paper 11 pending independent review, 28 December 2026}]{hyperref}
+ pdfsubject={LockLab working paper 11 pending independent review, 30 December 2026}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\scshape\color{slate}Checkable certificates for a repair-based SAT engine}
 \fancyhead[R]{\small\scshape\color{slate}LockLab}
-\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 11 pending review\enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Working paper 11 pending review\enspace $\cdot$ \enspace 30 December 2026}
 \fancyfoot[R]{\small\bfseries\color{navy}\thepage}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
@@ -46,7 +46,7 @@ Helena Ristov\\[4pt]
 {\small\itshape LockLab \enspace $\cdot$ \enspace Working paper 11 \enspace $\cdot$ \enspace Pending independent review}
 \end{center}
 \begin{quotation}\small
-\textbf{Abstract.} LockLab's engine commits a value before splitting whenever it can show that any solution can be repaired to one with that value. Earlier LockLab papers gave the repair semantics and a Coq model, but no certificate in a standard format. An UNSAT answer could therefore not be checked by tools outside LockLab. We describe a proof-logging build of the existing engine that writes every UNSAT answer as a DPR proof. Each repair becomes one propagation-redundant (PR) line and all other reasoning becomes unit-propagation (RUP) lines. Two independent checkers verify the proofs: a new stand-alone checker and Heule's dpr-trim. All 1,025 SATLIB and mixed UNSAT cases of LockLab's benchmark now have independently checked proofs, including 767 repair steps, and on 1,008 of them the proof is shorter than the benchmark's stored Glucose proof. A variant that repairs inside the search produces PR steps that no SPR witness can replace. We report the cost of switching off Gaussian elimination to stay within DPR. We also report a separate cycle-flip prototype that gives checked polynomial-size proofs where the logged engine's are exponential.
+\textbf{Abstract.} LockLab's engine commits a value before splitting whenever it can show that any solution can be repaired to one with that value. Earlier LockLab papers gave the repair semantics and a Coq model, but no certificate in a standard format. An UNSAT answer could therefore not be checked by tools outside LockLab. We describe a proof-logging build of the existing engine that writes every UNSAT answer as a DPR proof. Repair justifications use propagation-redundant (PR) lines and all other reasoning becomes unit-propagation (RUP) lines. Two independent checkers verify the proofs: a new stand-alone checker and Heule's dpr-trim. All 1,025 SATLIB and mixed UNSAT cases of LockLab's benchmark now have independently checked proofs, including 767 logged PR lines, and on 1,008 of them the proof is shorter than the benchmark's stored Glucose proof. A variant that repairs inside the search produces PR steps that no SPR witness can replace. We report the cost of switching off Gaussian elimination to stay within DPR. We also report a separate cycle-flip prototype that gives checked polynomial-size proofs where the logged engine's are exponential.
 \end{quotation}
 
 \section{What was already there, and what is new}\label{sec:provenance}
@@ -91,23 +91,25 @@ In the \emph{everywhere + deep} variant, repairs are also made inside the search
 Every proof below is checked by \rp{check_dpr.py} and, unless noted, by dpr-trim in forward mode (\texttt{-f -w}).
 
 \subsection{Correctness and coverage}\label{sec:coverage}
-\lead{Brute-force test.} \rp{test_proofs.py} ran 5,000 random formulas with up to 12 variables, plus pigeonhole $h=2$--$7$. Every answer matched brute force and all 2,538 UNSAT proofs passed. On SAT runs, all 168 repair lines written before the solution was found passed, and adding them kept each formula satisfiable, as PR requires.
+\lead{Brute-force test.} \rp{test_proofs.py} ran 5,000 random formulas with up to 12 variables, plus pigeonhole $h=2$--$7$. The random answers matched brute force, the six pigeonhole answers matched preset labels and all 2,538 UNSAT proofs passed. On SAT runs, all 168 repair lines written before the solution was found passed, and adding them kept each formula satisfiable, as PR requires. Four SAT witness flips were rejected. The separate corruption study below tests UNSAT copies.
 
 \lead{Benchmark UNSAT cases.} From \rp{proofs-summary.md}, with a 2-minute limit for solving plus checking:
 \tabstart{lrrrrr}
 Family & Cases & Verified & Timeouts & Median lines & Repair (PR) lines\\\midrule
 SATLIB, 50 variables & 1,000 & 1,000 & 0 & 31 & 763\\
 Mixed & 25 & 25 & 0 & 53 & 4\\
-Parity & 40 & 20 & 20 & 12,287 & 0\\
+Parity & 40 & 20 & 20 & 6,591 & 0\\
 \tabend
+Medians use the midpoint for even samples. The central parity proof sizes are 895 and 12,287 added lines (median 6,591). The median node count is 4,351. Positive engine repair counters occur on 199 SATLIB and 2 Mixed cases. The logged PR counts are positive on 454 and 3 cases respectively. Counts of PR lines and committed repairs measure different events.
+
 The parity timeouts are the cost of switching Gaussian elimination off. The released engine decides all 40 without search. The logging build needs $2^9-1$ nodes at 24 variables and $2^{13}-1$ at 36, and times out at 48 and 60.
 
 \subsection{Agreement between the two checkers}
 \lead{Valid proofs.} Both checkers verified all 3,583 proofs from the default build and all 3,583 from the everywhere + deep build, with no disagreements (\rp{crosscheck-summary.md}, \rp{crosscheck-variant-summary.md}).
 
-\lead{Corrupted proofs.} We damaged 3,563 proofs in six ways and checked every copy with both checkers (\rp{corrupt-summary.md}). \texttt{check\_dpr.py} never accepted a copy that dpr-trim rejected. Every disagreement went the other way and comes from dpr-trim's documented conventions: it ignores deletions of unit and reason clauses, stops at the first top-level conflict, and tries RAT on every literal. With \texttt{check\_dpr.py} set to the same conventions, 53 disagreements remain. In none of them is the proof unsound: removing all its deletions gives a proof that \texttt{check\_dpr.py} also accepts.
+\lead{Corrupted proofs.} The six mutations of 3,563 source proofs produced 10,875 copies (\rp{corrupt-summary.md}). No strict-mode acceptance was explicitly rejected by dpr-trim. In compatibility mode, however, our checker accepted 53 copies that dpr-trim explicitly rejected. After all deletion lines were removed, our compatibility checker accepted 52 of those 53. The exception, \texttt{uuf50-0381} literal-swap, remains unexplained by that test. These results concern damaged copies. They establish neither checker equivalence nor the soundness of every disputed acceptance.
 
-Dropping a witness literal usually leaves a valid witness, and both checkers accepted 451 of 457 such copies. This shows how much slack the engine's witnesses have, not a gap in checking.
+The 98 lemma-drop records logged as errors returned \texttt{DERIVATION} on replay, without a verified refutation. Both checkers accepted 451 of 457 witness-drop copies. This mutation removes the entire witness and leaves a plain clause. It does not measure dropping one witness literal.
 
 \subsection{Proof size}
 The benchmark stores a Glucose RUP proof for each of its 1,025 RUP-certified UNSAT cases. We count added lines, and neither proof is trimmed. Lines differ in width and checking cost, so this compares counts only.

@@ -169,7 +169,7 @@ Expect 19 matching output files from Note 18 and 27 from Note 19. Compressed out
 
 ## Notes 20 to 22
 
-The root `demo.py` and `verify.py` cover Notes 1–19. The three later studies each include a separate checker and a complete replay. The [study index](README.md#full-study-packages-and-proofs) links to the papers, original packages, offline proof pages and code. The checkout already contains the extracted files.
+The root `demo.py` and `verify.py` cover Notes 1–19. The three later studies each include a separate checker and a complete replay. The [study index](research-notes/README.md#all-studies) links to the papers, original packages, offline proof pages and code. The checkout already contains the extracted files.
 
 ### Run small examples
 
@@ -191,7 +191,7 @@ These use the Python 3.12 standard library. Keep assertions enabled. Run each co
 
 ### Run the full studies
 
-Follow the [setup and replay commands](README.md#replay-studies-20-22) for Linux or WSL. All three ship the same NumPy pin. The large signed inputs take several minutes to regenerate and require space for millions of clauses in memory. The scripts compare decompressed gzip contents.
+Follow the Linux or WSL setup and replay commands for [Note 20](experiments/concealed/README.md), [Note 21](experiments/reductions/README.md) and [Note 22](experiments/screening/README.md). All three ship the same NumPy pin. The large signed inputs take several minutes to regenerate and require space for millions of clauses in memory. The scripts compare decompressed gzip contents.
 
 | Study | Smaller run | Full replay checks |
 | --- | --- | --- |

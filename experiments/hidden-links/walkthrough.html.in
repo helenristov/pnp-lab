@@ -34,7 +34,7 @@ del{color:#9a3b28;text-decoration-thickness:2px}.compact{font-size:14px;color:#4
 <header><span class="brand"><i class="logo" aria-hidden="true"></i>Boolean Lock Lab</span><span>05 / Hidden links</span></header>
 <h1>Two dials, one choice.</h1>
 <p class="intro">Dials 1 and 1,098 never appear together in any of the 11,520 rules. Can you set them both to 1? Flip either dial to try all four combinations.</p>
-<noscript>Enable JavaScript to replay the evidence, or read the <a href="../../papers/Hidden-Links.md">text version</a>.</noscript>
+<noscript>Enable JavaScript to replay the evidence, or read the <a href="../../research-notes/Hidden-Links.md">text version</a>.</noscript>
 <section class="panel" aria-label="Try two dial settings">
 <div class="toggles"><button class="toggle" id="left">Dial 1<span>1</span><small>Flip dial</small></button><button class="toggle" id="right">Dial 1,098<span>1</span><small>Flip dial</small></button></div>
 <div><div class="label">Your two settings</div><div role="status" aria-live="polite"><h2 id="status"></h2><p id="explain"></p></div>
@@ -56,7 +56,7 @@ del{color:#9a3b28;text-decoration-thickness:2px}.compact{font-size:14px;color:#4
 <p>The two paths exclude <b>11</b> and <b>00</b>. The verified keys show that <b>01</b> and <b>10</b> both work. Once you choose dial 1, you can fill in dial 1,098 by flipping that bit.</p>
 <p>The detector found 24 groups of 48 dials in this constructed example. Each group needs one choice. On 100 random 64-dial inputs the stronger detector decided only one. Missing a link leaves the question open.</p>
 <p id="verification" class="compact"></p></section>
-<footer><span>Boolean Lock Lab · Research note 05</span><a href="https://github.com/helenristov/pnp-lab/blob/main/papers/Hidden-Links.md">Read the full argument ↗</a></footer>
+<footer><span>Boolean Lock Lab · Research note 05</span><a href="https://github.com/helenristov/pnp-lab/blob/main/research-notes/Hidden-Links.md">Read the full argument ↗</a></footer>
 </main>
 <script>
 'use strict';

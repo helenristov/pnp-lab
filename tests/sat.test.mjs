@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assignmentAt,bitString,literalValue,evaluate,validateFormula,solve,presets,randomFormula,resizeFormula} from '../site/sat.mjs';
+import {verificationCost,assignmentAt,bitString,literalValue,evaluate,validateFormula,solve,presets,randomFormula,resizeFormula} from '../site/sat.mjs';
 test('literal polarity and OR and AND behavior',()=>{
   assert.equal(literalValue(1,[true]),true);
   assert.equal(literalValue(-1,[true]),false);
@@ -138,4 +138,17 @@ test('twelve-dial group filter is exact for every core rule subset and links tog
  }
  assert.equal(shortcutFilterGroups([true,true,false,false,false,false,false],false).reduce((a,g)=>a+g.allowed,0),3072);
  assert.equal(shortcutFilterGroups(Array(7).fill(true),true).reduce((a,g)=>a+g.allowed,0),1);
+});
+
+test('sparse formulas and sparse clauses fail validation',()=>{
+  for (const clauses of [Array(1), [[1,,3]], [[1,undefined,3]]])
+    assert.equal(validateFormula(3,clauses),false);
+  assert.equal(validateFormula(3,[[1,-2,3]]),true);
+});
+test('growth curve, marker and label all use the tutorial rule count',async()=>{
+  for(let n=12;n<=40;++n) assert.equal(verificationCost(n),n+4);
+  const {readFile}=await import('node:fs/promises');
+  const app=await readFile(new URL('../site/app.mjs', import.meta.url),'utf8');
+  for (const call of ['series(verificationCost)','y(verificationCost(current))','num(verificationCost(current))'])
+    assert.ok(app.includes(call),call);
 });

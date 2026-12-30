@@ -130,7 +130,7 @@ On the constructed 69-dial lock, rewriting the clauses using proven equalities r
 
 **Mathematics and solver improvements.** [Screening](screening/) checks for a second common neighbor on two pairs of a triple. It defers other rows and still checks every rule. On the [fresh panel](screening/results/new.csv) this method found 120 keys compared with 92 for Note 21. A [random walk](screening/results/walk.csv) found keys on all 534 solvable test cases, including the [dense edits](screening/results/packing.csv) that defeated the screen. A separate [certificate](screening/results/lift.txt) leaves 960 groups free on a clean example.
 
-The panels in Notes 20–22 use synthetic inputs and include deliberately reused cases. The [study comparison](../README.md#checked-keys-in-notes-2022) reports coverage separately from Unified’s timed benchmark. [Reproduce Notes 20–22](../RUNNING.md#notes-20-to-22)
+The panels in Notes 20–22 use synthetic inputs and include deliberately reused cases. The [study comparison](../archive/README-archive-9b9df7e.md#from-signed-clauses-to-a-checked-key-in-notes-2022) reports coverage separately from Unified’s timed benchmark. [Reproduce Notes 20–22](../archive/README-archive-9b9df7e.md#from-signed-clauses-to-a-checked-key-in-notes-2022)
 
 ## Sampling and independent checks
 
@@ -201,7 +201,7 @@ On the 41 cases, varying the number of extra split levels per proof produced the
 
 At depth two, restricting the extra proofs to forced values finished 20. With the full repair test, 19 remained unresolved. For 18 of them, every next candidate could spoil a working key. The [pair audit](proof-gaps/pairs.py) recorded 2,186 examples of invalid overwrites across the 19. It also tested all 124,760 signed pair settings, including trials after a first successful key. Of these, 372 covered every clause and 164 more had a valid overwrite without finishing. These are trial counts. Several trials can yield the same settings after propagation.
 
-The [main comparison](../README.md#why-focus-on-41-locks) stops at the first finished key. It counts top-level P2 calls starting at the old stalls. At depth two, repairs followed by pairs cost 74,150 calls for 41 keys. Direct search from the same stalls took 433 calls, and starting from the original formulas took 446. Neither the old work nor the retrospective audit is part of the 74,150 or 433. A call can contain many individual propagation steps. These units differ from the unit calls in Note 06.
+The [main comparison](../archive/README-archive-01c488b.md#why-focus-on-41-locks) stops at the first finished key. It counts top-level P2 calls starting at the old stalls. At depth two, repairs followed by pairs cost 74,150 calls for 41 keys. Direct search from the same stalls took 433 calls, and starting from the original formulas took 446. Neither the old work nor the retrospective audit is part of the 74,150 or 433. A call can contain many individual propagation steps. These units differ from the unit calls in Note 06.
 
 ### Why are there two comparisons on the same 87 cases?
 

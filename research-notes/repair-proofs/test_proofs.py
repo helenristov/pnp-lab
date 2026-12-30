@@ -5,10 +5,9 @@
 Linux or WSL with g++. Small random formulas (at most 12 variables) mixing
 2- and 3-clauses, so that repairs, including block overwrites, occur. For
 each: the answer must match brute force; a SAT key must satisfy every
-clause; an UNSAT proof must pass check_dpr.py. Then each UNSAT proof that
-used a repair is corrupted (a PR witness literal flipped, or a needed line
-removed) and the checker must reject at least the witness corruptions that
-change the step.
+clause; an UNSAT proof must pass check_dpr.py. Only the SAT branch attempts witness flips.
+The six additional pigeonhole cases use preset UNSAT labels and checked proofs.
+For independent UNSAT mutations see corrupt_test.py.
 """
 import itertools
 import random

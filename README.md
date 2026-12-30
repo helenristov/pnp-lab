@@ -46,6 +46,9 @@ The difference between checking a solution and finding one motivates one of comp
 <a name="research-notes"></a>
 <a name="research-papers"></a>
 <a name="key-findings"></a>
+<a name="3-breakthroughs-and-key-insights"></a>
+<a name="mathematical-results"></a>
+<a name="4-research-papers-by-focus-area"></a>
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> 2. Discovering mathematical structure
 
@@ -239,6 +242,7 @@ Complete benchmark coverage establishes the recorded answers. Universal producti
 ---
 
 <a name="run"></a>
+<a name="6-code-to-reproduce-the-work"></a>
 <a name="reproduce-the-work"></a>
 <a name="interactive-research"></a>
 
@@ -325,7 +329,9 @@ LockLab brings these questions together in a public research project with mathem
 ---
 
 <a name="research-references"></a>
+<a name="7-research-references"></a>
+<a name="8-historical-letters-of-interest"></a>
 
-[Research papers](research-papers/) · [Research notes](research-notes/) · [Interactive laboratory](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Back to top](#top)
+[Historical letters](archive/README-archive-9b9df7e.md#8-historical-letters-of-interest) · [Research papers](research-papers/) · [Research notes](research-notes/) · [Interactive laboratory](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Back to top](#top)
 
 [Previous detailed README with working links](https://github.com/helenristov/pnp-lab/blob/d2367085742ddabbc0f929aae4f6e3c6dde6fadb/README.md) · [Archived Markdown](archive/README-2026-12-28-before-summary.md) · [Research archive](archive/)

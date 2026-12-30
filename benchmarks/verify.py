@@ -4,6 +4,7 @@ from itertools import product
 import argparse,csv,gzip,json,random,sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import summarize
 from summarize import aggregate, open_runs
 from cases import DATA,HERE,inputs,csv_rows,digest,canonical
 
@@ -93,9 +94,21 @@ def ground_truth(folder):
     print(f'Checked {len(truth)} truth certificates, {dict(cnt)}. {total} valid RUP steps.',flush=True)
     return truth
 
+def allowed_paths(solver, status):
+    if status == 'TIMEOUT':
+        return {'cutoff'}
+    if solver == 'unified':
+        return {'search', 'xor'}
+    if solver in ('xor-direct', 'xor-repairs'):
+        return {'fallback', 'xor'}
+    return {'lab'} if solver in ('direct', 'repairs') else {'external'}
+
 def runs(folder,truth):
     env=json.loads((folder/'environment.json').read_text())
     assert not env['smoke']
+    assert type(env['repeats']) is int and env['repeats'] > 0, 'positive integer repeats required'
+    assert isinstance(env['versions'], dict) and set(env['versions']) == set(summarize.NAMES), 'wrong method set'
+    assert truth, 'no cases'
     for p,h in env['code_sha256'].items():assert digest((HERE/p).read_bytes())==h
     cap=env['timeout_s']*1e9
     names=list(env['versions'])
@@ -115,6 +128,7 @@ def runs(folder,truth):
                     assert row['family']==family and row['expected']==status and int(row['n'])==n
                     actual=row['status']
                     assert actual in (status,'UNKNOWN','TIMEOUT')
+                    assert row['path'] in allowed_paths(solver, actual), (solver, actual, row['path'])
                     if actual=='SAT':assert model(n,f,row['key'])
                     else:assert not row['key']
                     if actual=='TIMEOUT':assert row['ns']=='' or int(row['ns'])>cap

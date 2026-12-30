@@ -1,4 +1,4 @@
-import {bitString,literalValue,evaluate,solve,presets,smartSolve,shortcutFilterGroups,partialClauseValues} from './sat.mjs';
+import {verificationCost,bitString,literalValue,evaluate,solve,presets,smartSolve,shortcutFilterGroups,partialClauseValues} from './sat.mjs';
 const $ = id => document.getElementById(id);
 const num = n => n.toLocaleString('en-US');
 const sub = n => String(n).replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[Number(c)]);
@@ -218,16 +218,16 @@ function drawChart(current){
   [12,20,30,40].forEach(i=>{grid+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#233336" stroke-dasharray="2 5"/><text x="'+x(i)+'" y="'+(H-B+18)+'" text-anchor="middle">'+i+'</text>'});
   chart.innerHTML='<g fill="#a3b4b4" font-family="ui-monospace,monospace" font-size="'+(small?11:12)+'">'+grid+'<text x="'+(L+plotW/2)+'" y="'+(H-4)+'" text-anchor="middle">n · Boolean variables</text></g>'+
     '<path d="'+series(i=>2**i)+'" fill="none" stroke="#b2a3ed" stroke-width="2.6" stroke-linecap="round"/>'+
-    '<path d="'+series(i=>i+4)+'" fill="none" stroke="#9ce6d2" stroke-width="2.6" stroke-linecap="round"/>'+
+    '<path d="'+series(verificationCost)+'" fill="none" stroke="#9ce6d2" stroke-width="2.6" stroke-linecap="round"/>'+
     '<line x1="'+x(current)+'" x2="'+x(current)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#d5e1dd" stroke-opacity=".65" stroke-dasharray="5 4"/>'+
-    '<circle cx="'+x(current)+'" cy="'+y(2**current)+'" r="5" fill="#b2a3ed" stroke="#111a1e" stroke-width="2"/><circle cx="'+x(current)+'" cy="'+y(3*current)+'" r="5" fill="#9ce6d2" stroke="#111a1e" stroke-width="2"/>'+
+    '<circle cx="'+x(current)+'" cy="'+y(2**current)+'" r="5" fill="#b2a3ed" stroke="#111a1e" stroke-width="2"/><circle cx="'+x(current)+'" cy="'+y(verificationCost(current))+'" r="5" fill="#9ce6d2" stroke="#111a1e" stroke-width="2"/>'+
     '<text x="'+(x(current)+(current>34?-7:7))+'" y="'+(T+11)+'" text-anchor="'+(current>34?'end':'start')+'" fill="#e8eee9" font-family="ui-monospace,monospace" font-size="12">n='+current+'</text>';
 }
 function updateGrowth(){
   const current=Number($('growthRange').value),candidates=2**current;
   $('growthN').textContent=current;
   $('growthRange').setAttribute('aria-valuetext',current+' variables, '+num(candidates)+' candidate assignments');
-  $('verifyRules').textContent=num(current+4);
+  $('verifyRules').textContent=num(verificationCost(current));
   $('combinationCount').textContent=num(candidates);
   $('powerLabel').textContent='2'+sup(current)+' assignments';
   $('timeEstimate').textContent=estimate(candidates);

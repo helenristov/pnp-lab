@@ -18,6 +18,13 @@ def render(base,out):
     cfg=json.loads((base/'system.json').read_text())
     data['runs']=cfg['rounds']
     html=(HOME/'report.template').read_text().replace('@@DATA@@',json.dumps(data,separators=(',',':')).replace('<','\\u003c'))
+    cpus = len(cfg['cpus'])
+    if cpus < 1:
+        raise ValueError('No assigned CPUs')
+    concurrency = ('One block ran at a time.' if cpus == 1 else
+                   ('Nine' if cpus == 9 else str(cpus)) + ' blocks could run concurrently.')
+    html = html.replace('@@CONCURRENCY@@', concurrency)
+    html = html.replace('@@RUNWORD@@', 'run' if data['runs'] == 1 else 'runs')
     out.write_text(html,encoding='utf8')
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

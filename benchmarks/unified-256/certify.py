@@ -24,8 +24,11 @@ def reject_corruption(check):
                             bytes([1,1,0,0,2,0,0]),bytes([1,4,0,0,2,0,0]))]
     bad.append(encode(3,f[1:])+good)
     for data in bad:
-        if subprocess.run([check],input=data,stdout=subprocess.PIPE).returncode==0:
+        status = subprocess.run([check],input=data,stdout=subprocess.PIPE).returncode
+        if status == 0:
             raise ValueError('The checker accepted a negative control')
+        if status != 3:
+            raise RuntimeError(f'Control expected proof rejection (3), got {status}')
     print('Checker accepted the complete control and rejected eight invalid controls.',flush=True)
 
 def main():
