@@ -111,7 +111,7 @@ Experiments with individual mathematical techniques led to three principal resea
 
 LockLab investigates which Boolean formulas can be recognized, solved and certified in polynomial time using mathematical structure. A polynomial-time guarantee bounds the work by a fixed polynomial in the input size.
 
-The first seven rows describe Frontier’s methods. The remaining rows describe broader input families that may overlap. The SAT and UNSAT columns refer to the current structural procedures.
+The first seven rows describe Frontier’s direct methods. The next row uses a separate backdoor search. These families can overlap. The SAT and UNSAT columns show where the stated procedures give polynomial-time guarantees.
 
 | Mathematical family | SAT | UNSAT | Current polynomial-time status |
 |---|:---:|:---:|---|
@@ -122,19 +122,35 @@ The first seven rows describe Frontier’s methods. The remaining rows describe 
 | Affine / XOR | ✅ | ✅ | Established through Gaussian elimination on recognized parity constraints |
 | Clause–variable matching | ✅ | — | A covering matching certifies SAT only |
 | Bounded elimination | ✅ | ✅ | Established when elimination finishes within the stated limits |
+| **[3-SAT with a logarithmic-size deletion backdoor](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors)** | ✅ | ✅ | Established for 2-CNF, Horn or dual Horn with sufficient search and leaf budgets |
 | Sparse random 3-SAT | ◐ | ◐ | Depends on recognized structure |
 | Hidden algebraic structures | ◐ | ◐ | Depends on successful recognition |
-| Mixed parity and random triples | ❓ | ❓ | No general guarantee established |
-| Random 3-SAT near the phase transition | ❓ | ❓ | No general guarantee established. Search grew exponentially over the tested range. |
-| Dense random 3-SAT | ❓ | ❓ | No general guarantee established |
+| Mixed parity and random triples | ❓ | ❓ | Backdoor trees certified sampled inputs. No family-wide bound established. |
+| [Random 3-SAT near the phase transition](solvers/frontier/ratio-4.26/) | ❓ | ❓ | Native-SCC search grew roughly exponentially on the 4.26 sample. No family-wide bound established. |
+| Dense random 3-SAT | ❓ | ❓ | Backdoor trees certified sampled inputs at ratio 5.0. No family-wide bound established. |
 | Pigeonhole formulas | — | ◐ | Experimental symmetry repairs helped on tested encodings. A general runtime bound for the implementation remains unestablished. |
-| Arbitrary unrestricted 3-SAT | ❓ | ❓ | Open mathematical problem |
+| Arbitrary unrestricted 3-SAT | ❓ | ❓ | Backdoor methods accept arbitrary 3-CNF inputs. A polynomial-time guarantee for every input remains open. |
 
 **Key**　✅ Established within scope　·　◐ Conditional or restricted　·　❓ Unestablished　·　— Unsupported or inapplicable
 
-Frontier returns **UNKNOWN** when its polynomial-time procedures cannot establish a decision. The flagship solvers may continue with general search. An assignment or refutation certifies an individual answer. The runtime guarantee comes from analysis of the procedure.
+**What changes with a backdoor?** If deleting a set of $k$ variables leaves 2-CNF, Horn or dual Horn, every assignment to those variables leaves a formula in that class. Finding a minimum set and trying its assignments takes $2^{O(k)}\,\mathrm{poly}(N)$ time for input size $N$. This gives a polynomial bound on families with $k = O(\log N)$.
 
-**An unestablished polynomial-time guarantee does not imply that exponential time is necessary.** It means the current procedures have yet to establish a polynomial-time decision guarantee for that family.
+Direct Frontier returns **UNKNOWN** when its methods cannot decide a formula. Its optional **adaptive backdoor tree** can try different variables on different branches. The flagship solvers can also continue with general search. A checked answer establishes the verdict on one input. An **UNKNOWN** result leaves the verdict open.
+
+<details>
+<summary><strong>Why test random 3-SAT at 4.26?</strong> · Search growth and checked answers</summary>
+
+Clause density is the number of clauses divided by the number of variables. For example, **426 clauses ÷ 100 variables = 4.26**. Near this density, the random sample contains both satisfiable and unsatisfiable formulas. At 250 variables, 11 of 20 were SAT and nine were UNSAT.
+
+- **Where the time went.** From 150 to 250 variables, Native-SCC visited 35.2× as many nodes across 20 formulas per size. Time per node stayed near 30 microseconds. On UNSAT inputs, the share of possible nodes reached at depth eight rose from 44.6% to 98.5%.
+- **What branching added.** The tree increased coverage from 433 to 723 decisions on a separate 725-formula sample. Direct Frontier also returned UNKNOWN on 40 fresh formulas across five densities. The tree supplied 25 assignments and 15 refutations. A separate checker accepted all 40.
+- **Where the limits mattered.** At 175 variables, the archived tree run completed nine of ten SAT cases and none of ten UNSAT cases. Native-SCC and Z3 agreed on all 20 outcomes.
+
+These measurements do not establish that exponential time is necessary.
+
+[Illustrated investigation (PDF)](solvers/frontier/ratio-4.26/LockLab-426-Diagnostic.pdf) · [Verification package (ZIP)](solvers/frontier/ratio-4.26/LockLab-426-Checks.zip) · [Corrected backdoor note](solvers/frontier/BACKDOORS.md)
+
+</details>
 
 [Step-by-step walkthroughs](https://helenristov.github.io/pnp-lab/solver-guide.html#examples) · [Runnable examples](solvers/frontier/worked-examples/) · [Recognition methods and limits](solvers/frontier/#the-frontier-pipeline)
 

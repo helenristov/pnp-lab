@@ -2,55 +2,43 @@
 
 **Design note and first measurements · December 2026 · experimental**
 
-Frontier answers `UNKNOWN` whenever some part of a formula falls outside its
-seven polynomial-time methods. `UNKNOWN` says nothing about *how far* outside.
-A **backdoor** turns that yes/no answer into a number.
+[Ratio 4.26 investigation](ratio-4.26/) · [Reconciliation by input](ratio-4.26/reconciliation.csv) · [Verification package](ratio-4.26/LockLab-426-Checks.zip)
+
+Direct Frontier returns `UNKNOWN` when its structural methods leave a component unresolved. A backdoor measures how much additional branching can make the remaining work tractable. The measurements below distinguish a fixed set of variables from the tree actually explored.
+
+**Correction · 30 December 2026.** Direct Frontier decided **433** of the 725 benchmark formulas. The earlier note reported 473. The adaptive tree decided **723**. In the separate 175-variable scaling sample, one SAT input and ten UNSAT inputs reached the limit. The archived verdicts, counts and times are unchanged.
 
 ## Definitions
 
 A set of variables `B` is a **strong backdoor** into a class `C` when every
 assignment to `B` leaves a formula in `C` (Williams, Gomes and Selman, 2003).
-Trying all `2^|B|` assignments then decides the formula, so a formula with a
-backdoor of size `k` is solved in `2^k · poly(n)` time. Every formula has a
-backdoor of size at most `n`, so this applies to arbitrary 3-SAT. The guarantee
-degrades gracefully with `k` instead of stopping at `UNKNOWN`.
+Given such a set of size `k` and a polynomial-time decision procedure for the class, trying all assignments costs at most `2^k · poly(N)` for input size `N`. Finding the set is a separate cost. Assigning all variables always suffices for the three fixed classes below, so the bound also allows exponential work.
 
 A **backdoor tree** (Samer and Szeider, 2008) branches on different variables
 in different branches. Its leaves are decided by the class. The number of
 leaves can be much smaller than `2^k` for the smallest strong backdoor `k`.
 
-This note uses two kinds of class.
+The first three rows are fixed target classes. The last row describes the adaptive tree.
 
 | Class | What a leaf must be | Why it is decided in polynomial time |
 |---|---|---|
 | **2-CNF** | every remaining clause has at most two literals | strongly connected components (Frontier's `2-SAT`) |
 | **Horn** | at most one positive literal per remaining clause | unit propagation (Frontier's `Horn`) |
 | **dual Horn** | at most one negative literal per remaining clause | unit propagation (Frontier's `dual Horn`) |
-| **Frontier** | the full pipeline returns SAT, or UNSAT with a RUP proof | every Frontier stage is polynomial |
+| **Frontier** | SAT, UNSAT with a RUP proof, or an accepted XOR certificate at the root | every Frontier stage is polynomial |
 
-For 2-CNF, Horn and dual Horn, assigning a variable only shortens or removes
-clauses, so the **deletion backdoors** are strong backdoors (Nishimura, Ragde
-and Szeider, 2004) and they reduce to covering problems:
+A **deletion backdoor** is a set of variables whose removal from every normalized clause leaves the formula in the target class. Assigning those variables can also satisfy entire clauses. For the three fixed classes, every such assignment therefore leaves a formula in the chosen class (Nishimura, Ragde and Szeider, 2004).
 
-* **2-CNF:** `B` must contain a variable of every clause with three or more
-  literals. This is a 3-hitting set.
-* **Horn:** in every clause, all positive variables but one must be in `B`.
-  This is a vertex cover of the graph joining positive variables that share a
-  clause. Dual Horn is the same with negative literals.
+- For **2-CNF**, a 3-CNF input requires at least one variable from each three-literal clause. A wider clause requires all but two of its variables.
+- For **Horn**, the set must contain all but at most one positive variable per clause. This is a vertex cover of the graph joining positive variables that share a clause. **Dual Horn** uses negative variables.
 
-Minimum hitting sets and vertex covers are NP-hard to compute in general, so
-`backdoor.py` reports an **interval**. A greedy cover is an upper bound. A set
-of pairwise disjoint clauses (2-CNF) or a matching (Horn) is a lower bound,
-because each needs its own backdoor variable. These intervals are exact
-statements about each formula, not estimates.
+[`deletion_backdoor`](backdoor.py) brackets the minimum. A greedy set gives an upper bound. Disjoint clause requirements or a matching give a lower bound because each needs its own variables.
 
-The **Frontier backdoor tree** is a heuristic upper bound: branch on the
-variable that appears most often in clauses of width three or more, run the
-full pipeline at each node, and stop a branch once it is decided.
+The **adaptive tree** runs the whole pipeline at each node. It can choose different variables on different branches. The heuristic favors a variable occurring often in unresolved wide clauses. A complete tree gives an upper bound on the minimum tree size under the same rules. One route to a first solution can leave large parts of that tree unexplored.
 
 ## Certificates need no new checker
 
-Every answer passes through the existing [`check.py`](check.py), unchanged.
+The benchmark drivers submit each definitive answer to the existing [`check.py`](check.py).
 
 * **SAT:** a leaf's assignment, together with the branch literals, is checked
   against the original formula.
@@ -61,22 +49,20 @@ Every answer passes through the existing [`check.py`](check.py), unchanged.
   for the shorter path is RUP from its two children's clauses, and the root
   yields the empty clause.
 
-A leaf whose UNSAT answer ends in an XOR certificate rather than the empty
-clause cannot be weakened this way, so the tree branches further below it.
-The proof grows by at most the leaves' lemmas plus one clause per node.
+The checker can accept an XOR certificate at the root. Below the root, an XOR-only certificate cannot be combined by this RUP construction, so the search continues. Combining RUP proofs adds at most one clause per internal node beyond the weakened leaf lemmas.
 
 ## First measurements
 
-[`backdoor_measure.py`](backdoor_measure.py) took up to 40 evenly spaced
-formulas from each benchmark family, 725 in all. Each tree could use up to
-4,096 leaves and 30 seconds, and each formula was stopped after 60 seconds.
-Every SAT and UNSAT answer passed `check.py`. Full table:
-[`results/backdoors-summary.md`](results/backdoors-summary.md). Per formula:
-[`results/backdoors.csv`](results/backdoors.csv).
+[`backdoor_measure.py --per-family 40`](backdoor_measure.py) sampled up to 40 evenly spaced formulas per family. Each traversal had a 4,096-leaf limit and a 30-second soft limit. The outer process allowed 60 seconds per formula. The driver checked every definitive tree answer with [`check.py`](check.py).
 
-**Branching closed almost every gap.** Frontier alone decided 473 of the 725
-sampled formulas. The backdoor tree decided 723. The two left were pigeonhole
-formulas with 8 and 9 pigeons, which reached the time limit.
+| Method | SAT | UNSAT | Undecided | Decided |
+|---|---:|---:|---:|---:|
+| Direct Frontier | 273 | 160 | 292 | **433 / 725** |
+| Adaptive backdoor tree | 465 | 258 | 2 | **723 / 725** |
+
+The tree supplied **290 additional decisions** on the same inputs, comprising 192 assignments and 98 refutations. The two unresolved formulas were pigeonhole instances with eight and nine pigeons. This is a subsample of the 2,855-record benchmark. The project's full-benchmark totals are unchanged.
+
+[Direct runs](results/runs.csv) · [Tree results](results/backdoors.csv) · [Family summary](results/backdoors-summary.md)
 
 | Family | Frontier alone | UNSAT: median leaves (depth) | SAT: leaves to first solution |
 |---|---:|---:|---:|
@@ -90,64 +76,25 @@ formulas with 8 and 9 pigeons, which reached the time limit.
 A leaf count of 1 to the first solution means the first branch reached a
 solution. The search may still have fixed several variables along the way.
 
-Four observations:
+**Calls and leaves measure different work.** On the UNSAT inputs, the medians were 4.5 leaves and eight Frontier calls for SATLIB, versus 40 leaves and 79 calls for the 100-variable random sample at ratio 4.26. Each internal node also invokes Frontier. The pigeonhole trees used one, seven and 45 leaves for five, six and seven pigeons, before reaching the limits at eight and nine.
 
-1. **On these sizes the distance is small.** Fifty-variable SATLIB formulas
-   need about five Frontier calls, and 100-variable random formulas at the
-   threshold about forty. The median depth of these trees is at most eight
-   fixed variables, far fewer than any deletion backdoor below.
-2. **Pigeonhole trees grow quickly:** 1, 7 and 45 leaves for 5, 6 and 7
-   pigeons, then beyond the limits. Resolution proofs for pigeonhole formulas
-   are known to be exponentially long, and the tree's UNSAT certificates are
-   checked by unit propagation, so fast growth is expected.
-3. **Proving every branch decided is hardest for satisfiable formulas at
-   ratios 2 to 3.5,** not at the threshold. Complete trees needed a median of
-   349 leaves at ratio 2.0 and 462 at ratio 3.5. None of the forty at ratio
-   3.0 finished within the limits. Finding one solution there took one or two
-   leaves. Many partial assignments leave a satisfiable formula with no
-   structure that Frontier recognizes. The complete tree measures that, while
-   the first-solution count measures solving.
-4. **The simple classes alone are far away.** The smallest deletion backdoor
-   into 2-CNF, Horn or dual Horn covers roughly a sixth to a half of the
-   variables in every family, including the ones Frontier decides outright.
-   Frontier's propagation, probing and recognizers do most of the work, so the
-   tree is the more informative measure.
+**Finding one solution can be much cheaper than deciding every branch.** At ratio 3.0 the median first solution took one leaf, yet none of the 40 complete trees finished within budget. At ratios 2.0 and 3.5, the median completed tree used 348.5 and 461.5 leaves respectively. These medians exclude unfinished trees.
 
-These numbers come from formulas of at most 200 variables, apart from a
-sample of repository files. They show how far each formula is from Frontier,
-not how the distance grows with size. The scaling test below measures that.
+The 40 random inputs at ratio 4.26 here are a separate sample from the 20 per size in the scaling study below.
 
 ## Exact minimum backdoors
 
-The intervals above come from a greedy cover and a packing bound.
-`exact_backdoor` finds the true minimum by fixed-parameter search, which runs
-in `2^O(k) · poly(n)` time for a backdoor of size `k` (Nishimura, Ragde and
-Szeider, 2004):
+For a target class and minimum deletion-set size `k`, [`exact_backdoor`](backdoor.py) searches successively larger candidate sizes. The Horn and dual Horn searches use vertex cover. The 2-CNF search on 3-CNF inputs branches on a variable from a remaining triple. The exact search takes at most `2^O(k) · poly(N)` work.
 
-* **Horn and dual Horn** are vertex cover problems. The search removes
-  isolated vertices, gives way to the neighbour of a degree-one vertex, takes
-  any vertex with more neighbours than the remaining budget, and otherwise
-  branches on a maximum-degree vertex: either it, or all its neighbours. A
-  matching bound prunes the search.
-* **2-CNF** is a hitting-set problem. Some three remaining variables of an
-  overfull clause must lose one, so the search branches three ways, pruned by
-  the packing bound.
+With sufficient budgets, `solve_by_backdoor` then tries at most `2^k` assignments using the chosen recognizer. **Both decisions take polynomial time on a family with `k ≤ c log₂ N` for a fixed constant `c`.** This guarantee applies to the fixed-class procedure. The adaptive tree uses a different search policy.
 
-`solve_by_backdoor` then branches on the backdoor it found, using only that
-class's recognizer. Together they realize the guarantee: a formula with a
-deletion backdoor of size `k` into Horn, dual Horn or 2-CNF is found and
-decided in `2^O(k) · poly(n)` time, so in polynomial time when `k = O(log n)`.
+The implementation defaults to 200,000 search nodes for finding a set and 4,096 leaves for branching on it. If the exact search runs out of nodes, the returned interval can still include a valid larger set. A tree that reaches its limit without a certificate returns `UNKNOWN`.
 
-The brute-force tests confirm that the search returns the true minimum on all
-957 small cases and that branching on it decides each formula correctly. On
-16 benchmark formulas of up to 100 variables, the Horn and dual Horn minimums
-also matched an independent exact computation, a maximum clique in the
-complement graph with networkx.
+The [regression suite](tests/test_backdoor.py) checks 319 small inputs against three classes, giving 957 exact searches. Each minimum matched exhaustive subset enumeration, and each resulting decision matched the truth table. The suite also checked 800 tree answers across 400 inputs and rejected 116 damaged proofs. The original study additionally reported a maximum-clique cross-check for Horn and dual Horn on 16 benchmark inputs.
 
 [`backdoor_exact.py`](backdoor_exact.py) ran the search on the same 725
 formulas, with a budget of 200,000 search nodes for Horn and dual Horn and
-20,000 for 2-CNF. Full table:
-[`results/backdoors-exact-summary.md`](results/backdoors-exact-summary.md).
+20,000 for 2-CNF. The [summary](results/backdoors-exact-summary.md) gives medians for completed searches only.
 
 | Family | Variables | Exact Horn minimum (median) | Exact dual Horn minimum (median) | Exact 2-CNF minimum |
 |---|---:|---:|---:|---|
@@ -159,38 +106,19 @@ formulas, with a budget of 200,000 search nodes for Horn and dual Horn and
 | 3-XOR, density 0.95 | 150 | 85 | 85 | beyond the budget |
 | Pigeonhole 5→4 to 9→8 | 20–72 | 15, 24, 35, 48, 63 | 16, 25, 36, – , – | 10, 18, 28, 40, 54 |
 
-Three observations:
+Across all 725 records the search found exact minima for **632 Horn**, **625 dual Horn** and **95 2-CNF** cases. Most unresolved Horn and dual Horn searches were on banded formulas. Each also missed five repository inputs, and dual Horn missed the two largest pigeonhole instances. In 507 of the 632 exact Horn cases the greedy set was larger than the minimum. For dual Horn this happened in 504 of 625.
 
-1. **The search reaches large sizes.** It proved Horn minimums for 632 of the
-   725 formulas and dual Horn minimums for 625, at sizes up to about 110.
-   Vertex cover on these sparse graphs reduces well. Only the dense banded
-   formulas ran out of budget. 2-CNF minimums were found for 95 formulas, the
-   small and sparse ones.
-2. **The greedy cover was usually not optimal.** For Horn it was larger than
-   the minimum in 507 of the 632 exact cases, by about 2.6 variables on
-   average. For dual Horn, 504 of 625. The greedy intervals reported earlier
-   remain correct, since each contains the minimum.
-3. **The minimums grow in proportion to `n`.** They cover about 20% to 60% of
-   the variables in the random and structured families, around 60% for
-   random 3-SAT at the threshold, and 75% to 90% for the larger pigeonhole
-   formulas. So these
-   deletion backdoors never come close to `O(log n)` on the benchmark, and the
-   `2^k` guarantee gives nothing better than search there. Even formulas that
-   Frontier decides at once have large minimums. Hidden Horn formulas need
-   about 95 of 200 variables for plain Horn, because their signs are flipped:
-   they are renamable Horn, a class Frontier recognizes directly, with
-   backdoor size zero. The Frontier backdoor tree, which uses every Frontier
-   method at each leaf, is the far more informative distance.
+The hidden Horn sample illustrates why the target class matters. The median minimum deletion set for plain Horn was 95 of 200 variables, yet Frontier recognized every input directly. A large fixed deletion set by itself says little about what the full pipeline will do.
 
 ## Scaling at the threshold
 
-[`backdoor_scaling.py`](backdoor_scaling.py) uses the same random 3-SAT
-formulas at ratio 4.26 as the [Native-SCC scaling test](README.md#scaling-test),
-20 at each size, so the two can be compared formula for formula.
-Unsatisfiable formulas get a complete tree. Its leaves are the pieces of a
-checked refutation. Satisfiable formulas are counted up to the first solution.
-Each formula had 150 seconds, with a hard stop at 240. Every answer passed
-`check.py`. Full table: [`results/backdoor-scaling-summary.md`](results/backdoor-scaling-summary.md).
+The ratio is the number of clauses divided by the number of variables. At target 4.26 the generator rounds `4.26 × n` to a whole clause count. This is a sampling point near the random 3-SAT transition. The density alone cannot determine a formula’s verdict or running time.
+
+[`backdoor_scaling.py`](backdoor_scaling.py) uses the same generator and seed indices as [Native-SCC](README.md#scaling-test), with 20 inputs per size. A SAT answer needs one satisfying leaf. An UNSAT tree closes all branches. The driver checks each completed answer. Medians below cover completed runs of the indicated kind. The final column covers all 20 Native-SCC inputs at each size.
+
+**How to read the timing.** Each traversal allows 32,768 leaves and a 150-second soft limit. A process limit of 240 seconds covers the whole formula. If the first traversal returns anything other than SAT, the driver starts another traversal in complete mode. For a completed refutation the timer includes both traversals and checking, while the recorded tree counts describe the second traversal alone. The [investigation](ratio-4.26/) times one traversal and checks the answer separately on the 60 inputs through 100 variables.
+
+[Archived results](results/backdoor-scaling.csv) · [Summary](results/backdoor-scaling-summary.md) · [Comparison with Native-SCC and Z3](ratio-4.26/reconciliation.csv)
 
 | Variables | SAT / UNSAT / limit | UNSAT: median leaves (depth) | UNSAT: median proof lemmas | SAT: median Frontier calls to first solution | Native-SCC median search nodes |
 |---:|---:|---:|---:|---:|---:|
@@ -201,49 +129,35 @@ Each formula had 150 seconds, with a hard stop at 240. Every answer passed
 | 150 | 12 / 6 / 2 | 292.5 (12.5) | 5,088 | 214.5 | 302 |
 | 175 | 9 / 0 / 11 | – | – | 653 | 992 |
 
-At 150 variables the median covers the six refutations that finished. The two
-formulas stopped at the limit were not refuted in time, so the true median is
-probably higher. At 175 variables no refutation finished within the limits,
-while all nine satisfiable formulas were solved.
+**Matching all 120 inputs.** Native-SCC and Z3 agreed with all 107 completed tree decisions (67 SAT and 40 UNSAT). They also agreed on the outcomes of the 13 formulas for which the tree recorded `LIMIT`. Those 13 remain limits in the tree results.
 
-| Series, sizes 50–125 | Doubles every | Polynomial exponent | R² exponential | R² polynomial |
+- **150 variables.** Of 12 SAT and eight UNSAT formulas, the tree solved all 12 SAT cases and six UNSAT cases. The median of 292.5 leaves covers those six refutations. Seed indices 6 and 15 reached the limit.
+- **175 variables.** The sample contained ten SAT and ten UNSAT formulas. Nine SAT runs finished, with a median of 653 calls. The 11 limits included **one SAT formula** (seed index 13, generator seed 7175013) and all ten UNSAT formulas. No UNSAT median can be reported.
+
+The hashes in the comparison identify formulas reconstructed from the archived generator and seeds. The original scaling records omit input hashes. Agreement with Z3 is a separate solver check. The 13 limits have no completed tree certificate in this run.
+
+| Series and fitted range | Doubles every | Power exponent | R² exponential | R² power law |
 |---|---:|---:|---:|---:|
-| UNSAT tree leaves | 15.2 variables | 3.67 | **0.990** | 0.970 |
-| SAT Frontier calls to first solution | 19.4 variables | 2.82 | **0.972** | 0.913 |
+| UNSAT tree leaves (50–125) | 15.2 variables | 3.67 | **0.990** | 0.970 |
+| SAT Frontier calls to first solution (50–125) | 19.4 variables | 2.82 | **0.972** | 0.913 |
 | Native-SCC search nodes (50–175) | 20.0 variables | 3.44 | **0.990** | 0.967 |
 
-**The distance grows exponentially, as the theory predicts.** Refutation
-trees roughly double every 15 variables, a little faster than Native-SCC's
-search, which doubles every 20 on the same formulas. Proof size grows about
-120-fold from 50 to 150 variables. The exponential model fits better than the
-polynomial one in each series, though four sizes cannot settle the shape on
-their own. This is the expected outcome. The leaves of these trees are
-refuted by unit propagation and probing, so each refutation is a resolution
-proof, and resolution refutations of random 3-SAT at this density are known to
-need exponential size (Chvátal and Szemerédi, 1988).
-
-So backdoors make Frontier's `UNKNOWN` informative and decide every formula
-with a checked certificate. On random formulas near the threshold the backdoor
-grows with `n`, and no polynomial-time guarantee follows.
+The exponential curve fit these medians better than the fitted power law. The tree fits cover only four sizes with no limits. Their doubling rates describe the observed runs. These measurements leave the smallest possible tree, general running time and minimum deletion-set size open.
 
 ## What this does and does not establish
 
-* A backdoor of size `k` into Horn or 2-CNF gives a proven `2^k · poly(n)`
-  bound for that formula, and a backdoor tree with `L` leaves a bound of
-  `L · poly(n)`.
-* The measurements describe the benchmark formulas. They do not give a
-  polynomial-time guarantee for any new family, since `k` grows with `n` on
-  random 3-SAT, as expected from known resolution lower bounds.
-* Finding a minimum backdoor is itself hard in general. The tree is a
-  heuristic, so a large tree is an upper bound on the distance, not a lower
-  bound.
+A supplied deletion set of size `k` gives an enumeration bound of `2^k · poly(N)`. Finding and using a minimum set for the three fixed classes costs `2^O(k) · poly(N)` with sufficient resources. A completed full tree with `L` leaves has `2L − 1` nodes. Each node invokes the polynomial-time pipeline. The measurements supply no family-wide polynomial bound on the adaptive tree for arbitrary 3-SAT.
+
+The [verification package](ratio-4.26/LockLab-426-Checks.zip) contains the reconciliation script, timing profiles, 40 fresh formulas and their checked answers. The [investigation guide](ratio-4.26/) explains how to reproduce the checks without overwriting the archived results.
 
 ## Running it
+
+Run the last three commands in a disposable checkout. They overwrite benchmark files in `results/`.
 
 ```sh
 python3 solvers/frontier/backdoor.py                  # small demonstration
 python3 solvers/frontier/tests/test_backdoor.py       # brute-force checks
-python3 solvers/frontier/backdoor_measure.py          # benchmark measurement
+python3 solvers/frontier/backdoor_measure.py --per-family 40  # 725 inputs
 python3 solvers/frontier/backdoor_scaling.py          # growth at ratio 4.26
 python3 solvers/frontier/backdoor_exact.py            # exact minimum backdoors
 ```

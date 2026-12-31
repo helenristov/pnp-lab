@@ -22,11 +22,7 @@ The original comparison matched 216 Native-SCC and 67 Unified-SCC UNSAT answers 
 * **Formulas outside the engine limits were skipped.** Native-SCC accepts up
   to 256 variables and Unified-SCC up to 128, with at most three literals per
   clause. Native-SCC skipped 13 formulas and Unified-SCC skipped 294.
-* **On random 3-SAT, search effort grows exponentially.** In a
-  [scaling test](#scaling-test) from 50 to 250 variables at ratio 4.26,
-  Native-SCC's median search nodes rose from 10.5 to 11,277, roughly doubling
-  every 20 variables. On hidden Horn, XOR and banded formulas its time grew
-  close to linearly.
+* **Random 3-SAT at ratio 4.26.** Native-SCC median search nodes rose from 10.5 to 11,277 over 50–250 variables. An exponential fit to the nine medians doubles every 19.8 variables. [Investigation and verification package](ratio-4.26/) · [Corrected backdoor measurements](BACKDOORS.md)
 
 ## Matching archived and current inputs
 
@@ -70,8 +66,9 @@ too, so the structure is not visible in the input.
 
 * **Random 3-SAT at seven densities** (280 formulas, 100 variables). Clause
   to variable ratios 0.5, 1.0, 2.0, 3.0, 3.5, 4.26 and 5.0, forty formulas
-  each. Ratio 4.26 is the threshold where random formulas switch from mostly
-  satisfiable to mostly unsatisfiable, and where they are hardest.
+  each. The ratio is clauses divided by variables. The [4.26 study](ratio-4.26/)
+  samples near the transition from mostly SAT to mostly UNSAT. The hardest
+  sampled density varied with size.
 * **Hidden Horn** (40 formulas, 200 variables). Horn clauses, which have at
   most one positive literal, plus a few forcing facts, with signs flipped at
   random to disguise them. Horn formulas are solvable in linear time once the
@@ -176,21 +173,14 @@ both as `c · 2^(n/d)` (exponential, doubling every `d` variables) and as
 
 **What it shows**
 
-* **Random 3-SAT at the threshold: exponential growth.** Search nodes grew
-  about 1,000-fold while the size grew fivefold, and an exponential fits far
-  better than any polynomial. The local exponent keeps rising: from 150 to
-  250 variables the nodes grew 37-fold, as fast as `n^7`. This matches what
-  is proven for this kind of search (Chvátal & Szemerédi 1988).
+* **Random 3-SAT near the transition.** The median node count rose about 1,000-fold as the variable count grew fivefold. Across all 20 inputs per size, total nodes rose 35.2× from 150 to 250 variables, with roughly 30 microseconds per node at both endpoints. The [depth traces](ratio-4.26/) show more branches surviving to deeper levels.
+
 * **Structured families: about linear growth at these sizes.** Native-SCC
   needed no search on XOR (its parity reasoning settles them) and a single
   node on banded formulas. On hidden Horn, nodes grew about in proportion to
   size. Time grew close to linearly in all three.
-* **Unified-SCC** behaved the same way over its range, 50 to 125 variables.
-  Random 3-SAT nodes went from 8 to 129, and the structured families stayed
-  near linear.
-* **Limits.** Medians over 20 formulas at sizes up to 250 show a trend; they
-  prove no bound in either direction. The structured families might behave
-  differently beyond the 256-variable cap.
+* **Unified-SCC** ran from 50 to 125 variables. Its random 3-SAT median grew from eight to 129 nodes. Across these four sizes a power law fit slightly better than the exponential curve (log-scale R² of 0.983 and 0.978 respectively).
+* **Limits.** Fitted curves describe the tested sizes. They cannot establish a polynomial or exponential runtime bound.
 
 ### Kissat on the same random formulas
 
@@ -208,7 +198,7 @@ no wrong answers and no timeouts. Results:
 | Kissat median seconds | 0.024 | 0.063 | 0.43 | 1.7 | 11.4 | 53.0 | 191.0 |
 | Native-SCC median seconds, same formulas | 0.003 | 0.010 | 0.058 | 0.35 | – | – | – |
 
-* **Kissat grows exponentially too.** From 100 to 325 variables its median
+* **Kissat conflict counts also fit an exponential curve.** From 100 to 325 variables its median
   conflicts double about every 20 variables (R² 0.987, against 0.937 for a
   polynomial), nearly the same rate as Native-SCC's search nodes. Each 25
   extra variables near the top multiplied its time about 4-fold. At that
@@ -227,8 +217,7 @@ no wrong answers and no timeouts. Results:
   variables). For these formulas, an independent, widely used solver now
   confirms the flagships' "no solution" answers, although neither gives a
   checked proof.
-* **Neither escapes exponential growth.** Both solvers reason in ways that
-  resolution-style lower bounds cover, so this is the expected result.
+* The fits use different work measures and ranges. They do not establish asymptotic bounds for either implementation.
 
 ## The frontier pipeline
 
