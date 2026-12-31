@@ -180,20 +180,54 @@ These are four sizes of one family, so the fits describe this sample only. The d
 
 [`tests/test_bounded_tree.py`](tests/test_bounded_tree.py) builds 1,684 trees on small formulas, with the full pipeline and with unit propagation only. Every verdict matched an exhaustive truth table, every answer passed `check.py`, and no tree exceeded its bound. Twenty-one small trees met the bound exactly. The default rule is unchanged: on 854 trees, the edited module returned the same status, key or proof and statistics as the previous version.
 
+## A lower bound for every branching rule
+
+The previous section gives an upper bound. In the other direction, **no branching rule makes Frontier's tree polynomial on random unsatisfiable 3-SAT.** Apart from a parity or spectral certificate at the root, every refutation the tree returns is a compact resolution proof. Resolution is known to need exponential size on these formulas.
+
+**Theorem.** Let `F` be an unsatisfiable CNF with `n` variables, and let `S(F)` be the fewest derived clauses in a resolution refutation of `F`. Every refutation that `backdoor_tree` returns without an XOR or spectral certificate has at least `S(F) / (n(p + 1))` leaves. This holds for either rule, any `branch_order` and any pipeline options. Here `p` is the largest number of lemmas the pipeline returns at one leaf: `p = 1` with unit propagation only, and `p ≤ 3n + 1 + max(2n² + 2, 400,000)` with the full pipeline.
+
+**Proof.**
+
+1. **Each lemma is a short resolution derivation.** `check.py` accepts a lemma `C` when unit propagation from the negation of `C` reaches a falsified clause. Resolve that clause with the reason of each propagated literal, latest first. Each step removes one propagated variable, so after at most `n` steps only a clause `C' ⊆ C` remains. Beame, Kautz and Sabharwal (2004) call this trivial resolution. Replacing `C` by `C'` in the database only strengthens unit propagation, so every later lemma is still accepted, and the final empty clause ends a resolution refutation. A certificate with `L` lemmas therefore gives `S(F) ≤ nL`.
+2. **The tree's certificate has fewer than `p + 1` lemmas per leaf.** Each leaf contributes the pipeline's lemmas, weakened by its branch, and each of the `leaves − 1` internal nodes adds one lemma. So `L ≤ p · leaves + leaves − 1`.
+   - Failed-literal probing and common consequences add at most three lemmas per variable they fix, plus the empty clause. A leaf's recognizer adds at most 2 lemmas (2-SAT), 1 (Horn and its variants), `2n² + 2` (binary coverage) or 400,000 (bounded elimination, capped by its work limit). This gives the bound on `p`.
+   - The tree cannot weaken an XOR certificate or spectral evidence, so it accepts either only at the root. A lower node with a parity refutation branches instead, and spectral recognition does not run below the root.
+3. Together, `S(F) ≤ nL < n(p + 1) · leaves`.
+
+**Corollary: random 3-SAT.** Fix a ratio `Δ`. Consider a random 3-CNF with `Δn` clauses. As `n` grows, the probability tends to 1 that it is satisfiable, or that every refutation `backdoor_tree` returns has at least `2^(δn)` leaves, where `δ > 0` depends only on `Δ`. Above ratio 4.4898, the formulas are unsatisfiable with probability tending to 1 (Díaz, Kirousis, Mitsche and Pérez-Giménez 2008). There the tree needs `2^(δn)` leaves with probability tending to 1.
+
+- **Resolution is exponential.** Chvátal and Szemerédi (1988) proved exponential lower bounds for random 3-CNF at large enough fixed ratios. Ben-Sasson and Wigderson (2001) derive the bound from expansion, which random 3-CNF has at every fixed ratio with probability tending to 1. Every refutation, if one exists, has width `Ω(n)`, and their size–width relation gives `S(F) = 2^Ω(n)`.
+- **`p` is polynomial,** so dividing by `n(p + 1)` keeps the bound exponential.
+- **A root parity certificate almost never arises.** The affine recognizer accepts a set of clauses only when each one shares its exact variable set with another clause. A single clause on `w ≥ 2` variables allows `2^w − 1` assignments, which is not a power of two, so it is not an affine set. Two clauses on the same variables come from two input clauses sharing at least two variables. A random formula has about `9Δ²` such pairs. The expected number of pairs that share a clause or a variable with another pair is `O((Δ³ + Δ⁴)/n)`. So with probability tending to 1 the pairs are variable-disjoint. Every connected set of such clauses then has at most two clauses with at least two literals each, which is satisfiable. With unit propagation only, no recognizer runs and this step is not needed.
+- **Root spectral evidence almost never arises.** [`spectral_check.py`](spectral_check.py) accepts evidence only when `512d + k(u + v) < 512p` with `u, v ≥ 1`, so it needs `p > k/256`. Here `p` counts pairs of 3-clauses that share exactly two variables, and `k` counts the variables in 3-clauses. A random formula has about `9Δ²` such pairs on average, while `k` grows linearly with `n`. By Markov's inequality, the condition fails with probability tending to 1. This matches the Feige–Ofek method, which needs about `n^1.5` clauses.
+
+**What it covers.** The deletion-backdoor route, `solve_by_backdoor`, is a tree with a fixed branch order, so it is covered. So is `pipeline.solve` on its own, a single leaf with polynomially many lemmas. On large random unsatisfiable formulas it therefore returns `UNKNOWN` with probability tending to 1. The measured growth, one doubling per 15–19 variables, is consistent with the theorem, which gives no constant.
+
+**What it does not cover.**
+
+- **Satisfiable formulas.** A tree on a satisfiable formula stops at its first solution, and nothing here bounds how long that takes.
+- **Particular sizes.** The probabilities are asymptotic, with large constants in the parity step, so the corollary says nothing about a particular size such as 100 variables.
+- **Stronger certificates.** A method whose certificates go beyond resolution, through parity reasoning below the root or new extension variables, is not ruled out by this argument.
+
+The ingredients are standard. The new part is checking that they apply to every refutation Frontier's tree can return.
+
+**Checked conversion.** [`resolution.py`](resolution.py) performs step 1 explicitly, and its `check_resolution` verifies every resolution step independently. [`tests/test_resolution.py`](tests/test_resolution.py) converted 1,074 refutations, from `pipeline.solve`, `solve_by_backdoor`, and both tree rules with both pipelines. The formulas were the small test formulas, random 3-SAT up to 60 variables and pigeonhole formulas up to 6 → 5. No lemma needed more than `n` steps, and one four-variable formula used the whole `n · L` allowance. The 33 XOR certificates all came from a tree's root or the pipeline itself, and the converter rejected them as expected. On random 3-SAT at ratio 5.0 with 40–60 variables, certificates of 17 to 623 lemmas became refutations of 143 to 1,460 resolution steps.
+
 ## What this does and does not establish
 
-A supplied deletion set of size `k` gives an enumeration bound of `2^k · poly(N)`. Finding and using a minimum set for the three fixed classes costs `2^O(k) · poly(N)` with sufficient resources. A completed full tree with `L` leaves has `2L − 1` nodes. Each node invokes the polynomial-time pipeline. Under the shortest-clause rule, every 3-CNF is decided in `O(1.8393^n · poly(N))` time. The measurements supply no family-wide polynomial bound on the adaptive tree for arbitrary 3-SAT.
+A supplied deletion set of size `k` gives an enumeration bound of `2^k · poly(N)`. Finding and using a minimum set for the three fixed classes costs `2^O(k) · poly(N)` with sufficient resources. A completed full tree with `L` leaves has `2L − 1` nodes. Each node invokes the polynomial-time pipeline. Under the shortest-clause rule, every 3-CNF is decided in `O(1.8393^n · poly(N))` time. Conversely, a refutation without a parity or spectral certificate needs at least `S(F) / (n(p + 1))` leaves under every rule, which is `2^Ω(n)` on random unsatisfiable 3-SAT with probability tending to 1. The measurements supply no family-wide polynomial bound on the adaptive tree for arbitrary 3-SAT.
 
 The [verification package](ratio-4.26/LockLab-426-Checks.zip) contains the reconciliation script, timing profiles, 40 fresh formulas and their checked answers. The [investigation guide](ratio-4.26/) explains how to reproduce the checks without overwriting the archived results.
 
 ## Running it
 
-Run the last three commands in a disposable checkout. They overwrite benchmark files in `results/`.
+Run the last four commands in a disposable checkout. They overwrite benchmark files in `results/`.
 
 ```sh
 python3 solvers/frontier/backdoor.py                  # small demonstration
 python3 solvers/frontier/tests/test_backdoor.py       # brute-force checks
 python3 solvers/frontier/tests/test_bounded_tree.py   # shortest-clause rule and its bound
+python3 solvers/frontier/tests/test_resolution.py     # refutations as explicit resolution
 python3 solvers/frontier/backdoor_measure.py --per-family 40  # 725 inputs
 python3 solvers/frontier/backdoor_scaling.py          # growth at ratio 4.26
 python3 solvers/frontier/backdoor_exact.py            # exact minimum backdoors
