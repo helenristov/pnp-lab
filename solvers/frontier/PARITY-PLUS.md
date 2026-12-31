@@ -6,6 +6,8 @@
 
 Frontier decided **all 80 Mixed formulas in the main benchmark**. The additional 100 growth samples brought the total to **120 of 180**. The remaining 60 exceeded the fixed dimension cutoff. We obtained independently checked reference answers for all 180.
 
+**[Follow-up · 180/180 Mixed records certified](bounded-mixed/).** The optional bounded backdoor produced 19 SAT assignments and 41 UNSAT refutations for the 60 direct declines below. This separate procedure uses the full graph dimension. The direct projection cutoff and benchmark results are unchanged.
+
 ## What changed in direct Frontier?
 
 | Run | SAT | UNSAT | UNKNOWN | Decisions |

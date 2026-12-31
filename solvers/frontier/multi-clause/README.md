@@ -6,6 +6,8 @@
 
 **[Method 10](../PARITY-PLUS.md) now certifies all 80 Mixed records in the benchmark.** The direct pipeline added 55 SAT assignments and 25 UNSAT refutations while preserving every earlier decision. Overall direct coverage rose from 545 to **625 of 2,855** records, or **21.89%**. No adaptive search was used in this rerun.
 
+> **[Follow-up · 180/180 Mixed records certified](../bounded-mixed/)**. The optional bounded backdoor produced its own evidence for all 60 direct declines. The table below preserves the original direct results and the independent reference counts.
+
 ## Which Mixed inputs did Frontier decide?
 
 | Inputs | Frontier SAT | Frontier UNSAT | UNKNOWN | Independent SAT | Independent UNSAT |

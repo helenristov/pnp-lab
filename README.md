@@ -15,7 +15,7 @@ What started as an interactive experiment with Boolean locks grew into a researc
 | **100%** | **5,403** | **44.6×** |
 | Adaptive Frontier certified all 2,855 records across 23 families, including retries | Every answer returned by the two flagships checked out | 625 direct certifications, up from 14 |
 
-> **[Frontier’s extended tenth method](#parity-plus-clauses) certified all 80 Mixed benchmark formulas.** The 55 SAT assignments and 25 UNSAT refutations raised direct coverage from 545 to **625 of 2,855 records**. In the larger [180-formula study](solvers/frontier/multi-clause/), Frontier decided all 120 formulas within its dimension cutoff. Separate checks established the answers to all 180.
+> **[Frontier certified 180/180 Mixed formulas](#parity-plus-clauses)** with 98 checked SAT assignments and 82 verified UNSAT refutations. Direct method 10 covered 120 formulas. A bounded backdoor covered the other 60 growth samples. The polynomial-time guarantees apply to the recognized subclasses.
 
 > **[Paper 15 · An exponential lower bound for unrestricted PR⁻](research-papers/15/)**<br>
 > *Working paper pending independent review*
@@ -113,6 +113,11 @@ Experiments with individual mathematical techniques led to three principal resea
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> 4. Establishing polynomial-time guarantees
 
+> **[Mixed study · 180/180 certified](#parity-plus-clauses)** — **98 SAT** and **82 UNSAT**<br>
+> Direct method 10 certified 120. An optional bounded backdoor certified the remaining 60, all from the growth study. **A polynomial-time guarantee for the full Mixed family remains open.**
+>
+> [Report (PDF)](solvers/frontier/bounded-mixed/LockLab-Mixed-60.pdf) · [All 180 results](solvers/frontier/bounded-mixed/LockLab-Mixed-180.csv) · [Reproduce the study](solvers/frontier/bounded-mixed/) · [Verification ZIP](solvers/frontier/bounded-mixed/LockLab-Mixed-60-Checks.zip)
+
 **Direct Frontier certified 625 of 2,855 records (21.89%).** All 545 earlier decisions were preserved. The [archived adaptive certificates](#adaptive-results) cover the other 2,230 records, bringing verified coverage to **100% across 23 families**.
 
 [Compare the families](solvers/frontier/results/multi-families.csv) · [Inspect each benchmark result](solvers/frontier/multi-clause/LockLab-Frontier-Multi-Benchmark.csv) · [Full verification package (ZIP)](solvers/frontier/multi-clause/LockLab-Frontier-Multi.zip)
@@ -128,6 +133,7 @@ Experiments with individual mathematical techniques led to three principal resea
 | Affine / XOR systems | Gaussian elimination | ✅ | ✅ | Recognized parity systems |
 | **[Graph parity plus one clause](#parity-plus-one)** | Charge sum and spanning tree | ✅ | ✅ | Connected, simple, bridgeless cubic graph and one extra triple on distinct edges |
 | **[Parity plus multiple clauses](#parity-plus-clauses)** | Check projected parity patterns | ✅ | ✅ | Recognized blocks with rank $r \leq \lfloor 2\log_2 N\rfloor$ |
+| **[Graph parity with bounded dimension](solvers/frontier/bounded-mixed/#polynomial-time-guarantee)** | Fixed backdoor and unit propagation | ✅ | ✅ | Recognized cubic graph with extra triples, $d$ non-tree edges and $2^d \leq N^3$ |
 | Formulas with a covering clause–variable matching | Bipartite matching | ✅ | — | Every clause matched |
 | Formulas admitting bounded elimination | Davis–Putnam elimination | ✅ | ✅ | Within the stated limits |
 | **[3-SAT with logarithmic deletion backdoors](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors)** | Find the set and try its assignments | ✅ | ✅ | **2-CNF, Horn or dual Horn** |
@@ -135,7 +141,7 @@ Experiments with individual mathematical techniques led to three principal resea
 | [3-SAT passing the spectral test](solvers/frontier/NINE-METHODS.md#method-9--spectral-refutation) | Exact spectral bounds | — | ✅ | Strict certificate inequality |
 | Sparse random 3-SAT | Structural recognition | ◐ | ◐ | Recognized cases |
 | Hidden algebraic structure | Algebraic recognition | ◐ | ◐ | Recognized cases |
-| [Full Mixed family](solvers/frontier/PARITY-PLUS.md) | Projection or fixed deletion sets | ◐ | ◐ | No family-wide polynomial bound established |
+| [Full Mixed family](#parity-plus-clauses) | Projection or bounded backdoors | ◐ | ◐ | No family-wide polynomial bound established |
 | [Random 3-SAT near ratio 4.26](solvers/frontier/ratio-4.26/) | Fixed deletion sets | ❓ | ❓ | Typically over $n/12$ deletions |
 | [Signed projective triples](solvers/frontier/backdoor-growth/#projective-triples) | Deletion to 2-CNF | ❓ | ❓ | Exactly $(n-1)/2$ deletions |
 | Pigeonhole formulas with too many pigeons | Branching and refutation | — | ❓ | No polynomial bound shown |
@@ -146,21 +152,24 @@ Experiments with individual mathematical techniques led to three principal resea
 <a name="parity-plus-clauses"></a>
 
 <details>
-<summary><strong>Method 10 · How many extra clauses can Frontier handle?</strong> · 120 of 180 Mixed formulas certified</summary>
+<summary><strong>Mixed · How Frontier certified all 180 formulas and where the guarantee ends</strong></summary>
 
-The important quantity is the number of independent bits the extra clauses can see among assignments satisfying the parity equations. Call that number $r$. The implementation checks at most $2^r$ patterns. It requires $r \leq \lfloor 2\log_2 N\rfloor$, where $N$ is the component’s canonical DIMACS length in bits. This bounds the number of patterns by $N^2$.
+The Mixed formulas combine graph parity equations with extra three-literal clauses. Only the first 80 appear in the main benchmark. The other 100 measure how the methods behave as the formulas grow.
 
-A surviving pattern gives a full assignment that Frontier checks against the input. If none survives, a separate checker reconstructs the attainable patterns and verifies that each violates at least one extra clause.
+| Mixed records | Frontier procedure | SAT | UNSAT | Certified |
+|---|---|---:|---:|---:|
+| 24–60 variables · benchmark | Direct method 10 | 55 | 25 | 80/80 |
+| 72–84 variables · growth | Direct method 10 | 24 | 16 | 40/40 |
+| 96–120 variables · growth | Bounded backdoor | 19 | 41 | 60/60 |
+| **All Mixed records** | **Combined** | **98** | **82** | **180/180** |
 
-| Mixed records | SAT | UNSAT | UNKNOWN |
-|---|---:|---:|---:|
-| 24–60 variables · original benchmark | 55 | 25 | 0 |
-| 72–84 variables · growth samples | 24 | 16 | 0 |
-| 96–120 variables · growth samples | 0 | 0 | 60 |
+**Direct method 10** counts the independent parity choices visible to the added clauses. If this projected rank $r$ is at most $\lfloor 2\log_2 N\rfloor$, it checks at most $N^2$ patterns. The 60 larger inputs had ranks 33, 37 and 41, above their cutoffs of 30 or 31. Direct Frontier returned `UNKNOWN` on those inputs.
 
-The 84-variable samples had rank 29 against a cutoff of 30. The 96-variable samples had rank 33 against the same cutoff. Variable count alone does not determine eligibility. Independent reference checks established **19 SAT and 41 UNSAT** answers for the 60 declines. Those answers are excluded from Frontier’s direct total.
+**The bounded backdoor** selects a spanning tree and branches only on edges outside it. Fixing those edges lets unit propagation determine the rest or expose a contradiction. The procedure checks $2^d \leq N^3$ before branching, where $d$ counts all non-tree edges. This limits the number of leaves. Work at each node is polynomial. In both tests, $N$ is the canonical DIMACS length in bits of the input being tested.
 
-[Method and proof](solvers/frontier/PARITY-PLUS.md) · [180 results](solvers/frontier/multi-clause/LockLab-Frontier-Multi-Mixed.csv) · [Reproduce the checks](solvers/frontier/multi-clause/)
+**Where the guarantee ends.** The deepest observed path used 26 decisions. This measures the sampled runs. It gives no bound on future search depth. In this generator the full dimension grows as $d=n/3+1$ for $n$ edge variables. The logarithmic cutoff eventually falls behind. In a separate [structural check](solvers/frontier/bounded-mixed/structure-only.csv), 20/20 inputs at 132 variables met the backdoor budget and 0/20 at 144 did. Those 40 received no verdicts in this study.
+
+[Method 10 proof](solvers/frontier/PARITY-PLUS.md) · [Bounded implementation](solvers/frontier/bounded_mixed.py) · [Reproduce the checks](solvers/frontier/bounded-mixed/#reproduce-the-checks)
 
 </details>
 
@@ -218,7 +227,7 @@ The original study found **2,091** qualifying records among 2,312 direct decline
 All 2,091 originally qualifying records have a checked deletion set that leaves 2-CNF. They include 1,061 SAT and 1,030 UNSAT answers, representing **2,083 distinct ordered inputs**.
 
 - **SATLIB** supplied 1,000 UF50 and 1,000 UUF50 records. The allowance rises from 28 deletions at 50 variables to just 29 at 75. For uniform random triples at fixed clause density of at least four, the minimum across the three targets exceeds $n/12$ with high probability as the variable count $n$ grows.
-- **Mixed parity and random triples** supplied 80 records at 24–60 variables. None of 100 larger samples met the deletion cutoff. The separate projection test covers 40 of those 100. The parity blocks alone require at least $n/3$ deletions, enough to rule out the cutoff for every size this construction produces from 96 variables onward.
+- **Mixed parity and random triples** supplied 80 records at 24–60 variables. None of 100 larger samples met the deletion cutoff. The projection test covers 40 of those 100. The [bounded graph backdoor](solvers/frontier/bounded-mixed/) covers the other 60 using a different size test. The parity blocks alone require at least $n/3$ deletions, enough to rule out the cutoff for every size this construction produces from 96 variables onward.
 - **Repository examples** supplied 11 records. Eight are copies of the projective pair S and U, two duplicate SATLIB inputs and one comes from branch repair. For projective triples, the exact deletion count above applies to 2-CNF. The Horn targets depend on the signs.
 
 Only **four of 3,510 comparison cases** qualified. These results limit what the fixed deletion method can guarantee. They leave the adaptive tree’s running time open and preserve all 2,855 verified benchmark answers.
@@ -430,7 +439,7 @@ LockLab includes interactive experiments, mathematical walkthroughs, proof regis
 - [Explore a learned equation](https://helenristov.github.io/pnp-lab/equation-branches.html) to see where it remains valid after a repair.
 - [Browse the proof register](https://helenristov.github.io/pnp-lab/proof-register.html) to examine the evidence behind the earlier execution studies.
 
-[Reproduce Frontier’s extended tenth method](solvers/frontier/multi-clause/#reproduce-the-checks) to verify 160 one-clause controls, all 180 Mixed cases and the full 2,855-record benchmark offline.
+[Reproduce direct Frontier](solvers/frontier/multi-clause/#reproduce-the-checks) on the one-clause controls, Mixed inputs and main benchmark. [Replay all 180 Mixed certificates](solvers/frontier/bounded-mixed/#reproduce-the-checks), including the 60 from the bounded backdoor.
 
 ### Reproduce the worked examples
 
@@ -471,7 +480,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 | Restricted polynomial-time guarantees | ✅ Established under stated assumptions |
 | [Ten recognition methods](solvers/frontier/#the-frontier-pipeline) | ✅ Implemented and tested |
 | [Graph parity plus one clause](solvers/frontier/ten-methods/) | ✅ 160/160 controls certified, up from 84/160 |
-| [Parity plus multiple clauses](solvers/frontier/multi-clause/) | ✅ All 80 original Mixed records and 40 additional growth samples certified |
+| [Mixed formulas](solvers/frontier/bounded-mixed/) | ✅ 180/180 certified · 120 direct and 60 by bounded backdoor |
 | 44.6× direct certification coverage | ✅ 625 records compared with 14 |
 | Mathematical model repair | ✅ Demonstrated |
 | Machine-checked mathematical verification | ✅ Established within verified models |

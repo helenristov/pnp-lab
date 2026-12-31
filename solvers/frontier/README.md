@@ -2,7 +2,9 @@
 
 **Experimental · December 2026 · pending independent review**
 
-**[Method 10 now handles multiple clauses](PARITY-PLUS.md).** Direct Frontier certified **625 of 2,855** records across the benchmark, up from 545. All 80 new decisions came from Mixed. On the extended Mixed study it certified **120 of 180** formulas. Separate reference checks covered all 180. [Compare all 23 families](results/multi-families.csv) · [Reproduce the results](multi-clause/)
+**[180/180 Mixed formulas certified](bounded-mixed/)** · 98 SAT and 82 UNSAT. The [opt-in bounded backdoor](bounded_mixed.py) certified the 60 growth samples that exceeded method 10’s projection cutoff. Its polynomial bound requires a recognized graph within the stated size limit. [Report](bounded-mixed/LockLab-Mixed-60.pdf) · [All 180 records](bounded-mixed/LockLab-Mixed-180.csv) · [Verification package](bounded-mixed/LockLab-Mixed-60-Checks.zip)
+
+**[Method 10 with multiple clauses](PARITY-PLUS.md)** certified 120 of the 180 Mixed formulas directly. These include all 80 original Mixed inputs, which raised direct benchmark coverage from 545 to **625 of 2,855**. The 60 additional backdoor cases are outside that benchmark. [Compare all 23 families](results/multi-families.csv) · [Reproduce the direct results](multi-clause/)
 
 **[Original one-clause release](PARITY-ONE.md).** Parity plus one clause decided **160 of 160** controlled formulas, up from 84. The full benchmark contains no raw instances of this family. The direct pipeline retained all **545 of 2,855** checked decisions. [Compare all 23 families](results/ten-families.csv) · [Verify the controls and benchmark](ten-methods/)
 
