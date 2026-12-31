@@ -1,0 +1,9 @@
+n, max clauses, databases, non-RUP PR pairs, guards, witness overrides, strict weakenings
+2 8 256 228 1176 684 528
+n, max clauses, databases, non-RUP PR pairs, guards, witness overrides, strict weakenings
+3 2 352 40166 491932 323702 306720
+Adding units to the active PR database can fail: confirmed
+draws, states, width-12 clauses, max miss probability 1 24 4096 1/2
+draws, states, width-12 clauses, max miss probability 2 264 4096 1/4
+draws, states, width-12 clauses, max miss probability 3 1728 4096 1/8
+PASS

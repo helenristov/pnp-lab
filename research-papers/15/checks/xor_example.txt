@@ -1,0 +1,4 @@
+Certificate accepted. Four rows sum to 0 = 1.
+Rejected 16 missing blockers, 4 missing rows, 4 flipped bits and the empty certificate.
+Independent check of all 64 assignments found no model.
+PASS

@@ -1,0 +1,493 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr,xurl}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={Propagation redundancy on random 3-XOR},
+  pdfsubject={LockLab working paper 15 pending independent review, 30 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Propagation redundancy on random 3-XOR}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Paper 15  ·  Pending independent review\enspace $\cdot$ \enspace 30 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.13}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vars}{\operatorname{vars}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\upto}{\vdash_1}
+\newcommand{\bd}{\partial}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\PRm}{\mathrm{PR}^{-}}
+\newcommand{\SPRm}{\mathrm{SPR}^{-}}
+\newcommand{\DPRm}{\mathrm{DPR}^{-}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\smallcap}[1]{\par\medskip\noindent\textcolor{accent}{\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\Nw}{N_{>10t}}
+\begin{document}
+\thispagestyle{opening}
+\setcounter{section}{1}
+\pdfbookmark[1]{Results and scope}{start}
+\noindent{\sffamily\bfseries\color{accent}LOCKLAB \quad / \quad PAPER 15 \hfill WORKING PAPER}\\[14pt]
+{\noindent\LARGE\bfseries\color{navy}Exponential lower bounds for propagation redundancy without new variables on random 3-XOR\par}
+\medskip
+\noindent Helena Ristov \hfill 30 December 2026\\
+{\small\color{slate}Working paper pending independent review. Priority assessment pending.}
+
+\heading{Abstract} Can wide clauses make propagation-redundancy refutations short? We give two arguments for an exponential lower bound on a random regular family. One proves that exponentially many distinct wide clauses must be added, counting both propagation redundancy and reverse unit propagation. The other preserves a larger exponent when the distinct wide additions that fail reverse unit propagation are subexponential in number. Both arguments choose one locally consistent partial assignment for each putative short proof. All input clauses remain active.
+
+\heading{Ensemble} For $3\mid n$, choose a uniformly random simple labelled bipartite incidence graph with $n$ variables of degree four and $m=4n/3$ rows of degree three. Choose independent uniform bits on the right. Encode each row over $\mathbb F_2$ by the four clauses excluding the four incorrect triples, obtaining $F$.
+
+\begin{theorem}[Unrestricted width and count]\label{main}
+With probability $1-o(1)$, $F$ is unsatisfiable and every keep-$F$ $\DPRm$ refutation of $F$, including every deletion-free $\PRm$ refutation, has at least $2^{\beta n}$ clause additions. One admissible $\beta$ is $10^{-56}$. No width, witness-size or exception budget is imposed.
+\end{theorem}
+\begin{theorem}[Growing exceptions]\label{growth}
+Let $w=w(n)\ge1$ and $K=K(n)\ge0$ be deterministic integers with $w=o(n)$ and $\ln(K+2)=o(n)$. With probability $1-o(1)$, $F$ is unsatisfiable and every such refutation with at most $K$ distinct non-RUP additions wider than $w$ requires at least
+\[
+                2^{cn-o(n)}\ \text{additions},\qquad
+ c=\frac{\rho^2}{800\ln2}\simeq1.1261\cdot10^{-12},
+\]
+where $\rho$ is given in Section~\ref{setup}. RUP additions are unrestricted.
+\end{theorem}
+\noindent The exponents are asymptotic. Neither constant supplies a useful finite benchmark threshold. All logarithms written $\ln$ are natural.
+
+\page{Why width and length give different information}\label{context}
+\smallcap{A short certificate in a different language}
+\noindent The rows form a system $Ax=d$. If it is inconsistent, elimination produces a vector $y\in\mathbb F_2^m$ with $y^\mathsf TA=0$ and $y^\mathsf Td=1$. Its $m$ bits identify a set of rows summing to $0=1$. Checking the selected rows takes linear time in the number of incidences. Thus this family separates the cost of writing a refutation in the proof system studied here from the cost of giving a parity certificate.
+
+\heading{Background} Buss and Thapen \cite{BT} study proof systems without fresh variables and identify random 3-XOR as a candidate family in their discussion of subset propagation redundancy. A subset propagation-redundancy witness is required to have precisely the variables of the clause as its domain. PR allows a general partial assignment. Hence a lower bound for $\PRm$ also holds for $\SPRm$. The reverse implication would need an additional argument.
+
+Paper 12 \cite{LL} developed a narrow-width argument. Paper 13 \cite{prev} bounded the region affected by a witness linearly in the width of its target. Paper 14 \cite{P14} allowed arbitrary-width exceptions under $5^k(w+k+2)=o(n)$, with $k$ counting occurrences. Theorem~\ref{growth} allows far more exceptions and counts distinct clauses. It includes, for example, $w=\lceil n^{0.9}\rceil$ with $K=\floor{2^{\sqrt n}}$.
+
+\smallcap{Two routes to Theorem~\ref{main}}
+\noindent \textbf{Width.} Choose a partial assignment satisfying every sufficiently wide addition of either kind. Keep one narrow subclause of each active clause in an auxiliary resolution derivation. We show that these representatives would yield a refutation of forbidden width. This also forces exponentially many distinct wide additions, including RUP.
+
+\medskip\noindent\textbf{Length.} Satisfy only sufficiently wide non-RUP additions. For every remaining non-RUP target, add the literals falsified by the partial assignment to a temporary target. A length bound then excludes exactly the local conflicts used by the simulation. Counting the simulation lines proves both theorems.
+
+\heading{Dependencies} Sections~\ref{setup}--\ref{components} prove the common tools. Sections~\ref{widthone}--\ref{widthend} give the first proof. Sections~\ref{size}--\ref{finish} give the second. Earlier LockLab arguments are restated with proofs so that no result of those working papers has to be assumed.
+
+\page{Proof rules, assignments and graph parameters}\label{setup}
+\heading{Clauses} A clause is a non-tautological set of literals. Its width equals its number of variables. Write $\alpha_C$ for the assignment on exactly $\vars(C)$ falsifying $C$, $\neg\pi$ for the single clause of literals false under a partial assignment $\pi$, and $U_\pi$ for its true unit clauses. Write $|\pi|=|\dom\pi|$. A restriction deletes satisfied clauses and removes false literals. Unit propagation sets the last unset literal of an otherwise false clause to true. A false clause is a conflict. Write $G\upto E$ if propagation on $G$ from $\alpha_E$ reaches a conflict.
+
+\heading{Additions} The active database $\Gamma$ starts at $F$. Reverse unit propagation (RUP) permits $C$ when $\Gamma\upto C$. The propagation-redundancy (PR) condition asks for a partial assignment $\tau$ satisfying $C$ such that
+\[
+ \Gamma|_{\alpha_C}\upto D|_\tau
+ \quad\text{for each }D\in\Gamma\text{ not satisfied by }\tau .
+\]
+Undecided clauses require this test. An addition meeting both conditions counts as RUP for the exception budget. The PR condition is still meaningful for that addition.
+
+A keep-$F$ $\DPRm$ proof uses only input variables. It adds clauses by either rule and may delete derived clauses while retaining $F\subseteq\Gamma$. Without deletion this is $\PRm$ in the sense of \cite{BT}, Definitions 1.12, 1.16 and 1.18. A refutation reaches the empty clause. Length counts additions, including repeats. A distinct exception is a clause added at least once at width $>w$ when it fails RUP in the then current database.
+
+\heading{Rows} For a set $J$ of row indices, $V(J)$ denotes its variables and $\partial J$ those occurring exactly once. Its binary sum $\Sigma J$ includes the right-hand sides. Its support consists of odd-occurrence positions and contains $\partial J$. Join rows sharing a variable. The maximum degree is at most nine. Define
+\[
+ \kappa_q=(4\e/3)(\e/q)^q q^3,\quad \rho=(2\kappa_{1.6})^{-5/2},
+ \quad \lambda=(2\kappa_{1.9})^{-10}.
+\]
+Put $r=\floor{\rho n}$, $r_*=\floor{\lambda n}$ and $b=10^{-6}$. We work for $r\ge10$. Call $\pi$ locally consistent if it violates no sum of at most $r$ rows supported on its domain. This only refers to the original equations. All choices of auxiliary assignments may depend on the proof under examination.
+\page{The incidence graph on small sets}\label{small}
+Use the following conditions on the sampled graph.
+\begin{align*}
+ \mathrm{E0}(10)&\quad |V(J)|\ge 2|J| && (|J|\le10),\\
+ \mathrm{E1}&\quad |\partial J|\ge |J|/5 && (|J|\le r),\\
+ \mathrm{E*}&\quad |V(J)|\ge 1.9|J| && (|J|\le r_*).
+\end{align*}
+Only the length proof uses E0. We use the configuration model, matching the $4n$ variable sockets uniformly to $3m=4n$ equation slots. Write $(a)_k$ for falling factorials.
+
+\begin{lemma}[Conditioning]\label{simple}
+The probability of simplicity tends to $\e^{-3}$. Conditioning on simplicity produces the required uniform graph.
+\end{lemma}
+\begin{proof}
+Every simple labelled graph has $(4!)^n(3!)^m$ realizations. Let $Z$ count pairs of parallel matched edges, indexing an event by both endpoints, two sockets at each and a pairing. For fixed $k$, the contribution to $\Ex(Z)_k$ from ordered lists of events with all variable endpoints distinct and all row endpoints distinct is
+\[
+      (n)_k(m)_k36^k/(4n)_{2k}\ \longrightarrow\ 3^k ,
+\]
+since $\binom42\binom32\,2=36$. An incompatible list contributes zero. For any other overlap pattern let $v$ count vertices and $a$ distinct specified edges. Every vertex has degree at least two. A component with overlapping distinct pairs has some degree at least three, since a double edge would otherwise exhaust both endpoints. Hence $a>v$. Each of the finitely many such patterns contributes $O(n^{v-a})$. Thus each factorial moment tends to $3^k$. Even and odd Bonferroni truncations bound $\Prob(Z=0)$ by sums tending, as truncation grows, to $\sum_{k\ge0}(-3)^k/k!=\e^{-3}$.
+\end{proof}
+
+\begin{lemma}[Small sets]\label{ss}
+E0(10), E1 and E* hold together with probability $1-o(1)$.
+\end{lemma}
+\begin{proof}
+Some $j$ rows use at most $u$ positions with probability at most
+$\binom mj\binom nu(4u)_{3j}/(4n)_{3j}\le\binom mj\binom nu(u/n)^{3j}$.
+For E0 take $u=2j-1$, giving $O(n^{-1})$ at each fixed $1\le j\le10$. Since $|\partial J|\ge2|V(J)|-3j$ by counting incidences, E1 failure requires $|V(J)|<1.6j$. Use $u=\floor{qj}$ for $q=1.6,1.9$ respectively. The binomial estimate $(\e n/u)^u$ increases up to $n$, so replacing $u$ by $qj$ gives $[\kappa_q(j/n)^{2-q}]^j$. Up to the respective cutoffs the base is at most $1/2$, and up to $\sqrt n$ it is uniformly $o(1)$. Summing the two geometric bounds and using Lemma~\ref{simple} proves the claim.
+\end{proof}
+
+\page{Large cuts, binary detection and the common event}\label{event}
+For a set $J$ of rows let $\bar J$ be its complement. Use
+\[
+ \mathrm{E2}\qquad |V(J)\cap V(\bar J)|\ge b|J|\qquad (r<|J|\le m/2).
+\]
+Let $\D(q)$ denote that every nonempty set of at most $q$ variables meets some row in an odd number of positions.
+
+\begin{lemma}[Large cuts]\label{cut}
+E2 holds with probability $1-o(1)$.
+\end{lemma}
+\begin{proof}
+Let $H(p)=-p\ln p-(1-p)\ln(1-p)$ with continuous endpoints. We have $\e^{NH(p)}/(N+1)\le\binom Nj\le\e^{NH(p)}$ for $p=j/N$, since the $j$th term in the corresponding binomial probability mass function is maximal.
+
+For $s$ rows and $p=s/m$, the $3s$ matched sockets form a uniform subset of size $4np$. Here $p\in[3\rho/4,1/2]$. If at most $bs$ variables are shared, the subset consists of at most $np$ whole variable blocks plus at most $4bs\le4bn$ sockets. Count the whole blocks in at most $(n+1)\exp(nH(p))$ ways and the extra sockets in at most $(4n+1)\exp(4nH(b))$ ways, using monotonicity up to $1/2$. Multiply by $\binom ms$ and divide by $\binom{4n}{4np}$. The resulting bound is a polynomial in $n$ times
+\[
+            \exp\!\left(n[-5H(p)/3+4H(b)]\right).
+\]
+For $2.6<\e<2.8$ we have $\kappa_{1.6}<50$ and $\kappa_{1.9}<60$ by bounding each power $(\e/q)^q$ by $(2.8/q)^2$. Thus $\rho>10^{-5}$ and $\lambda>10^{-21}$. Set $p_0=7.5\cdot10^{-6}$. Then $H(p)\ge H(p_0)>10p_0$ since $\e^{10}<1/p_0$. Also $H(b)\le b(1-\ln b)<16b$. The bracket is uniformly negative. Sum over $s$ and condition by Lemma~\ref{simple}.
+\end{proof}
+
+\begin{lemma}[Detection and inconsistency]\label{detect}
+With probability $1-o(1)$, $\D(\floor{n/100})$ holds and $F$ is unsatisfiable.
+\end{lemma}
+\begin{proof}
+If $s$ variables meet every row evenly, the $4s$ sockets touch exactly $2s$ rows, twice each. Before conditioning, a union bound over variables and rows gives
+\[
+ \binom ns\binom{4n/3}{2s}\left(\frac{6s}{4n}\right)^{4s}
+ \le \left[\frac{9\e^3}{4}\frac{s}{n}\right]^s .
+\]
+The base is below one uniformly through $s=\floor{n/100}$ and $o(1)$ up to $\sqrt n$. Sum and condition as before. For each matrix at most $2^n$ of the $2^m$ right-hand sides are satisfiable. The failure probability from this last test is at most $2^{-n/3}$.
+\end{proof}
+\noindent Work on the intersection of Lemmas~\ref{ss}--\ref{detect}. It holds with probability $1-o(1)$ and does not depend on the proof. We have $10\le r\le m/2$ for all sufficiently large $n$.
+
+\page{Choosing a single partial assignment}\label{hitsection}
+An unassigned position is \emph{locally forced} by a locally consistent $\pi$ if at least one of its two values would break local consistency. This includes positions where both values fail.
+
+\begin{lemma}[Local forcing]\label{force}
+If $s=|\pi|$ and $45s/4+5\le r_*$, a locally consistent $\pi$ forces at most $19s/5$ positions.
+\end{lemma}
+\begin{proof}
+Write $S=\dom\pi$. For each forced $x$ choose the index set $K_x$ of a sum violated after a failing extension. Its support contains $x$, else $\pi$ already violated it, and lies inside $S\cup\{x\}$. E1 gives $|K_x|\le5(s+1)$.
+
+For $u$ selected forced positions $T$, write $J=\bigcup_{x\in T}K_x$, $j=|J|$. Suppose $j\le r_*$. A boundary position of $J$ appears exactly once in any constituent containing its unique row. Therefore $\partial J\subseteq S\cup T$. E* gives $|\partial J|\ge2|V(J)|-3j\ge4j/5$, so $j\le5(s+u)/4$.
+
+On rows $J$, the $u$ binary selectors of the $K_x$ are independent since their sums projected onto columns $T$ are the respective unit vectors. They annihilate all columns in $I=V(J)\setminus(S\cup T)$. The matrix on $J,I$ consequently has rank at most $j-u$ and at least $|I|/3$. Indeed a basis chosen from the rows must cover every nonzero column. Thus
+\[
+ 3(j-u)\ge 1.9j-s-u,\qquad
+ 2u\le1.1j+s\le(11/8)(s+u)+s,\qquad 5u\le19s.
+\]
+For $s>0$ add up to $4s$ certificates successively. By induction the preceding union has size at most $25s/4$. The next has size at most $25s/4+5(s+1)\le r_*$. Reaching $4s$ is impossible. If $s=0$, even one certificate fits and gives a contradiction.
+\end{proof}
+
+\begin{lemma}[Simultaneous satisfaction]\label{hit}
+Let the integer $t\ge1$ satisfy $10t\le n$ and $45t/4+5\le r_*$. For any fixed list of $k$ clauses wider than $10t$, if $k\exp(-5t^2/(2n))<1$, some locally consistent $\sigma$ of size $t$ satisfies every clause on the list.
+\end{lemma}
+\begin{proof}
+Start empty, locally consistent by E1. Repeatedly choose uniformly from unassigned, unforced variables and assign a fair bit. After $s<t$ draws at most $24s/5$ variables are excluded by Lemma~\ref{force}. Both values are safe. Conditional on any history leaving a clause unhit, more than $10t-24s/5>5t$ of its positions are eligible. Each draw hits it with probability at least $5t/(2n)$. True literals persist. Its miss probability is at most $(1-5t/(2n))^t\le\exp(-5t^2/(2n))$. A union bound suffices.
+\end{proof}
+\page{Resolution, propagation and local width}\label{resolution}
+Resolution derives $P\vee Q$ from $P\vee x$ and $Q\vee\neg x$ with the pivot absent from $P,Q$ and the result non-tautological. Write $W(G)$ and $\Res(G)$ for minimum refutation width and minimum line count respectively, counting inputs and allowing reuse. The resolution derivation $H$ has inputs $F\cup U_\sigma$ only. For every active clause $C$ it stores some \emph{representative} $C'\subseteq C$. No unit of $U_\sigma$ is supplied to the PR checker.
+
+\begin{lemma}[Restriction and lifting]\label{lift}
+Restriction by $\pi$ does not increase resolution refutation width or length. Conversely, a width-$d$ refutation of $G|_\pi$ gives a derivation from $G$ of a subclause of $\neg\pi$ with new lines of width at most $d+|\pi|$.
+\end{lemma}
+\begin{proof}
+Discard satisfied lines and retain a subclause of each surviving residual. If the pivot is fixed, the parent with false pivot survives whenever the resolvent does and suffices. If unset, both parents survive. Retain a subclause omitting the pivot if available, otherwise resolve. Each line costs at most one and stays inside its target. For lifting, adjoin $\neg\pi$ to every target in the restricted proof. A lifted input contains its original input. All pivots avoid $\dom\pi$. The same subclause induction gives the claimed derivation without a weakening rule.
+\end{proof}
+
+\begin{lemma}[Propagation]\label{prop}
+If $\Gamma\upto E$, the representatives derive a subclause of $E$ within $n-|E|$ resolutions. If representatives have width at most $d$, there is also a derivation with new widths at most $d+|E|$.
+\end{lemma}
+\begin{proof}
+Replay the unit trace on the representatives. A subsuming reason either forces the same literal or already conflicts. Resolve the final conflict backwards against the reasons of propagated variables still present, in reverse order. Each pivot disappears permanently, and the remaining literals are false on the same trail, so no tautology occurs. Only assumptions remain at the end. For the width claim, restrict the representatives by $\alpha_E$. The conflict gives a unit-resolution refutation of width at most $d$ by resolving false literals against earlier units. Lift by Lemma~\ref{lift}.
+\end{proof}
+
+\begin{lemma}[Width after restriction]\label{localwidth}
+For locally consistent $\pi$, $W(F\cup U_\pi)\ge W(F|_\pi)>r/10-|\pi|$.
+\end{lemma}
+\begin{proof}
+The first inequality is restriction. In a proof of $F|_\pi$ measure each clause by the minimum number of restricted rows implying it. The whole system is inconsistent. Inputs have measure at most one and resolution is subadditive by union. The empty clause has measure greater than $r$, since elimination on an inconsistent subsystem of at most $r$ rows would give a sum violated by $\pi$. The first line above $r/2$ has measure at most $r$. For a minimizing set $J$ each boundary variable outside $\dom\pi$ must occur in the line. Otherwise remove its unique row. By minimality a countermodel exists and can be adjusted at that variable to satisfy the row without changing the line. E1 gives the bound.
+\end{proof}
+
+\page{Turning a PR step into resolution lines}\label{trees}
+\begin{lemma}[Witness completion]\label{complete}
+A witness for $C$ can be completed on $X=\vars(C)$ by setting missing positions to their values in $\alpha_C$.
+\end{lemma}
+\begin{proof}
+Its old true literal persists. For each clause still unsatisfied, the dropped literals of the residual remove assumptions only on variables absent from $\Gamma|_{\alpha_C}$. They play no role in the propagation conflict. Previously satisfied clauses remain satisfied.
+\end{proof}
+
+\heading{Closing trees} Fix a target $C$ and a completed PR witness $\tau$ valid in $\Gamma$. A binary tree queries previously unqueried variables outside $X$ on each path. For path answers $z$, write $z'$ for the answers outside $\dom\tau$. At every leaf one of $\alpha_C\cup z$ and $\tau\cup z'$ must falsify some input clause of $F$.
+
+\begin{lemma}[Tree simulation]\label{tree}
+For a closing tree of depth $D$ and $s$ leaves, a subclause of $C$ can be stored within $s(n+1)$ new lines. Alternatively, if every representative has width at most $d$, the new widths can be bounded by $\max\{|C|+D,d+|C|+3\}$.
+\end{lemma}
+\begin{proof}
+The target at a node is $C\vee\neg z$. A first-side violation supplies an input contained in that target. For a witness-side violation let $P$ be the false input and $E=P|_\tau$. It is a subclause of $\neg z$, of width at most three, disjoint from $X$. Since $P\in F\subseteq\Gamma$, PR yields $\Gamma|_{\alpha_C}\upto E$, equivalently $\Gamma\upto C\vee E$ by imposing the two disjoint sets of assumptions. Apply either bound of Lemma~\ref{prop}. At an internal split retain a child subclause if it omits the pivot, else resolve. The result is a subclause of the parent target. There are $s-1$ splits. The length and width bounds can use different derivations.
+\end{proof}
+
+\begin{lemma}[Two trees]\label{two}
+If $\tau$ leaves $u$ variables unset there is a tree of depth $u$. If $v=|\dom\tau\setminus X|$ and $\D(|X|+v)$ holds, there is one of depth at most $v+2$.
+\end{lemma}
+\begin{proof}
+In the first case query every unset variable. The witness side is total and falsifies an input since $F$ is unsatisfiable. In the second query all of $\dom\tau\setminus X$. The positions where $\alpha_C$ together with these answers differs from $\tau$ include a position of $X$ since $\tau$ satisfies $C$. This nonempty set has size at most $|X|+v$. Some row meets it oddly. Query that row's at most two remaining positions. Both sides use the same new answers and have opposite parity on the row. One violates its equation and hence a forbidden input.
+\end{proof}
+
+\page{From partly assigned rows to short trees}\label{components}
+For a completed witness $\tau$ call a row \emph{partial} if it contains both assigned and unassigned positions of $\tau$. Let $R$ denote these rows.
+
+\begin{lemma}[Components]\label{comp}
+Suppose $|R|\le Lh$, $30Lh\le r\le m/2$ and $3Lh<br$. Then either at most $48Lh$ variables are assigned by $\tau$ or at most $48Lh$ are unassigned.
+\end{lemma}
+\begin{proof}
+Delete the row vertices $R$ from the row graph. Each remaining row is fully assigned or untouched. Adjacent surviving rows have the same status, so each component is uniform. For a union $A$ of components, every variable shared with the complement occurs in $R$. Every boundary variable is shared because its degree is four. If $|A|\le r$, E1 gives $|A|\le15|R|=:u$.
+
+The components of size at most $r$ together have at most $u$ rows. Otherwise the first partial union exceeding $u$ has size at most $2u\le r$, a contradiction. When $u=0$ there is no small component. At least one larger component exists since $|R|+u\le16Lh<m$. If two existed, the smaller would have more than $r$ and at most $m/2$ rows but at most $3|R|<br$ shared variables, contradicting E2. Thus one uniform component remains large. Any variable of the opposite status occurs in the removed or small rows, at most $3(|R|+u)=48|R|$ variables.
+\end{proof}
+
+\heading{The local test used by both proofs} Say that $\Gamma$ passes the test for $\sigma,h$ if it gives no unit conflict on any locally consistent $\pi\supseteq\sigma$ with $|\pi|\le h+2$. This puts no condition on incompatible assignments.
+
+\begin{lemma}[A residual gives a row sum]\label{residual}
+Suppose $\Gamma$ passes this test. Let $C$ have a completed PR witness and $\alpha=\alpha_C\cup\sigma$ be well-defined and locally consistent, on $Z$ of size at most $h$. For each partial row $e$ whose unset positions $Y$ avoid $Z$, there is a connected set $J$ of at most $5(h+2)$ rows with $\supp\Sigma J\subseteq Z\cup Y$ meeting $Y$. Some row of $J$ is at distance at most one from $e$.
+\end{lemma}
+\begin{proof}
+Complete the assigned bits of $e$ to a wrong parity. The corresponding input has residual $E$ on $Y$, with $1\le|Y|\le2$. PR gives a conflict on $\alpha_C\cup\alpha_E$. Adding $\sigma$ preserves it. In any replay a forced literal already true can be skipped, and one already false makes its reason false. Thus $\alpha\cup\alpha_E$ fails local consistency. A violated sum of at most $r$ rows has a violated connected component $J$ since components have disjoint variable sets. Its support must meet $Y$ by consistency of $\alpha$. This gives the distance assertion. E1 bounds its size by $5(h+2)$.
+\end{proof}
+\page{First proof. A width invariant}\label{widthone}
+Fix an integer $t\ge1$ and put $h=11t$, $M=963h+10$. Assume
+\begin{align*}
+ 10t&\le n,\quad 45h/4+5\le r_*,\quad 5(h+2)+1\le r,\\
+ 600h&\le r,\quad 60h<br,\quad \D(961h),\quad M<r/10-h-2 .
+\end{align*}
+
+\begin{lemma}[Direct bound on partial rows]\label{direct}
+Suppose $\Gamma$ passes the test for $\sigma,h$. Let $\tau$ be a completed witness for $C$ and let $\alpha=\alpha_C\cup\sigma$ be well-defined and locally consistent on $Z$, $|Z|\le h$. Then $|R|\le96h/5<20h$.
+\end{lemma}
+\begin{proof}
+Consider a partial row $e$ disjoint from $Z$. Lemma~\ref{residual} gives a set $J$ with $\supp\Sigma J$ outside $Z$ consisting of one or two unset positions of $e$. If it is one, that position is locally forced by $\alpha$, since one value violates the sum. If it is two, take the symmetric difference $J\mathbin{\triangle}\{e\}$. Its sum has exactly the third position of $e$ outside $Z$, whether toggling removes $e$ or adds it. The new set has size at most $5(h+2)+1\le r$. Thus the third position is locally forced.
+
+Every partial row therefore meets either $Z$ or the positions locally forced by $\alpha$. By Lemma~\ref{force} there are at most $h+19h/5$ such positions, each of degree four. This proves the bound.
+\end{proof}
+
+\begin{proposition}[Distinct wide additions]\label{many}
+Let $\Nw$ count distinct clauses added at width greater than $10t$ by either rule. Under the displayed cutoffs, every keep-$F$ $\DPRm$ refutation satisfies
+\[
+                     \Nw\ \ge\ \exp(5t^2/(2n)).
+\]
+\end{proposition}
+\begin{proof}
+Suppose the opposite. Apply Lemma~\ref{hit} to all these clauses, including RUP, obtaining $\sigma$. Start a resolution derivation $H$ from $F\cup U_\sigma$. Maintain the following invariant. Every line has width at most $M$, and each active clause contains a representative of width at most $10t$. The inputs satisfy it and deletion preserves it.
+
+At each prefix $\Gamma$ passes the test for $\sigma,h$. Indeed a conflict on an eligible $\pi\supseteq\sigma$ could be replayed on the representatives using $U_\pi$ as units. Forward unit resolution has width at most $10t$ once these representatives are available. Together with $H$ this would give $W(F\cup U_\pi)\le M<r/10-h-2$, contradicting Lemma~\ref{localwidth}. This uses $\pi$ only to rule out a conflict. Its extra units never enter the continuing derivation.
+\renewcommand{\qedsymbol}{}\end{proof}
+\page{Completing the width proof}\label{widthend}
+\begin{proof}[Proof of Proposition~\ref{many}, continued]
+A clause satisfied by $\sigma$ already contains a unit of $H$. Each remaining addition $C$ has width at most $10t$. For a RUP addition use the width part of Lemma~\ref{prop} with only the representatives as starting clauses. New widths are at most $20t$ and the resulting representative has width at most $10t$.
+
+Otherwise complete a PR witness on $X=\vars(C)$ by Lemma~\ref{complete}. Because $\sigma$ has no true literal of $C$, the assignment $\alpha=\alpha_C\cup\sigma$ on $Z=X\cup\dom\sigma$ is well-defined and $|Z|\le h$.
+
+If $\alpha$ is locally inconsistent, a violated sum of at most $r$ rows has boundary contained in $Z$, so E1 bounds its size by $5h$. Query every position in those rows outside $Z$, at most $15h$ queries. At each leaf with answers $z$, some row is false, so an input clause lies inside $C\vee\neg\sigma\vee\neg z$. Resolve any extra literals of $\neg\sigma$ outside $C$ against their opposite units. Combining children as in Lemma~\ref{tree} gives a subclause of $C$. All widths are at most $16h$.
+
+If $\alpha$ is locally consistent, Lemma~\ref{direct} gives $|R|\le20h$. Use Lemma~\ref{comp} with $L=20$ and Lemma~\ref{two}. The tree for the original target $C$ has depth at most $960h+2$. Detection suffices since $|X|+|\dom\tau\setminus X|\le961h$ in the small assigned case. Lemma~\ref{tree} gives new widths at most
+\[
+           \max\{10t+960h+2,\ 20t+3\}\le M .
+\]
+Again the root subclause has width at most $10t$. These cases preserve the invariant. Reaching the empty clause would yield a width-$M$ refutation from $F\cup U_\sigma$, contradicting Lemma~\ref{localwidth} for $\pi=\sigma$.
+\end{proof}
+
+\begin{proof}[First proof of Theorem~\ref{main}]
+Take $a=10^{-28}$ and $t=\floor{an}$. Then $h/n\to11a$, and $r/n\to\rho>10^{-5}$, $r_*/n\to\lambda>10^{-21}$. We have $45(11a)/4<\lambda$, $600(11a)<\rho$, $60(11a)<b\rho$, $961(11a)<1/100$ and $964(11a)<\rho/10$. All cutoffs hold eventually, including the additive constant terms. Proposition~\ref{many} bounds the total additions below by $\exp(5t^2/(2n))$. The limiting base-two exponent per variable is $5a^2/(2\ln2)>10^{-56}$.
+\end{proof}
+\noindent The count is over both rules. It does not by itself yield a lower bound on the number of non-RUP additions.
+
+\page{Second proof. A length budget}\label{size}
+This proof allows the RUP portion of the derivation to use arbitrarily many wide clauses. We include a size--width argument \cite{BSW} to specify the leading constant.
+
+\begin{lemma}[Resolution length]\label{sw}
+For an unsatisfiable $G$ of input width at most three on at most $n$ variables, if $W=W(G)\ge8$, then $\ln\Res(G)\ge(W-4)^2/(8n)$.
+\end{lemma}
+\begin{proof}
+Fix $d=\floor{W/2}$ and $p=d/(2n)$. Given a proof with $z$ lines wider than $d$, we claim a proof of width at most $d+f(z)$, where $f(0)=0$ and for $z>0$,
+\[
+                 f(z)=1+\floor{\ln z/(-\ln(1-p))}.
+\]
+Induct on the number of remaining variables, holding $n,d$ fixed. For $z=0$ use the given proof. Otherwise some literal occurs in at least $pz$ wide lines by averaging over $2n$ literals. Setting it true leaves at most $(1-p)z$ wide lines, and setting it false at most $z$, by the linewise restriction proof in Lemma~\ref{lift}.
+
+The true branch lowers $f$ by at least one, even if it has no wide lines. Lift its inductive refutation by Lemma~\ref{lift} at cost at most one extra width, obtaining the empty clause or the opposite unit. With this unit, the false-branch inputs follow from original inputs by at most one resolution each. Append the false-branch inductive proof without extra width. All initial widths fit since $d\ge4$. This proves the claim.
+
+For a shortest refutation of length $S$, we obtain $W\le d+1+(2n/d)\ln S$ since $-\ln(1-p)\ge p$. Hence $\ln S\ge d(W-d-1)/(2n)\ge(W-4)^2/(8n)$, the last inequality following for both parities of $W$.
+\end{proof}
+
+\begin{lemma}[Conditional soundness]\label{budget}
+Put $Q_h=\exp((r/10-h-6)^2/(8n))$, with $r/10-h-2\ge8$. Suppose a resolution derivation $H$ of $P$ lines from $F\cup U_\sigma$ contains representatives of all active clauses. If $P+n+h+2<Q_h$, the database passes the test for $\sigma,h$.
+\end{lemma}
+\begin{proof}
+For locally consistent $|\pi|\le h+2$, Lemmas~\ref{localwidth} and~\ref{sw} give $\Res(F\cup U_\pi)\ge Q_h$. If $\pi\supseteq\sigma$ and propagation in $\Gamma$ conflicted, Lemma~\ref{prop} would derive a subclause of $\neg\pi$ within $n-|\pi|$ lines. Adding missing units and resolving costs at most $2|\pi|$ more. Since $U_\sigma\subseteq U_\pi$, the total from $F\cup U_\pi$ would be at most $P+n+|\pi|<Q_h$.
+\end{proof}
+
+\page{A temporary target in the original database}\label{guard}
+\begin{lemma}[Weakening a PR target]\label{pad}
+If $C$ has a PR witness in $\Gamma$ and $\sigma$ does not satisfy $C$, then $C^+=C\vee\neg\sigma$ is non-tautological and has a completed PR witness in the same $\Gamma$.
+\end{lemma}
+\begin{proof}
+The falsifier of $C^+$ is $\alpha_C\cup\sigma$ since the two assignments agree on the intersection. Complete the original witness $\tau$ on $X=\vars(C)$ by Lemma~\ref{complete}. Form $\tau^+$ by using $\sigma$ only on $\dom\sigma\setminus\dom\tau$. Preserve all previous values, including disagreements. The true literal of $C$ persists.
+
+For $D\in\Gamma$ unsatisfied by $\tau^+$ let $E=D|_\tau$ and $E^+=D|_{\tau^+}$. Then $E$ avoids $X$ and $E^+$ avoids $\vars(C^+)$. Every literal removed from $E$ is false under $\sigma$. Therefore
+\[
+          \alpha_C\cup\alpha_E
+             \ \subseteq\ \alpha_{C^+}\cup\alpha_{E^+}.
+\]
+Both unions are consistent. The original witness gives a conflict in $\Gamma$ under the left side. By persistence of a unit conflict under extension, as in Lemma~\ref{residual}, the right side also gives a conflict. Thus $\Gamma|_{\alpha_{C^+}}\upto E^+$.
+\end{proof}
+
+\heading{Why keep the databases separate?} Take $\Gamma=\{\neg x\vee y\}$, $C=x$ and $\sigma=(y=0)$. The witness $x=y=1$ satisfies all of $\Gamma$, so it works for both $C$ and $C^+=x\vee y$ in $\Gamma$. In contrast, adding the unit $\neg y$ to $\Gamma$ leaves a satisfiable database forcing $\neg x$. Now $x$ cannot be PR. Our temporary target is never added to the PR history. Only $H$ uses the units. Given a stored subclause of $C^+$, resolve literals outside $C$ against their opposite units in at most $|\sigma|$ steps.
+
+\heading{What needs soundness} Write $Z=\vars(C^+)$, $\alpha=\alpha_{C^+}$ and suppose $|Z|\le h$. If $\alpha$ violates a local sum $\Sigma J$, querying all of $V(J)\setminus Z$ gives a closing tree for $C^+$ of depth at most $15h$, as in Section~\ref{widthend}. Otherwise, when Lemma~\ref{budget} applies, use Lemma~\ref{residual} on $C^+$ and $\tau^+$. Every unset position of any partial row avoids $Z$ by completion. Every tested assignment extends $\sigma$. A fully assigned wrong row would also give a conflict from $\alpha$, via its empty residual. No inference requires soundness for assignments incompatible with $\sigma$.
+\page{Localization from the certificates alone}\label{packing}
+The following formulation separates the combinatorial assertion from its use of unit propagation. It is sufficient to know the properties of the sets $J_e$.
+
+\begin{lemma}[Certificate packing]\label{pack}
+Assume E0(10), E1 and $60h+10\le r$. Suppose $|Z|\le h$ and for each $e\in R$ a nonempty connected set $J_e$ of at most $5(h+2)$ rows contains a row within distance one of $e$. Assume
+\[
+ \partial J_e\subseteq\supp\Sigma J_e\subseteq Z\cup Y_e,
+ \qquad Y_e\subseteq V(\{e\})\setminus Z,\qquad |Y_e|\le2 .
+\]
+Then $|R|\le Bh$, where $B=59\sum_{i=0}^{11}9^i=2{,}082{,}917{,}831{,}540$.
+\end{lemma}
+\begin{proof}
+Start with $U=\varnothing$. Adjoin any certificate contributing at least eleven new rows until none remains. We claim $|U|\le55h$ throughout. If the previous union satisfies this, the new one has size at most $55h+5(h+2)\le r$. After $j$ selections $11j\le |U|$. Each position appearing once in $U$ occurs exactly once in each selected certificate containing its unique row. Thus
+\[
+      |U|/5\le|\partial U|\le h+2j\le h+2|U|/11,
+\]
+by E1. Rearranging gives $|U|\le55h$ and completes the induction. At termination $|J_e\setminus U|\le10$ for every $e$.
+
+If $J_e$ meets $U$, a shortest path inside $J_e$ from a row within distance one of $e$ to $J_e\cap U$ has at most ten edges before its first hit. Thus $e$ lies within eleven edges of $U$.
+
+Otherwise $|J_e|\le10$. If its sum support missed $Z$, E0 and incidence counting would give $|J_e|\le|\partial J_e|\le2$. A single row has support three. For two rows sharing $a$ variables, E0 gives $6-a\ge4$ and the support bound gives $6-2a\le2$, so $a=2$. Their two exclusive positions both lie in $e$. Neither row could be $e$, since each misses the other's exclusive position. Three distinct rows would then use at most five variables, contradicting E0. Hence the support meets $Z$. By connectivity, $e$ is within ten edges of a row incident to $Z$.
+
+There are at most $55h+4h$ centers including $U$ and all rows incident to $Z$. Each radius-eleven ball has at most $\sum_{i=0}^{11}9^i$ rows by counting walks. This proves the estimate.
+\end{proof}
+\noindent The first route gives a much smaller factor under the extra forcing cutoff at $h$. This packing argument only needs forcing at the sampling size $t$ in the next section.
+
+\page{Counting a resolution simulation}\label{count}
+\begin{proposition}[Finite length bound]\label{finite}
+Fix a keep-$F$ $\DPRm$ refutation. Let $w\ge1$ and let $K$ bound the number of distinct non-RUP additions of width greater than $w$. Choose an integer $t\ge1$ with
+\[
+   10t\le n,\qquad 45t/4+5\le r_*,\qquad K\exp(-5t^2/(2n))<1 .
+\]
+Put $h=w+11t$, $T_h=\max\{15h,48Bh+2\}$ and $Q_h=\exp((r/10-h-6)^2/(8n))$. Assume
+\begin{align*}
+ 60h+10&\le r,\quad 30Bh\le r,\quad 3Bh<br,\\
+ r/10-h-2&\ge8,\qquad \D((1+48B)h).
+\end{align*}
+Then the number $N$ of additions satisfies
+\[
+ \boxed{\displaystyle
+ N\ \ge\ \frac{Q_h-|F|-t-n-h-2}{(n+1)2^{T_h}+t}.}
+\]
+\end{proposition}
+\begin{proof}
+Fix the whole refutation. Of its non-RUP additions take the distinct clauses wider than $w+10t$, at most $K$. Lemma~\ref{hit} gives one locally consistent $\sigma$ of size $t$ hitting all of them. Start $H$ with $F\cup U_\sigma$ and maintain the representative invariant. While $P+n+h+2<Q_h$, use Lemma~\ref{budget}.
+
+Each satisfied clause is subsumed by a stored unit. RUP at any width costs at most $n$ resolutions by Lemma~\ref{prop}. For any other addition $C$, we have $|C|\le w+10t$, so $|C^+|\le h$. Use Lemma~\ref{pad}. If $\alpha_{C^+}$ is locally inconsistent, Section~\ref{guard} gives depth at most $15h$. Otherwise Lemma~\ref{residual} gives all the certificates of Lemma~\ref{pack}. Thus $|R|\le Bh$. Lemma~\ref{comp} with $L=B$ and Lemma~\ref{two} give depth at most $48Bh+2$. Every resulting tree has at most $2^{T_h}$ leaves. Lemma~\ref{tree} derives a subclause of $C^+$ within $(n+1)2^{T_h}$ new lines. At most $t$ further resolutions restore the representative for $C$. Deletions cost nothing.
+
+If the initial line count already crosses the threshold the bound is vacuous. Otherwise all additions through the first crossing obey the cost bound since the test is made before each step. If no crossing occurred, $H$ would reach the empty clause from $F\cup U_\sigma$, requiring at least $Q_h$ lines by Lemmas~\ref{localwidth} and~\ref{sw}. Hence a crossing occurs. Sum the costs from at most $|F|+t$ initial lines and rearrange.
+\end{proof}
+
+\page{Unrestricted and growing-exception rates}\label{finish}
+\begin{proof}[Second proof of Theorem~\ref{main}]
+Take $w=3$, $a=10^{-28}$, $\beta=10^{-56}$, $t=\floor{an}$. Suppose $N<2^{\beta n}$. Then $K=N$ is a valid upper bound. We have
+\[
+ \limsup_{n\to\infty}\frac{\ln\bigl(K\exp(-5t^2/(2n))\bigr)}n
+ \ \le\ \beta\ln2-5a^2/2<0
+\]
+along any sequence of such proofs. Equivalently the bound with $2^{\beta n}$ in place of $K$ is already less than one for every sufficiently large $n$.
+
+For the remaining cutoffs in Proposition~\ref{finite}, $h/n\to11a$. By Section~\ref{event}, $\rho>10^{-5}$ and $\lambda>10^{-21}$. We have $45a/4<\lambda$, $60(11a)<\rho$, $330Ba<\rho$, $33Ba<7\cdot10^{-15}<b\rho$, $(1+48B)11a<0.01$ and $11a<\rho/10$. The inequalities survive the bounded rounding terms.
+
+Since $|F|\le4m$, all subtractions in the numerator are $O(n)$ while $Q_h$ is exponential. The logarithm base two of the right side of Proposition~\ref{finite}, divided by $n$, tends to
+\[
+     f(a)=\frac{(\rho/10-11a)^2}{8\ln2}-48B\cdot11a .
+\]
+Indeed $\log_2((n+1)2^{T_h}+t)=T_h+O(\log n)$. Using $\ln2<1$ gives $f(a)>(0.99\cdot10^{-6})^2/8-528Ba>10^{-14}>\beta$. This contradicts the assumed length for all sufficiently large $n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{growth}]
+Use $t=\lceil\sqrt{n\ln(K+2)}\rceil$. The miss bound is at most $K/(K+2)^{5/2}<1$. Since $t=o(n)$ and $w=o(n)$, also $h=o(n)$. All other numerical conditions of Proposition~\ref{finite} hold eventually. We have
+\[
+ \log_2 Q_h=\rho^2 n/(800\ln2)-O(h+1),
+ \qquad T_h=O(h).
+\]
+The subtractions in the numerator cost $o(1)$ bits. Division costs $O(h+\log n)=o(n)$ bits. This gives the asserted exponent. The error is uniform over all proof histories respecting the two deterministic budgets.
+\end{proof}
+
+\noindent In both proofs the probability statement is about the instance alone. Once the graph and right-hand sides satisfy the common event, each refutation can be considered separately. No probability estimate is summed over refutations.
+\page{What changes when proofs may delete inputs?}\label{comparison}
+The two main theorems above are self-contained. The following comparisons also use external upper bounds. A polynomial simulation would convert each proof on a given CNF into one in the simulating system with at most polynomial growth in encoded size. Each explicit addition costs at least one symbol.
+
+\begin{corollary}[The role of input deletion]\label{deletion}
+Using Chi's upper bound \cite[Corollary E.4(2)]{chi}, the same formulas that require $2^{\Omega(n)}$ additions with input retention admit constant-width $\DPRm$ refutations with $O(n^2)$ steps when input deletion is allowed.
+\end{corollary}
+\begin{proof}
+In that result take modulus two and row width three. The blockers of the violating assignments are precisely our input clauses. The resulting deletion blocked-clause refutations use $|F|+O(n^2)=O(n^2)$ steps. Each blocked clause is PR. Indeed for a blocking literal $\ell$ on $C$, take $\alpha_C$ with the value of $\ell$ flipped to true. Any active clause containing $\neg\ell$ has a tautological resolvent with $C$ and therefore contains the complement of another literal of $C$, which this witness satisfies. Clauses containing $\ell$ are also satisfied. For every remaining clause its residual is unchanged from the restriction by $\alpha_C$, hence follows by RUP there. RUP and deletion steps are available directly. Theorem~\ref{main} gives the other bound, even with derived-clause deletion.
+\end{proof}
+
+\begin{corollary}[Simulation consequences]\label{simulation}
+Under the usual CNF refutation conventions, $\PRm$ cannot polynomially simulate Cutting Planes, Frege or extended resolution.
+\end{corollary}
+\begin{proof}
+Choose an instance satisfying Theorem~\ref{main} at each sufficiently large admissible size. Fleming et al.\ \cite[Theorem 1.3 and Section 4]{cp} give Cutting Planes refutations of size $|F|^{O(\log m)}$ for this encoding. Here $|F|\le4m$, giving $2^{O((\log n)^2)}$. On unsatisfiable CNFs the line bound can be converted to an encoded size bound with polynomial overhead \cite[Section 2]{cp}. Frege polynomially simulates Cutting Planes \cite{goerdt}. Extended Frege contains Frege and is polynomially equivalent to extended resolution on CNF refutations \cite[Fact 7]{er}. Thus each system has subexponential size on the chosen instances. Any polynomial overhead still gives $2^{o(n)}$, contradicting Theorem~\ref{main}.
+\end{proof}
+\noindent These implications concern the simulation questions posed in \cite[Sections 4 and 6]{BT}. They yield no lower bound against Frege or extended resolution themselves. The comparison with Chi uses a preprint and does not enter either main proof.
+
+\page{A worked example and limits}\label{limits}
+\smallcap{A contradiction in four row indices}
+\noindent In the six-variable test fixture of the verification package the first four equations are
+\begin{align*}
+ x_1\oplus x_2\oplus x_3&=1,& x_1\oplus x_4\oplus x_5&=0,\\
+ x_2\oplus x_4\oplus x_6&=0,& x_3\oplus x_5\oplus x_6&=0 .
+\end{align*}
+Each variable occurs twice. Add the four equations over $\mathbb F_2$. Every left-hand term cancels and the right-hand side is one. The row indices $\{1,2,3,4\}$ certify the contradiction. If a verifier starts from the CNF, it can check the four forbidden assignments for each selected row against the input clauses before checking the sum. For instance the first row forbids $000,011,101,110$, the four even triples.
+
+The package script \texttt{xor\_example.py} checks these 16 clauses, rejects each single missing blocker, and independently tests all 64 assignments. The toy formula has a small inconsistent subsystem. It illustrates the certificate format and does not witness the asymptotic lower bound. On the high-probability event, E1 forbids a contradictory sum on at most $r$ rows. A list of row indices or a bit mask still has polynomial encoding length.
+
+\smallcap{Consequences for a certifying solver}
+\noindent A solver required to emit the entire refutation in $\PRm$ must spend at least its output length on these instances. A solver that recognizes the parity constraints can instead return the row certificate. A verifier accepting that format must validate the link back to the input CNF. A certificate computed for an unrelated linear system would not prove the input inconsistent.
+
+\heading{Boundaries} Arbitrary 3-CNF need not admit this parity representation. Neither lower bound establishes a time lower bound for deciding SAT, for general UNSAT verification or for any named solver without a proof-system correspondence. Neither resolves P versus NP. The width route counts both kinds of additions. The growth theorem does not force exponentially many non-RUP additions alone.
+
+\heading{Review status} Both proofs share the graph, forcing and resolution lemmas. A defect in a shared lemma could affect both. The accompanying audit and finite checks are internal and AI-assisted. No independent peer review or formal verification is claimed.
+
+\page{Attribution and references}\label{references}
+\heading{Attribution} Papers 12--14 \cite{LL,prev,P14} are working manuscripts. Paper 12 attributes the family and earlier subset-propagation work to N. Podgorski. The cited Zenodo item could not be independently checked for this draft. We use no theorem from that item as a premise.
+
+Chi \cite[reference 9]{chi} lists a separate 2026 manuscript on substitution redundancy, XOR formulas and input deletion. The note after Corollary E.4 attributes its binary upper bound to Theorem 4.1 of that manuscript. Its text was unavailable for comparison. In particular the priority of the input-deletion comparison and any overlap in lower bounds or methods remain to be checked. No first-result claim is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{BT} S. Buss and N. Thapen. \href{https://lmcs.episciences.org/7400}{DRAT and propagation redundancy proofs without new variables}. Logical Methods in Computer Science 17(2), article 12 (2021).
+\bibitem{BSW} E. Ben-Sasson and A. Wigderson. \href{https://doi.org/10.1145/375827.375835}{Short proofs are narrow---resolution made simple}. Journal of the ACM 48, 149--169 (2001).
+\bibitem{chi} S. Chi. \href{https://arxiv.org/abs/2612.13640}{Polynomial equivalence of DRAT and deletion substitution redundancy without new variables}. Preprint, arXiv:2612.13640 (2026), Corollary E.4.
+\bibitem{cp} N. Fleming, M. G\"o\"os, R. Impagliazzo, T. Pitassi, R. Robere, L.-Y. Tan and A. Wigderson. \href{https://doi.org/10.4086/toc.2026.v022a002}{On the power and limitations of branch and cut}. Theory of Computing 22(2), 1--38 (2026).
+\bibitem{goerdt} A. Goerdt. \href{https://doi.org/10.1007/3-540-54487-9_59}{Cutting plane versus Frege proof systems}. Computer Science Logic, LNCS 533, 174--194.
+\bibitem{er} M. Lauria. \href{https://www.massimolauria.net/courses/2015.ProofComplexity/lecture10.pdf}{Extended Frege and interpolation}. Proof complexity lecture notes, Lecture 10, Fact 7 (2015, revised 2017).
+\bibitem{LL} H. Ristov. \href{https://github.com/helenristov/pnp-lab/tree/6d4c19e9cc6da298c3203a01183f0154e3cc744b/research-papers/12}{Toward lower bounds for propagation redundancy without new variables}. LockLab working paper 12 (2026).
+\bibitem{prev} H. Ristov. \href{https://github.com/helenristov/pnp-lab/tree/6d4c19e9cc6da298c3203a01183f0154e3cc744b/research-papers/13}{Linear localization for propagation redundancy without new variables}. LockLab working paper 13 (2026).
+\bibitem{P14} H. Ristov. \href{https://github.com/helenristov/pnp-lab/tree/6d4c19e9cc6da298c3203a01183f0154e3cc744b/research-papers/14}{Robust exponential lower bounds for propagation redundancy with exceptional wide inferences}. LockLab working paper 14 (2026).
+\end{thebibliography}
+\end{document}

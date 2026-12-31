@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr,xurl}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={LockLab internal review},pdftitle={Adversarial audit of Paper 15},
+  pdfsubject={LockLab working paper 15 pending independent review, 30 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Adversarial audit of Paper 15}
+\fancyhead[R]{\small\scshape\color{slate}Internal review}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace Paper 15  ·  Pending independent review\enspace $\cdot$ \enspace 30 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.14}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vars}{\operatorname{vars}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\upto}{\vdash_1}
+\newcommand{\bd}{\partial}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\PRm}{\mathrm{PR}^{-}}
+\newcommand{\SPRm}{\mathrm{SPR}^{-}}
+\newcommand{\DPRm}{\mathrm{DPR}^{-}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\smallcap}[1]{\par\medskip\noindent\textcolor{accent}{\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\Nw}{N_{>10t}}
+\begin{document}
+\thispagestyle{opening}
+\setcounter{section}{1}
+\pdfbookmark[1]{Assessment and review map}{audit}
+\noindent{\sffamily\bfseries\color{accent}LOCKLAB \quad / \quad PAPER 15 \hfill ADVERSARIAL AUDIT}\\[14pt]
+{\noindent\LARGE\bfseries\color{navy}Adversarial audit of the two PR$^-$ lower-bound arguments\par}
+\medskip
+\noindent 30 December 2026 \hfill Working paper pending independent review
+
+\smallcap{Assessment}
+\noindent I found no unresolved mathematical gap in the two arguments as written in the accompanying Paper 15. A hypothesis mismatch in the earlier draft has been repaired in Lemmas 16 and 22. The two arguments share several premises, so agreement between them is only partial corroboration. External peer review, mechanization and a complete priority assessment remain outstanding.
+
+\heading{Method} Three AI review passes examined the proof rules and quantifiers, deterministic lemmas, and probability estimates separately. The review included a second derivation through resolution width, a further reading of the manuscript and new finite tests. These are internal checks. The complete arguments appear in the paper. Numbers below refer to its statements.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{3.45in}l@{}}
+\toprule
+Items & Obligation & Assessment\\\midrule
+1 & Exponential bound for input-retaining proofs & Supported\\
+2 & Same leading rate with subexponential exceptions & Supported\\
+3--6 & Conditioning, expansion, detection and inconsistency & Checked\\
+7--8 & Local forcing and simultaneous satisfaction & Checked\\
+9--11 & Resolution transfer and local width & Checked\\
+12--16 & Witnesses, trees, components and residual tests & Checked\\
+17--18 & Direct localization and width induction & Checked\\
+19--21 & Size--width, soundness and temporary target & Checked\\
+22--23 & Certificate packing and length accounting & Repaired\\
+24--25 & Comparisons using external upper bounds & See Section 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+\heading{Exact scope} The input has four clauses per 3-XOR row. Every PR check is made in the true active database, which retains all input clauses. The lower bound permits deletion of derived clauses. Neither proof permits new variables or removal of input clauses. The result concerns the length of explicit refutations.
+
+\page{Attempts to break the common random event}
+\heading{3. Sampling bias} The socket matching produces each simple graph with the same multiplicity. In the simplicity calculation, the leading factorial-moment contribution is $3^k$, using $36$ choices of socket pairing per prescribed pair of vertices. A compatible overlapping component with all degrees two would be just one double edge, impossible for a list of distinct overlapping pair events. Thus overlap terms are $O(n^{-1})$ at fixed order. The limiting conditioning probability $\e^{-3}$ is positive. Only vanishing failure probabilities are transferred.
+
+\heading{4. Floors and the two scales} For $j$ rows violating a neighbor lower bound $qj$, using $\floor{qj}$ as a containing size is safe even when $qj$ is integral. The remaining power in the union bound is $3-1-q$, which is $2/5$ for E1 and $1/10$ for E*. Although both scales are linear, $r_*$ can be far smaller than $r$. The forcing argument controls its union explicitly before invoking E*. The E0 estimate uses $2j-1$ and only ten fixed sizes. E0 is dispensable in the width proof.
+
+\heading{5. Large cuts} The set of sockets in the selected rows is uniform. Its wholly included variable blocks number at most $np$ with $p=s/m\le1/2$. At most $4bs$ extra sockets are needed if at most $bs$ variables cross the cut. The row choices, block choices, extra sockets and denominator contribute respectively $4H(p)/3$, $H(p)$, $4H(b)$ and $-4H(p)$ per variable. The sum is strictly negative throughout the required interval. The direction $p\ge3\rho/4$ follows from $s>\floor{\rho n}$.
+
+\heading{6. Binary detection} Over $\mathbb F_2$ a triple with even incidence on a selected variable set touches it zero or two times. The $4s$ selected sockets therefore meet exactly $2s$ rows. Substitution of the binomial estimates gives base $(9\e^3/4)s/n$, at most $0.452$ for $s\le n/100$. The proof does not infer binary rank from real expansion. Inconsistency follows separately by bounding the image of the row map by $2^n$ of $2^{4n/3}$ possible right-hand sides.
+
+\heading{Quantifier challenge} The graph event is uniform over proofs. The subsequent witness of simultaneous satisfaction need only exist for one fixed list at a time. The order is good instance, arbitrary alleged short proof, then choice of $\sigma$. A union bound over all proof histories would be unjustified and is absent.
+
+\page{Forcing, lifting and local width}
+\heading{7. Dependence between row certificates} A failing value at an unassigned $x$ yields a sum supported on $S\cup\{x\}$ that contains $x$, or the old assignment already failed. If both values fail, either certificate suffices. For $u$ selected positions the restrictions of the selected sums to those positions form an identity matrix, regardless of row overlap. A boundary position of a union cannot be hidden by cancellation inside every certificate.
+
+If $j$ is the union size, E* gives $4j/5\le s+u$. The $u$ selectors lie in the left nullspace on the other columns. A basis of actual rows there covers at most three columns per row. Thus $3(j-u)\ge1.9j-s-u$. Combining yields $5u\le19s$. The union cannot jump over the cutoff in the induction because the previous union is at most $25s/4$ and the next increment at most $5(s+1)$. At $s=0$ one candidate is already impossible.
+
+\heading{8. Adaptive sampling} The proof requires a conditional probability bound at every surviving history. After $s<t$ choices the excluded positions number at most $24s/5$. Over $5t$ positions in an unhit wide clause remain eligible. Sampling a variable uniformly among the eligible ones, then a fair value, hits that clause with conditional probability at least $5t/(2n)$. Multiplication of conditional bounds followed by a union bound is valid even for overlapping or differently signed clauses. The strict miss inequality gives positive success probability. No efficient sampler for locally consistent assignments is claimed.
+
+\heading{9--10. Hidden weakening or width growth} Restriction preserves a subclause of each unsatisfied line even when a pivot is assigned. In lifting a restricted refutation, an appended literal cannot be a pivot of that refutation. A subclause missing the next pivot may simply be retained. In the length calculation resolve propagated literals backwards, eliminating at most $n-|E|$ pivots, all on one consistent trail. For the width calculation use unit resolution on the restricted representatives and lift. Reverse-trace length alone would give no comparable width guarantee.
+
+\heading{11. Is local consistency enough?} The empty clause cannot follow from at most $r$ restricted equations, since elimination would exhibit a violated row sum. The first line of measure above $r/2$ has measure at most $r$ by subadditivity. A missing unassigned boundary variable can be changed in a countermodel of the other rows without changing that line. This supplies the claimed strict width bound. Only original rows enter its measure.
+
+\page{Witnesses, closing trees and the repaired hypothesis}
+\heading{12. Incomplete witnesses} Fill only the missing target variables. Every residual assumption thereby dropped is on a variable absent from the restricted active formula. An old true literal stays true. This permits arbitrary witnesses on input variables, including those with large domains.
+
+\heading{13--14. Two ways a leaf closes} For a first-side violation the original clause is already inside the path target. For a witness-side violation the false input is still active and its residual avoids the target variables. These two facts permit lifting the propagation conflict. Dropping the input from the active database breaks this step. At a split the signs of its pivot are opposite, and all surviving literals lie inside the non-tautological parent target. A tree of $s$ leaves costs at most $ns+s-1$ lines.
+
+When few positions are unset the completed witness can be extended to a total assignment, which must violate a row. In the small-domain case the two sides must differ at a target variable since the witness satisfies the target. Detection then provides a row meeting the difference oddly. It contains at most two further positions. Answers there are shared. Failing to share those answers would invalidate the parity argument.
+
+\heading{15. Multiple remaining components} Every surviving component is uniform. A shared variable between a union of components and its complement must occur in a deleted partial row. For unions of at most $r$ rows this gives size at most $15|R|$. A smallest partial union exceeding this bound would have size at most $30|R|\le r$. Two components larger than $r$ violate E2. The case $R=\varnothing$ is covered. At most $48|R|$ variables can have status opposite the unique large component.
+
+\smallcap{16 and 22. The earlier hypothesis mismatch}
+\noindent In Paper 14 the assumptions preceding the localization lemmas include full local soundness. The new derivations only exclude conflicts on locally consistent tests extending $\sigma$. The earlier citation was too broad. Lemma 16 now proves the precise certificate assertion for a row whose unset positions avoid $Z$. The only needed tests are the joint target falsifier and extensions by at most two residual bits. Each extends $\sigma$. The violated connected component touches a residual bit since the base is locally consistent. Lemma 22 uses the resulting sets alone, with no hypothesis about propagation. The width proof instead handles rows intersecting $Z$ by direct counting. This closes the mismatch in both arguments.
+\page{Proof A and the critical steps of Proof B}
+\heading{17. A partly assigned row outside $Z$} Check the number of positions in $(\supp\Sigma J)\setminus Z$, which need not equal the number of unset positions of $e$. If it is one, a value of that variable violates the sum. If it is two, adding the row modulo two leaves exactly the third position outside $Z$. This is true even when $e\in J$, in which case the row is removed. The new support cannot be empty. Its row count is at most $5(h+2)+1$. The forcing cutoff must hold for $h$, not only the sampling size $t$. With it the estimate is $4(h+19h/5)=96h/5<20h$.
+
+\heading{18. Circularity and width} A hypothetical small list includes every wide addition of either rule. Fix $\sigma$ before simulation. All lines have width at most $M=963h+10$, while every active clause has a representative of width at most $10t$. Representatives may be shared. A propagation conflict on a locally consistent $\pi\supseteq\sigma$ is then impossible by the width of $F\cup U_\pi$ using only the existing prefix. Any units outside $U_\sigma$ belong solely to this contradiction argument.
+
+In the inconsistent case query $V(J)\setminus Z$, including variables canceled out of the sum. A leaf therefore falsifies an actual input. In the consistent case the bound on new widths is $\max(10t+960h+2,20t+3)$, within $M$. The final representative is inside the original unhit target. Since the empty clause has only itself as a subclause, the maintained invariant forces the contradiction. The resulting distinct-clause bound includes wide RUP additions. It cannot be read as a bound solely on non-RUP additions.
+
+\heading{19. Explicit size--width inequality} With $d=\floor{W/2}$ fixed throughout the induction, setting a frequent literal true removes at least a $d/(2n)$ fraction of the wide lines. This decreases the floor-based potential by at least one, even if no wide lines survive. The lift costs one width and derives either the opposite unit or a contradiction. The opposite unit suffices to recover every restricted input in the other branch. The final rounding slack $4d(W-d-1)-(W-4)^2$ is $6W-16$ for even $W$ and $6W-15$ for odd $W$.
+
+\heading{20. Sources of stored lines} A short derivation from arbitrary extra premises could subsume the active clauses without the asserted hardness. Here $H$ derives solely from $F\cup U_\sigma$. Counting the missing input units and their final resolutions gives $P+(n-|\pi|)+2|\pi|$. This is below $Q_h$ at the tested prefix.
+
+\page{Proof B, the rates and exception budgets}
+\heading{21. A witness can override the auxiliary assignment} Keep the original completed witness values even if they disagree with $\sigma$. When an old residual is shortened by the extension, every literal removed from a still unsatisfied residual is false under $\sigma$. The two unions of falsifying assignments in Lemma 21 are consistent, and one extends the other. A unit conflict persists. No PR rule is applied after restricting the active database.
+
+For example $\Gamma=\{\neg x\vee y\}$ admits target $x$ with witness $x=y=1$. Making $y=0$ an active premise would invalidate it. The temporary target $x\vee y$ remains PR in the original database. Also, with $\Gamma=\{y\}$, $C=x$, $\sigma=(y=0)$, padding turns a non-RUP target into a RUP target. This is harmless because the witness condition is defined independently.
+
+\heading{22. Packing} Each selected certificate contributes at least eleven new rows. The coefficient $1/5-2/11=1/55$ is positive. Using ten instead would give zero. The cutoff $60h+10\le r$ admits the next union before E1 is applied. The disjoint small-certificate case needs E0. Two rows with support of size at most two must share two positions, and a third containing both exclusive positions would give three rows on at most five variables. This violates E0. The distance bound counts the first edge from $e$ as well.
+
+\heading{23. Crossing the length threshold} The cost bound applies to the step that crosses the threshold because its premises satisfy the strict inequality immediately beforehand. Without a crossing the final representative refutes $F\cup U_\sigma$ too cheaply. Repeated additions and deletions cause no ambiguity. A target first obtained by RUP and later added without RUP counts as an exception if its width exceeds $w$.
+
+\heading{1 and 2. One set of constants} For $a=10^{-28}$ the natural-log miss exponent converted to bits is approximately $3.607\cdot10^{-56}$ per variable. With $B=2{,}082{,}917{,}831{,}540$, the limiting lower estimate in the length proof is about $1.0161\cdot10^{-12}$. Both exceed $10^{-56}$. The width proof uses $h=11t$ and the length proof uses $h=w+11t$. When $\ln(K+2)=o(n)$, taking the displayed ceiling in Theorem 2 gives $t=o(n)$ and a strict union bound also when $K=0$. This preserves the larger leading rate. It does not justify using that same larger rate for unrestricted proofs.
+
+\page{External comparisons and operational meaning}
+\heading{24. Input deletion} Chi, \href{https://arxiv.org/abs/2612.13640}{arXiv:2612.13640}, Corollary E.4(2), gives a blocked-clause upper bound with deletion for the encoding by forbidden assignments. The parameter choices $p=2$, row width three and $|F|\le16n/3$ fit the theorem. A blocking literal supplies a PR witness by flipping its value in the target falsifier. The other clauses that survive have residuals already present in the restriction. This preserves the step count. Allowing input deletion is essential to the comparison. The argument gives no estimate on the minimum number of original clauses whose deletion suffices.
+
+This is an application of a preprint. We checked the statement and its fit to this encoding. We did not independently reproduce its upper-bound construction or proof-assistant development. The preprint attributes the binary case to a separate manuscript, reference 9. Its text was unavailable. Priority and possible overlap remain unresolved.
+
+\heading{25. Direction of simulation} Fleming and coauthors, \href{https://doi.org/10.4086/toc.2026.v022a002}{Theorem 1.3 and Sections 2 and 4}, give a quasipolynomial upper bound on Cutting Planes size on these CNFs. Polynomial overhead in the conversion between line count and encoded size preserves $2^{o(n)}$. Frege simulates Cutting Planes by Goerdt's theorem. Extended resolution simulates Frege via extended Frege. Thus a polynomial simulation by $\PRm$ of any of these systems would contradict Theorem 1. This supplies the negative direction for the deletion-free PR simulation questions in \href{https://lmcs.episciences.org/7400}{Buss and Thapen, Section 4}. No converse or hardness of those other systems is asserted.
+
+\heading{How a short answer coexists with a long proof} The selected XOR rows in Section 18 certify a contradiction in a different format. A verifier must check all four forbidden clauses of each selected equation and that the rows sum to $0=1$. It may then accept that certificate without writing a PR refutation. A solver obligated to emit all PR lines has a different output requirement. No assertion about the implementation or empirical scaling of a LockLab executable follows solely from the paper.
+
+\heading{Residual risks} The common graph and tree lemmas are shared dependencies. External results enter only the comparisons. The draft is suitable for specialist scrutiny. The internal review establishes no publication priority, independent peer-review decision or machine certification.
+
+\page{Verification record}
+\noindent The archive contains the paper and audit in PDF and \LaTeX, nine Python scripts, recorded outputs, a manifest and a runner. Counts refer to different and sometimes nested populations.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Finite test & Cases checked\\ \midrule
+Three-variable databases with at most four nonempty clauses & 17,902\\
+Compatible PR witness and assignment tests & 7,934,948\\
+Strictly enlarged targets in those tests & 5,428,608\\
+Witness disagreements with the assignment & 5,210,206\\
+Strict, still non-RUP and with a nonempty residual database & 223,776\\
+Width check, database and target pairs & 483,354\\
+Checked conflict derivations & 256,032\\
+Projection cases for the direct row argument & 314,280\\
+Tree translations in the six-variable fixture & 2,880\\
+Replayed resolution inferences for those trees & 59,221\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{What was exercised} The tree test uses an inconsistent six-variable system of eight distinct rows, all 32 original inputs and 32 RUP enlargements with smaller stored representatives. It checks 1,584 unset-variable trees, 744 difference-set trees and 552 trees with a disagreeing auxiliary assignment. Of the witness-side leaf closures, 5,772 could not be closed directly by an input on the first side. The test replays the actual binary resolutions and checks root subsumption. The fixture has no claim to satisfy the expansion hypotheses.
+
+The row certificate example tests rejection of all 16 single missing blockers, four missing rows, four flipped right-hand sides and the empty certificate. The arithmetic tests check the two width cutoffs at two large formal sizes and the length estimates for five parameter choices. $B=20$ in the supplementary length calculation requires the extra forcing cutoff. The explicit first proof checks the separate inequality for $M$.
+
+\heading{Interpretation} All recorded runs passed. The earlier Paper 13 and 14 scripts check finite analogues of inherited steps. The ordered-generator script is included for continuity and has no role in either proof. The scripts do not sample a graph at the asymptotic cutoffs or verify the full theorems. For the most direct demonstration run \texttt{python3 checks/xor\_example.py}. For the full packet run \texttt{python3 Verify.py}.
+\end{document}

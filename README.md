@@ -15,12 +15,14 @@ What started as an interactive experiment with Boolean locks grew into a researc
 | **100%** | **5,403** | **38.8×** |
 | 2,855 records across 23 families, including six supplemental decisions | Every answer returned by the two flagships checked out | 543 inputs certified before search, up from 14 |
 
-> **[Paper 14 · Can a few wide clauses shorten a refutation?](research-papers/14/)**<br>
+> **[Paper 15 · An exponential lower bound for unrestricted PR⁻](research-papers/15/)**<br>
 > *Working paper pending independent review*
 >
-> On random 4-regular 3-XOR systems, Paper 14 proposes that [Paper 13’s exponential lower bound](research-papers/13/) still holds with **any fixed number of arbitrarily wide exceptions** to a sublinear width limit $w$. The number of exceptions $k$ **can also grow** when $5^k(w+k+2)=o(n)$.
+> Gaussian elimination solves 3-XOR systems in polynomial time. Paper 15 proposes that on random 4-regular 3-XOR systems, **every PR⁻ refutation requires exponentially many clause additions** with high probability, even when clauses can be arbitrarily wide and any number of wide steps is allowed.
 >
-> [Read the paper](research-papers/14/LockLab-14.pdf) · [Adversarial audit](research-papers/14/LockLab-14-Audit.pdf) · [Verification package](research-papers/14/LockLab-14-Source-and-Checks.zip) · [Scope and examples](#wide-exceptions)
+> The bound also covers deletion of learned clauses. Proofs must keep every input clause and use only the original variables.
+>
+> [Read the paper](research-papers/15/LockLab-15.pdf) · [Adversarial audit](research-papers/15/LockLab-15-Audit.pdf) · [Full verification package](research-papers/15/LockLab-15-Source-and-Checks.zip) · [Scope and examples](#unrestricted-pr)
 
 > ### ▶ [Open the interactive guide to the solvers](https://helenristov.github.io/pnp-lab/solver-guide.html)
 > Step through how Unified-SCC, Native-SCC and Frontier solve real formulas: hidden 2-SAT, hidden parity, Horn chaining, model repair, and a 22-variable formula where Frontier says UNKNOWN and both general solvers search. Every solver result is a recorded run, and solution counts are recomputed in your browser.
@@ -69,7 +71,7 @@ One central finding was that the requirements placed on a representation can cha
 | Complete solution set | Exactly which combinations work |
 | Satisfiability | Whether at least one combination works |
 
-A limit on compression under one requirement does not automatically carry over to another. This distinction runs through LockLab’s **44 research notes and 14 working papers**.
+A limit on compression under one requirement does not automatically carry over to another. This distinction runs through LockLab’s **44 research notes and 15 working papers**.
 
 [Research notes](research-notes/) · [Working papers](research-papers/) · [Evidence and open claims](research-notes/REVIEW.md)
 
@@ -299,7 +301,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 |---|---|
 | Interactive Boolean satisfiability laboratory | ✅ Published |
 | 44 research notes | ✅ Published |
-| 14 working papers | ✅ Published, pending independent review |
+| 15 working papers | ✅ Published, pending independent review |
 | Three principal research solvers | ✅ Implemented |
 | Restricted polynomial-time guarantees | ✅ Established under stated assumptions |
 | Seven structural recognition methods | ✅ Implemented |
@@ -309,6 +311,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 | [Exponential lower bound for narrow PR refutations of random parity systems](research-papers/12/) | ✅ Proved, pending independent review |
 | [Paper 13 · Extension to all sublinear widths in the same restricted proof system](research-papers/13/) | Working paper pending independent review |
 | [Paper 14 · Bounded and growing numbers of wide PR additions](research-papers/14/) | Working paper pending independent review |
+| [Paper 15 · Exponential lower bound for unrestricted PR⁻ on random 3-XOR](research-papers/15/) | Working paper pending independent review |
 | Independent certificate verification | ✅ Demonstrated |
 | 5,403 verified flagship answers | ✅ Completed |
 | 100% combined benchmark coverage | ✅ Achieved |
@@ -339,20 +342,27 @@ A fifth question continues to motivate the research.
 
 <a name="wide-exceptions"></a>
 
-### How many wide steps can a proof use?
+<a name="unrestricted-pr"></a>
 
-[Paper 12](research-papers/12/) studies how many steps are needed to prove that a random parity system has no solution. [Paper 13](research-papers/13/) proposes extending its exponential lower bound from a logarithmic width limit to **every sublinear width** $w(n)=o(n)$. In this setting, proofs using propagation redundancy (PR) must keep the original clauses and use only the original variables. Additions justified by reverse unit propagation (RUP) can have any width.
+### Why can an easy decision require a long proof?
 
-[Paper 14](research-papers/14/) asks how many non-RUP additions can exceed the ordinary width limit $w$ while the proposed exponential bound still holds. Width counts the literals in a clause.
+A solver can show that a parity system has no solution by pointing to equations that add up to $0=1$. [Paper 15’s four-equation example](research-papers/15/checks/xor_example.py) checks this certificate against the original clauses. How long is the proof if the solver must write a refutation using **propagation redundancy without new variables (PR⁻)**?
 
-| Result | How many exceptions? |
+[Paper 15](research-papers/15/) proposes that with probability tending to one on random simple 4-regular 3-XOR systems, **every such refutation requires $2^{\Omega(n)}$ clause additions**. There is no limit on clause width or witness size. The proposed bound extends to proofs that delete derived clauses while retaining all original clauses and using only the input variables.
+
+Width counts the literals in a clause. The earlier papers limit the width of additions that cannot be justified by reverse unit propagation (RUP). RUP additions can always have any width.
+
+| Working paper | Which wide steps does the proposed bound allow? |
 |---|---|
-| **Theorem 1 · Bounded** | Any fixed number $k$ for every $w=o(n)$. |
-| **Corollary 12 · Growing** | A growing $k$ is allowed if $5^k(w+k+2)=o(n)$. For example, $w=\lceil\sqrt n\rceil$ and $k=\lfloor 0.2\ln n\rfloor$ qualify. |
+| [12 · Narrow clauses](research-papers/12/) | Non-RUP additions have at most logarithmic width under the paper’s cutoff. |
+| [13 · Sublinear width](research-papers/13/) | Any width limit $w=o(n)$ for non-RUP additions. |
+| [14 · Wide exceptions](research-papers/14/) | Any fixed number $k$ of exceptions, or a growing number when $5^k(w+k+2)=o(n)$. Each occurrence counts. |
+| **[15 · Theorem 1](research-papers/15/)** | **No limit on width or on how many wide clauses can be added.** |
+| [15 · Theorem 2](research-papers/15/) | A stronger exponent when $w=o(n)$ and at most $K$ **distinct** non-RUP clauses exceed $w$, with $\ln(K+2)=o(n)$. |
 
-Both claims apply with probability tending to one on the specified random parity systems. The growth condition is sufficient. The paper leaves open how far it can be relaxed.
+For example, Theorem 2 allows $w=\lceil n^{0.9}\rceil$ and $K=\lfloor 2^{\sqrt n}\rfloor$. Repeating a wide clause still adds to proof length, but it uses only one slot in this exception budget.
 
-Gaussian elimination solves these systems in polynomial time. The lower bound concerns the length of a proof in this restricted system. The unrestricted question remains open.
+**Scope and review.** Gaussian elimination still decides the underlying systems in polynomial time. The proposed lower bound concerns proof length and leaves P versus NP unresolved. The [internal audit](research-papers/15/LockLab-15-Audit.pdf) identifies the lemmas shared by the two proofs. The [nine finite checks](research-papers/15/#replay) exercise specific steps. Independent review remains pending.
 
 LockLab brings these questions together in a public research project with mathematical arguments, executable software, reproducible experiments and independently checkable evidence.
 

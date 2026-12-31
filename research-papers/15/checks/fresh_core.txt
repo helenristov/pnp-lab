@@ -1,0 +1,5 @@
+0 {'databases': 1, 'PRtuples': 386, 'tests': 4348, 'strict': 2304, 'disagree': 2810, 'completion_required': 1632, 'right_nonempty': 0, 'nonvacuous': 0}
+1 {'databases': 27, 'PRtuples': 5594, 'tests': 65788, 'strict': 38208, 'disagree': 43106, 'completion_required': 19200, 'right_nonempty': 1728, 'nonvacuous': 384}
+2 {'databases': 352, 'PRtuples': 40166, 'tests': 491932, 'strict': 306720, 'disagree': 323702, 'completion_required': 109920, 'right_nonempty': 31392, 'nonvacuous': 6336}
+3 {'databases': 2952, 'PRtuples': 184894, 'tests': 2347820, 'strict': 1544160, 'disagree': 1545094, 'completion_required': 389760, 'right_nonempty': 251568, 'nonvacuous': 48672}
+4 {'databases': 17902, 'PRtuples': 606238, 'tests': 7934948, 'strict': 5428608, 'disagree': 5210206, 'completion_required': 954048, 'right_nonempty': 1187184, 'nonvacuous': 223776}

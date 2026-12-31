@@ -1,0 +1,43 @@
+Paper 15 arithmetic checks. Displayed decimals are rounded.
+a=1e-28   beta=1e-56   b=1e-6   eta=1e-2
+rho ~ 2.498872499844E-5   lambda ~ 1.200834319991E-20   c ~ 1.126089080647E-12
+E2 exponent (upper) ~ -3.119691631954E-4   detection base (upper) ~ 4.519245807717E-1
+Original B=2082917831540   f(a) (lower) ~ 1.016111019142E-12
+5*a^2/(2 ln 2) (lower) ~ 3.606737602222E-56
+Finite illustrations only. The miss log margin uses natural logs.
+B=20 uses the separate direct localization argument.
+n = (3 * 10^7)^10
+  Width proof: all finite cutoffs and exponent passed
+  w=3, K <= 2^(beta*n)
+    t/n ~ 1.000000000000E-28   h/n ~ 1.100000000000E-27
+    miss log margin (lower) ~ 1.066928521351E+19
+    log2(Q)/n (lower) ~ 1.126089080647E-12
+    B=2082917831540   log2(finite bound)/n (lower) ~ 1.016111019142E-12
+    B=20   log2(finite bound)/n (lower) ~ 1.126089080646E-12
+  w=ceil(sqrt(n)), K=n^10
+    t/n ~ 1.707531729514E-36   h/n ~ 1.882400128803E-35
+    miss log margin (lower) ~ 2.582506190944E+3
+    log2(Q)/n (lower) ~ 1.126089080647E-12
+    B=2082917831540   log2(finite bound)/n (lower) ~ 1.126089078765E-12
+    B=20   log2(finite bound)/n (lower) ~ 1.126089080647E-12
+n = (3 * 10^30)^10
+  Width proof: all finite cutoffs and exponent passed
+  w=3, K <= 2^(beta*n)
+    t/n ~ 1.000000000000E-28   h/n ~ 1.100000000000E-27
+    miss log margin (lower) ~ 1.066928521351E+249
+    log2(Q)/n (lower) ~ 1.126089080647E-12
+    B=2082917831540   log2(finite bound)/n (lower) ~ 1.016111019142E-12
+    B=20   log2(finite bound)/n (lower) ~ 1.126089080646E-12
+  w=ceil(sqrt(n)), K=n^10
+    t/n ~ 3.447375114001E-151   h/n ~ 3.796227851738E-150
+    miss log margin (lower) ~ 1.052642476177E+4
+    log2(Q)/n (lower) ~ 1.126089080647E-12
+    B=2082917831540   log2(finite bound)/n (lower) ~ 1.126089080647E-12
+    B=20   log2(finite bound)/n (lower) ~ 1.126089080647E-12
+  w=ceil(n^0.9), K=floor(2^sqrt(n))
+    t/n ~ 5.340840320744E-77   h/n ~ 3.333333333333E-31
+    miss log margin (lower) ~ 2.526521473141E+152
+    log2(Q)/n (lower) ~ 1.126089080647E-12
+    B=2082917831540   log2(finite bound)/n (lower) ~ 1.126055753962E-12
+    B=20   log2(finite bound)/n (lower) ~ 1.126089080647E-12
+PASS. Arithmetic only. No random graph or proof-system claim is tested.

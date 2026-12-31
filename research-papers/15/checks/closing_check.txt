@@ -1,0 +1,19 @@
+PASS   Six-variable XOR proof translation
+   36176   PR residuals checked
+   49104   UP resolutions
+     744   difference trees
+    4480   direct input leaves
+     552   guard resolutions
+     552   guarded pairs with witness disagreement
+     552   guarded unset trees
+       4   maximum line width
+    1584   original non-RUP PR pairs
+    9565   split resolutions
+    7859   splits retaining a child
+       1   strict final subclauses
+   35492   strictly subsuming reasons
+    1584   unset trees
+    2880   verified derivations
+   59221   verified resolution inferences
+   15824   witness leaves
+    5772   witness leaves with no direct closure

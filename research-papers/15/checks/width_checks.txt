@@ -1,0 +1,4 @@
+rational cutoff and margin checks passed, B = 2082917831540
+singleton, two outside with e added, two outside with e removed: [154680, 128880, 30720]
+databases, targets, verified conflicts, checked binary resolutions: 17902 483354 256032 67416
+PASS

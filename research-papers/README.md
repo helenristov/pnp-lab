@@ -94,7 +94,7 @@ Can a "no solution" answer from LockLab be checked by tools outside LockLab? A p
 
 **Helena Ristov** · Working paper pending independent review · 28 December 2026 · 12 pages
 
-Exponential size for narrow PR refutations of random parity systems. Proving superpolynomial lower bounds for PR without new variables (PR⁻) is an open problem. The paper extends a recent SPR⁻ lower bound to PR steps: on random 4-regular 3-XOR systems, every refutation that keeps the input clauses and whose non-RUP PR clauses have width at most (ln *n*)/25 − 2 needs 2<sup>Ω(*n*)</sup> lines. The bound is asymptotic and does not cover wider clauses.
+Exponential size for narrow PR refutations of random parity systems. Paper 12 takes up the question of superpolynomial lower bounds for PR without new variables (PR⁻). The paper extends a recent SPR⁻ lower bound to PR steps: on random 4-regular 3-XOR systems, every refutation that keeps the input clauses and whose non-RUP PR clauses have width at most (ln *n*)/25 − 2 needs 2<sup>Ω(*n*)</sup> lines. The bound is asymptotic and does not cover wider clauses.
 
 **[Read the PDF](12/LockLab-12-Toward-PR-Lower-Bounds.pdf)** · [Results and supporting notes](12/) · [LaTeX](12/LockLab-12-Toward-PR-Lower-Bounds.tex) · [Proof notes and checks](../research-notes/repair-proofs/)
 
@@ -113,6 +113,14 @@ Paper 13 proposes extending Paper 12’s exponential lower bound to all sublinea
 Paper 14 proposes that Paper 13’s exponential lower bound survives any fixed number of arbitrary-width non-RUP additions. Corollary 12 also covers a growing exception budget $k$ when $5^k(w+k+2)=o(n)$, where $w$ is the ordinary width limit. Both results retain the original input clauses and allow no new variables.
 
 **[Read the PDF](14/LockLab-14.pdf)** · [Adversarial audit](14/LockLab-14-Audit.pdf) · [LaTeX](14/LockLab-14.tex) · [Full verification package](14/LockLab-14-Source-and-Checks.zip)
+
+## 15 · [Exponential lower bounds for propagation redundancy without new variables on random 3-XOR](15/)
+
+**Helena Ristov** · **Working paper pending independent review** · 30 December 2026 · 19 pages
+
+Paper 15 proposes an exponential lower bound for unrestricted PR⁻ on random simple 4-regular 3-XOR systems, with probability tending to one. Theorem 1 removes all limits on width, witness size and the number of wide additions. Theorem 2 gives a stronger exponent for a subexponential number of distinct non-RUP clauses above a sublinear width cutoff. Both results allow deletion of derived clauses while retaining every input clause and using only the original variables.
+
+**[Read the PDF](15/LockLab-15.pdf)** · [Adversarial audit](15/LockLab-15-Audit.pdf) · [LaTeX](15/LockLab-15.tex) · [Full verification package](15/LockLab-15-Source-and-Checks.zip) · [Run the checks](15/#replay)
 
 ## Additional research and verification
 

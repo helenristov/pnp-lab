@@ -1,0 +1,6 @@
+systems, supports, positive projections 66780 17028900 14662620
+width multisets 1000785
+boundary and slack pairs 300
+surviving restricted resolution steps 10125
+K, lambda, beta threshold at alpha=0.5 49.09324000624436 1.2008343199910984e-20 0.31066746727980593
+PASS
