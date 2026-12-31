@@ -1,0 +1,38 @@
+cohort,source,n,m,cap,records,qualifying
+Original,Branch repair,24,96,26,1,1
+Original,Mixed,24,106,26,20,20
+Original,Mixed,36,159,27,20,20
+Original,Mixed,48,212,28,20,20
+Original,Mixed,60,265,29,20,20
+Original,S and U,31,155,27,8,8
+Original,SATLIB copies,50,218,28,2,2
+Original,UF,50,218,28,1000,1000
+Original,UUF,50,218,28,1000,1000
+Comparison,Branch repair,32,128,27,1,1
+Comparison,Branch repair,48,192,28,1,1
+Comparison,Branch repair,64,256,29,1,0
+Comparison,Mixed,72,318,29,20,0
+Comparison,Mixed,84,371,30,20,0
+Comparison,Mixed,96,424,30,20,0
+Comparison,Mixed,108,477,31,20,0
+Comparison,Mixed,120,530,31,20,0
+Comparison,Projective extension,63,651,31,2,2
+Comparison,Projective extension,127,2667,36,2,0
+Comparison,Projective extension,255,10795,40,2,0
+Comparison,Triangle expansion,496,19995,42,2,0
+Comparison,UF,75,325,29,100,0
+Comparison,UF,100,430,30,1000,0
+Comparison,UF,125,538,31,100,0
+Comparison,UF,150,645,32,100,0
+Comparison,UF,175,753,32,100,0
+Comparison,UF,200,860,33,100,0
+Comparison,UF,225,960,33,100,0
+Comparison,UF,250,1065,33,100,0
+Comparison,UUF,75,325,29,100,0
+Comparison,UUF,100,430,30,1000,0
+Comparison,UUF,125,538,31,100,0
+Comparison,UUF,150,645,32,100,0
+Comparison,UUF,175,753,32,100,0
+Comparison,UUF,200,860,33,99,0
+Comparison,UUF,225,960,33,100,0
+Comparison,UUF,250,1065,33,100,0

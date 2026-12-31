@@ -109,31 +109,51 @@ Experiments with individual mathematical techniques led to three principal resea
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> 4. Establishing polynomial-time guarantees
 
-> **LockLab’s backdoor procedures expanded Frontier’s independently verified certification coverage from 543 to 2,855 benchmark records, achieving [100% coverage across all 23 families](#adaptive-results).** The adaptive procedure supplied **1,216 additional SAT assignments** and **1,096 additional UNSAT refutations** across the primary run and follow-ups.
->
-> Separately, the [fixed-class backdoor procedure](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors) establishes polynomial-time solving for 3-SAT families with logarithmic-size deletion backdoors into **2-CNF, Horn or dual Horn**.
+> **Adaptive Frontier reached [100% verified coverage across 23 benchmark families](#adaptive-results).** It expanded Frontier’s coverage from **543 to 2,855 records** with 1,216 additional SAT assignments and 1,096 additional UNSAT refutations.
 
-**How to read the table**　Each row describes a family of formulas. The SAT and UNSAT columns indicate whether the procedure has a polynomial-time guarantee for that verdict. A checked answer settles one input. A guarantee bounds the work as the whole family grows.
+**Which families can LockLab solve in polynomial time?** The columns show which verdicts the listed procedure guarantees in polynomial time as the number of variables $n$ grows.
 
-| Mathematical family | Mathematical procedure | SAT | UNSAT | Polynomial-time guarantee |
+| Formula family | LockLab procedure | SAT | UNSAT | Scope |
 |---|---|:---:|:---:|---|
-| 2-SAT | Strongly connected components | ✅ | ✅ | Established |
-| Horn / dual Horn | Unit propagation | ✅ | ✅ | Established |
-| Renamable Horn | 2-SAT renaming test, then propagation | ✅ | ✅ | Established |
-| Certified binary-equivalent 3-SAT | Verified reduction to 2-SAT | ✅ | ✅ | When the reduction succeeds |
-| Affine / XOR systems | Gaussian elimination | ✅ | ✅ | For recognized parity systems |
-| Formulas with a covering clause–variable matching | Bipartite matching | ✅ | — | SAT only |
-| Formulas admitting bounded elimination | Bounded Davis–Putnam elimination | ✅ | ✅ | Within the stated limits |
-| **[3-SAT with logarithmic-size deletion backdoors](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors)** | **Find the set and try its assignments** | ✅ | ✅ | **For the three target classes above** |
-| Sparse random 3-SAT | Structural recognition | ◐ | ◐ | Depends on structure |
-| Hidden algebraic structures | Algebraic recognition | ◐ | ◐ | Depends on recognition |
-| Mixed parity and random triples | Adaptive branching | ❓ | ❓ | Unestablished |
-| [Random 3-SAT near ratio 4.26](solvers/frontier/ratio-4.26/) | Adaptive branching | ❓ | ❓ | Unestablished |
-| Dense random 3-SAT | Adaptive branching | ❓ | ❓ | Unestablished |
-| Pigeonhole formulas with more pigeons than holes | Adaptive branching and refutation | — | ❓ | Unestablished for this proof procedure |
+| 2-SAT | Strongly connected components | ✅ | ✅ | All 2-CNF formulas |
+| Horn / dual Horn | Unit propagation | ✅ | ✅ | Both classes |
+| Renamable Horn | Find a renaming, then propagate | ✅ | ✅ | Horn after renaming |
+| Certified binary-equivalent 3-SAT | Reduce to 2-SAT | ✅ | ✅ | Verified reduction |
+| Affine / XOR systems | Gaussian elimination | ✅ | ✅ | Recognized parity systems |
+| Formulas with a covering clause–variable matching | Bipartite matching | ✅ | — | Every clause matched |
+| Formulas admitting bounded elimination | Davis–Putnam elimination | ✅ | ✅ | Within the stated limits |
+| **[3-SAT with logarithmic deletion backdoors](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors)** | Find the set and try its assignments | ✅ | ✅ | **2-CNF, Horn or dual Horn** |
+| Sparse random 3-SAT | Structural recognition | ◐ | ◐ | Recognized cases |
+| Hidden algebraic structure | Algebraic recognition | ◐ | ◐ | Recognized cases |
+| [Mixed parity and random triples](solvers/frontier/backdoor-growth/) | Fixed deletion sets | ❓ | ❓ | At least $n/3$ deletions |
+| [Random 3-SAT near ratio 4.26](solvers/frontier/ratio-4.26/) | Fixed deletion sets | ❓ | ❓ | Typically over $n/12$ deletions |
+| [Signed projective triples](solvers/frontier/backdoor-growth/#projective-triples) | Deletion to 2-CNF | ❓ | ❓ | Exactly $(n-1)/2$ deletions |
+| Dense random 3-SAT | Adaptive branching | ❓ | ❓ | No polynomial bound shown |
+| Pigeonhole formulas with too many pigeons | Branching and refutation | — | ❓ | No polynomial bound shown |
 | **Arbitrary unrestricted 3-SAT** | All current procedures | ❓ | ❓ | **Open** |
 
 **Key**　✅ Established within scope　·　◐ Restricted cases　·　❓ Unestablished　·　— Unsupported or inapplicable
+
+**When do backdoors guarantee polynomial time?** The fixed procedure works in polynomial time when deleting $O(\log N)$ variables always suffices to reach 2-CNF, Horn or dual Horn. Here $N$ is the input length in bits.
+
+Of the 2,312 additional records, **2,091** met the study’s cutoff of $\lfloor 2\log_2 N\rfloor$ deletions. Of those, **2,000** came from SATLIB at just 50 variables. **None of 3,399 larger SATLIB formulas** met the same cutoff.
+
+[Growth report (PDF)](solvers/frontier/backdoor-growth/LockLab-Backdoor-Growth.pdf) · [Results (CSV)](solvers/frontier/backdoor-growth/LockLab-Backdoor-Growth.csv) · [Full verification package](solvers/frontier/backdoor-growth/#reproduce-the-study)
+
+<details>
+<summary><strong>Which records qualified, and what can we prove?</strong></summary>
+
+All 2,091 records have a checked deletion set that leaves 2-CNF. They include 1,061 SAT and 1,030 UNSAT answers, representing **2,083 distinct ordered inputs**.
+
+- **SATLIB** supplied 1,000 UF50 and 1,000 UUF50 records. The allowance rises from 28 deletions at 50 variables to just 29 at 75. For uniform random triples at fixed clause density of at least four, the minimum across the three targets exceeds $n/12$ with high probability as the variable count $n$ grows.
+- **Mixed parity and random triples** supplied 80 records at 24–60 variables. None of 100 larger samples qualified. The parity blocks alone require at least $n/3$ deletions, enough to rule out the cutoff for every size this construction produces from 96 variables onward.
+- **Repository examples** supplied 11 records. Eight are copies of the projective pair S and U, two duplicate SATLIB inputs and one comes from branch repair. For projective triples, the exact deletion count above applies to 2-CNF. The Horn targets depend on the signs.
+
+Only **four of 3,510 comparison cases** qualified. These results limit what the fixed deletion method can guarantee. They leave the adaptive tree’s running time open and preserve all 2,855 verified benchmark answers.
+
+[Proofs and assumptions](solvers/frontier/backdoor-growth/structural-proofs.md) · [Counts by size](solvers/frontier/backdoor-growth/summary.csv)
+
+</details>
 
 <details>
 <summary><strong>Why the two backdoor results differ</strong></summary>
