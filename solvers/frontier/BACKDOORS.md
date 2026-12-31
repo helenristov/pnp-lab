@@ -25,7 +25,7 @@ The first three rows are fixed target classes. The last row describes the adapti
 | **2-CNF** | every remaining clause has at most two literals | strongly connected components (Frontier's `2-SAT`) |
 | **Horn** | at most one positive literal per remaining clause | unit propagation (Frontier's `Horn`) |
 | **dual Horn** | at most one negative literal per remaining clause | unit propagation (Frontier's `dual Horn`) |
-| **Frontier** | SAT, UNSAT with a RUP proof, or an accepted XOR certificate at the root | every Frontier stage is polynomial |
+| **Frontier** | SAT, UNSAT with a RUP proof, or an accepted XOR or spectral certificate at the root | every Frontier stage is polynomial |
 
 A **deletion backdoor** is a set of variables whose removal from every normalized clause leaves the formula in the target class. Assigning those variables can also satisfy entire clauses. For the three fixed classes, every such assignment therefore leaves a formula in the chosen class (Nishimura, Ragde and Szeider, 2004).
 
@@ -49,9 +49,11 @@ The benchmark drivers submit each definitive answer to the existing [`check.py`]
   for the shorter path is RUP from its two children's clauses, and the root
   yields the empty clause.
 
-The checker can accept an XOR certificate at the root. Below the root, an XOR-only certificate cannot be combined by this RUP construction, so the search continues. Combining RUP proofs adds at most one clause per internal node beyond the weakened leaf lemmas.
+The checker accepts XOR and [spectral](NINE-METHODS.md) certificates at the root. Spectral recognition is disabled under branch assumptions because its certificate concerns the original triples. Below the root, an XOR-only certificate cannot be combined by this RUP construction, so the search continues. Combining RUP proofs adds at most one clause per internal node beyond the weakened leaf lemmas.
 
 ## First measurements
+
+These historical measurements used the original seven recognition categories. The nine-method direct comparison is reported [separately](NINE-METHODS.md).
 
 [`backdoor_measure.py --per-family 40`](backdoor_measure.py) sampled up to 40 evenly spaced formulas per family. Each traversal had a 4,096-leaf limit and a 30-second soft limit. The outer process allowed 60 seconds per formula. The driver checked every definitive tree answer with [`check.py`](check.py).
 

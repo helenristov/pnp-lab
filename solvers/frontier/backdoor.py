@@ -10,15 +10,15 @@
                                          -> same, with a proven worst-case leaf bound
     solve_with_backdoor(n, rows, B)      -> branch on the variables of B only
 
-Answers have the same shape as pipeline.solve and pass check.py unchanged:
-SAT answers carry a key, UNSAT answers carry RUP lemmas ending in ().
+Answers pass through check.py. SAT carries a key. UNSAT carries RUP lemmas
+ending in (), or an XOR or spectral refutation at the root only.
 """
 import sys
 from collections import Counter
 from time import perf_counter
 
 from cnf import Propagator, normalize, satisfies
-from pipeline import solve
+from pipeline import DEFAULT_ORDER, SPECTRAL, solve
 
 CLASSES = ("2-CNF", "Horn", "dual Horn")
 
@@ -359,13 +359,18 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
     if rule not in ("frequency", "shortest"):
         raise ValueError("rule must be 'frequency' or 'shortest'")
     clauses = normalize(n, rows)
+    # Spectral evidence is global. It cannot be weakened under assumptions.
+    if "order" in options:
+        options["order"] = tuple(options["order"])
+    child_options = dict(options, order=tuple(
+        name for name in options.get("order", DEFAULT_ORDER) if name != SPECTRAL))
     order = list(branch_order) if branch_order is not None else None
     pick = _pick if rule == "frequency" else _pick_shortest
     stats = dict(leaves=0, nodes=0, depth=0, leaf_methods=Counter())
     if rule == "shortest" and order is None:
         stats.update(_shortest_bound(n, clauses))
     key_found = None
-    root_xor = None
+    root_xor = root_spectral = None
     start = perf_counter()
     sys.setrecursionlimit(max(1000, 4 * n + 100))
 
@@ -375,19 +380,22 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
     def node(path):
         """Return a list of lemmas whose last is the clause -path, or None if a
         SAT leaf lies below (when not building a refutation)."""
-        nonlocal key_found, root_xor
+        nonlocal key_found, root_xor, root_spectral
         stats["nodes"] += 1
         if max_seconds is not None and perf_counter() - start > max_seconds:
             stats["timed_out"] = True
             raise Abort
         stats["depth"] = max(stats["depth"], len(path))
-        answer = solve(n, clauses + [(x,) for x in path], **options)
+        answer = (solve(n, clauses + [(x,) for x in path], **child_options)
+                  if path else solve(n, rows, **options))
         status = answer["status"]
         proof = answer.get("proof")
         # A parity (XOR) certificate cannot be weakened by a branch, but at the
         # root no weakening is needed.
         root_parity = status == "UNSAT" and not path and answer.get("xor")
-        if status == "SAT" or (status == "UNSAT" and proof and not proof[-1]) or root_parity:
+        global_refutation = status == "UNSAT" and not path and answer.get("spectral")
+        if (status == "SAT" or (status == "UNSAT" and proof and not proof[-1])
+                or root_parity or global_refutation):
             stats["leaves"] += 1
             stats["leaf_methods"][answer.get("method") or "+".join(sorted(set(answer.get("methods") or []))) or "simplification"] += 1
             if max_leaves is not None and stats["leaves"] > max_leaves:
@@ -398,6 +406,9 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
                 if not complete:
                     raise Abort
                 return None
+            if global_refutation:
+                root_spectral = answer["spectral"]
+                return []
             if root_parity:
                 root_xor = answer["xor"]
                 return list(proof)
@@ -434,6 +445,8 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
     out = dict(status="UNSAT", proof=[list(c) for c in proof], stats=stats)
     if root_xor is not None:
         out["xor"] = root_xor
+    if root_spectral is not None:
+        out["spectral"] = root_spectral
     return out
 
 

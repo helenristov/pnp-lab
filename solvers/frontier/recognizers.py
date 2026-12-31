@@ -6,18 +6,21 @@ residual formula with no unit or empty clauses, and returns one of
     None                                   not in this family (declined)
     ("SAT", {var: bool})                   a model of the component
     ("UNSAT", lemmas, extra)               RUP lemmas ending in (), or extra
-                                           carrying an XOR certificate
+                                           carrying an XOR or spectral certificate
 
 Lemmas are clauses that unit propagation derives from the original formula
 plus earlier lemmas, so check.py can verify them without trusting this code.
 
-None of these families is new. See README.md for references.
+The spectral recognizer receives the complete original input. It can use a
+proper-triple subformula, preserving clause multiplicities. Voting normally
+runs on normalized components. See README.md for references.
 """
 from itertools import combinations, product
 import sys
 from pathlib import Path
 
-from cnf import Propagator, variables
+from cnf import Propagator, satisfies, variables
+from spectral import SPECTRAL, spectral_refutation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scc"))
 from two_sat import solve_if_2cnf  # noqa: E402
@@ -329,6 +332,20 @@ def elimination(n, clauses, width=None, growth=None, work=None):
     return "SAT", key
 
 
+MAJORITY = "majority vote"
+
+
+def majority_vote(n, clauses):
+    """Classical occurrence majority, with ties set to false. SAT or decline."""
+    votes = {}
+    for clause in clauses:
+        for lit in clause:
+            var = abs(lit)
+            votes[var] = votes.get(var, 0) + (1 if lit > 0 else -1)
+    key = {v: count > 0 for v, count in votes.items()}
+    return ("SAT", key) if satisfies(key, clauses) else None
+
+
 METHODS = {
     "2-SAT": two_sat,
     "Horn": horn,
@@ -339,3 +356,5 @@ METHODS = {
     "matched": matched,
     "bounded elimination": elimination,
 }
+LEGACY_ORDER = tuple(METHODS)
+METHODS.update({MAJORITY: majority_vote, SPECTRAL: spectral_refutation})

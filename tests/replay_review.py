@@ -14,7 +14,7 @@ import run_flagships as flags
 
 def replay(task):
     group, family, name, n, clauses = task
-    result = measure.solve(n, clauses)
+    result = measure.solve(n, clauses, order=measure.LEGACY_ORDER)
     if result['status'] != 'UNKNOWN':
         measure.check(n, clauses, result)
     return (group, family, name), result['status'], len(result.get('xor', {}).get('equations', []))

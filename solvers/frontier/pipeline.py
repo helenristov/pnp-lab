@@ -5,8 +5,8 @@
 
 Every stage runs in polynomial time. UNKNOWN means no recognizer accepted
 some component; nothing is claimed about that formula. SAT answers carry a
-key checked against the original rows. UNSAT answers carry RUP lemmas, plus
-an XOR certificate for affine refutations, which check.py verifies.
+key checked against the original rows. UNSAT answers carry RUP lemmas, with
+an optional XOR witness, or separate spectral evidence verified by check.py.
 
 Stages, all satisfiability-preserving:
   1. Unit propagation.
@@ -20,7 +20,7 @@ Stages, all satisfiability-preserving:
 from time import perf_counter
 
 from cnf import Propagator, normalize, reduce, components, satisfies, variables
-from recognizers import METHODS
+from recognizers import LEGACY_ORDER, METHODS, SPECTRAL, MAJORITY
 
 DEFAULT_ORDER = tuple(METHODS)
 
@@ -89,6 +89,7 @@ def _simplify(n, formula, proof, fixed, stats, probing, autarky):
 def solve(n, rows, *, probing=True, autarky=True, decompose=True, order=DEFAULT_ORDER):
     start = perf_counter()
     original = normalize(n, rows)
+    order = tuple(order)
     proof, fixed = [], {}
     stats = dict(units=0, failed_literals=0, common_units=0, autarkies=0,
                  autarky_literals=0)
@@ -119,12 +120,23 @@ def solve(n, rows, *, probing=True, autarky=True, decompose=True, order=DEFAULT_
     parts = components(residual) if decompose else ([residual] if residual else [])
     key = dict(fixed)
     used, declined = [], []
+    spectral_tried = False
     for part in parts:
         for name in order:
-            answer = METHODS[name](n, part)
+            if name == SPECTRAL:
+                # This certificate proves a subformula of the original input.
+                # Never claim that a simplified component is an original clause.
+                if spectral_tried:
+                    continue
+                spectral_tried = True
+                answer = METHODS[name](n, rows)
+            else:
+                answer = METHODS[name](n, part)
             if answer is None:
                 continue
             if answer[0] == "UNSAT":
+                if name == SPECTRAL:
+                    proof.clear()  # no RUP dependency, including any simplification prefix
                 proof.extend(answer[1])
                 extra = answer[2] or {}
                 return finish("UNSAT", method=name, **extra)
@@ -134,6 +146,13 @@ def solve(n, rows, *, probing=True, autarky=True, decompose=True, order=DEFAULT_
         else:
             declined.append(dict(variables=len(variables(part)), clauses=len(part)))
     if declined:
+        # A fixed assignment made by preprocessing may differ from a successful
+        # vote on the full input. Retain that independent opportunity as well.
+        if MAJORITY in order and (fixed or len(parts) > 1 or original != residual):
+            vote = METHODS[MAJORITY](n, original)
+            if vote is not None:
+                bits = "".join("1" if vote[1].get(v, False) else "0" for v in range(1, n + 1))
+                return finish("SAT", key=bits, methods=[MAJORITY], method=MAJORITY)
         return finish("UNKNOWN", methods=used, declined=declined,
                       residual_variables=len(variables(residual)))
     if not satisfies(key, original):

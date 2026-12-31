@@ -1,0 +1,24 @@
+group,family,records,decided_before,added,decided_after,SAT,UNSAT,UNKNOWN
+LockLab benchmark,SATLIB,2000,0,0,0,0,0,2000
+LockLab benchmark,Parity,80,80,0,80,40,40,0
+LockLab benchmark,Mixed,80,0,0,0,0,0,80
+Repository CNF files,all,130,102,2,104,75,29,26
+"Random 3-SAT, n=100",ratio 0.5,40,40,0,40,40,0,0
+"Random 3-SAT, n=100",ratio 1.0,40,40,0,40,40,0,0
+"Random 3-SAT, n=100",ratio 2.0,40,0,0,0,0,0,40
+"Random 3-SAT, n=100",ratio 3.0,40,0,0,0,0,0,40
+"Random 3-SAT, n=100",ratio 3.5,40,0,0,0,0,0,40
+"Random 3-SAT, n=100",ratio 4.26,40,0,0,0,0,0,40
+"Random 3-SAT, n=100",ratio 5.0,40,0,0,0,0,0,40
+Generated families,"hidden Horn, n=200, ratio 4",40,40,0,40,38,2,0
+Generated families,"3-XOR, n=150, density 0.6",40,40,0,40,40,0,0
+Generated families,"3-XOR, n=150, density 0.95",40,40,0,40,10,30,0
+Generated families,"banded, n=200, ratio 3.0, band 8",40,40,0,40,34,6,0
+Generated families,"banded, n=200, ratio 4.26, band 8",40,40,0,40,0,40,0
+Generated families,"banded, n=200, ratio 4.26, band 14",40,40,0,40,0,40,0
+Generated families,"mixture Horn + XOR + banded, n=180",40,40,0,40,8,32,0
+Known hard,pigeonhole 5->4,1,1,0,1,0,1,0
+Known hard,pigeonhole 6->5,1,0,0,0,0,0,1
+Known hard,pigeonhole 7->6,1,0,0,0,0,0,1
+Known hard,pigeonhole 8->7,1,0,0,0,0,0,1
+Known hard,pigeonhole 9->8,1,0,0,0,0,0,1

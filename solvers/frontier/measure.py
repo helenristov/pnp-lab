@@ -1,8 +1,9 @@
 """Measure how much of each formula family the frontier pipeline decides.
 
-    python solvers/frontier/measure.py [--quick] [--workers 6]
+    python solvers/frontier/measure.py [--quick] [--workers 6] [--legacy]
 
-Writes results/runs.csv (one row per formula) and results/summary.md. Every
+Writes results/runs-nine.csv and results/runs-nine-summary.md. --legacy
+regenerates the historical seven-method runs.csv instead. Every
 SAT and UNSAT answer is passed through check.py before it is counted.
 Baseline: the flagship certification step alone (solve_certified, Paper 06).
 """
@@ -14,6 +15,7 @@ import json
 import statistics
 import sys
 from collections import defaultdict
+from functools import partial
 from multiprocessing import Pool
 from pathlib import Path
 from time import perf_counter
@@ -23,7 +25,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "solvers" / "scc"))
 
-from pipeline import solve, DEFAULT_ORDER          # noqa: E402
+from pipeline import solve, DEFAULT_ORDER, LEGACY_ORDER          # noqa: E402
 from check import check                             # noqa: E402
 import families as fam                              # noqa: E402
 from _binary_coverage import solve_certified       # noqa: E402
@@ -97,7 +99,7 @@ def input_digest(n, clauses):
     return hashlib.sha256(json.dumps([n, clauses], separators=(",", ":")).encode()).hexdigest()
 
 
-def run(task):
+def run(task, *, order=DEFAULT_ORDER):
     group, family, name, n, clauses = task
     t = perf_counter()
     try:
@@ -108,7 +110,8 @@ def run(task):
     base_s = perf_counter() - t
     row = dict(group=group, family=family, name=name, n=n, m=len(clauses),
                input_sha256=input_digest(n, clauses), baseline=baseline, baseline_ms=round(1000 * base_s, 3))
-    for label, kwargs in (("frontier", {}), ("no_elim", dict(order=NO_ELIM))):
+    reduced = tuple(m for m in order if m != "bounded elimination")
+    for label, kwargs in (("frontier", dict(order=order)), ("no_elim", dict(order=reduced))):
         answer = solve(n, clauses, **kwargs)
         if answer["status"] != "UNKNOWN":
             check(n, clauses, answer)
@@ -149,13 +152,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--legacy", action="store_true", help="regenerate the historical seven-method ledger")
     args = ap.parse_args()
     work = tasks(args.quick)
     with Pool(args.workers) as pool:
-        rows = pool.map(run, work, chunksize=4)
+        run_one = partial(run, order=LEGACY_ORDER if args.legacy else DEFAULT_ORDER)
+        rows = pool.map(run_one, work, chunksize=4)
     out = HERE / "results"
     out.mkdir(exist_ok=True)
-    name = "quick" if args.quick else "runs"
+    name = ("quick" if args.quick else "runs") + ("" if args.legacy else "-nine")
     fields = sorted({k for r in rows for k in r}, key=lambda k: list(rows[0]).index(k) if k in rows[0] else 99)
     with open(out / f"{name}.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)

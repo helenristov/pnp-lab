@@ -2,10 +2,12 @@
 
 **Experimental · December 2026 · pending independent review**
 
+**[Frontier now uses nine recognition methods](NINE-METHODS.md).** Majority voting added two SAT assignments to the 2,855-record benchmark. Direct coverage rose from 543 to **545 checked decisions** with no losses. Spectral refutation added four UNSAT decisions in a separate 90-input dense experiment. [Compare all 23 families](results/nine-families.csv) · [Download and reproduce the checks](nine-methods/)
+
 Native-SCC and Unified-SCC, including their search engines, were run on
 2,855 formulas from 23 families, with a 10-second limit per call.
 
-**Combined coverage reached 2,855 of 2,855 records (1,539 SAT and 1,316 UNSAT).** The flagships answered 2,842, and the Frontier pipeline added seven cases both flagships skipped. A [separate Glucose3 run](completion/) resolved the six remaining inputs with two checked assignments and four verified refutations. Frontier’s own result remains 543 decisions and 2,312 `UNKNOWN` outcomes. The historical tables below preserve each solver’s original results.
+**Combined coverage reached 2,855 of 2,855 records (1,539 SAT and 1,316 UNSAT).** The flagships answered 2,842, and the Frontier pipeline added seven cases both flagships skipped. A [separate Glucose3 run](completion/) resolved the six remaining inputs with two checked assignments and four verified refutations. The historical seven-method Frontier run produced 543 decisions and 2,312 `UNKNOWN` outcomes. The historical tables below preserve each solver’s original results.
 
 **All 5,403 flagship answers were correct and supported by checked evidence** across 2,842 of the 2,855 benchmark records. Both solvers answered 2,561 of those records and agreed on every one. Neither timed out or crashed. Skipped inputs are excluded from the accuracy totals.
 
@@ -31,7 +33,7 @@ The digest column in `results/runs.csv` was added retrospectively after replayin
 2,855 records and checking all decided cases. The original timing fields are unchanged.
 These hashes bind future comparisons to this reconstruction. They cannot establish
 what bytes a historical run read. Regenerate older, digest-free ledgers with
-`python3 solvers/frontier/measure.py` before using them with the flagship runner.
+`python3 solvers/frontier/measure.py --legacy` before using them with the flagship runner.
 The join assumes a trusted results file. A digest alone does not authenticate a verdict.
 
 ## How answers were checked
@@ -229,10 +231,7 @@ proofs used to check 216 Native-SCC and 67 Unified-SCC "no solution"
 answers. The recognized families are well known; the new part is combining
 them with one checkable proof format.
 
-**Stages.** Unit propagation; failed-literal probing; common consequences;
-propagation autarkies (LockLab's "safe groups" from Note 04, found
-automatically); splitting into independent pieces; then one recognizer per
-piece:
+**Stages.** Unit propagation, failed-literal probing, common consequences and propagation autarkies precede component splitting. The methods below run in order. Spectral refutation uses the original triples globally and runs at most once per direct solve.
 
 | Recognizer | Family | Reference |
 |---|---|---|
@@ -243,17 +242,19 @@ piece:
 | Affine (XOR) | every clause group is a parity constraint | Schaefer 1978 |
 | Matched | each clause gets its own variable | Franco & Van Gelder 2003 |
 | Bounded elimination | Davis–Putnam elimination stays narrow | Davis & Putnam 1960 |
+| [Majority voting](NINE-METHODS.md#method-8--majority-voting) | SAT when the majority assignment passes | Occurrence counts and model checking |
+| [Spectral refutation](NINE-METHODS.md#method-9--spectral-refutation) | UNSAT when the exact spectral inequality holds | Feige & Ofek 2007, Theorem 5.2 |
 
-Every stage has caps that keep its running time polynomial. Bounded
+The direct stages run in polynomial time. Bounded
 elimination stops once a clause would exceed 10 literals, the clause set
 grows past `3m + 500`, or 400,000 resolution steps have been tried.
 
 **Proofs.** SAT answers carry a full assignment. UNSAT answers carry clauses
 that each follow from earlier ones by unit propagation, ending in the empty
 clause, or, for XOR refutations, parity equations that add up to `0 = 1`.
-`check.py` shares no code with the pipeline.
+A third proof format carries exact spectral bounds. The checker reconstructs both matrices from the input. It shares the integer matrix test with the producer. The verification package also checks the spectral evidence with a separate arithmetic implementation.
 
-**Coverage.** Formulas decided with a checked proof. "Paper 06" is the
+**Historical seven-method coverage.** Formulas decided with a checked proof. "Paper 06" is the
 flagship certification step alone, without search.
 
 | Family | Formulas | Paper 06 | Frontier | Main method |
@@ -292,18 +293,17 @@ under a minute on 6 workers:
 python3 solvers/frontier/run_flagships.py
 ```
 
-It reads `results/runs.csv` to compare UNSAT answers, so run the frontier
-measurement first. The scaling test also runs on Linux or WSL:
+It reads the archived seven-method `results/runs.csv` to compare UNSAT answers. The scaling test also runs on Linux or WSL:
 
 ```
 python3 solvers/frontier/scale.py
 ```
- Frontier measurement and its correctness test, any
-platform with Python, about 20 seconds each:
+The default measurement writes separate nine-method results. The following tests include the two new methods.
 
 ```
 python solvers/frontier/measure.py
 python solvers/frontier/tests/test_frontier.py 4000
+python solvers/frontier/tests/test_dense.py
 ```
 
 The test compares the pipeline's verdicts with full truth tables on 4,000

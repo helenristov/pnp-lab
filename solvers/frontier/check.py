@@ -3,12 +3,18 @@
     check(n, rows, answer) -> None, or raises AssertionError
 
 SAT: the key satisfies every original row.
-UNSAT: each lemma is RUP (unit propagation on the original rows plus earlier
+UNSAT: standalone spectral evidence is rebuilt from the input triples.
+Otherwise each lemma is RUP (unit propagation on the original rows plus earlier
 lemmas, with the lemma's literals set false, reaches a conflict). The proof
 ends either in the empty clause, or in an XOR certificate whose equations are
 each implied by clauses already in the database and sum to 0 = 1.
 """
 from itertools import product
+
+if __package__:
+    from .spectral_check import check_spectral
+else:
+    from spectral_check import check_spectral
 
 
 def _clean(row):
@@ -87,6 +93,11 @@ def check(n, rows, answer):
     for row in rows:
         assert all(type(x) is int and 1 <= abs(x) <= n for x in row), "bad literal"
     status = answer["status"]
+    if "spectral" in answer:
+        assert status == "UNSAT" and answer.get("proof") == [], "spectral proofs stand alone"
+        assert "xor" not in answer and "key" not in answer, "mixed certificates"
+        check_spectral(rows, answer["spectral"])
+        return
     if status == "SAT":
         key = answer["key"]
         assert type(key) is str and len(key) == n and set(key) <= {"0", "1"}, "bad SAT key"
