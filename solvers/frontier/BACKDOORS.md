@@ -207,7 +207,7 @@ The previous section gives an upper bound. In the other direction, **no branchin
 
 - **Satisfiable formulas.** A tree on a satisfiable formula stops at its first solution, and nothing here bounds how long that takes.
 - **Particular sizes.** The probabilities are asymptotic, with large constants in the parity step, so the corollary says nothing about a particular size such as 100 variables.
-- **Stronger certificates.** A method whose certificates go beyond resolution, through parity reasoning below the root or new extension variables, is not ruled out by this argument.
+- **Stronger certificates.** A method whose certificates go beyond resolution, through parity reasoning below the root or new extension variables, is not ruled out by this argument. [EXTENSIONS.md](EXTENSIONS.md) tests extension variables found by search.
 
 The ingredients are standard. The new part is checking that they apply to every refutation Frontier's tree can return.
 
