@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backdoor import backdoor_tree
 from check import check
 from cnf import normalize
-from pipeline import DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER, solve
+from pipeline import DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER, ONE_CLAUSE_ORDER, PARITY_PLUS, solve
 from recognizers import METHODS, PARITY_ONE, parity_one
 
 
@@ -53,17 +53,21 @@ class ParityOneTests(unittest.TestCase):
 
     def test_registration(self):
         self.assertIs(METHODS[PARITY_ONE], parity_one)
-        self.assertEqual(DEFAULT_ORDER.count(PARITY_ONE), 1)
+        self.assertEqual(ONE_CLAUSE_ORDER.count(PARITY_ONE), 1)
         self.assertNotIn(PARITY_ONE, LEGACY_ORDER)
 
     def test_default_and_adaptive_scope(self):
         self.assertNotIn(PARITY_ONE, NINE_ORDER)
-        self.assertLess(DEFAULT_ORDER.index(PARITY_ONE), DEFAULT_ORDER.index('bounded elimination'))
+        self.assertLess(ONE_CLAUSE_ORDER.index(PARITY_ONE), ONE_CLAUSE_ORDER.index('bounded elimination'))
         rows = encode(K4, (0,)) + [(1, 2, 4)]
-        root = backdoor_tree(6, rows)
+        root = backdoor_tree(6, rows, order=ONE_CLAUSE_ORDER)
         self.assertEqual(root['stats']['leaf_methods'], {PARITY_ONE: 1})
         self.assertIn('xor', root)
         check(6, rows, root)
+        current = backdoor_tree(6, rows)
+        self.assertEqual(current['stats']['leaf_methods'], {PARITY_PLUS: 1})
+        self.assertEqual(root['xor'], current['xor'])
+        check(6, rows, current)
         # A redundant guard splits the problem into two parity-plus-one
         # children. Their XOR answers cannot be turned into path clauses.
         guarded = [(g,) + row for g in (7, -7) for row in rows]

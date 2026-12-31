@@ -1,0 +1,877 @@
+diff --git a/solvers/frontier/PARITY-PLUS.md b/solvers/frontier/PARITY-PLUS.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..e2c8fb7f207b996f52246dec2c80dc1920722fb4
+--- /dev/null
++++ b/solvers/frontier/PARITY-PLUS.md
+@@ -0,0 +1,70 @@
++# Method 10 · Parity plus multiple clauses
++
++**31 December 2026 · Experimental implementation pending independent review**
++
++[Recognizer](parity_plus.py) · [Projection checker](projection_check.py) · [Tests](tests/test_parity_plus.py) · [Original rule](PARITY-ONE.md)
++
++Frontier decided **all 80 Mixed formulas in the main benchmark**. The additional 100 growth samples brought the total to **120 of 180**. The remaining 60 exceeded the fixed dimension cutoff. We obtained independently checked reference answers for all 180.
++
++## What changed in direct Frontier?
++
++| Run | SAT | UNSAT | UNKNOWN | Decisions |
++|---|---:|---:|---:|---:|
++| Original method 10 | 325 | 220 | 2,310 | 545 / 2,855 |
++| Extended method 10 | 380 | 245 | 2,230 | **625 / 2,855** |
++
++All 545 earlier decisions were preserved. Each new decision was on a Mixed record. Seven previously decided repository records now use method 10 in place of bounded elimination. Four of the seven have a different valid satisfying assignment. These seven add no coverage. The 625 checked records represent 584 distinct ordered input hashes.
++
++## Where the cutoff applies
++
++Each row covers 20 Mixed inputs. Only the first four rows are included in the 2,855-record benchmark. The two rightmost columns use separate, independently checked Z3 evidence for all 180.
++
++| Edge variables | Extra clauses | Rank | Cutoff | Frontier SAT | Frontier UNSAT | UNKNOWN | Reference SAT | Reference UNSAT |
++|---:|---:|---:|---:|---:|---:|---:|---:|---:|
++| 24 | 42 | 9 | 26 | 17 | 3 | 0 | 17 | 3 |
++| 36 | 63 | 13 | 27 | 14 | 6 | 0 | 14 | 6 |
++| 48 | 84 | 17 | 28 | 12 | 8 | 0 | 12 | 8 |
++| 60 | 105 | 21 | 29 | 12 | 8 | 0 | 12 | 8 |
++| 72 | 126 | 25 | 29 | 12 | 8 | 0 | 12 | 8 |
++| 84 | 147 | 29 | 30 | 12 | 8 | 0 | 12 | 8 |
++| 96 | 168 | 33 | 30 | 0 | 0 | 20 | 6 | 14 |
++| 108 | 189 | 37 | 31 | 0 | 0 | 20 | 6 | 14 |
++| 120 | 210 | 41 | 31 | 0 | 0 | 20 | 7 | 13 |
++| **Total** | | | | **79** | **41** | **60** | **98** | **82** |
++
++The projection bound is the test. Variable count alone cannot predict eligibility. A much larger graph whose extras mention only three edges has projection rank at most three. The results for 84 and 96 variables bracket the observed change in these samples only.
++
++## Why the restricted rule works
++
++The original graph rule handles one extra clause using the total charge and a spanning tree. The extended rule keeps that fast path. It then groups proper triples by their unsigned support, using each clause's signs to recover its forbidden assignment. Four distinct patterns excluding one parity give a signed XOR equation. We consume exactly one copy of each pattern, retaining every other occurrence. Any additional complete parity block is itself a valid equation.
++
++The new path requires at least 18 proper triples, at least four recovered blocks, at least two block incidences per core variable, and no extra variables outside the core. Ordinary graph parity without additions stays with the affine method. These syntactic tests also admit some non-graph affine cores. The proof below uses only the checked equations and covers every admitted case.
++
++1. If elimination produces a contradiction, trace its source equations and return an XOR refutation. This case needs no pattern enumeration.
++2. Otherwise the core models form an affine space over GF(2). Compute a base point and a basis of differences. Let S contain exactly the variables touched by the remaining clauses. Keep full directions whose restrictions to S are linearly independent and span the projection. If their count is r, the projected affine space has exactly 2<sup>r</sup> patterns.
++3. For the component, let N be its canonical DIMACS length in bits, using the declared variable count, one header and one newline-terminated row per clause. Accept enumeration only if r ≤ ⌊2 log₂ N⌋. Compute the integer cutoff as the bit length of N squared minus one. Above the cutoff the rule declines before examining a pattern. Other direct methods can still try the component.
++4. Every pattern has a full lift because the retained directions came from the full core. Two lifts agree on all added clauses. Checking one representative per pattern therefore suffices. The solver uses packed Boolean columns for batches of up to 131,072 patterns. A surviving bit gives a full assignment. If none survives, the projection is exhausted.
++
++The number of patterns is at most N². Each requires at most polynomial work, and elimination and projection are polynomial as well. The N² limit applies to the pattern count only. There is no quadratic runtime claim. As elsewhere in Frontier, materializing a key costs at least the declared variable count. For the graph family each variable is present in the input.
++
++For k extra triples the rank is at most 3k. In particular, 3k ≤ ⌊2 log₂ N⌋ is sufficient for this fixed implementation, and smaller rank can admit many more clauses. Any fixed constant multiplying log N gives a polynomial enumeration bound in the mathematical argument. The release uses the specific factor 2. The unrestricted Mixed generator has no family-wide guarantee from this test.
++
++## Evidence and independent verification
++
++SAT keys must satisfy every original clause. For projection UNSAT, the solver provides signed source clauses as reverse unit propagation (RUP) lemmas, the block supports and charges, the added clauses, rank and pattern count. This handles residual components shortened by propagation. The checker verifies the RUP prefix against the original input and establishes membership of all required sources. A refuted subformula suffices.
++
++The independent checker eliminates hidden variables first and derives affine forms for the visible variables. It checks the rank and original input budget before enumerating the resulting patterns in its own coordinate order and batches of up to 65,536 bits. It accepts only when no pattern survives. It imports no solver code. The adaptive tree accepts projection certificates at its root only. They cannot serve as ordinary clauses under branch assumptions.
++
++A separate Z3 4.13.3 run produced the 98 SAT keys and 82 refutations in the reference columns. Every key satisfied its original input. All 82 final proof files passed drat-trim in forward RUP-only mode. Three initial proof exports failed replay. They were discarded and regenerated with seed 1 on unchanged formulas, with the same checker settings. The three affected records were mix-108-02, mix-108-06 and mix-120-12, all beyond Frontier's cutoff.
++
++## Running the method
++
++From the repository root, run the following commands with Python 3.12 and assertions enabled.
++
++```sh
++python3 -B solvers/frontier/tests/test_parity_plus.py
++python3 -B solvers/frontier/tests/test_parity_one.py
++python3 -B solvers/frontier/measure.py --workers 4
++```
++
++The default order replaces the one-clause slot with PARITY_PLUS immediately after affine recognition. Use ONE_CLAUSE_ORDER or the --one option for the earlier pipeline. To isolate the extended method use solve(n, rows, order=(PARITY_PLUS,), probing=False, autarky=False, decompose=False). Initial unit propagation still runs.
+diff --git a/solvers/frontier/README.md b/solvers/frontier/README.md
+index 61d51caf8f7b47741e85c02cbf72a2d74336b342..f4442a92fc51e070722a28b098389128da28a1dd 100644
+--- a/solvers/frontier/README.md
++++ b/solvers/frontier/README.md
+@@ -2,7 +2,9 @@
+ 
+ **Experimental · December 2026 · pending independent review**
+ 
+-**[Frontier now uses ten recognition methods](PARITY-ONE.md).** Parity plus one clause decided **160 of 160** controlled formulas, up from 84. The full benchmark contains no raw instances of this family. The direct pipeline retained all **545 of 2,855** checked decisions. [Compare all 23 families](results/ten-families.csv) · [Verify the controls and benchmark](ten-methods/)
++**[Method 10 now handles multiple clauses](PARITY-PLUS.md).** Direct Frontier certified **625 of 2,855** records across the benchmark, up from 545. All 80 new decisions came from Mixed. On the extended Mixed study it certified **120 of 180** formulas. Separate reference checks covered all 180.
++
++**[Original one-clause release](PARITY-ONE.md).** Parity plus one clause decided **160 of 160** controlled formulas, up from 84. The full benchmark contains no raw instances of this family. The direct pipeline retained all **545 of 2,855** checked decisions. [Compare all 23 families](results/ten-families.csv) · [Verify the controls and benchmark](ten-methods/)
+ 
+ **[Nine-method baseline](NINE-METHODS.md).** Majority voting added two SAT assignments to the 2,855-record benchmark. Direct coverage rose from 543 to **545 checked decisions** with no losses. Spectral refutation added four UNSAT decisions in a separate 90-input dense experiment. [Compare all 23 families](results/nine-families.csv) · [Download and reproduce the checks](nine-methods/)
+ 
+@@ -242,7 +244,7 @@ them with one checkable proof format.
+ | Renamable Horn | Horn after flipping some variables | Lewis 1978 |
+ | LockLab binary coverage | equivalent to the complementary-pair 2-CNF | Paper 06 |
+ | Affine (XOR) | every clause group is a parity constraint | Schaefer 1978 |
+-| [Parity plus one clause](PARITY-ONE.md) | connected, simple, bridgeless cubic graph parity with one extra triple on its edges | Charge sum and spanning tree |
++| [Parity plus clauses](PARITY-PLUS.md) | graph parity with one clause, or recognized parity blocks with bounded projected dimension | Spanning tree or at most N² projected patterns |
+ | Matched | each clause gets its own variable | Franco & Van Gelder 2003 |
+ | Bounded elimination | Davis–Putnam elimination stays narrow | Davis & Putnam 1960 |
+ | [Majority voting](NINE-METHODS.md#method-8--majority-voting) | SAT when the majority assignment passes | Occurrence counts and model checking |
+@@ -255,7 +257,7 @@ grows past `3m + 500`, or 400,000 resolution steps have been tried.
+ **Proofs.** SAT answers carry a full assignment. UNSAT answers carry clauses
+ that each follow from earlier ones by unit propagation, ending in the empty
+ clause, or, for XOR refutations, parity equations that add up to `0 = 1`.
+-A third proof format carries exact spectral bounds. The checker reconstructs both matrices from the input. It shares the integer matrix test with the producer. The verification package also checks the spectral evidence with a separate arithmetic implementation.
++Projection certificates establish that every attainable pattern violates an added clause. The checker reconstructs these patterns independently. A separate proof format carries exact spectral bounds. The checker reconstructs both matrices from the input. It shares the integer matrix test with the producer. The verification package also checks the spectral evidence with a separate arithmetic implementation.
+ 
+ **Historical seven-method coverage.** Formulas decided with a checked proof. "Paper 06" is the
+ flagship certification step alone, without search.
+@@ -301,7 +303,7 @@ It reads the archived seven-method `results/runs.csv` to compare UNSAT answers.
+ ```
+ python3 solvers/frontier/scale.py
+ ```
+-The default measurement writes `results/runs-ten.csv` and its summary. Use `--nine` or `--legacy` to regenerate the earlier nine- or seven-method ledgers.
++The default measurement writes `results/runs-multi.csv` and its summary. Use `--one`, `--nine` or `--legacy` to reproduce the earlier one-clause, nine-method or seven-method runs.
+ 
+ ```
+ python solvers/frontier/measure.py
+diff --git a/solvers/frontier/backdoor.py b/solvers/frontier/backdoor.py
+index f325ff386690a915a34d863306e3973755b82bca..6fcf2bc03b71d044afad0c89957281ea25ef5a53 100644
+--- a/solvers/frontier/backdoor.py
++++ b/solvers/frontier/backdoor.py
+@@ -18,7 +18,7 @@ from collections import Counter
+ from time import perf_counter
+ 
+ from cnf import Propagator, normalize, satisfies
+-from pipeline import DEFAULT_ORDER, PARITY_ONE, SPECTRAL, solve
++from pipeline import DEFAULT_ORDER, PARITY_ONE, PARITY_PLUS, SPECTRAL, solve
+ 
+ CLASSES = ("2-CNF", "Horn", "dual Horn")
+ 
+@@ -359,20 +359,20 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
+     if rule not in ("frequency", "shortest"):
+         raise ValueError("rule must be 'frequency' or 'shortest'")
+     clauses = normalize(n, rows)
+-    # Spectral evidence is global. A parity-plus-one XOR proof also cannot
++    # Spectral evidence is global. A parity or projection proof also cannot
+     # be weakened under assumptions. Keep the prior child order so that
+     # a parity-only answer never displaces an available RUP refutation.
+     if "order" in options:
+         options["order"] = tuple(options["order"])
+     child_options = dict(options, order=tuple(
+-        name for name in options.get("order", DEFAULT_ORDER) if name not in (SPECTRAL, PARITY_ONE)))
++        name for name in options.get("order", DEFAULT_ORDER) if name not in (SPECTRAL, PARITY_ONE, PARITY_PLUS)))
+     order = list(branch_order) if branch_order is not None else None
+     pick = _pick if rule == "frequency" else _pick_shortest
+     stats = dict(leaves=0, nodes=0, depth=0, leaf_methods=Counter())
+     if rule == "shortest" and order is None:
+         stats.update(_shortest_bound(n, clauses))
+     key_found = None
+-    root_xor = root_spectral = None
++    root_xor = root_spectral = root_projection = None
+     start = perf_counter()
+     sys.setrecursionlimit(max(1000, 4 * n + 100))
+ 
+@@ -382,7 +382,7 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
+     def node(path):
+         """Return a list of lemmas whose last is the clause -path, or None if a
+         SAT leaf lies below (when not building a refutation)."""
+-        nonlocal key_found, root_xor, root_spectral
++        nonlocal key_found, root_xor, root_spectral, root_projection
+         stats["nodes"] += 1
+         if max_seconds is not None and perf_counter() - start > max_seconds:
+             stats["timed_out"] = True
+@@ -395,9 +395,10 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
+         # A parity (XOR) certificate cannot be weakened by a branch, but at the
+         # root no weakening is needed.
+         root_parity = status == "UNSAT" and not path and answer.get("xor")
++        projected = status == "UNSAT" and not path and answer.get("projection")
+         global_refutation = status == "UNSAT" and not path and answer.get("spectral")
+         if (status == "SAT" or (status == "UNSAT" and proof and not proof[-1])
+-                or root_parity or global_refutation):
++                or root_parity or projected or global_refutation):
+             stats["leaves"] += 1
+             stats["leaf_methods"][answer.get("method") or "+".join(sorted(set(answer.get("methods") or []))) or "simplification"] += 1
+             if max_leaves is not None and stats["leaves"] > max_leaves:
+@@ -411,6 +412,9 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
+             if global_refutation:
+                 root_spectral = answer["spectral"]
+                 return []
++            if projected:
++                root_projection = projected
++                return list(proof)
+             if root_parity:
+                 root_xor = answer["xor"]
+                 return list(proof)
+@@ -445,6 +449,8 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
+         capped = max_leaves is not None and stats["leaves"] > max_leaves
+         return dict(status="UNKNOWN", stats=stats, capped=capped or bool(stats.get("timed_out")))
+     out = dict(status="UNSAT", proof=[list(c) for c in proof], stats=stats)
++    if root_projection is not None:
++        out["projection"] = root_projection
+     if root_xor is not None:
+         out["xor"] = root_xor
+     if root_spectral is not None:
+diff --git a/solvers/frontier/check.py b/solvers/frontier/check.py
+index 59f1b13d20ae3a556052e57e0843dbc76bea1175..482244c5cff3646ecc5088734a2b9a99ea300508 100644
+--- a/solvers/frontier/check.py
++++ b/solvers/frontier/check.py
+@@ -8,12 +8,15 @@ Otherwise each lemma is RUP (unit propagation on the original rows plus earlier
+ lemmas, with the lemma's literals set false, reaches a conflict). The proof
+ ends either in the empty clause, or in an XOR certificate whose equations are
+ each implied by clauses already in the database and sum to 0 = 1.
++A projection certificate instead exhausts the bounded affine patterns.
+ """
+ from itertools import product
+ 
+ if __package__:
++    from .projection_check import check_projection
+     from .spectral_check import check_spectral
+ else:
++    from projection_check import check_projection
+     from spectral_check import check_spectral
+ 
+ 
+@@ -93,6 +96,9 @@ def check(n, rows, answer):
+     for row in rows:
+         assert all(type(x) is int and 1 <= abs(x) <= n for x in row), "bad literal"
+     status = answer["status"]
++    if "projection" in answer:
++        assert status == "UNSAT" and not ({"key", "xor", "spectral"} & answer.keys()), \
++            "mixed projection certificate"
+     if "spectral" in answer:
+         assert status == "UNSAT" and answer.get("proof") == [], "spectral proofs stand alone"
+         assert "xor" not in answer and "key" not in answer, "mixed certificates"
+@@ -113,6 +119,10 @@ def check(n, rows, answer):
+         assert all(type(x) is int and 1 <= abs(x) <= n for x in lemma)
+         assert db.conflicts([-x for x in lemma]), f"lemma {lemma} is not RUP"
+         db.add(lemma)
++    if "projection" in answer:
++        assert not any(not row for row in proof), "unexpected terminal RUP clause"
++        check_projection(n, rows, db.members, answer["projection"])
++        return
+     if proof and not proof[-1]:
+         return
+     xor = answer.get("xor")
+diff --git a/solvers/frontier/measure.py b/solvers/frontier/measure.py
+index 73793367626af2643018eababaa6efd87aeeedf7..f5399e886dc3b4975a51b00eea72e8a1d90714e2 100644
+--- a/solvers/frontier/measure.py
++++ b/solvers/frontier/measure.py
+@@ -1,9 +1,9 @@
+ """Measure how much of each formula family the frontier pipeline decides.
+ 
+-    python solvers/frontier/measure.py [--quick] [--workers 6] [--legacy | --nine]
++    python solvers/frontier/measure.py [--quick] [--workers 6] [--legacy | --nine | --one]
+ 
+-Writes results/runs-ten.csv and results/runs-ten-summary.md. --legacy and
+---nine select the historical seven- and nine-method ledgers. Every
++Writes results/runs-multi.csv and results/runs-multi-summary.md. --legacy,
++--nine and --one select the historical seven-, nine- and ten-method ledgers. Every
+ SAT and UNSAT answer is passed through check.py before it is counted.
+ Baseline: the flagship certification step alone (solve_certified, Paper 06).
+ """
+@@ -25,7 +25,7 @@ ROOT = HERE.parents[1]
+ sys.path.insert(0, str(HERE))
+ sys.path.insert(0, str(ROOT / "solvers" / "scc"))
+ 
+-from pipeline import solve, DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER          # noqa: E402
++from pipeline import solve, DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER, ONE_CLAUSE_ORDER          # noqa: E402
+ from check import check                             # noqa: E402
+ import families as fam                              # noqa: E402
+ from _binary_coverage import solve_certified       # noqa: E402
+@@ -155,13 +155,16 @@ def main():
+     version = ap.add_mutually_exclusive_group()
+     version.add_argument("--legacy", action="store_true", help="regenerate the seven-method ledger")
+     version.add_argument("--nine", action="store_true", help="regenerate the nine-method ledger")
++    version.add_argument("--one", action="store_true", help="use the historical one-clause rule")
+     args = ap.parse_args()
+     if args.legacy:
+         order, suffix = LEGACY_ORDER, ""
+     elif args.nine:
+         order, suffix = NINE_ORDER, "-nine"
++    elif args.one:
++        order, suffix = ONE_CLAUSE_ORDER, "-ten"
+     else:
+-        order, suffix = DEFAULT_ORDER, "-ten"
++        order, suffix = DEFAULT_ORDER, "-multi"
+     work = tasks(args.quick)
+     with Pool(args.workers) as pool:
+         run_one = partial(run, order=order)
+diff --git a/solvers/frontier/parity_plus.py b/solvers/frontier/parity_plus.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..76da41794d51efe14c177d19c78b14adda27cbdf
+--- /dev/null
++++ b/solvers/frontier/parity_plus.py
+@@ -0,0 +1,178 @@
++"""Method 10. Keep the single-clause rule, then check a bounded affine projection.
++
++The second path accepts only complete signed ternary parity blocks covering
++each variable at least twice, with extra proper triples on those variables.
++Never examine even one assignment pattern above the fixed dimension cap.
++"""
++from collections import Counter, defaultdict
++from functools import lru_cache
++from parity_one import parity_one
++
++PARITY_PLUS = "parity plus clauses"
++
++
++def _split(n, clauses):
++    """Consume one copy of each row of each complete parity block.
++
++    A full extra block supplies a genuine additional equation. If both
++    parities occur on one support, elimination will witness 0 = 1.
++    """
++    if len(clauses) < 18:
++        return None
++    groups = defaultdict(Counter)
++    for row in clauses:
++        if len(row) != 3 or any(type(x) is not int or not 1 <= abs(x) <= n for x in row):
++            return None
++        row = tuple(sorted(row, key=abs))
++        triple = tuple(map(abs, row))
++        if len(set(triple)) != 3:
++            return None
++        groups[triple][row] += 1
++    blocks, extras, degree = [], [], Counter()
++    for triple, copies in groups.items():
++        for rhs in (0, 1):
++            sources = tuple(c for c in copies if sum(x < 0 for x in c) % 2 != rhs)
++            if len(sources) == 4:
++                blocks.append((triple, rhs, sources))
++                degree.update(triple)
++                copies.subtract(sources)
++        extras.extend(copies.elements())
++    if len(blocks) < 4 or min(degree.values()) < 2:
++        return None
++    if any(abs(x) not in degree for c in extras for x in c):
++        return None
++    if not extras and len(blocks) == len(groups) and all(d == 2 for d in degree.values()):
++        # Leave unaugmented graph parity to ordinary affine recognition.
++        return None
++    return blocks, extras, sorted(degree)
++
++
++def _affine(blocks, names):
++    """Return a base point and full nullspace directions or an XOR conflict."""
++    columns = {x: 1 << j for j, x in enumerate(names)}
++    pivots = {}
++    for j, (triple, rhs, _) in enumerate(blocks):
++        row = sum(columns[x] for x in triple)
++        provenance = 1 << j
++        while row:
++            p = row.bit_length() - 1
++            if p not in pivots:
++                pivots[p] = row, rhs, provenance
++                break
++            mask, bit, used = pivots[p]
++            row ^= mask
++            rhs ^= bit
++            provenance ^= used
++        else:
++            if rhs:
++                used = [b for i, b in enumerate(blocks) if provenance >> i & 1]
++                eqs = [dict(vars=list(t), rhs=r, clauses=list(map(list, src)))
++                       for t, r, src in used]
++                lemmas = [c for _, _, src in used for c in src]
++                return None, ("UNSAT", lemmas, dict(xor=dict(equations=eqs)))
++
++    # Each basis direction is a full, liftable difference of core models.
++    order = sorted(pivots)
++    def extend(point, homogeneous):
++        for p in order:
++            mask, rhs, _ = pivots[p]
++            bit = ((mask & point).bit_count() & 1) ^ (0 if homogeneous else rhs)
++            point |= bit << p
++        return point
++
++    base = extend(0, False)
++    basis = [extend(1 << i, True) for i in range(len(names)) if i not in pivots]
++    return (columns, base, basis), None
++
++
++def _project(basis, visible):
++    """Pick full directions whose restrictions form a basis on visible bits."""
++    pivots = {}
++    selected = []
++    for vector in basis:
++        row = vector & visible
++        while row:
++            p = row.bit_length() - 1
++            if p not in pivots:
++                pivots[p] = row
++                selected.append(vector)
++                break
++            row ^= pivots[p]
++    return selected
++
++
++@lru_cache(maxsize=18)
++def _runs(low):
++    # Alternating runs of zeros and ones for the packed low coordinates.
++    full = (1 << (1 << low)) - 1
++    return full, tuple((full // ((1 << (1 << j)) + 1)) << (1 << j) for j in range(low))
++
++
++def _first_model(columns, base, directions, extras):
++    """Enumerate exactly the bounded projection in packed batches.
++
++    A bit position in a word represents one combination of low directions.
++    Gray-code order among batches changes one full lift at each step.
++    """
++    low = min(17, len(directions))
++    full, runs = _runs(low)
++    names = sorted({abs(x) for c in extras for x in c})
++    table = {}
++    for v in names:
++        word = 0
++        for i, mask in enumerate(directions[:low]):
++            if columns[v] & mask:
++                word ^= runs[i]
++        table[v] = (word, word ^ full)
++    clauses = sorted(extras, key=lambda c: sum(table[abs(x)][0] != 0 for x in c))
++    for batch in range(1 << (len(directions) - low)):
++        if batch:
++            base ^= directions[low + (batch & -batch).bit_length() - 1]
++        words = {}
++        for v in names:
++            a, b = table[v]
++            words[v], words[-v] = (b, a) if base & columns[v] else (a, b)
++        alive = full
++        for x, y, z in clauses:
++            alive &= words[x] | words[y] | words[z]
++            if not alive:
++                break
++        if alive:
++            pattern = (alive & -alive).bit_length() - 1
++            for j in range(low):
++                if pattern >> j & 1:
++                    base ^= directions[j]
++            return {x: bool(base & mask) for x, mask in columns.items()}
++    return None
++
++
++def parity_plus(n, clauses):
++    """Try the original rule, then the bounded multi-clause extension."""
++    one = parity_one(n, clauses)
++    if one is not None:
++        return one
++    parts = _split(n, clauses)
++    if parts is None:
++        return None
++    blocks, extras, names = parts
++    space, conflict = _affine(blocks, names)
++    if conflict is not None:
++        return conflict
++    columns, base, basis = space
++    visible = sum(columns[x] for x in {abs(v) for c in extras for v in c})
++    directions = _project(basis, visible)
++    rank = len(directions)
++    # N is canonical DIMACS length in bits, charged to this component.
++    # The normalized component cannot be larger than the original formula.
++    size = len(f"p cnf {n} {len(clauses)}\n")
++    size += sum(len(" ".join(map(str, row))) + 3 for row in clauses)
++    budget = ((size * 8) ** 2).bit_length() - 1
++    if rank > budget:
++        return None
++    key = _first_model(columns, base, directions, extras)
++    if key is not None:
++        return "SAT", key
++    evidence = dict(blocks=[[*t, r] for t, r, _ in blocks],
++                    clauses=list(map(list, extras)), rank=rank, patterns=1 << rank)
++    # RUP-justify the residual sources, including those shortened by units.
++    return "UNSAT", list(clauses), dict(projection=evidence)
+diff --git a/solvers/frontier/pipeline.py b/solvers/frontier/pipeline.py
+index 2c9f723c1b0d142acf98d2b041990dd5f247c3e3..236fb926fa6296c1f98e1a15b3d49f90b6f17863 100644
+--- a/solvers/frontier/pipeline.py
++++ b/solvers/frontier/pipeline.py
+@@ -6,7 +6,7 @@
+ Every stage runs in polynomial time. UNKNOWN means no recognizer accepted
+ some component; nothing is claimed about that formula. SAT answers carry a
+ key checked against the original rows. UNSAT answers carry RUP lemmas, with
+-an optional XOR witness, or separate spectral evidence verified by check.py.
++an optional XOR or bounded projection witness, or separate spectral evidence verified by check.py.
+ 
+ Stages, all satisfiability-preserving:
+   1. Unit propagation.
+@@ -20,10 +20,11 @@ Stages, all satisfiability-preserving:
+ from time import perf_counter
+ 
+ from cnf import Propagator, normalize, reduce, components, satisfies, variables
+-from recognizers import LEGACY_ORDER, NINE_ORDER, METHODS, SPECTRAL, MAJORITY, PARITY_ONE
++from recognizers import LEGACY_ORDER, NINE_ORDER, METHODS, SPECTRAL, MAJORITY, PARITY_ONE, PARITY_PLUS
+ 
+ _after_affine = NINE_ORDER.index("affine (XOR)") + 1
+-DEFAULT_ORDER = NINE_ORDER[:_after_affine] + (PARITY_ONE,) + NINE_ORDER[_after_affine:]
++ONE_CLAUSE_ORDER = NINE_ORDER[:_after_affine] + (PARITY_ONE,) + NINE_ORDER[_after_affine:]
++DEFAULT_ORDER = NINE_ORDER[:_after_affine] + (PARITY_PLUS,) + NINE_ORDER[_after_affine:]
+ 
+ 
+ def _simplify(n, formula, proof, fixed, stats, probing, autarky):
+diff --git a/solvers/frontier/projection_check.py b/solvers/frontier/projection_check.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0894a75b7661f3fd38091f0711c2aa0443b548fc
+--- /dev/null
++++ b/solvers/frontier/projection_check.py
+@@ -0,0 +1,134 @@
++"""Check exhaustion of a logarithmically bounded affine projection.
++
++This verifier depends only on the signed database established by the RUP
++checker. It reconstructs the affine constraints and the projected patterns
++without trusting a graph, an elimination order, or any solver masks.
++"""
++from collections import Counter
++from itertools import product
++
++
++def _visible_forms(blocks, visible):
++    # Factor the system with all hidden columns before any visible column.
++    # A hidden pivot can always be filled in later, so only equations with
++    # visible pivots restrict the projection. Keep the rows as sets.
++    pivots = {}
++    for a, b, c, rhs in blocks:
++        row = {a, b, c}
++        while row:
++            x = min(row - visible or row)
++            if x not in pivots:
++                pivots[x] = row, rhs
++                break
++            prev, bit = pivots[x]
++            row ^= prev
++            rhs ^= bit
++        else:
++            assert rhs == 0, "inconsistent equations require an XOR proof"
++
++    # Back-substitute to get (coefficients over free visible bits, constant).
++    # Every free bit occurs as a coordinate, hence the patterns are distinct.
++    forms = {}
++    rank = 0
++    for x in sorted(visible, reverse=True):
++        if x not in pivots:
++            forms[x] = 1 << rank, 0
++            rank += 1
++        else:
++            row, rhs = pivots[x]
++            mask = 0
++            for y in row - {x}:
++                vec, offset = forms[y]
++                mask ^= vec
++                rhs ^= offset
++            forms[x] = mask, rhs
++    return rank, forms
++
++
++def _exhaust(rank, forms, clauses):
++    # For each fixed high prefix, bit j of a packed column represents low
++    # assignment j. Keep at most 65,536 assignments per column in memory.
++    low = min(16, rank)
++    width = 1 << low
++    full = (1 << width) - 1
++    bits = []
++    for i in range(low):
++        step = 1 << i
++        column = ((1 << step) - 1) << step
++        while 2 * step < width:
++            step *= 2
++            column |= column << step
++        bits.append(column)
++
++    columns = {}
++    for x, (mask, offset) in forms.items():
++        word = full if offset else 0
++        for i, bit in enumerate(bits):
++            if mask & (1 << i):
++                word ^= bit
++        columns[x] = (mask >> low, (word, full ^ word))
++
++    # Check clauses constant across a chunk first. Flipping a variable's
++    # high-prefix contribution swaps its positive and negative columns.
++    def varies(lit):
++        return bool(forms[abs(lit)][0] & ((1 << low) - 1))
++
++    ordered = sorted(clauses, key=lambda c: sum(map(varies, c)))
++    for prefix in range(1 << (rank - low)):
++        signed = {}
++        for x, (high, words) in columns.items():
++            flip = (prefix & high).bit_count() & 1
++            signed[x], signed[-x] = words[flip], words[1 - flip]
++        remaining = full
++        for x, y, z in ordered:
++            remaining &= signed[x] | signed[y] | signed[z]
++            if not remaining:
++                break
++        assert not remaining, "an attainable pattern satisfies every added clause"
++
++
++def check_projection(n, rows, members, payload):
++    """Verify a projected UNSAT witness using original rows and post-RUP members."""
++    if not __debug__:
++        raise RuntimeError("certificate checking requires assertions")
++    assert type(payload) is dict and set(payload) == {"blocks", "clauses", "rank", "patterns"}, \
++        "invalid projection schema"
++    blocks, clauses = payload["blocks"], payload["clauses"]
++    assert type(blocks) is list and len(blocks) >= 4, "missing parity blocks"
++    assert type(clauses) is list and clauses, "missing additional clauses"
++    counts = Counter()
++    seen = set()
++    for block in blocks:
++        assert type(block) in (list, tuple) and len(block) == 4, "invalid block"
++        assert all(type(x) is int for x in block), "noninteger block"
++        a, b, c, rhs = block
++        assert 1 <= a < b < c <= n and rhs in (0, 1), "invalid parity equation"
++        triple = a, b, c
++        assert triple not in seen, "duplicate block"
++        seen.add(triple)
++        counts.update(triple)
++        for bits in product((0, 1), repeat=3):
++            if sum(bits) % 2 != rhs:
++                forbidden = frozenset(-x if v else x for x, v in zip(triple, bits))
++                assert forbidden in members, "missing signed parity source"
++    assert min(counts.values()) >= 2, "incomplete parity core"
++
++    visible = set()
++    for row in clauses:
++        assert type(row) in (list, tuple) and len(row) == 3, "invalid extra clause"
++        assert all(type(x) is int and abs(x) in counts for x in row), "invalid extra variable"
++        support = set(map(abs, row))
++        assert len(support) == 3, "repeated extra variable"
++        assert frozenset(row) in members, "missing signed extra clause"
++        visible.update(support)
++
++    # Canonical DIMACS, using only the original input to charge the budget.
++    size = len(f"p cnf {n} {len(rows)}\n")
++    size += sum(2 + sum(len(str(x)) + 1 for x in row) for row in rows)
++    cap = ((8 * size) ** 2).bit_length() - 1
++    rank, forms = _visible_forms(blocks, visible)
++    assert rank <= cap, "projection exceeds verification budget"
++    assert type(payload["rank"]) is int and payload["rank"] == rank, "wrong projection rank"
++    assert type(payload["patterns"]) is int and payload["patterns"] == 1 << rank, \
++        "wrong projection size"
++    _exhaust(rank, forms, clauses)
+diff --git a/solvers/frontier/recognizers.py b/solvers/frontier/recognizers.py
+index 5e9dec15256ecd2fff9da91b3368bb2c602dec66..188f67da143c1dccdbfd47641e4911e4e41cc024 100644
+--- a/solvers/frontier/recognizers.py
++++ b/solvers/frontier/recognizers.py
+@@ -6,7 +6,7 @@ residual formula with no unit or empty clauses, and returns one of
+     None                                   not in this family (declined)
+     ("SAT", {var: bool})                   a model of the component
+     ("UNSAT", lemmas, extra)               RUP lemmas ending in (), or extra
+-                                           carrying an XOR or spectral certificate
++                                           carrying XOR, projection or spectral evidence
+ 
+ Lemmas are clauses that unit propagation derives from the original formula
+ plus earlier lemmas, so check.py can verify them without trusting this code.
+@@ -21,6 +21,7 @@ from pathlib import Path
+ 
+ from cnf import Propagator, satisfies, variables
+ from parity_one import PARITY_ONE, parity_one
++from parity_plus import PARITY_PLUS, parity_plus
+ from spectral import SPECTRAL, spectral_refutation
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scc"))
+@@ -362,3 +363,4 @@ METHODS.update({MAJORITY: majority_vote, SPECTRAL: spectral_refutation})
+ NINE_ORDER = tuple(METHODS)
+ # Keep the older orders reproducible. Try the specialized test before elimination.
+ METHODS[PARITY_ONE] = parity_one
++METHODS[PARITY_PLUS] = parity_plus
+diff --git a/solvers/frontier/tests/test_dense.py b/solvers/frontier/tests/test_dense.py
+index 9b2ab9087cbb1730cb13606adc74f34d5b96ba12..aee10ec491b526fcd9f0cb2fd2cffa57d533a37f 100644
+--- a/solvers/frontier/tests/test_dense.py
++++ b/solvers/frontier/tests/test_dense.py
+@@ -8,7 +8,7 @@ from unittest.mock import patch
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ from backdoor import backdoor_tree
+ from check import check
+-from pipeline import DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER, PARITY_ONE, solve
++from pipeline import DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER, ONE_CLAUSE_ORDER, PARITY_ONE, PARITY_PLUS, solve
+ from recognizers import MAJORITY, METHODS, SPECTRAL, majority_vote, spectral_refutation
+ from spectral_check import strict_upper
+ 
+@@ -30,8 +30,10 @@ def determinant(a):
+ class Recognition(unittest.TestCase):
+     def test_order(self):
+         self.assertEqual(NINE_ORDER, LEGACY_ORDER + (MAJORITY, SPECTRAL))
+-        self.assertEqual(tuple(x for x in DEFAULT_ORDER if x != PARITY_ONE), NINE_ORDER)
+-        self.assertEqual(DEFAULT_ORDER.count(PARITY_ONE), 1)
++        self.assertEqual(tuple(x for x in DEFAULT_ORDER if x != PARITY_PLUS), NINE_ORDER)
++        self.assertEqual(DEFAULT_ORDER.count(PARITY_PLUS), 1)
++        self.assertEqual(ONE_CLAUSE_ORDER.count(PARITY_ONE), 1)
++        self.assertNotIn(PARITY_ONE, DEFAULT_ORDER)
+         self.assertNotIn(MAJORITY, LEGACY_ORDER)
+         self.assertNotIn(SPECTRAL, LEGACY_ORDER)
+         self.assertEqual(solve(4, BLOCK, order=())['status'], 'UNKNOWN')
+diff --git a/solvers/frontier/tests/test_parity_one.py b/solvers/frontier/tests/test_parity_one.py
+index 688bd45e2f76580592700c1408e3c59a6ec9f611..633319cae2ec369322f4f51dc5804bc0939e3bc2 100644
+--- a/solvers/frontier/tests/test_parity_one.py
++++ b/solvers/frontier/tests/test_parity_one.py
+@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ from backdoor import backdoor_tree
+ from check import check
+ from cnf import normalize
+-from pipeline import DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER, solve
++from pipeline import DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER, ONE_CLAUSE_ORDER, PARITY_PLUS, solve
+ from recognizers import METHODS, PARITY_ONE, parity_one
+ 
+ 
+@@ -53,17 +53,21 @@ class ParityOneTests(unittest.TestCase):
+ 
+     def test_registration(self):
+         self.assertIs(METHODS[PARITY_ONE], parity_one)
+-        self.assertEqual(DEFAULT_ORDER.count(PARITY_ONE), 1)
++        self.assertEqual(ONE_CLAUSE_ORDER.count(PARITY_ONE), 1)
+         self.assertNotIn(PARITY_ONE, LEGACY_ORDER)
+ 
+     def test_default_and_adaptive_scope(self):
+         self.assertNotIn(PARITY_ONE, NINE_ORDER)
+-        self.assertLess(DEFAULT_ORDER.index(PARITY_ONE), DEFAULT_ORDER.index('bounded elimination'))
++        self.assertLess(ONE_CLAUSE_ORDER.index(PARITY_ONE), ONE_CLAUSE_ORDER.index('bounded elimination'))
+         rows = encode(K4, (0,)) + [(1, 2, 4)]
+-        root = backdoor_tree(6, rows)
++        root = backdoor_tree(6, rows, order=ONE_CLAUSE_ORDER)
+         self.assertEqual(root['stats']['leaf_methods'], {PARITY_ONE: 1})
+         self.assertIn('xor', root)
+         check(6, rows, root)
++        current = backdoor_tree(6, rows)
++        self.assertEqual(current['stats']['leaf_methods'], {PARITY_PLUS: 1})
++        self.assertEqual(root['xor'], current['xor'])
++        check(6, rows, current)
+         # A redundant guard splits the problem into two parity-plus-one
+         # children. Their XOR answers cannot be turned into path clauses.
+         guarded = [(g,) + row for g in (7, -7) for row in rows]
+diff --git a/solvers/frontier/tests/test_parity_plus.py b/solvers/frontier/tests/test_parity_plus.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..51688585c66267f1ea7cb4f06015bacf62838781
+--- /dev/null
++++ b/solvers/frontier/tests/test_parity_plus.py
+@@ -0,0 +1,128 @@
++"""Bounded projection, historical compatibility and certificate integrity."""
++from copy import deepcopy
++from itertools import product
++from pathlib import Path
++import random
++import sys
++import unittest
++from unittest.mock import patch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from backdoor import backdoor_tree
++from check import check
++from parity_plus import parity_plus, PARITY_PLUS
++from pipeline import solve, DEFAULT_ORDER, ONE_CLAUSE_ORDER, PARITY_ONE
++from recognizers import METHODS
++from test_parity_one import encode, K4, truth_k4
++
++
++def exclude(triple, bits):
++    return tuple(-x if bit else x for x, bit in zip(triple, bits))
++
++
++# Leave only 000 at the first vertex, then forbid every compatible pattern
++# at its neighbor. Neither set of extra clauses forms a full parity block.
++KILL = [exclude((1, 2, 3), t) for t in [(1,1,0), (0,1,1), (1,0,1)]]
++KILL += [exclude((1, 4, 5), t) for t in [(0,0,0), (0,1,1)]]
++
++
++def only(n, rows):
++    a=solve(n, rows, order=(PARITY_PLUS,), probing=False, autarky=False, decompose=False)
++    if a['status']!='UNKNOWN':
++        check(n, rows, a)
++    return a
++
++
++class Multi(unittest.TestCase):
++    def test_slot(self):
++        self.assertEqual(tuple(PARITY_PLUS if s==PARITY_ONE else s for s in ONE_CLAUSE_ORDER),
++                         DEFAULT_ORDER)
++        self.assertIs(METHODS[PARITY_PLUS], parity_plus)
++        self.assertEqual(len(DEFAULT_ORDER), len(ONE_CLAUSE_ORDER))
++
++    def test_truth_tables_and_signs(self):
++        rng = random.Random(327127)
++        for odd in [(), (0,), (0,2)]:
++            for k in (2,3,4,7,14,25):
++                for _ in range(30):
++                    rows = encode(K4, odd)
++                    rows += [tuple(v*rng.choice([-1,1]) for v in rng.sample(range(1,7),3))
++                             for _ in range(k)]
++                    rng.shuffle(rows)
++                    a=only(6,rows)
++                    self.assertEqual(a['status'],truth_k4(rows))
++                    names=[0]+[v*rng.choice([-1,1]) for v in rng.sample(range(1,31),6)]
++                    relabelled=[tuple(names[abs(x)]*(1 if x>0 else -1)
++                                      for x in rng.sample(c,3)) for c in rows]
++                    self.assertEqual(only(30,relabelled)['status'],a['status'])
++
++    def test_overlapping_signatures(self):
++        core=encode(K4)
++        for extra in [[core[0]]*40, KILL[:-1], KILL, [(1,2,4)]*3,
++                      [exclude((1,2,4),b) for b in product([0,1],repeat=3) if sum(b)%2],
++                      [exclude((1,2,3),b) for b in product([0,1],repeat=3) if not sum(b)%2]]:
++            rows=core+extra
++            self.assertEqual(only(6,rows)['status'], truth_k4(rows))
++        self.assertIn('xor',only(6,rows))
++        self.assertIn('xor',only(6,encode(K4,(0,))+KILL))
++        self.assertEqual(only(6,core)['status'],'UNKNOWN')
++        for bad in [(1,2,7),(1,1,2),(1,0,2),(1,2),(1,2,3,4),(1,True,3)]:
++            self.assertIsNone(parity_plus(7,core+[(1,2,4),bad]))
++        self.assertIsNone(parity_plus(6,core[1:]+[core[1]]*4))
++
++    def test_projection_proof_and_damage(self):
++        rows=encode(K4)+KILL
++        a=only(6,rows)
++        self.assertEqual(a['status'],'UNSAT')
++        self.assertEqual(a['projection']['patterns'],8)
++        for k,v in [('rank',2),('patterns',4),('clauses',KILL[:-1]),('rank',True)]:
++            bad=deepcopy(a)
++            bad['projection'][k]=v
++            with self.assertRaises(AssertionError):
++                check(6,rows,bad)
++        for bad in [dict(a,xor={}),dict(a,key='000000'),dict(a,spectral={}),
++                    dict(a,proof=[[]]),dict(a,projection={}),dict(a,status='SAT')]:
++            with self.assertRaises(AssertionError):
++                check(6,rows,bad)
++        # Supplying the proof against a satisfiable formula must never work.
++        with self.assertRaises(AssertionError):
++            check(6,rows[:-1],a)
++        guarded=[(7,)]+[(-7,)+r for r in rows]
++        b=only(7,guarded)
++        self.assertIn('projection',b)
++        with self.assertRaises(AssertionError):
++            check(7,guarded,dict(b,proof=[]))
++
++    def test_components_and_adaptive_boundary(self):
++        rows=encode(K4)+KILL
++        a=backdoor_tree(6,rows,order=(PARITY_PLUS,))
++        check(6,rows,a)
++        self.assertIn('projection',a)
++        self.assertEqual(a['stats']['leaves'],1)
++        guarded=[(g,)+r for g in (7,-7) for r in rows]
++        with patch.dict(METHODS,{PARITY_PLUS:unittest.mock.Mock(wraps=parity_plus)}):
++            b=backdoor_tree(7,guarded,order=(PARITY_PLUS,),branch_order=[7],
++                            probing=False,autarky=False)
++            self.assertEqual(b['status'],'UNKNOWN')
++            self.assertEqual(METHODS[PARITY_PLUS].call_count,1)
++        left=rows[:-1]
++        for part,status in [(rows,'UNSAT'),(left,'SAT')]:
++            right=[tuple(x+6 if x>0 else x-6 for x in r) for r in part]
++            a=solve(12,left+right,order=(PARITY_PLUS,))
++            self.assertEqual(a['status'],status)
++            check(12,left+right,a)
++
++    def test_cap_precedes_enumeration(self):
++        edges=[(i,(i+1)%64) for i in range(64)]+[(i,i+32) for i in range(32)]
++        core=encode(edges)
++        extras=[(-i,-i-1,-i-2) for i in range(1,97,3)]
++        with patch('parity_plus._first_model',side_effect=RuntimeError('over budget')):
++            self.assertIsNone(parity_plus(96,core+extras))
++        # Same 33-dimensional core. Only three bits occur in these extras.
++        self.assertEqual(only(96,core+[extras[0]]*500)['status'],'SAT')
++
++
++if __name__=='__main__':
++    if not __debug__:
++        raise RuntimeError('Enable assertions')
++    unittest.main()
+diff --git a/solvers/frontier/tests/test_resolution.py b/solvers/frontier/tests/test_resolution.py
+index 6aadeff3ab1ae3c425ca69bdb36b81a390cfb39f..ec6d398c1829f36bc1734813fa08493bbe53937d 100644
+--- a/solvers/frontier/tests/test_resolution.py
++++ b/solvers/frontier/tests/test_resolution.py
+@@ -61,7 +61,7 @@ def main():
+                 continue
+             assert truth in (None, "UNSAT"), (label, how, n, rows)
+             check(n, rows, answer)
+-            if answer.get("xor") or answer.get("spectral"):
++            if answer.get("xor") or answer.get("spectral") or answer.get("projection"):
+                 global_ += 1
+                 if "tree" in how:
+                     assert answer["stats"]["leaves"] == 1, (label, how)
+@@ -88,7 +88,7 @@ def main():
+     assert rejected(to_resolution, n, rows, [(1,), ()])
+ 
+     print(f"{converted} refutations became explicit resolution refutations that check_resolution accepted")
+-    print(f"{global_} XOR or spectral certificates, all at a tree's root or from the pipeline itself, were rejected as expected")
++    print(f"{global_} XOR, projection or spectral certificates, all at a tree's root or from the pipeline itself, were rejected as expected")
+     print(f"largest share of the n * L allowance used: {worst[0]:.3f} ({worst[1]})")
+ 
+ 

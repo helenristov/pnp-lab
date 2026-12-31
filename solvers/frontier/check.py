@@ -8,12 +8,15 @@ Otherwise each lemma is RUP (unit propagation on the original rows plus earlier
 lemmas, with the lemma's literals set false, reaches a conflict). The proof
 ends either in the empty clause, or in an XOR certificate whose equations are
 each implied by clauses already in the database and sum to 0 = 1.
+A projection certificate instead exhausts the bounded affine patterns.
 """
 from itertools import product
 
 if __package__:
+    from .projection_check import check_projection
     from .spectral_check import check_spectral
 else:
+    from projection_check import check_projection
     from spectral_check import check_spectral
 
 
@@ -93,6 +96,9 @@ def check(n, rows, answer):
     for row in rows:
         assert all(type(x) is int and 1 <= abs(x) <= n for x in row), "bad literal"
     status = answer["status"]
+    if "projection" in answer:
+        assert status == "UNSAT" and not ({"key", "xor", "spectral"} & answer.keys()), \
+            "mixed projection certificate"
     if "spectral" in answer:
         assert status == "UNSAT" and answer.get("proof") == [], "spectral proofs stand alone"
         assert "xor" not in answer and "key" not in answer, "mixed certificates"
@@ -113,6 +119,10 @@ def check(n, rows, answer):
         assert all(type(x) is int and 1 <= abs(x) <= n for x in lemma)
         assert db.conflicts([-x for x in lemma]), f"lemma {lemma} is not RUP"
         db.add(lemma)
+    if "projection" in answer:
+        assert not any(not row for row in proof), "unexpected terminal RUP clause"
+        check_projection(n, rows, db.members, answer["projection"])
+        return
     if proof and not proof[-1]:
         return
     xor = answer.get("xor")

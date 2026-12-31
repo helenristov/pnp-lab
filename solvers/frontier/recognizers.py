@@ -6,7 +6,7 @@ residual formula with no unit or empty clauses, and returns one of
     None                                   not in this family (declined)
     ("SAT", {var: bool})                   a model of the component
     ("UNSAT", lemmas, extra)               RUP lemmas ending in (), or extra
-                                           carrying an XOR or spectral certificate
+                                           carrying XOR, projection or spectral evidence
 
 Lemmas are clauses that unit propagation derives from the original formula
 plus earlier lemmas, so check.py can verify them without trusting this code.
@@ -21,6 +21,7 @@ from pathlib import Path
 
 from cnf import Propagator, satisfies, variables
 from parity_one import PARITY_ONE, parity_one
+from parity_plus import PARITY_PLUS, parity_plus
 from spectral import SPECTRAL, spectral_refutation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scc"))
@@ -362,3 +363,4 @@ METHODS.update({MAJORITY: majority_vote, SPECTRAL: spectral_refutation})
 NINE_ORDER = tuple(METHODS)
 # Keep the older orders reproducible. Try the specialized test before elimination.
 METHODS[PARITY_ONE] = parity_one
+METHODS[PARITY_PLUS] = parity_plus

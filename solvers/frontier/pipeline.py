@@ -6,7 +6,7 @@
 Every stage runs in polynomial time. UNKNOWN means no recognizer accepted
 some component; nothing is claimed about that formula. SAT answers carry a
 key checked against the original rows. UNSAT answers carry RUP lemmas, with
-an optional XOR witness, or separate spectral evidence verified by check.py.
+an optional XOR or bounded projection witness, or separate spectral evidence verified by check.py.
 
 Stages, all satisfiability-preserving:
   1. Unit propagation.
@@ -20,10 +20,11 @@ Stages, all satisfiability-preserving:
 from time import perf_counter
 
 from cnf import Propagator, normalize, reduce, components, satisfies, variables
-from recognizers import LEGACY_ORDER, NINE_ORDER, METHODS, SPECTRAL, MAJORITY, PARITY_ONE
+from recognizers import LEGACY_ORDER, NINE_ORDER, METHODS, SPECTRAL, MAJORITY, PARITY_ONE, PARITY_PLUS
 
 _after_affine = NINE_ORDER.index("affine (XOR)") + 1
-DEFAULT_ORDER = NINE_ORDER[:_after_affine] + (PARITY_ONE,) + NINE_ORDER[_after_affine:]
+ONE_CLAUSE_ORDER = NINE_ORDER[:_after_affine] + (PARITY_ONE,) + NINE_ORDER[_after_affine:]
+DEFAULT_ORDER = NINE_ORDER[:_after_affine] + (PARITY_PLUS,) + NINE_ORDER[_after_affine:]
 
 
 def _simplify(n, formula, proof, fixed, stats, probing, autarky):

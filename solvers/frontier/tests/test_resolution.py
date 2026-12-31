@@ -61,7 +61,7 @@ def main():
                 continue
             assert truth in (None, "UNSAT"), (label, how, n, rows)
             check(n, rows, answer)
-            if answer.get("xor") or answer.get("spectral"):
+            if answer.get("xor") or answer.get("spectral") or answer.get("projection"):
                 global_ += 1
                 if "tree" in how:
                     assert answer["stats"]["leaves"] == 1, (label, how)
@@ -88,7 +88,7 @@ def main():
     assert rejected(to_resolution, n, rows, [(1,), ()])
 
     print(f"{converted} refutations became explicit resolution refutations that check_resolution accepted")
-    print(f"{global_} XOR or spectral certificates, all at a tree's root or from the pipeline itself, were rejected as expected")
+    print(f"{global_} XOR, projection or spectral certificates, all at a tree's root or from the pipeline itself, were rejected as expected")
     print(f"largest share of the n * L allowance used: {worst[0]:.3f} ({worst[1]})")
 
 

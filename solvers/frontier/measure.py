@@ -1,9 +1,9 @@
 """Measure how much of each formula family the frontier pipeline decides.
 
-    python solvers/frontier/measure.py [--quick] [--workers 6] [--legacy | --nine]
+    python solvers/frontier/measure.py [--quick] [--workers 6] [--legacy | --nine | --one]
 
-Writes results/runs-ten.csv and results/runs-ten-summary.md. --legacy and
---nine select the historical seven- and nine-method ledgers. Every
+Writes results/runs-multi.csv and results/runs-multi-summary.md. --legacy,
+--nine and --one select the historical seven-, nine- and ten-method ledgers. Every
 SAT and UNSAT answer is passed through check.py before it is counted.
 Baseline: the flagship certification step alone (solve_certified, Paper 06).
 """
@@ -25,7 +25,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "solvers" / "scc"))
 
-from pipeline import solve, DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER          # noqa: E402
+from pipeline import solve, DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER, ONE_CLAUSE_ORDER          # noqa: E402
 from check import check                             # noqa: E402
 import families as fam                              # noqa: E402
 from _binary_coverage import solve_certified       # noqa: E402
@@ -155,13 +155,16 @@ def main():
     version = ap.add_mutually_exclusive_group()
     version.add_argument("--legacy", action="store_true", help="regenerate the seven-method ledger")
     version.add_argument("--nine", action="store_true", help="regenerate the nine-method ledger")
+    version.add_argument("--one", action="store_true", help="use the historical one-clause rule")
     args = ap.parse_args()
     if args.legacy:
         order, suffix = LEGACY_ORDER, ""
     elif args.nine:
         order, suffix = NINE_ORDER, "-nine"
+    elif args.one:
+        order, suffix = ONE_CLAUSE_ORDER, "-ten"
     else:
-        order, suffix = DEFAULT_ORDER, "-ten"
+        order, suffix = DEFAULT_ORDER, "-multi"
     work = tasks(args.quick)
     with Pool(args.workers) as pool:
         run_one = partial(run, order=order)

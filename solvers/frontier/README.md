@@ -2,7 +2,9 @@
 
 **Experimental · December 2026 · pending independent review**
 
-**[Frontier now uses ten recognition methods](PARITY-ONE.md).** Parity plus one clause decided **160 of 160** controlled formulas, up from 84. The full benchmark contains no raw instances of this family. The direct pipeline retained all **545 of 2,855** checked decisions. [Compare all 23 families](results/ten-families.csv) · [Verify the controls and benchmark](ten-methods/)
+**[Method 10 now handles multiple clauses](PARITY-PLUS.md).** Direct Frontier certified **625 of 2,855** records across the benchmark, up from 545. All 80 new decisions came from Mixed. On the extended Mixed study it certified **120 of 180** formulas. Separate reference checks covered all 180. [Compare all 23 families](results/multi-families.csv) · [Reproduce the results](multi-clause/)
+
+**[Original one-clause release](PARITY-ONE.md).** Parity plus one clause decided **160 of 160** controlled formulas, up from 84. The full benchmark contains no raw instances of this family. The direct pipeline retained all **545 of 2,855** checked decisions. [Compare all 23 families](results/ten-families.csv) · [Verify the controls and benchmark](ten-methods/)
 
 **[Nine-method baseline](NINE-METHODS.md).** Majority voting added two SAT assignments to the 2,855-record benchmark. Direct coverage rose from 543 to **545 checked decisions** with no losses. Spectral refutation added four UNSAT decisions in a separate 90-input dense experiment. [Compare all 23 families](results/nine-families.csv) · [Download and reproduce the checks](nine-methods/)
 
@@ -242,7 +244,7 @@ them with one checkable proof format.
 | Renamable Horn | Horn after flipping some variables | Lewis 1978 |
 | LockLab binary coverage | equivalent to the complementary-pair 2-CNF | Paper 06 |
 | Affine (XOR) | every clause group is a parity constraint | Schaefer 1978 |
-| [Parity plus one clause](PARITY-ONE.md) | connected, simple, bridgeless cubic graph parity with one extra triple on its edges | Charge sum and spanning tree |
+| [Parity plus clauses](PARITY-PLUS.md) | graph parity with one clause, or recognized parity blocks with bounded projected dimension | Spanning tree or at most N² projected patterns |
 | Matched | each clause gets its own variable | Franco & Van Gelder 2003 |
 | Bounded elimination | Davis–Putnam elimination stays narrow | Davis & Putnam 1960 |
 | [Majority voting](NINE-METHODS.md#method-8--majority-voting) | SAT when the majority assignment passes | Occurrence counts and model checking |
@@ -255,7 +257,7 @@ grows past `3m + 500`, or 400,000 resolution steps have been tried.
 **Proofs.** SAT answers carry a full assignment. UNSAT answers carry clauses
 that each follow from earlier ones by unit propagation, ending in the empty
 clause, or, for XOR refutations, parity equations that add up to `0 = 1`.
-A third proof format carries exact spectral bounds. The checker reconstructs both matrices from the input. It shares the integer matrix test with the producer. The verification package also checks the spectral evidence with a separate arithmetic implementation.
+Projection certificates establish that every attainable pattern violates an added clause. The checker reconstructs these patterns independently. A separate proof format carries exact spectral bounds. The checker reconstructs both matrices from the input. It shares the integer matrix test with the producer. The verification package also checks the spectral evidence with a separate arithmetic implementation.
 
 **Historical seven-method coverage.** Formulas decided with a checked proof. "Paper 06" is the
 flagship certification step alone, without search.
@@ -301,7 +303,7 @@ It reads the archived seven-method `results/runs.csv` to compare UNSAT answers. 
 ```
 python3 solvers/frontier/scale.py
 ```
-The default measurement writes `results/runs-ten.csv` and its summary. Use `--nine` or `--legacy` to regenerate the earlier nine- or seven-method ledgers.
+The default measurement writes `results/runs-multi.csv` and its summary. Use `--one`, `--nine` or `--legacy` to reproduce the earlier one-clause, nine-method or seven-method runs.
 
 ```
 python solvers/frontier/measure.py

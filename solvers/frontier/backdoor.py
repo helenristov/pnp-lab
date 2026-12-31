@@ -18,7 +18,7 @@ from collections import Counter
 from time import perf_counter
 
 from cnf import Propagator, normalize, satisfies
-from pipeline import DEFAULT_ORDER, PARITY_ONE, SPECTRAL, solve
+from pipeline import DEFAULT_ORDER, PARITY_ONE, PARITY_PLUS, SPECTRAL, solve
 
 CLASSES = ("2-CNF", "Horn", "dual Horn")
 
@@ -359,20 +359,20 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
     if rule not in ("frequency", "shortest"):
         raise ValueError("rule must be 'frequency' or 'shortest'")
     clauses = normalize(n, rows)
-    # Spectral evidence is global. A parity-plus-one XOR proof also cannot
+    # Spectral evidence is global. A parity or projection proof also cannot
     # be weakened under assumptions. Keep the prior child order so that
     # a parity-only answer never displaces an available RUP refutation.
     if "order" in options:
         options["order"] = tuple(options["order"])
     child_options = dict(options, order=tuple(
-        name for name in options.get("order", DEFAULT_ORDER) if name not in (SPECTRAL, PARITY_ONE)))
+        name for name in options.get("order", DEFAULT_ORDER) if name not in (SPECTRAL, PARITY_ONE, PARITY_PLUS)))
     order = list(branch_order) if branch_order is not None else None
     pick = _pick if rule == "frequency" else _pick_shortest
     stats = dict(leaves=0, nodes=0, depth=0, leaf_methods=Counter())
     if rule == "shortest" and order is None:
         stats.update(_shortest_bound(n, clauses))
     key_found = None
-    root_xor = root_spectral = None
+    root_xor = root_spectral = root_projection = None
     start = perf_counter()
     sys.setrecursionlimit(max(1000, 4 * n + 100))
 
@@ -382,7 +382,7 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
     def node(path):
         """Return a list of lemmas whose last is the clause -path, or None if a
         SAT leaf lies below (when not building a refutation)."""
-        nonlocal key_found, root_xor, root_spectral
+        nonlocal key_found, root_xor, root_spectral, root_projection
         stats["nodes"] += 1
         if max_seconds is not None and perf_counter() - start > max_seconds:
             stats["timed_out"] = True
@@ -395,9 +395,10 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
         # A parity (XOR) certificate cannot be weakened by a branch, but at the
         # root no weakening is needed.
         root_parity = status == "UNSAT" and not path and answer.get("xor")
+        projected = status == "UNSAT" and not path and answer.get("projection")
         global_refutation = status == "UNSAT" and not path and answer.get("spectral")
         if (status == "SAT" or (status == "UNSAT" and proof and not proof[-1])
-                or root_parity or global_refutation):
+                or root_parity or projected or global_refutation):
             stats["leaves"] += 1
             stats["leaf_methods"][answer.get("method") or "+".join(sorted(set(answer.get("methods") or []))) or "simplification"] += 1
             if max_leaves is not None and stats["leaves"] > max_leaves:
@@ -411,6 +412,9 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
             if global_refutation:
                 root_spectral = answer["spectral"]
                 return []
+            if projected:
+                root_projection = projected
+                return list(proof)
             if root_parity:
                 root_xor = answer["xor"]
                 return list(proof)
@@ -445,6 +449,8 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
         capped = max_leaves is not None and stats["leaves"] > max_leaves
         return dict(status="UNKNOWN", stats=stats, capped=capped or bool(stats.get("timed_out")))
     out = dict(status="UNSAT", proof=[list(c) for c in proof], stats=stats)
+    if root_projection is not None:
+        out["projection"] = root_projection
     if root_xor is not None:
         out["xor"] = root_xor
     if root_spectral is not None:
