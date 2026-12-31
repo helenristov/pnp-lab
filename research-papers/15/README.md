@@ -13,18 +13,22 @@ Paper 15 proposes two bounds for the standard clause encoding of random simple 4
 | Proposed result | Conditions and conclusion |
 |---|---|
 | **Theorem 1 · Unrestricted PR⁻** | Every refutation requires at least $2^{\beta n}$ clause additions for a constant $\beta>0$. There is no limit on clause width, witness size or the number of wide additions. |
-| **Theorem 2 · Growing exceptions** | For $w=o(n)$ and $\ln(K+2)=o(n)$, at most $K$ distinct non-RUP clauses wider than $w$ are allowed. The lower bound then has the stronger form $2^{cn-o(n)}$ with the same $c$ as in Paper 13. |
+| **Theorem 2 · Growing exceptions** | For $w=o(n)$ and $\ln(K+2)=o(n)$, at most $K$ distinct non-RUP clauses wider than $w$ are allowed. The lower bound then has the stronger form $2^{cn-o(n)}$ with Podgorski's constant $c$, also used in Paper 13. |
 
 Both results also cover proofs that delete derived clauses. All original clauses must stay active and all variables must come from the input. The results concern proof length and leave P versus NP unresolved.
 
 **What changed since Paper 14?** Paper 14 counted each wide exception separately. Theorem 2 counts a clause only once if it is ever added above the width limit without a reverse unit propagation (RUP) justification. For example, $w=\lceil n^{0.9}\rceil$ and $K=\lfloor 2^{\sqrt n}\rfloor$ qualify. RUP additions are unrestricted. Repeated additions still count toward total proof length.
 
+## Prior work
+
+Podgorski's preprint ([Zenodo 10.5281/zenodo.24883939](https://doi.org/10.5281/zenodo.24883939), 8 December 2026) proves the first exponential lower bound for SPR⁻, on the same random family. It also covers PR steps whose witnesses set few variables outside the clause, and it lists PR refutations of large discrepancy as an open problem. Theorem 1 addresses that problem. The random family, the constants, the expansion and width lemmas and the flip-detection idea come from that preprint. Section 19 of the paper lists each use. A search of public sources on 30 December 2026 found no other lower bound for PR steps of large discrepancy.
+
 ## Reading guide
 
 - [Manuscript source](LockLab-15.tex) · [Audit source](LockLab-15-Audit.tex) · [Verification runner](Verify.py) · [Checks and recorded outputs](checks/) · [SHA-256 manifest](SHA256SUMS)
 - Sections 3–9 develop the lemmas shared by the two arguments. Sections 10–11 give the width argument. Sections 12–16 give the length argument and the growing-exception theorem.
-- Section 17 compares proof systems using external results. Section 19 identifies sources and open questions about priority. Neither main proof depends on those comparisons.
-- The eight-page internal audit examines both arguments and documents the repaired assumption in Lemmas 16 and 22. Independent review and assessment of originality remain outstanding.
+- Section 17 compares proof systems using external results. Section 19 credits prior work and records the priority check. Neither main proof depends on those comparisons.
+- The eight-page internal audit examines both arguments and documents the repaired assumption in Lemmas 16 and 22. Independent review remains outstanding, and the priority check covers public sources only.
 
 ## Try the four-equation example
 
@@ -73,4 +77,4 @@ The documents require no external figures, bibliography database or shell escape
 
 ## Evidence and limits
 
-The adversarial audit is an internal, AI-assisted mathematical review with finite stress checks. No external peer review, formal proof or priority certification is claimed. The proof system retains every original input and uses no fresh variables. A bound on proof length does not settle the complexity of deciding SAT. The comparisons with input deletion rely on a December 2026 preprint. Its separately cited manuscript on XOR and an earlier preprint attributed in Paper 12 could not be independently checked for overlap. See the [earlier working papers at the revision used for the audit](https://github.com/helenristov/pnp-lab/tree/6d4c19e9cc6da298c3203a01183f0154e3cc744b/research-papers).
+The adversarial audit is an internal, AI-assisted mathematical review with finite stress checks. No external peer review, formal proof or priority certification is claimed. The proof system retains every original input and uses no fresh variables. A bound on proof length does not settle the complexity of deciding SAT. The comparisons with input deletion rely on Chi's December 2026 preprint. Its reference 9, Chi's own manuscript on XOR formulas, is unpublished and could not be checked. See the [earlier working papers at the revision used for the audit](https://github.com/helenristov/pnp-lab/tree/6d4c19e9cc6da298c3203a01183f0154e3cc744b/research-papers).

@@ -417,7 +417,7 @@ A fifth question continues to motivate the research.
 
 A solver can show that a parity system has no solution by pointing to equations that add up to $0=1$. [Paper 15’s four-equation example](research-papers/15/checks/xor_example.py) checks this certificate against the original clauses. How long is the proof if the solver must write a refutation using **propagation redundancy without new variables (PR⁻)**?
 
-[Paper 15](research-papers/15/) proposes that with probability tending to one on random simple 4-regular 3-XOR systems, **every such refutation requires $2^{\Omega(n)}$ clause additions**. There is no limit on clause width or witness size. The proposed bound extends to proofs that delete derived clauses while retaining all original clauses and using only the input variables.
+[Paper 15](research-papers/15/) proposes that with probability tending to one on random simple 4-regular 3-XOR systems, **every such refutation requires $2^{\Omega(n)}$ clause additions**. There is no limit on clause width or witness size. The proposed bound extends to proofs that delete derived clauses while retaining all original clauses and using only the input variables. It builds on Podgorski's preprint ([Zenodo 10.5281/zenodo.24883939](https://doi.org/10.5281/zenodo.24883939)), which proved the first such bound for the subsystem SPR⁻ on the same family and left PR steps of large discrepancy open.
 
 Width counts the literals in a clause. The earlier papers limit the width of additions that cannot be justified by reverse unit propagation (RUP). RUP additions can always have any width.
 

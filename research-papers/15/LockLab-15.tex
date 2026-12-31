@@ -62,7 +62,7 @@
 {\noindent\LARGE\bfseries\color{navy}Exponential lower bounds for propagation redundancy without new variables on random 3-XOR\par}
 \medskip
 \noindent Helena Ristov \hfill 30 December 2026\\
-{\small\color{slate}Working paper pending independent review. Priority assessment pending.}
+{\small\color{slate}Working paper pending independent review. Prior work is credited in Section~\ref{references}.}
 
 \heading{Abstract} Can wide clauses make propagation-redundancy refutations short? We give two arguments for an exponential lower bound on a random regular family. One proves that exponentially many distinct wide clauses must be added, counting both propagation redundancy and reverse unit propagation. The other preserves a larger exponent when the distinct wide additions that fail reverse unit propagation are subexponential in number. Both arguments choose one locally consistent partial assignment for each putative short proof. All input clauses remain active.
 
@@ -79,13 +79,15 @@ Let $w=w(n)\ge1$ and $K=K(n)\ge0$ be deterministic integers with $w=o(n)$ and $\
 \]
 where $\rho$ is given in Section~\ref{setup}. RUP additions are unrestricted.
 \end{theorem}
-\noindent The exponents are asymptotic. Neither constant supplies a useful finite benchmark threshold. All logarithms written $\ln$ are natural.
+\noindent The exponents are asymptotic. The random family and the constant $c$ are Podgorski's \cite[Theorem 1.1]{P}. Neither constant supplies a useful finite benchmark threshold. All logarithms written $\ln$ are natural.
 
 \page{Why width and length give different information}\label{context}
 \smallcap{A short certificate in a different language}
 \noindent The rows form a system $Ax=d$. If it is inconsistent, elimination produces a vector $y\in\mathbb F_2^m$ with $y^\mathsf TA=0$ and $y^\mathsf Td=1$. Its $m$ bits identify a set of rows summing to $0=1$. Checking the selected rows takes linear time in the number of incidences. Thus this family separates the cost of writing a refutation in the proof system studied here from the cost of giving a parity certificate.
 
 \heading{Background} Buss and Thapen \cite{BT} study proof systems without fresh variables and identify random 3-XOR as a candidate family in their discussion of subset propagation redundancy. A subset propagation-redundancy witness is required to have precisely the variables of the clause as its domain. PR allows a general partial assignment. Hence a lower bound for $\PRm$ also holds for $\SPRm$. The reverse implication would need an additional argument.
+
+Podgorski \cite{P} proved the first exponential lower bound for $\SPRm$, on this random family and for every keep-$F$ $\mathrm{DSPR}^-$ refutation. An SPR witness only flips variables of its clause, and a row meeting the flip set oddly detects the flip \cite[Theorem 3.2 and Corollary 3.3]{P}. Through the simulation of PR by SPR in \cite[Theorem 3.10]{BT}, the bound extends to PR witnesses that set at most $\delta$ variables outside the clause, at a cost of $2^{\delta}$ \cite[Corollary 5.1(c)]{P}. He lists PR refutations of discrepancy $\Omega(n)$ as open and shows why detection alone does not reach them \cite[Remark 3.4(3) and Section 5]{P}. Theorem~\ref{main} addresses that case.
 
 Paper 12 \cite{LL} developed a narrow-width argument. Paper 13 \cite{prev} bounded the region affected by a witness linearly in the width of its target. Paper 14 \cite{P14} allowed arbitrary-width exceptions under $5^k(w+k+2)=o(n)$, with $k$ counting occurrences. Theorem~\ref{growth} allows far more exceptions and counts distinct clauses. It includes, for example, $w=\lceil n^{0.9}\rceil$ with $K=\floor{2^{\sqrt n}}$.
 
@@ -113,7 +115,7 @@ A keep-$F$ $\DPRm$ proof uses only input variables. It adds clauses by either ru
  \kappa_q=(4\e/3)(\e/q)^q q^3,\quad \rho=(2\kappa_{1.6})^{-5/2},
  \quad \lambda=(2\kappa_{1.9})^{-10}.
 \]
-Put $r=\floor{\rho n}$, $r_*=\floor{\lambda n}$ and $b=10^{-6}$. We work for $r\ge10$. Call $\pi$ locally consistent if it violates no sum of at most $r$ rows supported on its domain. This only refers to the original equations. All choices of auxiliary assignments may depend on the proof under examination.
+The constants $\kappa_{1.6}$ and $\rho$ are those of \cite[Section 1]{P}. Put $r=\floor{\rho n}$, $r_*=\floor{\lambda n}$ and $b=10^{-6}$. We work for $r\ge10$. Call $\pi$ locally consistent if it violates no sum of at most $r$ rows supported on its domain. This only refers to the original equations. All choices of auxiliary assignments may depend on the proof under examination.
 \page{The incidence graph on small sets}\label{small}
 Use the following conditions on the sampled graph.
 \begin{align*}
@@ -140,7 +142,7 @@ E0(10), E1 and E* hold together with probability $1-o(1)$.
 \begin{proof}
 Some $j$ rows use at most $u$ positions with probability at most
 $\binom mj\binom nu(4u)_{3j}/(4n)_{3j}\le\binom mj\binom nu(u/n)^{3j}$.
-For E0 take $u=2j-1$, giving $O(n^{-1})$ at each fixed $1\le j\le10$. Since $|\partial J|\ge2|V(J)|-3j$ by counting incidences, E1 failure requires $|V(J)|<1.6j$. Use $u=\floor{qj}$ for $q=1.6,1.9$ respectively. The binomial estimate $(\e n/u)^u$ increases up to $n$, so replacing $u$ by $qj$ gives $[\kappa_q(j/n)^{2-q}]^j$. Up to the respective cutoffs the base is at most $1/2$, and up to $\sqrt n$ it is uniformly $o(1)$. Summing the two geometric bounds and using Lemma~\ref{simple} proves the claim.
+For E0 take $u=2j-1$, giving $O(n^{-1})$ at each fixed $1\le j\le10$. Since $|\partial J|\ge2|V(J)|-3j$ by counting incidences, E1 failure requires $|V(J)|<1.6j$. Use $u=\floor{qj}$ for $q=1.6,1.9$ respectively. The binomial estimate $(\e n/u)^u$ increases up to $n$, so replacing $u$ by $qj$ gives $[\kappa_q(j/n)^{2-q}]^j$. Up to the respective cutoffs the base is at most $1/2$, and up to $\sqrt n$ it is uniformly $o(1)$. Summing the two geometric bounds and using Lemma~\ref{simple} proves the claim. The E1 estimate is \cite[Lemma 4.2]{P}.
 \end{proof}
 
 \page{Large cuts, binary detection and the common event}\label{event}
@@ -172,7 +174,7 @@ If $s$ variables meet every row evenly, the $4s$ sockets touch exactly $2s$ rows
  \binom ns\binom{4n/3}{2s}\left(\frac{6s}{4n}\right)^{4s}
  \le \left[\frac{9\e^3}{4}\frac{s}{n}\right]^s .
 \]
-The base is below one uniformly through $s=\floor{n/100}$ and $o(1)$ up to $\sqrt n$. Sum and condition as before. For each matrix at most $2^n$ of the $2^m$ right-hand sides are satisfiable. The failure probability from this last test is at most $2^{-n/3}$.
+The base is below one uniformly through $s=\floor{n/100}$ and $o(1)$ up to $\sqrt n$. Sum and condition as before. For each matrix at most $2^n$ of the $2^m$ right-hand sides are satisfiable. The failure probability from this last test is at most $2^{-n/3}$. Both estimates follow \cite[Lemma 4.1 and the proof of Theorem 1.1]{P}, which shows full column rank.
 \end{proof}
 \noindent Work on the intersection of Lemmas~\ref{ss}--\ref{detect}. It holds with probability $1-o(1)$ and does not depend on the proof. We have $10\le r\le m/2$ for all sufficiently large $n$.
 
@@ -215,14 +217,14 @@ Discard satisfied lines and retain a subclause of each surviving residual. If th
 If $\Gamma\upto E$, the representatives derive a subclause of $E$ within $n-|E|$ resolutions. If representatives have width at most $d$, there is also a derivation with new widths at most $d+|E|$.
 \end{lemma}
 \begin{proof}
-Replay the unit trace on the representatives. A subsuming reason either forces the same literal or already conflicts. Resolve the final conflict backwards against the reasons of propagated variables still present, in reverse order. Each pivot disappears permanently, and the remaining literals are false on the same trail, so no tautology occurs. Only assumptions remain at the end. For the width claim, restrict the representatives by $\alpha_E$. The conflict gives a unit-resolution refutation of width at most $d$ by resolving false literals against earlier units. Lift by Lemma~\ref{lift}.
+Replay the unit trace on the representatives. A subsuming reason either forces the same literal or already conflicts. Resolve the final conflict backwards against the reasons of propagated variables still present, in reverse order. Each pivot disappears permanently, and the remaining literals are false on the same trail, so no tautology occurs. Only assumptions remain at the end. For the width claim, restrict the representatives by $\alpha_E$. The conflict gives a unit-resolution refutation of width at most $d$ by resolving false literals against earlier units. Lift by Lemma~\ref{lift}. The length claim is \cite[Lemma 2.1(b),(c)]{P}.
 \end{proof}
 
 \begin{lemma}[Width after restriction]\label{localwidth}
 For locally consistent $\pi$, $W(F\cup U_\pi)\ge W(F|_\pi)>r/10-|\pi|$.
 \end{lemma}
 \begin{proof}
-The first inequality is restriction. In a proof of $F|_\pi$ measure each clause by the minimum number of restricted rows implying it. The whole system is inconsistent. Inputs have measure at most one and resolution is subadditive by union. The empty clause has measure greater than $r$, since elimination on an inconsistent subsystem of at most $r$ rows would give a sum violated by $\pi$. The first line above $r/2$ has measure at most $r$. For a minimizing set $J$ each boundary variable outside $\dom\pi$ must occur in the line. Otherwise remove its unique row. By minimality a countermodel exists and can be adjusted at that variable to satisfy the row without changing the line. E1 gives the bound.
+The first inequality is restriction. In a proof of $F|_\pi$ measure each clause by the minimum number of restricted rows implying it. The whole system is inconsistent. Inputs have measure at most one and resolution is subadditive by union. The empty clause has measure greater than $r$, since elimination on an inconsistent subsystem of at most $r$ rows would give a sum violated by $\pi$. The first line above $r/2$ has measure at most $r$. For a minimizing set $J$ each boundary variable outside $\dom\pi$ must occur in the line. Otherwise remove its unique row. By minimality a countermodel exists and can be adjusted at that variable to satisfy the row without changing the line. E1 gives the bound. This is the argument of \cite[Lemma 4.3]{P}, after \cite[Section 5]{BSW}, applied to the restricted system.
 \end{proof}
 
 \page{Turning a PR step into resolution lines}\label{trees}
@@ -246,7 +248,7 @@ The target at a node is $C\vee\neg z$. A first-side violation supplies an input 
 If $\tau$ leaves $u$ variables unset there is a tree of depth $u$. If $v=|\dom\tau\setminus X|$ and $\D(|X|+v)$ holds, there is one of depth at most $v+2$.
 \end{lemma}
 \begin{proof}
-In the first case query every unset variable. The witness side is total and falsifies an input since $F$ is unsatisfiable. In the second query all of $\dom\tau\setminus X$. The positions where $\alpha_C$ together with these answers differs from $\tau$ include a position of $X$ since $\tau$ satisfies $C$. This nonempty set has size at most $|X|+v$. Some row meets it oddly. Query that row's at most two remaining positions. Both sides use the same new answers and have opposite parity on the row. One violates its equation and hence a forbidden input.
+In the first case query every unset variable. The witness side is total and falsifies an input since $F$ is unsatisfiable. In the second query all of $\dom\tau\setminus X$. The positions where $\alpha_C$ together with these answers differs from $\tau$ include a position of $X$ since $\tau$ satisfies $C$. This nonempty set has size at most $|X|+v$. Some row meets it oddly. Query that row's at most two remaining positions. Both sides use the same new answers and have opposite parity on the row. One violates its equation and hence a forbidden input. This detection step adapts \cite[Corollary 3.3]{P} from flipped to overwritten positions.
 \end{proof}
 
 \page{From partly assigned rows to short trees}\label{components}
@@ -317,7 +319,7 @@ Take $a=10^{-28}$ and $t=\floor{an}$. Then $h/n\to11a$, and $r/n\to\rho>10^{-5}$
 \noindent The count is over both rules. It does not by itself yield a lower bound on the number of non-RUP additions.
 
 \page{Second proof. A length budget}\label{size}
-This proof allows the RUP portion of the derivation to use arbitrarily many wide clauses. We include a size--width argument \cite{BSW} to specify the leading constant.
+This proof allows the RUP portion of the derivation to use arbitrarily many wide clauses. We include the size--width argument of \cite{BSW}, with the explicit constant of \cite[Lemma 2.3]{P}, to specify the leading constant.
 
 \begin{lemma}[Resolution length]\label{sw}
 For an unsatisfiable $G$ of input width at most three on at most $n$ variables, if $W=W(G)\ge8$, then $\ln\Res(G)\ge(W-4)^2/(8n)$.
@@ -454,7 +456,7 @@ Under the usual CNF refutation conventions, $\PRm$ cannot polynomially simulate 
 \begin{proof}
 Choose an instance satisfying Theorem~\ref{main} at each sufficiently large admissible size. Fleming et al.\ \cite[Theorem 1.3 and Section 4]{cp} give Cutting Planes refutations of size $|F|^{O(\log m)}$ for this encoding. Here $|F|\le4m$, giving $2^{O((\log n)^2)}$. On unsatisfiable CNFs the line bound can be converted to an encoded size bound with polynomial overhead \cite[Section 2]{cp}. Frege polynomially simulates Cutting Planes \cite{goerdt}. Extended Frege contains Frege and is polynomially equivalent to extended resolution on CNF refutations \cite[Fact 7]{er}. Thus each system has subexponential size on the chosen instances. Any polynomial overhead still gives $2^{o(n)}$, contradicting Theorem~\ref{main}.
 \end{proof}
-\noindent These implications concern the simulation questions posed in \cite[Sections 4 and 6]{BT}. They yield no lower bound against Frege or extended resolution themselves. The comparison with Chi uses a preprint and does not enter either main proof.
+\noindent Podgorski proved the corresponding statement for $\SPRm$ from the same two upper bounds \cite[Corollary 5.1]{P}. These implications concern the simulation questions posed in \cite[Sections 4 and 6]{BT}. They yield no lower bound against Frege or extended resolution themselves. The comparison with Chi uses a preprint and does not enter either main proof.
 
 \page{A worked example and limits}\label{limits}
 \smallcap{A contradiction in four row indices}
@@ -475,17 +477,20 @@ The package script \texttt{xor\_example.py} checks these 16 clauses, rejects eac
 \heading{Review status} Both proofs share the graph, forcing and resolution lemmas. A defect in a shared lemma could affect both. The accompanying audit and finite checks are internal and AI-assisted. No independent peer review or formal verification is claimed.
 
 \page{Attribution and references}\label{references}
-\heading{Attribution} Papers 12--14 \cite{LL,prev,P14} are working manuscripts. Paper 12 attributes the family and earlier subset-propagation work to N. Podgorski. The cited Zenodo item could not be independently checked for this draft. We use no theorem from that item as a premise.
+\heading{Attribution} This paper builds on Podgorski's preprint \cite{P}. From it we take the random family, here conditioned on simplicity as in \cite[Remark 5.2]{P}; the constants $\kappa_{1.6}$, $\rho$ and $c$; the expansion estimate E1 \cite[Lemma 4.2]{P}; the width bound behind Lemma~\ref{localwidth} \cite[Lemma 4.3]{P}; the length part of Lemma~\ref{prop} \cite[Lemma 2.1]{P}; the size--width constant \cite[Lemma 2.3]{P}; the keep-$F$ setting; and the idea that a row meeting the changed positions oddly closes a branch \cite[Corollary 3.3]{P}. His Theorem 1.1 is the $\SPRm$ case, with the constant of Theorem~\ref{growth}. His Corollary 5.1 reaches discrepancy about $cn$ and gives the $\SPRm$ form of Corollary~\ref{simulation}. Theorem~\ref{main} addresses his open problem on discrepancy $\Omega(n)$ \cite[Section 5]{P}. Papers 12--14 \cite{LL,prev,P14} develop the closing-tree method used here.
 
-Chi \cite[reference 9]{chi} lists a separate 2026 manuscript on substitution redundancy, XOR formulas and input deletion. The note after Corollary E.4 attributes its binary upper bound to Theorem 4.1 of that manuscript. Its text was unavailable for comparison. In particular the priority of the input-deletion comparison and any overlap in lower bounds or methods remain to be checked. No first-result claim is made.
+Chi \cite{chi} proves upper bounds with input deletion, no lower bound without new variables, and does not cite \cite{P}. Its reference 9, credited after Corollary E.4, is Chi's own unpublished manuscript on XOR formulas, which we could not read. Corollary~\ref{deletion} bears on Podgorski's open problem about deleting input clauses.
 
-\begin{thebibliography}{9}\small
+\heading{Priority check} A search of public sources on 30 December 2026 found lower bounds without new variables only for weaker systems, such as $\mathrm{RAT}^-$ \cite[Theorem 5.4]{BT} and the set-blocked systems cited in \cite[Section 1]{P}, and none for PR steps of large discrepancy. It does not replace expert review, and no first-result claim is made.
+
+\begin{thebibliography}{10}\small
 \bibitem{BT} S. Buss and N. Thapen. \href{https://lmcs.episciences.org/7400}{DRAT and propagation redundancy proofs without new variables}. Logical Methods in Computer Science 17(2), article 12 (2021).
 \bibitem{BSW} E. Ben-Sasson and A. Wigderson. \href{https://doi.org/10.1145/375827.375835}{Short proofs are narrow---resolution made simple}. Journal of the ACM 48, 149--169 (2001).
 \bibitem{chi} S. Chi. \href{https://arxiv.org/abs/2612.13640}{Polynomial equivalence of DRAT and deletion substitution redundancy without new variables}. Preprint, arXiv:2612.13640 (2026), Corollary E.4.
 \bibitem{cp} N. Fleming, M. G\"o\"os, R. Impagliazzo, T. Pitassi, R. Robere, L.-Y. Tan and A. Wigderson. \href{https://doi.org/10.4086/toc.2026.v022a002}{On the power and limitations of branch and cut}. Theory of Computing 22(2), 1--38 (2026).
 \bibitem{goerdt} A. Goerdt. \href{https://doi.org/10.1007/3-540-54487-9_59}{Cutting plane versus Frege proof systems}. Computer Science Logic, LNCS 533, 174--194.
 \bibitem{er} M. Lauria. \href{https://www.massimolauria.net/courses/2015.ProofComplexity/lecture10.pdf}{Extended Frege and interpolation}. Proof complexity lecture notes, Lecture 10, Fact 7 (2015, revised 2017).
+\bibitem{P} N. Podgorski. \href{https://doi.org/10.5281/zenodo.24883939}{Exponential lower bounds for subset propagation redundancy without new variables}. Preprint v1.0, Zenodo (8 December 2026).
 \bibitem{LL} H. Ristov. \href{https://github.com/helenristov/pnp-lab/tree/6d4c19e9cc6da298c3203a01183f0154e3cc744b/research-papers/12}{Toward lower bounds for propagation redundancy without new variables}. LockLab working paper 12 (2026).
 \bibitem{prev} H. Ristov. \href{https://github.com/helenristov/pnp-lab/tree/6d4c19e9cc6da298c3203a01183f0154e3cc744b/research-papers/13}{Linear localization for propagation redundancy without new variables}. LockLab working paper 13 (2026).
 \bibitem{P14} H. Ristov. \href{https://github.com/helenristov/pnp-lab/tree/6d4c19e9cc6da298c3203a01183f0154e3cc744b/research-papers/14}{Robust exponential lower bounds for propagation redundancy with exceptional wide inferences}. LockLab working paper 14 (2026).
