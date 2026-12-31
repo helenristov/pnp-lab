@@ -2,7 +2,9 @@
 
 **Experimental · December 2026 · pending independent review**
 
-**[Mixed search depth · 200 of 220 certified](mixed-depth/)** · 105 SAT and 95 UNSAT. The [bounded backdoor](bounded_mixed.py) certified all 200 admitted inputs and declined all 20 at 144 variables before branching. Its logarithmic depth guarantee requires a recognized graph within the size limit. [Report](mixed-depth/LockLab-Mixed-Depth.pdf) · [Results by size](mixed-depth/by-size.csv) · [Verification ZIP](mixed-depth/LockLab-Mixed-Depth-Checks.zip)
+**[Mixed · 220/220 certified](mixed-144/)** · 114 SAT and 106 UNSAT. The [released bounded backdoor](bounded_mixed.py) certified 200 inputs through 132 variables. A separate trial with twice the leaf budget certified all 20 at 144 variables. The guarantee covers admitted graphs. A polynomial-time decision guarantee for [every permitted Mixed formula](../../README.md#mixed-scope) would imply **P = NP**.
+
+[144-variable report](mixed-144/LockLab-Mixed-144.pdf) · [Combined results](mixed-144/combined-220.csv) · [Verification ZIP](mixed-144/LockLab-Mixed-144-Checks.zip) · [Original depth study](mixed-depth/)
 
 **[Earlier Mixed study · 180/180 certified](bounded-mixed/)** · Direct method 10 certified 120 inputs. The bounded backdoor supplied the remaining 19 SAT assignments and 41 UNSAT refutations. The depth study rechecked these inputs and added 40 larger ones.
 

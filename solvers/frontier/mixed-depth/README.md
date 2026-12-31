@@ -4,7 +4,9 @@
 
 [Report (PDF)](LockLab-Mixed-Depth.pdf) · [Full verification package (ZIP)](LockLab-Mixed-Depth-Checks.zip) · [Results by size](by-size.csv) · [All 220 records](LockLab-Mixed-Depth.csv) · [Checksums](SHA256SUMS)
 
-**Frontier’s bounded backdoor certified 200 of 220 formulas.** The 105 SAT assignments and 95 UNSAT refutations cover every input tested through 132 variables. All 20 inputs at 144 variables returned `UNKNOWN` before search. Those rows have no measured depth.
+> **[Follow-up · 220/220 certified](../mixed-144/)**. A separate trial with twice the leaf budget resolved the 20 cases that the released procedure declined. It added 9 SAT assignments and 11 UNSAT refutations. The table and chart below preserve the original run.
+
+**Frontier’s released bounded backdoor certified 200 of 220 formulas.** The 105 SAT assignments and 95 UNSAT refutations cover every input tested through 132 variables. All 20 inputs at 144 variables returned `UNKNOWN` before search in this run. Those rows have no measured depth.
 
 ![Median search depth rose from 6 to 25 and maximum depth from 7 to 28 over the 24–132-variable batches. At 144 variables the solver did not search.](depth-chart.png)
 

@@ -15,7 +15,7 @@ What started as an interactive experiment with Boolean locks grew into a researc
 | **100%** | **5,403** | **44.6×** |
 | Adaptive Frontier certified all 2,855 records across 23 families, including retries | Every answer returned by the two flagships checked out | 625 direct certifications, up from 14 |
 
-> **[Frontier certified 200 of 220 Mixed formulas](#flagship-guarantees)** with 105 checked SAT assignments and 95 verified UNSAT refutations. The bounded backdoor declined 20 inputs before search. Its logarithmic depth guarantee applies only to formulas that pass its size and structure checks.
+> **[Mixed study · 220/220 formulas certified](#flagship-guarantees)** with 114 verified SAT assignments and 106 verified UNSAT refutations. Frontier’s released backdoor covered 200 inputs. An experimental budget covered the final 20 at 144 variables.
 
 > **[Paper 15 · An exponential lower bound for unrestricted PR⁻](research-papers/15/)**<br>
 > *Working paper pending independent review*
@@ -113,10 +113,12 @@ Experiments with individual mathematical techniques led to three principal resea
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> 4. Establishing polynomial-time guarantees
 
-> **[Mixed search depth · 200 of 220 certified](#parity-plus-clauses)** — **105 SAT** and **95 UNSAT**<br>
-> Frontier’s bounded backdoor certified all 200 inputs at 24–132 variables. All 20 at 144 variables exceeded the size limit and returned `UNKNOWN` before branching. **The logarithmic depth guarantee applies only to admitted inputs.** A polynomial-time guarantee for the full Mixed family remains open.
+> **[Mixed study · 220/220 certified](#parity-plus-clauses)** · **114 SAT** and **106 UNSAT**<br>
+> The released bounded backdoor certified 200 formulas through 132 variables. At 144 variables, a separate trial doubled the leaf budget and certified the remaining 20, adding **9 SAT** and **11 UNSAT**.
 >
-> [Report (PDF)](solvers/frontier/mixed-depth/LockLab-Mixed-Depth.pdf) · [Results by size](solvers/frontier/mixed-depth/by-size.csv) · [All 220 results](solvers/frontier/mixed-depth/LockLab-Mixed-Depth.csv) · [Verification package (ZIP)](solvers/frontier/mixed-depth/LockLab-Mixed-Depth-Checks.zip)
+> **[Why the guarantee is limited](#mixed-scope)** · The extra clauses can express arbitrary 3-SAT constraints on independent graph variables. A deterministic polynomial-time solver for **every permitted Mixed formula** at unbounded sizes would therefore imply **P = NP**. The 220 results establish coverage of this sample.
+>
+> [144-variable report (PDF)](solvers/frontier/mixed-144/LockLab-Mixed-144.pdf) · [All 220 results](solvers/frontier/mixed-144/combined-220.csv) · [Verification package (ZIP)](solvers/frontier/mixed-144/LockLab-Mixed-144-Checks.zip) · [Reproduce both studies](solvers/frontier/mixed-144/#reproduce-the-checks)
 
 **Direct Frontier certified 625 of 2,855 records (21.89%).** All 545 earlier decisions were preserved. The [archived adaptive certificates](#adaptive-results) cover the other 2,230 records, bringing verified coverage to **100% across 23 families**.
 
@@ -133,7 +135,7 @@ Experiments with individual mathematical techniques led to three principal resea
 | Affine / XOR systems | Gaussian elimination | ✅ | ✅ | Recognized parity systems |
 | **[Graph parity plus one clause](#parity-plus-one)** | Charge sum and spanning tree | ✅ | ✅ | Connected, simple, bridgeless cubic graph and one extra triple on distinct edges |
 | **[Parity plus multiple clauses](#parity-plus-clauses)** | Check projected parity patterns | ✅ | ✅ | Recognized blocks with rank $r \leq \lfloor 2\log_2 N\rfloor$ |
-| **[Graph parity with bounded dimension](solvers/frontier/mixed-depth/#depth-guarantee)** | Fixed backdoor and unit propagation | ✅ | ✅ | Recognized cubic graph with extra triples and $d \leq \lfloor 3\log_2 N\rfloor$ non-tree edges |
+| **[Graph parity with bounded dimension](solvers/frontier/mixed-144/#polynomial-guarantee)** | Fixed backdoor and unit propagation | ✅ | ✅ | Recognized cubic graphs with $2^d \leq N^3$ in the release or $2^d \leq 2N^3$ in the trial |
 | Formulas with a covering clause–variable matching | Bipartite matching | ✅ | — | Every clause matched |
 | Formulas admitting bounded elimination | Davis–Putnam elimination | ✅ | ✅ | Within the stated limits |
 | **[3-SAT with logarithmic deletion backdoors](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors)** | Find the set and try its assignments | ✅ | ✅ | **2-CNF, Horn or dual Horn** |
@@ -141,7 +143,7 @@ Experiments with individual mathematical techniques led to three principal resea
 | [3-SAT passing the spectral test](solvers/frontier/NINE-METHODS.md#method-9--spectral-refutation) | Exact spectral bounds | — | ✅ | Strict certificate inequality |
 | Sparse random 3-SAT | Structural recognition | ◐ | ◐ | Recognized cases |
 | Hidden algebraic structure | Algebraic recognition | ◐ | ◐ | Recognized cases |
-| [Full Mixed family](#parity-plus-clauses) | Projection or bounded backdoors | ◐ | ◐ | No family-wide polynomial bound established |
+| [Unrestricted Mixed family](#mixed-scope) | Projection or bounded backdoors | ◐ | ◐ | Only recognized cases. A polynomial guarantee for all inputs would imply **P = NP** |
 | [Random 3-SAT near ratio 4.26](solvers/frontier/ratio-4.26/) | Fixed deletion sets | ❓ | ❓ | Typically over $n/12$ deletions |
 | [Signed projective triples](solvers/frontier/backdoor-growth/#projective-triples) | Deletion to 2-CNF | ❓ | ❓ | Exactly $(n-1)/2$ deletions |
 | Pigeonhole formulas with too many pigeons | Branching and refutation | — | ❓ | No polynomial bound shown |
@@ -152,28 +154,47 @@ Experiments with individual mathematical techniques led to three principal resea
 <a name="parity-plus-clauses"></a>
 
 <details>
-<summary><strong>Mixed · Why the solver stopped at 144 variables</strong></summary>
+<summary><strong>Mixed · How Frontier certified 220/220 formulas and where the guarantee ends</strong></summary>
 
-A Mixed formula combines graph parity equations with extra three-literal clauses. The [depth study](solvers/frontier/mixed-depth/) used the same bounded backdoor for every size. Only the first 80 inputs overlap the main benchmark.
+A Mixed formula combines graph parity equations with extra three-literal clauses. The [144-variable trial](solvers/frontier/mixed-144/) revisited the 20 inputs that the [published depth study](solvers/frontier/mixed-depth/) left undecided. Of the 220 study inputs, only the 80 at 24–60 variables overlap the 2,855-record benchmark.
 
-| Variables | SAT | UNSAT | UNKNOWN | Maximum depth |
-|---|---:|---:|---:|---:|
-| 24–60 · benchmark | 55 | 25 | 0 | 15 |
-| 72–84 · growth | 24 | 16 | 0 | 19 |
-| 96–120 · growth | 19 | 41 | 0 | 26 |
-| 132 · growth | 7 | 13 | 0 | 28 |
-| 144 · growth | 0 | 0 | 20 | No search |
-| **All 220 inputs** | **105** | **95** | **20** | **28** |
+| Variables | Procedure | SAT | UNSAT | Maximum depth |
+|---|---|---:|---:|---:|
+| 24–60 | Released backdoor | 55 | 25 | 15 |
+| 72–84 | Released backdoor | 24 | 16 | 19 |
+| 96–120 | Released backdoor | 19 | 41 | 26 |
+| 132 | Released backdoor | 7 | 13 | 28 |
+| 144 | Experimental budget | 9 | 11 | 30 |
+| **All 220 inputs** | **Combined** | **114** | **106** | **30** |
 
-**What the solver guarantees.** Let $N$ be the canonical DIMACS input length in bits. Frontier counts the edges outside a spanning tree, $d$, before branching. It starts only if the graph passes recognition and $d \leq \lfloor 3\log_2 N\rfloor$. Each path makes at most $d$ decisions. This bounds the tree by $N^3$ leaves with polynomial work per node.
+**What changed at 144 variables?** The graph had 49 independent edge variables. Direct method 10 saw projected rank 49 against a limit of 32. The released backdoor allowed 48 independent edges and returned `UNKNOWN` before branching. After inspecting the input sizes, we doubled the budget in a separate copy, raising the limit to 49. The trial kept the same variable order and unit propagation. The released solver is unchanged.
 
-**What we observed.** All 200 searches stayed below $\lfloor 2\log_2 N\rfloor$ decisions. This tighter bound has only been observed on these inputs. [Direct method 10](solvers/frontier/PARITY-PLUS.md) uses this number to limit projected rank, a different quantity. From 120 to 132 variables the median depth rose from 23 to 25, while median leaves more than doubled from 10,589 to 22,823.5.
+**What stays polynomial?** Let $N$ be the canonical DIMACS length in bits and $d$ the number of edges outside a spanning tree. Fixing those edges leaves a tree that unit propagation resolves. The search visits at most $2^d$ leaves. The release requires $2^d \leq N^3$ and the trial requires $2^d \leq 2N^3$. Both bound the leaf count by a polynomial, with polynomial work per node.
 
-**Where the guarantee ends.** In this generator $d=n/3+1$ for $n$ edge variables. At 132 variables, 45 free edges fit the limit of 47. At 144, 49 exceeded the limit of 48. Those 20 records have no measured depth.
+**What did the trial measure?** The deepest visited path per input ranged from 20 to 30 decisions, with a median of 27. Median leaves rose from 22,823.5 at 132 variables to 42,113 at 144. Across all 220 runs the measured depth stayed below $\lfloor 2\log_2 N\rfloor$. This observation does not establish a bound for larger inputs.
 
-The [earlier 180-formula study](solvers/frontier/bounded-mixed/) combined 120 direct decisions with 60 backdoor decisions. The depth study reran the first 120 through the backdoor, replayed the other 60 and added two groups of 20.
+**How were the answers checked?** All nine assignments satisfied every original clause. An independent tree checker and DRAT-trim accepted all eleven refutations. The tree checker processed 1,313,979 proof lines. The evidence checker rejected all 20 deliberately damaged copies.
 
-[Bounded implementation](solvers/frontier/bounded_mixed.py) · [Reproduce the depth checks](solvers/frontier/mixed-depth/#reproduce-the-checks)
+**Where does the cutoff stop working?** For this generator, $d=n/3+1$ grows linearly with the number of edge variables. The [size bound in the report](solvers/frontier/mixed-144/LockLab-Mixed-144.pdf#page=3) shows that even the doubled graph budget excludes every permitted draw from 156 variables onward in the 12-variable sequence. This limits the admission rule. It gives no lower bound on actual search time.
+
+[Per-input results](solvers/frontier/mixed-144/LockLab-Mixed-144.csv) · [Earlier 200 certificates](solvers/frontier/mixed-depth/LockLab-Mixed-Depth-Checks.zip) · [New 20 certificates](solvers/frontier/mixed-144/LockLab-Mixed-144-Checks.zip)
+
+</details>
+
+<a name="mixed-scope"></a>
+
+<details>
+<summary><strong>Why a polynomial-time guarantee for unrestricted Mixed would imply P = NP</strong></summary>
+
+**The distinction is between a fixed sample and every possible draw.** The [generator](benchmarks/cases.py#L50-L90) requires three distinct variables within each extra clause. It permits repeated clauses across draws. The unrestricted mathematical family allows all choices satisfying these rules at arbitrarily large sizes.
+
+1. **The parity equations leave free choices.** Pick a spanning tree. Any assignment to the edges outside it extends uniquely to the tree edges. Each leaf equation fixes one edge. Even total charge makes the final equation consistent.
+2. **The extra clauses can constrain those choices directly.** As the graph grows, there are enough independent edges and enough extra clauses to represent any 3-SAT instance with three distinct variables per clause. Repeated clauses can fill unused slots without changing satisfiability.
+3. **Satisfiability is preserved in both directions.** A satisfying assignment extends through the tree. Any satisfying Mixed assignment restricts to a solution of the original clauses. The construction has polynomial size.
+
+[Three-distinct-variable 3-SAT is NP-complete](https://arxiv.org/abs/1912.08032). A deterministic solver that always decides every permitted Mixed input in polynomial time would therefore imply **P = NP**. A procedure that can return `UNKNOWN` on such inputs falls short of that guarantee. The argument gives no hardness claim for typical random draws.
+
+[Full argument, page 2](solvers/frontier/mixed-144/LockLab-Mixed-144.pdf#page=2) · [What the 20 samples actually contain](solvers/frontier/mixed-144/support-144.csv)
 
 </details>
 
@@ -443,7 +464,7 @@ LockLab includes interactive experiments, mathematical walkthroughs, proof regis
 - [Explore a learned equation](https://helenristov.github.io/pnp-lab/equation-branches.html) to see where it remains valid after a repair.
 - [Browse the proof register](https://helenristov.github.io/pnp-lab/proof-register.html) to examine the evidence behind the earlier execution studies.
 
-[Reproduce direct Frontier](solvers/frontier/multi-clause/#reproduce-the-checks) on the one-clause controls, Mixed inputs and main benchmark. [Replay the Mixed depth study](solvers/frontier/mixed-depth/#reproduce-the-checks) to check 200 certificates and all 20 pre-search declines.
+[Reproduce direct Frontier](solvers/frontier/multi-clause/#reproduce-the-checks) on the one-clause controls, Mixed inputs and main benchmark. [Replay the two Mixed studies](solvers/frontier/mixed-144/#reproduce-the-checks) to check all 220 decisions, including the 20 experimental results at 144 variables.
 
 ### Reproduce the worked examples
 
@@ -484,7 +505,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 | Restricted polynomial-time guarantees | ✅ Established under stated assumptions |
 | [Ten recognition methods](solvers/frontier/#the-frontier-pipeline) | ✅ Implemented and tested |
 | [Graph parity plus one clause](solvers/frontier/ten-methods/) | ✅ 160/160 controls certified, up from 84/160 |
-| [Mixed search depth](solvers/frontier/mixed-depth/) | 200 of 220 certified · 105 SAT, 95 UNSAT and 20 pre-search declines |
+| [Mixed certification study](solvers/frontier/mixed-144/) | ✅ 220/220 verified · 200 released and 20 experimental decisions |
 | 44.6× direct certification coverage | ✅ 625 records compared with 14 |
 | Mathematical model repair | ✅ Demonstrated |
 | Machine-checked mathematical verification | ✅ Established within verified models |
