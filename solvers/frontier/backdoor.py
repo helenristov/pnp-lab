@@ -6,6 +6,8 @@
     exact_backdoor(n, rows, "Horn")      -> smallest deletion backdoor, if found in budget
     solve_by_backdoor(n, rows, "Horn")   -> find it, then decide by branching on it
     backdoor_tree(n, rows)               -> Frontier answer plus tree statistics
+    backdoor_tree(n, rows, rule="shortest", max_leaves=None)
+                                         -> same, with a proven worst-case leaf bound
     solve_with_backdoor(n, rows, B)      -> branch on the variables of B only
 
 Answers have the same shape as pipeline.solve and pass check.py unchanged:
@@ -270,6 +272,63 @@ def _pick(clauses, P):
     return min(count, key=lambda v: (-count[v], v))
 
 
+def worst_case_leaves(m, width=3):
+    """Most leaves the shortest-clause rule can produce when m variables occur in
+    unsatisfied clauses and no such clause has more than `width` free literals:
+    B(0) = 1 and B(m) = B(m-1) + ... + B(m-min(width, m)). For width 3 this is the
+    tribonacci sequence 1, 1, 2, 4, 7, 13, ..., which grows like 1.8393^m."""
+    if width < 2:
+        return 1
+    b = [1]
+    for i in range(1, m + 1):
+        b.append(sum(b[max(0, i - width):i]))
+    return b[m]
+
+
+def _shortest_bound(n, clauses):
+    """The measure and width after root propagation, and the resulting leaf bound."""
+    P = Propagator(n, clauses)
+    if P.initial() is not None:
+        return dict(bound_variables=0, bound_width=0, bound_leaves=1)
+    free, width = set(), 0
+    for c in clauses:
+        if any(P.value(x) == 1 for x in c):
+            continue
+        lits = [abs(x) for x in c if P.value(x) == 0]
+        free.update(lits)
+        width = max(width, len(lits))
+    return dict(bound_variables=len(free), bound_width=width,
+                bound_leaves=worst_case_leaves(len(free), width))
+
+
+def _pick_shortest(clauses, P):
+    """A literal from a shortest unsatisfied clause.
+
+    Its variable occurs most often in shortest clauses, then in all unsatisfied
+    clauses, then has the lowest index. Its sign is the one those shortest clauses
+    use more often, so the first branch satisfies them. Branching only on such
+    literals bounds the tree by worst_case_leaves; see BACKDOORS.md for the proof."""
+    best, short, every = None, Counter(), Counter()
+    for c in clauses:
+        if any(P.value(x) == 1 for x in c):
+            continue
+        free = [x for x in c if P.value(x) == 0]
+        if not free:
+            continue
+        every.update(abs(x) for x in free)
+        if best is None or len(free) < best:
+            best, short = len(free), Counter()
+        if len(free) == best:
+            short.update(free)
+    if not short:
+        return None
+    var = Counter()
+    for x, k in short.items():
+        var[abs(x)] += k
+    v = min(var, key=lambda u: (-var[u], -every[u], u))
+    return v if short[v] >= short[-v] else -v
+
+
 def _weaken(lemma, path):
     lits = set(lemma) | {-x for x in path}
     if any(-x in lits for x in lits):
@@ -278,20 +337,33 @@ def _weaken(lemma, path):
 
 
 def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=None, complete=False,
-                  **options):
+                  rule="frequency", **options):
     """Branch until the Frontier pipeline decides every leaf.
 
     branch_order: if given, branch only on these variables, in this order. The tree is
            then a strong backdoor test: UNKNOWN if some full branch is undecided.
     complete: keep exploring after a SAT leaf, so `leaves` measures the whole
               tree rather than the path to the first solution.
+    rule: how to choose a branching variable when branch_order is not given.
+          "frequency" (the default): the variable occurring most often in
+          unsatisfied clauses with three or more free literals. No bound below 2^n.
+          "shortest": a literal from a shortest unsatisfied clause. The tree then
+          has at most stats["bound_leaves"] leaves, about 1.8393^m for 3-CNF with
+          m relevant variables, whatever the pipeline decides at each node.
     max_leaves, max_seconds: give up (UNKNOWN, capped) beyond these limits.
+          max_leaves=None removes the leaf limit.
     options: passed to pipeline.solve.
-    Returns pipeline-style answer with stats leaves, nodes, depth, leaf_methods.
+    Returns pipeline-style answer with stats leaves, nodes, depth, leaf_methods,
+    plus bound_variables, bound_width and bound_leaves under the shortest rule.
     """
+    if rule not in ("frequency", "shortest"):
+        raise ValueError("rule must be 'frequency' or 'shortest'")
     clauses = normalize(n, rows)
     order = list(branch_order) if branch_order is not None else None
+    pick = _pick if rule == "frequency" else _pick_shortest
     stats = dict(leaves=0, nodes=0, depth=0, leaf_methods=Counter())
+    if rule == "shortest" and order is None:
+        stats.update(_shortest_bound(n, clauses))
     key_found = None
     root_xor = None
     start = perf_counter()
@@ -318,7 +390,7 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
         if status == "SAT" or (status == "UNSAT" and proof and not proof[-1]) or root_parity:
             stats["leaves"] += 1
             stats["leaf_methods"][answer.get("method") or "+".join(sorted(set(answer.get("methods") or []))) or "simplification"] += 1
-            if stats["leaves"] > max_leaves:
+            if max_leaves is not None and stats["leaves"] > max_leaves:
                 raise Abort
             if status == "SAT":
                 if key_found is None:
@@ -335,7 +407,7 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
         P.initial()
         P.assume(list(path))
         if order is None:
-            v = _pick(clauses, P)
+            v = pick(clauses, P)                # a literal; its true branch comes first
         else:
             v = next((u for u in order if not P.value(u)), None)
         if v is None:
@@ -357,7 +429,8 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
             raise RuntimeError("backdoor tree assignment failed the original formula")
         return dict(status="SAT", key=key_found, stats=stats, complete=not aborted)
     if aborted or proof is None:
-        return dict(status="UNKNOWN", stats=stats, capped=stats["leaves"] > max_leaves or bool(stats.get("timed_out")))
+        capped = max_leaves is not None and stats["leaves"] > max_leaves
+        return dict(status="UNKNOWN", stats=stats, capped=capped or bool(stats.get("timed_out")))
     out = dict(status="UNSAT", proof=[list(c) for c in proof], stats=stats)
     if root_xor is not None:
         out["xor"] = root_xor

@@ -144,9 +144,43 @@ The hashes in the comparison identify formulas reconstructed from the archived g
 
 The exponential curve fit these medians better than the fitted power law. The tree fits cover only four sizes with no limits. Their doubling rates describe the observed runs. These measurements leave the smallest possible tree, general running time and minimum deletion-set size open.
 
+## A worst-case bound for every input
+
+The default rule can, in principle, branch on any variable, so it has no bound below `2^n`. The optional **shortest-clause rule**, `backdoor_tree(n, rows, rule="shortest", max_leaves=None)`, branches on a literal of a shortest unsatisfied clause. Its tree on any 3-CNF has at most `B(m)` leaves. Here `m` counts the variables left in unsatisfied clauses after root propagation, `B(0) = 1` and `B(m) = B(m−1) + B(m−2) + B(m−3)`. These are the tribonacci numbers 1, 1, 2, 4, 7, 13, 24, …, which grow like `1.8393^m`. A completed tree has at most `2B(m) − 1` nodes, and each node invokes the polynomial-time pipeline. With no leaf or time limit, the tree therefore decides **every** 3-CNF in `O(1.8393^n · poly(N))` time, and `check.py` accepts its assignment or refutation. A clause with `w` free literals gives the same recurrence with `w` terms, so the bound covers wider CNF too.
+
+**Why the bound holds.** At an undecided node, unit propagation has run, so every unsatisfied clause has at least two free literals.
+
+- Branching on a literal of a two-literal clause: one branch satisfies the clause and fixes one variable. The other falsifies the literal, and propagation then fixes the second literal. The children have at most `m − 1` and `m − 2` relevant variables.
+- Branching on a literal of a three-literal clause: one branch fixes one variable. The other leaves that clause with two free literals, so the child branches on some clause with at most two. Its two children have at most `m − 2` and `m − 3` relevant variables.
+
+Induction on `m` gives `B(m)`. The argument uses only these branching steps. A node decided by the pipeline is a leaf, which only shortens the tree. Each answer reports `bound_variables`, `bound_width` and `bound_leaves` in its statistics.
+
+This is the classical shortest-clause branching bound. Monien and Speckenmeyer (1985) reduce it to about `1.618^n` with autarky checks, and Kullmann (1999) to about `1.505^n`. Randomized algorithms such as PPSZ find solutions faster, near `1.307^n`, but give no refutation. **An exponential bound is not a polynomial-time guarantee, so arbitrary 3-SAT remains open.** What changes is that no input is left without a proven, certified bound.
+
+**What the rule costs in practice.** [`backdoor_bound.py`](backdoor_bound.py) ran both rules on the ratio-4.26 scaling formulas, 20 per size, once each. A SAT tree stops at the first solution, and an UNSAT tree is complete. `check.py` accepted every definitive answer. [Summary](results/backdoors-bound-summary.md) · [Per formula](results/backdoors-bound.csv)
+
+| Pipeline at each node | Variables | UNSAT median leaves, frequency → shortest | SAT median calls to a solution, frequency → shortest | UNSAT formulas where the shortest rule used fewer / equal / more leaves |
+|---|---:|---:|---:|---:|
+| Full | 50 | 4 → 4 | 7 → 5 | 1 / 4 / 0 |
+| Full | 75 | 10 → 14 | 11 → 12 | 3 / 0 / 6 |
+| Full | 100 | 44 → 28 | 33 → 21 | 11 / 0 / 0 |
+| Full | 125 | 108 → 67 | 95 → 24 | 9 / 0 / 0 |
+| Unit propagation only | 50 | 175 → 23 | 184 → 16 | 5 / 0 / 0 |
+| Unit propagation only | 75 | 1,035 → 96 | 926 → 57 | 9 / 0 / 0 |
+| Unit propagation only | 100 | 5,273 → 274 | 5,188 → 166 | 3 / 0 / 0 |
+
+- **With unit propagation only,** the tree is plain DPLL, and the shortest rule used about 10, 14 and 33 times fewer leaves at the three sizes (median paired ratios). At 100 variables the frequency rule reached the limits on 8 of the 11 UNSAT formulas, so its median there covers the easiest three. One tree reached the leaf limit. The other seven finished, but tree and proof check together took longer than the 240-second limit. A rerun of one gave 11,733 leaves, and `check.py` accepted its proof after 459 s in all. The shortest rule finished and checked all 20.
+- **With the full pipeline,** both rules decided all 80 formulas. They were close at 50 and 75 variables. At 100 and 125 variables the shortest rule used fewer leaves on every UNSAT formula, with median ratios of 0.68 and 0.59, and its median time at 125 variables was 4.0 s against 12.1 s.
+- **Growth.** From 50 to 125 variables, the UNSAT median leaves doubled every 18.9 variables under the shortest rule and every 15.2 under the frequency rule. The second figure matches the scaling measurements above.
+- **The trees stay far below the bound.** At 125 variables the bound is about `2^109` leaves, and the median UNSAT tree had 67.
+
+These are four sizes of one family, so the fits describe this sample only. The default rule stays unchanged, so archived results still reproduce.
+
+[`tests/test_bounded_tree.py`](tests/test_bounded_tree.py) builds 1,684 trees on small formulas, with the full pipeline and with unit propagation only. Every verdict matched an exhaustive truth table, every answer passed `check.py`, and no tree exceeded its bound. Twenty-one small trees met the bound exactly. The default rule is unchanged: on 854 trees, the edited module returned the same status, key or proof and statistics as the previous version.
+
 ## What this does and does not establish
 
-A supplied deletion set of size `k` gives an enumeration bound of `2^k · poly(N)`. Finding and using a minimum set for the three fixed classes costs `2^O(k) · poly(N)` with sufficient resources. A completed full tree with `L` leaves has `2L − 1` nodes. Each node invokes the polynomial-time pipeline. The measurements supply no family-wide polynomial bound on the adaptive tree for arbitrary 3-SAT.
+A supplied deletion set of size `k` gives an enumeration bound of `2^k · poly(N)`. Finding and using a minimum set for the three fixed classes costs `2^O(k) · poly(N)` with sufficient resources. A completed full tree with `L` leaves has `2L − 1` nodes. Each node invokes the polynomial-time pipeline. Under the shortest-clause rule, every 3-CNF is decided in `O(1.8393^n · poly(N))` time. The measurements supply no family-wide polynomial bound on the adaptive tree for arbitrary 3-SAT.
 
 The [verification package](ratio-4.26/LockLab-426-Checks.zip) contains the reconciliation script, timing profiles, 40 fresh formulas and their checked answers. The [investigation guide](ratio-4.26/) explains how to reproduce the checks without overwriting the archived results.
 
@@ -157,7 +191,9 @@ Run the last three commands in a disposable checkout. They overwrite benchmark f
 ```sh
 python3 solvers/frontier/backdoor.py                  # small demonstration
 python3 solvers/frontier/tests/test_backdoor.py       # brute-force checks
+python3 solvers/frontier/tests/test_bounded_tree.py   # shortest-clause rule and its bound
 python3 solvers/frontier/backdoor_measure.py --per-family 40  # 725 inputs
 python3 solvers/frontier/backdoor_scaling.py          # growth at ratio 4.26
 python3 solvers/frontier/backdoor_exact.py            # exact minimum backdoors
+python3 solvers/frontier/backdoor_bound.py            # the two branching rules at ratio 4.26
 ```

@@ -130,7 +130,7 @@ Experiments with individual mathematical techniques led to three principal resea
 | [Signed projective triples](solvers/frontier/backdoor-growth/#projective-triples) | Deletion to 2-CNF | ❓ | ❓ | Exactly $(n-1)/2$ deletions |
 | Dense random 3-SAT | Adaptive branching | ❓ | ❓ | No polynomial bound shown |
 | Pigeonhole formulas with too many pigeons | Branching and refutation | — | ❓ | No polynomial bound shown |
-| **Arbitrary unrestricted 3-SAT** | All current procedures | ❓ | ❓ | **Open** |
+| **Arbitrary unrestricted 3-SAT** | All current procedures | ❓ | ❓ | **Open.** The [bounded tree](solvers/frontier/BACKDOORS.md#a-worst-case-bound-for-every-input) decides every input with a checked certificate in O(1.8393ⁿ · poly(N)) time. |
 
 **Key**　✅ Established within scope　·　◐ Restricted cases　·　❓ Unestablished　·　— Unsupported or inapplicable
 
