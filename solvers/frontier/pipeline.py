@@ -20,9 +20,10 @@ Stages, all satisfiability-preserving:
 from time import perf_counter
 
 from cnf import Propagator, normalize, reduce, components, satisfies, variables
-from recognizers import LEGACY_ORDER, METHODS, SPECTRAL, MAJORITY
+from recognizers import LEGACY_ORDER, NINE_ORDER, METHODS, SPECTRAL, MAJORITY, PARITY_ONE
 
-DEFAULT_ORDER = tuple(METHODS)
+_after_affine = NINE_ORDER.index("affine (XOR)") + 1
+DEFAULT_ORDER = NINE_ORDER[:_after_affine] + (PARITY_ONE,) + NINE_ORDER[_after_affine:]
 
 
 def _simplify(n, formula, proof, fixed, stats, probing, autarky):

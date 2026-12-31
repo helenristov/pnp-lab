@@ -1,9 +1,9 @@
 """Measure how much of each formula family the frontier pipeline decides.
 
-    python solvers/frontier/measure.py [--quick] [--workers 6] [--legacy]
+    python solvers/frontier/measure.py [--quick] [--workers 6] [--legacy | --nine]
 
-Writes results/runs-nine.csv and results/runs-nine-summary.md. --legacy
-regenerates the historical seven-method runs.csv instead. Every
+Writes results/runs-ten.csv and results/runs-ten-summary.md. --legacy and
+--nine select the historical seven- and nine-method ledgers. Every
 SAT and UNSAT answer is passed through check.py before it is counted.
 Baseline: the flagship certification step alone (solve_certified, Paper 06).
 """
@@ -25,7 +25,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "solvers" / "scc"))
 
-from pipeline import solve, DEFAULT_ORDER, LEGACY_ORDER          # noqa: E402
+from pipeline import solve, DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER          # noqa: E402
 from check import check                             # noqa: E402
 import families as fam                              # noqa: E402
 from _binary_coverage import solve_certified       # noqa: E402
@@ -152,15 +152,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--legacy", action="store_true", help="regenerate the historical seven-method ledger")
+    version = ap.add_mutually_exclusive_group()
+    version.add_argument("--legacy", action="store_true", help="regenerate the seven-method ledger")
+    version.add_argument("--nine", action="store_true", help="regenerate the nine-method ledger")
     args = ap.parse_args()
+    if args.legacy:
+        order, suffix = LEGACY_ORDER, ""
+    elif args.nine:
+        order, suffix = NINE_ORDER, "-nine"
+    else:
+        order, suffix = DEFAULT_ORDER, "-ten"
     work = tasks(args.quick)
     with Pool(args.workers) as pool:
-        run_one = partial(run, order=LEGACY_ORDER if args.legacy else DEFAULT_ORDER)
+        run_one = partial(run, order=order)
         rows = pool.map(run_one, work, chunksize=4)
     out = HERE / "results"
     out.mkdir(exist_ok=True)
-    name = ("quick" if args.quick else "runs") + ("" if args.legacy else "-nine")
+    name = ("quick" if args.quick else "runs") + suffix
     fields = sorted({k for r in rows for k in r}, key=lambda k: list(rows[0]).index(k) if k in rows[0] else 99)
     with open(out / f"{name}.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)

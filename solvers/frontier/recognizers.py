@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 from cnf import Propagator, satisfies, variables
+from parity_one import PARITY_ONE, parity_one
 from spectral import SPECTRAL, spectral_refutation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scc"))
@@ -358,3 +359,6 @@ METHODS = {
 }
 LEGACY_ORDER = tuple(METHODS)
 METHODS.update({MAJORITY: majority_vote, SPECTRAL: spectral_refutation})
+NINE_ORDER = tuple(METHODS)
+# Keep the older orders reproducible. Try the specialized test before elimination.
+METHODS[PARITY_ONE] = parity_one

@@ -2,7 +2,9 @@
 
 **Experimental · December 2026 · pending independent review**
 
-**[Frontier now uses nine recognition methods](NINE-METHODS.md).** Majority voting added two SAT assignments to the 2,855-record benchmark. Direct coverage rose from 543 to **545 checked decisions** with no losses. Spectral refutation added four UNSAT decisions in a separate 90-input dense experiment. [Compare all 23 families](results/nine-families.csv) · [Download and reproduce the checks](nine-methods/)
+**[Frontier now uses ten recognition methods](PARITY-ONE.md).** Parity plus one clause decided **160 of 160** controlled formulas, up from 84. The full benchmark contains no raw instances of this family. The direct pipeline retained all **545 of 2,855** checked decisions. [Compare all 23 families](results/ten-families.csv) · [Verify the controls and benchmark](ten-methods/)
+
+**[Nine-method baseline](NINE-METHODS.md).** Majority voting added two SAT assignments to the 2,855-record benchmark. Direct coverage rose from 543 to **545 checked decisions** with no losses. Spectral refutation added four UNSAT decisions in a separate 90-input dense experiment. [Compare all 23 families](results/nine-families.csv) · [Download and reproduce the checks](nine-methods/)
 
 Native-SCC and Unified-SCC, including their search engines, were run on
 2,855 formulas from 23 families, with a 10-second limit per call.
@@ -240,6 +242,7 @@ them with one checkable proof format.
 | Renamable Horn | Horn after flipping some variables | Lewis 1978 |
 | LockLab binary coverage | equivalent to the complementary-pair 2-CNF | Paper 06 |
 | Affine (XOR) | every clause group is a parity constraint | Schaefer 1978 |
+| [Parity plus one clause](PARITY-ONE.md) | connected, simple, bridgeless cubic graph parity with one extra triple on its edges | Charge sum and spanning tree |
 | Matched | each clause gets its own variable | Franco & Van Gelder 2003 |
 | Bounded elimination | Davis–Putnam elimination stays narrow | Davis & Putnam 1960 |
 | [Majority voting](NINE-METHODS.md#method-8--majority-voting) | SAT when the majority assignment passes | Occurrence counts and model checking |
@@ -298,17 +301,16 @@ It reads the archived seven-method `results/runs.csv` to compare UNSAT answers. 
 ```
 python3 solvers/frontier/scale.py
 ```
-The default measurement writes separate nine-method results. The following tests include the two new methods.
+The default measurement writes `results/runs-ten.csv` and its summary. Use `--nine` or `--legacy` to regenerate the earlier nine- or seven-method ledgers.
 
 ```
 python solvers/frontier/measure.py
 python solvers/frontier/tests/test_frontier.py 4000
 python solvers/frontier/tests/test_dense.py
+python solvers/frontier/tests/test_parity_one.py
 ```
 
-The test compares the pipeline's verdicts with full truth tables on 4,000
-formulas of up to 12 variables, and confirms that `check.py` rejects
-corrupted solutions and proofs.
+`test_frontier.py` compares verdicts with full truth tables on 4,000 formulas of up to 12 variables and confirms that `check.py` rejects corrupted solutions and proofs.
 
 ## Do model repairs help on pigeonhole?
 

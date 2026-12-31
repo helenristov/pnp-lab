@@ -1,0 +1,161 @@
+name,trial,n,m,input_sha256,nine,before_method,ten,method,isolated,new_decision,certificate,checker,independent
+mix-24-00,even+1,24,65,4ff558a28ccc1743d197cf83b84b2ce93b371849d1ce16318d26e4bc7c1c749a,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-00,odd+1,24,65,c861e55f9344940023eba6d5d52c3b19368cd0e13f97a5553f39fc7fa85f6eca,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-01,even+1,24,65,f10d275e174dab8ffeaee51fc502e6aced3535bf0d1926e7b15eb2f2c6c365c8,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-01,odd+1,24,65,482bb39d1a3ba3243ef90cb7edb330c6719326ef49588c63aaa8cda906a9afc2,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-02,even+1,24,65,5e89e73e284778767c379313dd7f7167ecbfcb171fd06a533525b00274e088d5,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-02,odd+1,24,65,9df1e170f8a8cef83ca56d1a79de286928eca020e084b9b84a2f9c63b6fd9767,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-03,even+1,24,65,790f4673aff8e9e1b00676ba517cc790605a7cec7e84ca3d9dfdf9e2e1646c9d,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-03,odd+1,24,65,6ee907cb34462c788e87f17ed2f3f21ca0c1832e13b1647e535146ffa19036ed,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-04,even+1,24,65,b1e024362a5c640ca7a75f90429e6a6bd43055d726019dab280d918355930b06,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-04,odd+1,24,65,f8fd822cf3c046060af7d3312a2ebbdf19662a48781d005c258d54e187e2c4f4,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-05,even+1,24,65,9c15fdd2624a61fde0963daba38431d2f1637e9fcc84113025d0c901cc74dc51,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-05,odd+1,24,65,23956d637d0db063b82db4586774f38dfe10266191acdd863b254fa778517b3c,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-06,even+1,24,65,a450031bd068a4921fd10cddbed6607e7d4f7ee68bd532e710c31547f03f3dbe,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-06,odd+1,24,65,1f1a2a161a34d23aa72a03d480e529718aed048dadee53ffe7782cd911b68ad5,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-07,even+1,24,65,9f418aa908590a84ca92851ec7dec4f69e8724f9d59bdf9a09f83ac11a2ca070,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-07,odd+1,24,65,e2492cf0631cc99051d465535650ead2f919b9c8b3e5aef791a70b3040cb0934,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-08,even+1,24,65,62e2e186a32a4a0f8984f71ae92fdc40e92a363909b33b80cbe067fab9aaed4b,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-08,odd+1,24,65,2867aa640198d13563811ff44f43951d4c3445f51662933ea6aeb6724e63c9a8,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-09,even+1,24,65,b28e6db36bcc5cfeee914604b9a33255434575dffc2598e04acae32abacd5587,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-09,odd+1,24,65,7bc6ec29cef7bbc7aa4c82b2410c2d4702aab7451ef323f380e9c20c7c560e6b,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-10,even+1,24,65,fd3cb2042024fa76303d8babbc44e664831bbd97ded02a5e512026f92c09e4f9,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-10,odd+1,24,65,ce4b17f5e559cb54be1450ee4e78f3531a8f9c3a088decc14e238cb13639b786,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-11,even+1,24,65,1e10662e6cce4d76857704080596422262956fb029a68190379c28d261e1ca81,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-11,odd+1,24,65,6413d5221f3774c136e4e363122229a96c6f5166349f4d037c99f7b33fdf52d8,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-12,even+1,24,65,fecb6339c3a9f7bc54e9c313140c9b35492f2dde42347654fbe0f540ca3823bc,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-12,odd+1,24,65,dd389ebadc5f4e52e6a72b7d1cba6782aa5b3fa061606f61415225746b301a4e,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-13,even+1,24,65,376ee5014a470a1192726a38921cb83939e2088a3eea90c79b095f130254b0d2,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-13,odd+1,24,65,f5fd882277e901baec2f2da5cafac0df353d820404da2091c996365b5f685fb8,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-14,even+1,24,65,5020737c61e6b26bdc43e4ff5ddaed114960d0613c34082255a2aa49c8ab070b,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-14,odd+1,24,65,792f89bdbbd1991ec84ff015c3c8a2f00c495bc93442ef31df65e9c9db6410bb,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-15,even+1,24,65,b4f4e558363ad6a2227003772854415e54fa18089008a95b5224dc9f331dd8d2,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-15,odd+1,24,65,ddcbc9403fe042d0cdc6552dd32333c5274293b1106d2fa868b4f05633b0e39b,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-16,even+1,24,65,6746e50daf95d591834269d011db44f895372bdcfa99a7e3dbe86a702068e0d0,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-16,odd+1,24,65,3c8dd96dbd63f73bfbd376aa6bb6fe82306a027baeff07ca45bc8f7b13682672,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-17,even+1,24,65,f547e3453a971298afedcc920a49d77b5dd0441567681b1431b83d93cd5f8ff3,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-17,odd+1,24,65,f836d1adc667db4567268f6cf916e1b78fc3b92cfbbe0b2b11623ae6ed4f4556,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-18,even+1,24,65,987839574aeb07fec3eb2d2e7e0e03e248bb8bf468410e22a717d006478ac0f3,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-18,odd+1,24,65,284218e656a24db107385bd6ff5abc181b9953d8e77142e589804665573fe502,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-24-19,even+1,24,65,71347c874e201c175e72a7e0726cc424a70ee39862e33cb6406ce10347b27948,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-24-19,odd+1,24,65,40209b760f0b2a623830d613700640dfbcbb5d10e50d8e7887119a8af0ec00d7,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-00,even+1,36,97,39bf4aee4048d9b3e03bf56a26283c874d71e66d72226490abae845f09297d77,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-00,odd+1,36,97,fc454c9580900eef29cb8675ab834724cf6fc11eb64381b9a3931a19ff624b00,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-01,even+1,36,97,c5515b94eef089d63fc53d7e2a12dc705792d92fbcb13a2bb8820d7b7e586687,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-01,odd+1,36,97,0d76ffd64691ec81c89635410f911ffd15bb009f1c63f94b6d3fb16a0b2c02f0,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-02,even+1,36,97,978417cc120457268e0ea99ee7ad7e7ed3f73b5701b1ce12bd5b1d11a9464324,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-02,odd+1,36,97,2e82ba45ce736ed22de48c699cbbe6cb6176546915028216b71d6e921df6a39b,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-03,even+1,36,97,563bc7d9f51a399d56e3686516385f9688215cf59bf4ca54fb4419d3cb677ac5,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-36-03,odd+1,36,97,2892a9a06d36b300870445b0f6588ab2b0c52a176245f7b55ba6b1fdd6e0835e,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-36-04,even+1,36,97,8316141414a84184fe5ea880de8e3da5ca691b8c37298d8a774fa1064630cf53,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-36-04,odd+1,36,97,8991ce8e2ade537e03e1904746367db0b2f5429ce503c92377bc46c8283e6a35,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-36-05,even+1,36,97,06b0f4a754538f6db9a59eb0ee63531723dce8be4b4199d072457ccad80cd320,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-05,odd+1,36,97,09b0415c3316742ec300fddadb5e6cf9fe4d32233e0f3865a301d9095628688b,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-06,even+1,36,97,b45b459687d9d1c48560d502f73cbe130d0d2df79a561a8338742193527291c0,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-06,odd+1,36,97,2d26f44508d6335b3c59344fc998e36ebdddc9aeebd0fb5077fe9552db2c9f15,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-07,even+1,36,97,3c92775db31428337e748dac562cf846cb6ad229f54f72451b1f79360f05e95e,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-07,odd+1,36,97,b0796e6ff1c0cd57ef7b4d1e3e45540a1456edbbd297dc9caa4c267c6ee2c9f9,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-08,even+1,36,97,98addc44c1612ef060dedcb55ce41c7fdce16241d11b5a20c32d4f5d92dd618c,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-08,odd+1,36,97,9550c79b92226666480a74023e0face5599b4bfa8bcea800b0fcb8e63c2ed3f9,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-09,even+1,36,97,ab0805526c780d22da1f055443863670187c18f2986c5fb8cf6fbd47db40f2d7,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-36-09,odd+1,36,97,875b3da1de77a72f392ac3d20ad8c054338e00defb0bb0167116ed54ce8fe862,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-36-10,even+1,36,97,930225d76834594f64954b54a709c52ce34b1b3f014dad6686917318aad1314a,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-10,odd+1,36,97,2d7fa84c10c48d9447d63ad38c3648ed1acd0cdc1b57b9d4db76669d307e6681,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-11,even+1,36,97,49276894792e16732b5fd1fdd6933baa089d2b141d5cf470b1115d961c63eca5,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-11,odd+1,36,97,891f1bee2c7f16959c6dc868d5e5dc3bef644b74d5bf9265caeec6079c0491fb,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-12,even+1,36,97,c3b54a1e55985f9d1cd49149c57755d475c98fff6ac826cb0cfac097bf56c4e4,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-12,odd+1,36,97,ffc4ed97afff3a23f595ff31ee5b0cf28c6d687ad7c3991d9c6446bb7b1118bd,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-13,even+1,36,97,464557409ed624eb859ea33a05a9183d5bb3335be9cbe479592dd8b527d887c0,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-13,odd+1,36,97,196768907ce43852a570cabfb4155f2cc0c358c1fa75fadc10032bfdbd34764a,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-14,even+1,36,97,443a3dad05ee6283ef04e442a74259ba6a8ff2be36456e7084b2defb1a3b782a,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-14,odd+1,36,97,c11f24261f3d6080ebee6fc9eb9e95fa49fa04ff8e22c437fbf32660a393e8c5,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-15,even+1,36,97,f8f0baf56387d290a35d7a15ad8db4b96cc019395b278a95a967dc19bb3fc553,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-15,odd+1,36,97,0f457782562f35be2e7c8fd406edffd31c7a416d4154be9cbf4c372c359f303a,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-16,even+1,36,97,67ceb0d52c35ebf2e86d2fb5dd9f6a84c0399f84f4dff8f552d8a24f9cbf0ff1,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-16,odd+1,36,97,2df405654b253247ca0eb28e3af94ead7da0b57c73fed644465c6aaf1a41c99b,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-17,even+1,36,97,a9a6865a0f90fd3009cacc1ff771b8716bed1ba5674dc30e19ed911a15ff8ad7,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-36-17,odd+1,36,97,d56b05f143b1e3e0813e26eb35562350ecbe8c048d2c2a046b6d65332be2c7b9,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-36-18,even+1,36,97,6b5ed271a7ab8eeb52dd79a7640ac6924dc082e7c3a344c1ab4d36ae43cbf1af,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-36-18,odd+1,36,97,bd21bec5dd3d0a4338ced9c7edde40ccf493a3255dec9478f874d5672a1c254e,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-36-19,even+1,36,97,82ec39ccc8dd4acf55f529ae9aec4c3276ef510ae7a4794fcc7af77a39a25dce,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-36-19,odd+1,36,97,a91f4483926dbb4681b7afc4ea28736f8f3c9f1067a0755d79e9b689e87296d8,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-00,even+1,48,129,a57ac3e69229d0ae4cce814784c14991211250ad772f3192c451057632787854,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-00,odd+1,48,129,7c962b4b3841f4847a52b1e80f74f83de2596adda70f7c90ba0aae8a02c67c4b,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-01,even+1,48,129,55a93a54c139c0a801d8bbb463f3b0706fb0d833124ffa9f4590fe970e4d56d4,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-01,odd+1,48,129,f9a09695008a45fc8917d64f92f963ec4e1ee6cb897d7b464b85c5fd270183be,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-02,even+1,48,129,400b8c5b386deb653f804a7ab5b4d561c4e078c31d0c48df3144a89984779f8d,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-02,odd+1,48,129,efa7aa39ec6cf276312c157179c46d12610e0ca791434112c13616640d8170ab,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-03,even+1,48,129,3fab73b34e57a095db8a9b32ffd6598aca6d5767c4bac4b3e8328f4b4558833a,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-48-03,odd+1,48,129,196e690b1e297512cf8bcaee3abe4cdf5ec0f56171610f42dc130c6f51a36a11,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-48-04,even+1,48,129,031a20c760f3a0d16b44060f5a60e282dd08835528f8de696d94c55884c6a0f6,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-48-04,odd+1,48,129,b77250eef6ce2051372f6ac64eee1a56c285b71acf027d3441d3d0052b757c3c,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-48-05,even+1,48,129,e742319092e4551d61c38dbafe943228890f7580728a28b1e25c960933602c1e,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-05,odd+1,48,129,8f0e5346ad75832a41cf3a7b5c84d963fae6d94d89da7336c32e2ffaec2bc68f,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-06,even+1,48,129,0f0b1b4aae2030022d224ce7855780ab3d9f4c790b78fdc14ecea936079446d1,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-06,odd+1,48,129,31613fc67a60a4d7628da433d27de6ad089d519ef0d6ce8fec97d1e78343f1fa,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-07,even+1,48,129,683afe4bcd960fa48cec12283f64fa8d7fefe5d60fbcf7cb4c2217995eb7f54b,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-07,odd+1,48,129,bed6cff0fb3cfe17e80f7fd20b80e7f0fe5acac9ce805d8d280395fb80204837,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-08,even+1,48,129,06707f704d3818398cfbe3987f178df53bec72de50d5fcd4840953c57f01dbb0,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-08,odd+1,48,129,842d527ef2898c48693dfecdc2009ff36dda4b8ac2939e7fe24edd0c4cc03ca8,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-09,even+1,48,129,05b081dba845a91fdcaa5b8fcc601ebde8caa3bdeee580cdd3278764a40aeeeb,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-09,odd+1,48,129,9e6f979ca73cf3199530ef980ea1a032d9ed654fa55d36517031ef4da283a11b,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-10,even+1,48,129,b56e26ef8c3369e5725e65712c478c8380bf6d5a1671ecf7b9a5f0ad098c6550,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-10,odd+1,48,129,16d92187aebd2e7b6e3aa0515d414566567a3b6578a55e028c80bfbb177ce5e7,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-11,even+1,48,129,b2c56470b33270ae772d7a022e5ff7f21e8870b14fcce111e9daa308b89de039,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-11,odd+1,48,129,2eee97f63fb2e5155026294f3535ebd847b43dbb96f9b7f22fb44cdbba466a8f,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-12,even+1,48,129,5eb6e75f216bfa1e04508c2ae1d30b5a5b35a9e62b8d37e99ca40998ad0fff12,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-48-12,odd+1,48,129,d4cdf2e5270d681685af9746bdc526f23e7b8fe402c1447674f1a9dc3257401a,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-48-13,even+1,48,129,206aab15accdbf0e29ceab90b39a5681eea8bc55a57490d01ae3ac2f668e9a83,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-48-13,odd+1,48,129,943b326772d9465b91ad8a01c5447fcc5d3a2a7179a071b81bff2637636769ff,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-48-14,even+1,48,129,8c79c133b92c1b9d68abc994d25e0c408a0f414c583e34967ff5ef13f20c5fc0,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-48-14,odd+1,48,129,c2ca25164b03115d6dbe90d8d488542b6d5caf911566c35505efa0e7e850f47b,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-48-15,even+1,48,129,81937fa0dcca3fd6085d2f371116b8a87b6c845c3796b842e9f5e65acb411a96,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-15,odd+1,48,129,302cc15470c1499fa5b245ed23a195c11175bed332ff1fa69145db1f6a0fa2e8,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-16,even+1,48,129,33cc9ce13441e7d3570740d9588f9a22ab2da1b2477f7639712e7a7bf10fedc8,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-16,odd+1,48,129,e808701d0569ebfdcbb2c02ce1a070af59894726133eb19524de2ce2f2e1d277,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-17,even+1,48,129,288c190c0a859f70475aacf48c02a59c83ff6655f9ae6f67679d9d48542aa490,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-48-17,odd+1,48,129,e8a0f05b10b5523a2382ab738ef21e272dc08c7eaa75c27689aa8745fac5e789,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-48-18,even+1,48,129,b8648b0e924e905597e4529e95bf2031c6d47d2ef5790ec4de9f6373a0386f8f,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-18,odd+1,48,129,76dbc637082d2181b787ffcde27768d435f1ac3791da9998b40e019eeaf9e211,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-48-19,even+1,48,129,f7990cb178482e4e2686f0dfdb9a8ef5d3858fa25225c45b72e491ad78ae452f,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-48-19,odd+1,48,129,92002eb73bbfa67ee4a4040f4792da413148e1b2383ebfef7bec27d00f588456,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-00,even+1,60,161,8e34eb1f9e30591e9c69f6af3750395b3a1e76aa3ccd3c9ac5095019c3311f7f,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-00,odd+1,60,161,42a4c1f618082a45d8fbc0ba74be571dcb86bde51c432c0b61f8acbcd68826c7,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-01,even+1,60,161,74ebdac8954889259e45d0af49d06a26a6a4278c10fae1588bb218709d0489e7,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-01,odd+1,60,161,29f3a1532fc40b24be0eb267448ccd7fc46b2c7c71904ecfe7fe4b72fb060591,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-02,even+1,60,161,7a8d4e20e07e780423edb6dcc87f5d9aa6c9004e6bd9933f378bee3a90cdcd1d,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-02,odd+1,60,161,07b10f7ea1e7415caf09788971cada9dfe22dfede522797cc22d078f8fceb8c6,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-03,even+1,60,161,0bcdb9ab012bdfc01232cea835ebb4814e97a84841f452f3638ffccc6683770d,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-03,odd+1,60,161,a482ced3caf02a50848a6aef3aa17b24e5c22aac50da132cb60dd1eafb1cf0ad,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-04,even+1,60,161,971bd3ab3d4c59db295cf82f90e5d82e25f4b86b6752b4051e36d9b3f709363f,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-04,odd+1,60,161,9470d4b9a313f4e5c394fff16670856e8c220a290ed54d65eb3228d4bc89310c,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-05,even+1,60,161,4c392ff7ca5957ebcfe9f98d7bda5babef86415ba90eb0597c32ed5d11bea83f,SAT,bounded elimination,SAT,parity plus one,SAT,0,SAT,pass,pass
+mix-60-05,odd+1,60,161,e83ad82b1c38f52f5f75c8c13d58ced0e9e2faab2f7f5c7aba9ba6823086da40,UNSAT,bounded elimination,UNSAT,parity plus one,UNSAT,0,XOR,pass,pass
+mix-60-06,even+1,60,161,f789d28e16979f8137bc59aa95012657549e5d649f7012189c648b687cd73240,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-06,odd+1,60,161,13a1510dbe0b542d75e16d1fe668ec7683e04acb3020c95c00074d23b88e58b1,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-07,even+1,60,161,a7e128b0899db7c110edcfdd77abef9a9093a65748188bc980fb2f9a8ed6f353,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-07,odd+1,60,161,04da6628510f79ae05ae2a7ee7479de2f32fc22638372fbd8d9c96ea2f8e1f1d,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-08,even+1,60,161,b3814994181bf286b3d5a3d15214af7eae7805efb95ccfa5ec171d722a821727,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-08,odd+1,60,161,d966dc301d7f79d8c604deb30966eb68feae2482ec8645740f5895c703420f74,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-09,even+1,60,161,5e5dea572a32386e28028406d954c06d417869e066d9999098038f49f3e1b349,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-09,odd+1,60,161,0d74d8165ae370c0102eaac87980c78b492325ff8ddfb8c26ee455f8b2823127,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-10,even+1,60,161,7e1e95658a3c5afb426b991f12cd85f5e2cf1c864e76b16727c05958611e1a2e,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-10,odd+1,60,161,534eea1b0b85b8e411f1846fa42f8c1cfe525654a10bc1a80f3b77424e44703e,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-11,even+1,60,161,15d334c16e6fff37730e3a49366de470c1fbb0722e3990794d8f60a5f3b8cf01,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-11,odd+1,60,161,b34ed37e560c7da969f67c7de0a605b081b2026c70e4be056206ff8373d34cec,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-12,even+1,60,161,d5e35802d20b328ed91586bb35078a4c03074a1d0c4665c2c7c346ada1ce2dc2,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-12,odd+1,60,161,67e25ac232b7e650033b783c900e56c853c51d4dc2a98ce6b83c864416de80c1,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-13,even+1,60,161,730513247247c4995e33ba0c2c9f7834b22a299a8ca3a2b4af628f0afaba4d13,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-13,odd+1,60,161,86c600973f848c4f1f2301391d5ae1d234c7f2d2289c907f6b861a25bc46aef4,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-14,even+1,60,161,fc72c8ad453f42f543d0033843eae5c4e6580028431fec128da3eb5d2140a0ff,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-14,odd+1,60,161,4beda3f9f703cc85c7c6c8b687c7f416aaa004a284b8c214db8656005485a575,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-15,even+1,60,161,1e6d160c640f321382092c0133396458d72880235ca96d7e40c415f94d589fa2,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-15,odd+1,60,161,55615ad70698044703534a09d404bd508a992e168f40b7f193b6bc295f973b35,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-16,even+1,60,161,04e45a37f5077f73f1b363567e2ab5521c38fd9c68db004b4264510edb397dc7,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-16,odd+1,60,161,8557af68928878d3f4da5a47878f09ab9da9b4e967ecccd1b69cb29a4f04cc94,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-17,even+1,60,161,e6f5168a4274ef42fe88b7d8daadcc46f935ef8c9094614a4454443a1954d58d,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-17,odd+1,60,161,f0725045cedf508091cbafb42587ab1498f35e349b7c918ce13173430b73e7e3,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-18,even+1,60,161,b83989488bd2308a1bbb1a7dff67d42f49efd9b053e74d438ca664d9c31ddd50,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-18,odd+1,60,161,af1088db4e164a03c7a4c96bdc9fc0a46a10ba9b154d5e8bf097df245a57f35f,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass
+mix-60-19,even+1,60,161,ddf4355803f44f437e107a0319fa2283c2dfa7c7e4470955428d8e59b5f346f8,UNKNOWN,,SAT,parity plus one,SAT,1,SAT,pass,pass
+mix-60-19,odd+1,60,161,6d4bc7f544c91d3d342214837cdd4e1fa919154e93d1171c424034bb2e633f7e,UNKNOWN,,UNSAT,parity plus one,UNSAT,1,XOR,pass,pass

@@ -18,7 +18,7 @@ from collections import Counter
 from time import perf_counter
 
 from cnf import Propagator, normalize, satisfies
-from pipeline import DEFAULT_ORDER, SPECTRAL, solve
+from pipeline import DEFAULT_ORDER, PARITY_ONE, SPECTRAL, solve
 
 CLASSES = ("2-CNF", "Horn", "dual Horn")
 
@@ -359,11 +359,13 @@ def backdoor_tree(n, rows, *, branch_order=None, max_leaves=4096, max_seconds=No
     if rule not in ("frequency", "shortest"):
         raise ValueError("rule must be 'frequency' or 'shortest'")
     clauses = normalize(n, rows)
-    # Spectral evidence is global. It cannot be weakened under assumptions.
+    # Spectral evidence is global. A parity-plus-one XOR proof also cannot
+    # be weakened under assumptions. Keep the prior child order so that
+    # a parity-only answer never displaces an available RUP refutation.
     if "order" in options:
         options["order"] = tuple(options["order"])
     child_options = dict(options, order=tuple(
-        name for name in options.get("order", DEFAULT_ORDER) if name != SPECTRAL))
+        name for name in options.get("order", DEFAULT_ORDER) if name not in (SPECTRAL, PARITY_ONE)))
     order = list(branch_order) if branch_order is not None else None
     pick = _pick if rule == "frequency" else _pick_shortest
     stats = dict(leaves=0, nodes=0, depth=0, leaf_methods=Counter())

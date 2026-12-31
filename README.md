@@ -15,6 +15,8 @@ What started as an interactive experiment with Boolean locks grew into a researc
 | **100%** | **5,403** | **38.9×** |
 | Adaptive Frontier certified all 2,855 records across 23 families, including retries | Every answer returned by the two flagships checked out | 545 records certified before search, up from 14 |
 
+> **[Frontier’s tenth method](#parity-plus-one) certified 160/160 graph parity formulas with one extra clause, up from 84/160.** It resolved 38 more SAT cases and 38 more UNSAT cases. These controls are separate from the 2,855-record benchmark.
+
 > **[Paper 15 · An exponential lower bound for unrestricted PR⁻](research-papers/15/)**<br>
 > *Working paper pending independent review*
 >
@@ -95,11 +97,13 @@ Experiments with individual mathematical techniques led to three principal resea
 
 **Native-SCC** answered 2,842 benchmark records in the original flagship comparison. Its fallback engine supports up to 256 variables, compared with 128 for Unified-SCC.
 
-**Frontier** combines [nine recognition methods](solvers/frontier/NINE-METHODS.md), including majority voting for SAT and spectral refutation for UNSAT. Direct Frontier returns a checkable assignment, a refutation or `UNKNOWN`. **[Adaptive Frontier](solvers/frontier/BACKDOORS.md)** is its optional search mode. When a formula resists direct recognition, the tree branches on a variable and applies Frontier again. Different branches can use different variables.
+**Frontier** combines [ten polynomial-time recognition methods](solvers/frontier/#the-frontier-pipeline). They include [majority voting and spectral refutation](solvers/frontier/NINE-METHODS.md) and [graph parity plus one clause](solvers/frontier/PARITY-ONE.md). Direct Frontier returns a checkable assignment, a refutation or `UNKNOWN`.
+
+**[Adaptive Frontier](solvers/frontier/BACKDOORS.md)** is its optional search mode. When a formula resists direct recognition, the tree branches on a variable and applies Frontier again. Different branches can use different variables.
 
 > **38.9× as many records certified before search.** On the same 2,855 benchmark records, Frontier certified 545, including all 14 recognized by [Paper 06’s binary certification stage](research-papers/06/) and 531 additional cases. This comparison measures coverage. The flagship totals in Section 7 also include general search.
 
-[Solver guide](solvers/scc/) · [Frontier research](solvers/frontier/) · [Direct Frontier results](solvers/frontier/nine-methods/LockLab-Frontier-9-Audit.csv) · [Adaptive results](#adaptive-results) · [Earlier engines](solvers/)
+[Solver guide](solvers/scc/) · [Frontier research](solvers/frontier/) · [Direct Frontier results](solvers/frontier/ten-methods/LockLab-Frontier-10-Benchmark.csv) · [Adaptive results](#adaptive-results) · [Earlier engines](solvers/)
 
 ---
 
@@ -109,9 +113,9 @@ Experiments with individual mathematical techniques led to three principal resea
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> 4. Establishing polynomial-time guarantees
 
-**Direct Frontier certified 545 of 2,855 records without branching.** Its nine polynomial-time methods retained all 543 prior decisions and added two SAT assignments. Rechecking the [archived adaptive certificates](#adaptive-results) confirmed answers for all 2,310 remaining records, bringing verified coverage to **100% across 23 families**.
+**Direct Frontier certified 545 of 2,855 records without branching.** The ten-method rerun matched every nine-method verdict. The [archived adaptive certificates](#adaptive-results) cover all 2,310 remaining records, bringing verified coverage to **100% across 23 families**.
 
-[Compare the families](solvers/frontier/results/nine-families.csv) · [Inspect each result](solvers/frontier/nine-methods/LockLab-Frontier-9-Audit.csv) · [Full verification package (ZIP)](solvers/frontier/nine-methods/LockLab-Frontier-9.zip)
+[Compare the families](solvers/frontier/results/ten-families.csv) · [Inspect each benchmark result](solvers/frontier/ten-methods/LockLab-Frontier-10-Benchmark.csv) · [Full verification package (ZIP)](solvers/frontier/ten-methods/LockLab-Frontier-10.zip)
 
 **Which families have polynomial-time guarantees?** The SAT and UNSAT columns describe what each procedure can certify as the formulas grow. A one-sided test can certify only one verdict. If the test fails, it leaves the formula undecided.
 
@@ -122,6 +126,7 @@ Experiments with individual mathematical techniques led to three principal resea
 | Renamable Horn | Find a renaming, then propagate | ✅ | ✅ | Horn after renaming |
 | Certified binary-equivalent 3-SAT | Reduce to 2-SAT | ✅ | ✅ | Verified reduction |
 | Affine / XOR systems | Gaussian elimination | ✅ | ✅ | Recognized parity systems |
+| **[Graph parity plus one clause](#parity-plus-one)** | Charge sum and spanning tree | ✅ | ✅ | Connected, simple, bridgeless cubic graph and one extra triple on distinct edges |
 | Formulas with a covering clause–variable matching | Bipartite matching | ✅ | — | Every clause matched |
 | Formulas admitting bounded elimination | Davis–Putnam elimination | ✅ | ✅ | Within the stated limits |
 | **[3-SAT with logarithmic deletion backdoors](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors)** | Find the set and try its assignments | ✅ | ✅ | **2-CNF, Horn or dual Horn** |
@@ -129,13 +134,31 @@ Experiments with individual mathematical techniques led to three principal resea
 | [3-SAT passing the spectral test](solvers/frontier/NINE-METHODS.md#method-9--spectral-refutation) | Exact spectral bounds | — | ✅ | Strict certificate inequality |
 | Sparse random 3-SAT | Structural recognition | ◐ | ◐ | Recognized cases |
 | Hidden algebraic structure | Algebraic recognition | ◐ | ◐ | Recognized cases |
-| [Mixed parity and random triples](solvers/frontier/backdoor-growth/) | Fixed deletion sets | ❓ | ❓ | At least $n/3$ deletions |
+| [Mixed parity with many random triples](solvers/frontier/backdoor-growth/) | Fixed deletion sets | ❓ | ❓ | At least $n/3$ deletions |
 | [Random 3-SAT near ratio 4.26](solvers/frontier/ratio-4.26/) | Fixed deletion sets | ❓ | ❓ | Typically over $n/12$ deletions |
 | [Signed projective triples](solvers/frontier/backdoor-growth/#projective-triples) | Deletion to 2-CNF | ❓ | ❓ | Exactly $(n-1)/2$ deletions |
 | Pigeonhole formulas with too many pigeons | Branching and refutation | — | ❓ | No polynomial bound shown |
 | **Arbitrary unrestricted 3-SAT** | All current procedures | ❓ | ❓ | **Open.** The [bounded tree](solvers/frontier/BACKDOORS.md#a-worst-case-bound-for-every-input) decides every input with a checked certificate in O(1.8393ⁿ · poly(N)) time. |
 
 **Key**　✅ Established within scope　·　◐ Restricted cases　·　❓ Unestablished　·　— Unsupported or inapplicable
+
+<a name="parity-plus-one"></a>
+
+<details>
+<summary><strong>Method 10 · Why can Frontier decide graph parity plus one clause?</strong> · 160/160 controls verified</summary>
+
+Each variable labels an edge. At every vertex, the three incident bits must XOR to a prescribed bit called the **charge**. Four clauses encode each vertex equation. Frontier reconstructs the graph from those clauses and identifies one additional clause on three distinct edge variables.
+
+- **Odd total charge gives UNSAT.** Adding the vertex equations modulo two cancels each edge variable because it appears twice, leaving $0=1$. The equations and their source clauses certify the contradiction.
+- **Even total charge gives SAT.** Set one edge to satisfy a literal of the extra clause. Removing that edge leaves the graph connected. Frontier builds a spanning tree, sets the other non-tree edges to zero and solves from the leaves to the root. Even total charge ensures the root equation holds.
+
+This polynomial-time guarantee applies at every size under the graph conditions in the table. For each of 80 graphs we tested one even and one odd charge pattern. Independent checks confirmed **80 SAT assignments and 80 UNSAT refutations**. At 60 variables, coverage rose from **2/40 to 40/40**.
+
+The original benchmark contains no instance of this family. Its 80 pure parity inputs have no extra clauses, and its 80 Mixed inputs have 42–105. The result leaves the general Mixed family open.
+
+[Method and proof](solvers/frontier/PARITY-ONE.md) · [Control results](solvers/frontier/ten-methods/LockLab-Frontier-10-Controls.csv) · [Independent checks](solvers/frontier/ten-methods/)
+
+</details>
 
 <details>
 <summary><strong>What do methods 8 and 9 guarantee?</strong> · Dense 3-SAT results and limits</summary>
@@ -163,7 +186,7 @@ The two new benchmark assignments came from majority voting. Spectral refutation
 
 **When do backdoors guarantee polynomial time?** The fixed procedure works in polynomial time when deleting $O(\log N)$ variables always suffices to reach 2-CNF, Horn or dual Horn. Here $N$ is the input length in bits.
 
-The original study found **2,091** qualifying records among 2,312 direct declines at the cutoff of $\lfloor 2\log_2 N\rfloor$ deletions. Both new SAT decisions exceeded that cutoff, so **2,091 of the remaining 2,310** still qualify. Of those, **2,000** came from SATLIB at just 50 variables. **None of 3,399 larger SATLIB formulas** met the same cutoff.
+The original study found **2,091** qualifying records among 2,312 direct declines at the cutoff of $\lfloor 2\log_2 N\rfloor$ deletions. The two SAT decisions added by majority voting exceeded that cutoff, so **2,091 of the remaining 2,310** still qualify. Of those, **2,000** came from SATLIB at just 50 variables. **None of 3,399 larger SATLIB formulas** met the same cutoff.
 
 [Growth report (PDF)](solvers/frontier/backdoor-growth/LockLab-Backdoor-Growth.pdf) · [Results (CSV)](solvers/frontier/backdoor-growth/LockLab-Backdoor-Growth.csv) · [Full verification package](solvers/frontier/backdoor-growth/#reproduce-the-study)
 
@@ -294,12 +317,13 @@ The benchmark spans **23 families**, including SATLIB, random 3-SAT, parity equa
 
 ### Adaptive Frontier results
 
-The benchmark contains **2,855 records representing 2,804 distinct ordered inputs**. The two direct runs used identical inputs. We rechecked the archived adaptive certificates, including retries, without repeating the search. The adaptive rows show cumulative results from that earlier run.
+The benchmark contains **2,855 records representing 2,804 distinct ordered inputs**. All three direct runs used identical inputs. The ten-method rerun verified 325 assignments and 220 refutations. The adaptive rows report the earlier verified search, including retries. The [160 one-clause controls](solvers/frontier/ten-methods/) are counted separately.
 
 | Stage | SAT | UNSAT | Certified | Coverage |
 |---|---:|---:|---:|---:|
 | [Direct Frontier · seven methods](solvers/frontier/results/runs.csv) | 323 | 220 | 543 | 19.02% |
-| [Direct Frontier · nine methods](solvers/frontier/nine-methods/) | 325 | 220 | **545** | **19.09%** |
+| [Direct Frontier · nine methods](solvers/frontier/nine-methods/) | 325 | 220 | 545 | 19.09% |
+| [Direct Frontier · ten methods](solvers/frontier/ten-methods/) | 325 | 220 | **545** | **19.09%** |
 | Adaptive Frontier, primary run | 1,533 | 1,309 | 2,842 | 99.54% |
 | After retrying 13 records | 1,537 | 1,315 | 2,852 | 99.89% |
 | **After the final three checks** | **1,539** | **1,316** | **2,855** | **100%** |
@@ -321,7 +345,7 @@ The benchmark contains **2,855 records representing 2,804 distinct ordered input
 | Other benchmark families | 440 | 440 | 0 | 0 | 0 |
 | **Total** | **545** | **2,855** | **1,214** | **1,096** | **2,310** |
 
-The 2,310 records outside the nine-method direct run represent 2,300 distinct ordered inputs. The five pigeonhole encodings contain clauses wider than three literals.
+The 2,310 records left undecided by both the nine- and ten-method direct runs represent 2,300 distinct ordered inputs. The five pigeonhole encodings contain clauses wider than three literals.
 
 </details>
 
@@ -383,6 +407,8 @@ LockLab includes interactive experiments, mathematical walkthroughs, proof regis
 - [Explore a learned equation](https://helenristov.github.io/pnp-lab/equation-branches.html) to see where it remains valid after a repair.
 - [Browse the proof register](https://helenristov.github.io/pnp-lab/proof-register.html) to examine the evidence behind the earlier execution studies.
 
+[Reproduce Frontier’s tenth method](solvers/frontier/ten-methods/#reproduce-the-checks) to verify the 160 controls and replay all 2,855 benchmark records offline.
+
 ### Reproduce the worked examples
 
 | Verification resource | Result |
@@ -420,7 +446,8 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 | 15 working papers | ✅ Published, pending independent review |
 | Three principal research solvers | ✅ Implemented |
 | Restricted polynomial-time guarantees | ✅ Established under stated assumptions |
-| [Nine recognition methods](solvers/frontier/NINE-METHODS.md) | ✅ Implemented and tested |
+| [Ten recognition methods](solvers/frontier/#the-frontier-pipeline) | ✅ Implemented and tested |
+| [Graph parity plus one clause](solvers/frontier/ten-methods/) | ✅ 160/160 controls certified, up from 84/160 |
 | 38.9× direct certification coverage | ✅ 545 records compared with 14 |
 | Mathematical model repair | ✅ Demonstrated |
 | Machine-checked mathematical verification | ✅ Established within verified models |

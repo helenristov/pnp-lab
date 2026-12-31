@@ -8,7 +8,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backdoor import backdoor_tree
 from check import check
-from pipeline import DEFAULT_ORDER, LEGACY_ORDER, solve
+from pipeline import DEFAULT_ORDER, LEGACY_ORDER, NINE_ORDER, PARITY_ONE, solve
 from recognizers import MAJORITY, METHODS, SPECTRAL, majority_vote, spectral_refutation
 from spectral_check import strict_upper
 
@@ -29,7 +29,9 @@ def determinant(a):
 
 class Recognition(unittest.TestCase):
     def test_order(self):
-        self.assertEqual(DEFAULT_ORDER, LEGACY_ORDER + (MAJORITY, SPECTRAL))
+        self.assertEqual(NINE_ORDER, LEGACY_ORDER + (MAJORITY, SPECTRAL))
+        self.assertEqual(tuple(x for x in DEFAULT_ORDER if x != PARITY_ONE), NINE_ORDER)
+        self.assertEqual(DEFAULT_ORDER.count(PARITY_ONE), 1)
         self.assertNotIn(MAJORITY, LEGACY_ORDER)
         self.assertNotIn(SPECTRAL, LEGACY_ORDER)
         self.assertEqual(solve(4, BLOCK, order=())['status'], 'UNKNOWN')
