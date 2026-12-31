@@ -1,0 +1,726 @@
+group,family,name,n,m,2cnf_lower,2cnf_upper,horn_lower,horn_upper,dual_horn_lower,dual_horn_upper,tree_seconds,status,tree_complete,leaves,depth,nodes,frontier_alone,leaf_methods,first_solution_leaves
+LockLab benchmark,SATLIB,uf50-01,50,218,12,28,20,31,22,34,0.152,SAT,True,6,3,11,False,simplification 6,1
+LockLab benchmark,SATLIB,uf50-0143,50,218,13,27,22,32,22,31,0.071,SAT,True,4,3,7,False,simplification 4,1
+LockLab benchmark,SATLIB,uf50-0189,50,218,12,28,22,33,21,31,0.087,SAT,True,4,2,7,False,simplification 4,2
+LockLab benchmark,SATLIB,uf50-0233,50,218,14,25,21,31,21,29,0.112,SAT,True,5,3,9,False,simplification 5,1
+LockLab benchmark,SATLIB,uf50-0279,50,218,13,27,20,29,23,31,0.135,SAT,True,5,3,9,False,simplification 5,3
+LockLab benchmark,SATLIB,uf50-0323,50,218,14,24,21,28,22,32,0.114,SAT,True,5,3,9,False,simplification 5,3
+LockLab benchmark,SATLIB,uf50-0369,50,218,15,26,21,30,21,32,0.077,SAT,True,4,2,7,False,simplification 4,3
+LockLab benchmark,SATLIB,uf50-0413,50,218,13,26,21,32,21,32,0.064,SAT,True,4,3,7,False,simplification 4,2
+LockLab benchmark,SATLIB,uf50-0459,50,218,14,26,22,30,21,32,0.086,SAT,True,5,3,9,False,simplification 5,3
+LockLab benchmark,SATLIB,uf50-0503,50,218,14,27,20,31,21,31,0.074,SAT,True,4,3,7,False,simplification 4,2
+LockLab benchmark,SATLIB,uf50-0549,50,218,13,25,20,32,21,31,0.094,SAT,True,5,3,9,False,bounded elimination 1; simplification 4,1
+LockLab benchmark,SATLIB,uf50-0594,50,218,13,25,21,30,21,34,0.139,SAT,True,6,4,11,False,simplification 6,4
+LockLab benchmark,SATLIB,uf50-0639,50,218,13,26,21,33,21,34,0.115,SAT,True,7,4,13,False,simplification 7,1
+LockLab benchmark,SATLIB,uf50-0684,50,218,12,25,22,35,20,31,0.143,SAT,True,7,3,13,False,simplification 7,7
+LockLab benchmark,SATLIB,uf50-0729,50,218,14,27,21,28,22,33,0.126,SAT,True,5,3,9,False,simplification 5,4
+LockLab benchmark,SATLIB,uf50-0774,50,218,12,28,22,31,21,31,0.085,SAT,True,5,3,9,False,simplification 5,3
+LockLab benchmark,SATLIB,uf50-0819,50,218,14,25,22,31,22,33,0.065,SAT,True,3,2,5,False,simplification 3,1
+LockLab benchmark,SATLIB,uf50-0864,50,218,13,25,23,29,23,31,0.204,SAT,True,10,4,19,False,simplification 10,8
+LockLab benchmark,SATLIB,uf50-0909,50,218,14,29,22,32,22,33,0.132,SAT,True,6,4,11,False,simplification 6,6
+LockLab benchmark,SATLIB,uf50-0954,50,218,14,26,21,32,21,35,0.051,SAT,True,3,2,5,False,simplification 3,2
+LockLab benchmark,SATLIB,uuf50-01,50,218,15,26,22,36,21,31,0.094,UNSAT,True,4,3,7,False,simplification 4,
+LockLab benchmark,SATLIB,uuf50-0143,50,218,13,26,21,32,22,32,0.142,UNSAT,True,5,3,9,False,simplification 5,
+LockLab benchmark,SATLIB,uuf50-0189,50,218,15,27,22,30,23,32,0.138,UNSAT,True,6,3,11,False,simplification 6,
+LockLab benchmark,SATLIB,uuf50-0233,50,218,15,26,22,30,22,33,0.1,UNSAT,True,4,3,7,False,simplification 4,
+LockLab benchmark,SATLIB,uuf50-0279,50,218,14,25,20,29,23,32,0.099,UNSAT,True,5,3,9,False,simplification 5,
+LockLab benchmark,SATLIB,uuf50-0323,50,218,13,27,22,33,22,34,0.109,UNSAT,True,6,3,11,False,simplification 6,
+LockLab benchmark,SATLIB,uuf50-0369,50,218,15,25,22,30,22,31,0.109,UNSAT,True,6,4,11,False,simplification 6,
+LockLab benchmark,SATLIB,uuf50-0413,50,218,14,26,23,34,22,33,0.11,UNSAT,True,4,3,7,False,simplification 4,
+LockLab benchmark,SATLIB,uuf50-0459,50,218,13,25,22,33,22,31,0.07,UNSAT,True,4,2,7,False,simplification 4,
+LockLab benchmark,SATLIB,uuf50-0503,50,218,13,26,22,33,21,32,0.091,UNSAT,True,4,2,7,False,simplification 4,
+LockLab benchmark,SATLIB,uuf50-0549,50,218,14,26,20,27,24,34,0.196,UNSAT,True,8,4,15,False,simplification 8,
+LockLab benchmark,SATLIB,uuf50-0594,50,218,14,28,21,33,23,32,0.198,UNSAT,True,7,4,13,False,simplification 7,
+LockLab benchmark,SATLIB,uuf50-0639,50,218,14,26,23,32,20,30,0.115,UNSAT,True,4,2,7,False,simplification 4,
+LockLab benchmark,SATLIB,uuf50-0684,50,218,15,28,22,33,21,31,0.131,UNSAT,True,5,3,9,False,simplification 5,
+LockLab benchmark,SATLIB,uuf50-0729,50,218,13,26,21,31,21,32,0.071,UNSAT,True,4,2,7,False,simplification 4,
+LockLab benchmark,SATLIB,uuf50-0774,50,218,14,28,20,31,22,33,0.165,UNSAT,True,7,4,13,False,simplification 7,
+LockLab benchmark,SATLIB,uuf50-0819,50,218,15,27,22,30,21,34,0.096,UNSAT,True,4,2,7,False,simplification 4,
+LockLab benchmark,SATLIB,uuf50-0864,50,218,15,28,21,32,21,33,0.178,UNSAT,True,8,4,15,False,simplification 8,
+LockLab benchmark,SATLIB,uuf50-0909,50,218,14,25,21,32,21,30,0.07,UNSAT,True,3,2,5,False,simplification 3,
+LockLab benchmark,SATLIB,uuf50-0954,50,218,14,26,21,31,24,31,0.083,UNSAT,True,4,3,7,False,simplification 4,
+LockLab benchmark,Parity,xor-24-00-0,24,64,6,9,11,17,12,17,0.001,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-24-01-0,24,64,6,9,10,18,12,17,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-24-02-0,24,64,6,9,12,17,10,17,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-24-03-0,24,64,6,9,11,17,10,17,0.001,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-24-04-0,24,64,5,8,10,17,11,16,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-24-05-0,24,64,6,8,10,17,10,17,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-24-06-0,24,64,6,9,10,17,10,17,0.001,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-24-07-0,24,64,7,10,11,17,10,19,0.001,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-24-08-0,24,64,7,9,10,18,12,17,0.001,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-24-09-0,24,64,6,10,11,17,11,17,0.001,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-00-0,36,96,9,13,17,24,16,25,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-01-0,36,96,9,14,16,26,16,26,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-02-0,36,96,9,14,15,26,16,25,0.006,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-03-0,36,96,9,13,16,26,16,26,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-04-0,36,96,9,13,16,26,17,25,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-05-0,36,96,8,14,16,26,15,26,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-06-0,36,96,8,13,15,26,18,26,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-07-0,36,96,9,13,17,25,16,27,0.003,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-08-0,36,96,9,14,16,26,15,24,0.002,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-36-09-0,36,96,9,13,16,26,16,26,0.003,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-00-0,48,128,11,18,21,34,22,34,0.004,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-01-0,48,128,12,17,21,35,21,35,0.006,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-02-0,48,128,11,17,22,33,22,33,0.004,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-03-0,48,128,12,18,24,35,20,36,0.005,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-04-0,48,128,11,17,21,34,22,35,0.007,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-05-0,48,128,13,18,21,33,21,33,0.004,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-06-0,48,128,13,19,20,35,22,35,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-07-0,48,128,11,17,23,34,22,35,0.004,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-08-0,48,128,13,19,21,35,22,35,0.004,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-48-09-0,48,128,14,17,22,34,23,35,0.006,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-00-0,60,160,16,23,28,42,26,42,0.008,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-01-0,60,160,15,23,28,44,27,43,0.005,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-02-0,60,160,15,22,27,43,29,43,0.005,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-03-0,60,160,14,22,27,44,26,44,0.005,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-04-0,60,160,15,23,28,45,27,43,0.005,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-05-0,60,160,16,21,25,44,27,44,0.005,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-06-0,60,160,16,22,24,43,27,42,0.005,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-07-0,60,160,17,24,27,41,27,44,0.005,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-08-0,60,160,16,24,26,43,27,43,0.005,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Parity,xor-60-09-0,60,160,15,23,27,43,27,42,0.006,SAT,True,1,0,1,True,affine (XOR) 1,1
+LockLab benchmark,Mixed,mix-24-00,24,106,5,11,12,18,10,17,0.029,SAT,True,2,1,3,False,simplification 2,1
+LockLab benchmark,Mixed,mix-24-02,24,106,6,12,11,18,10,17,0.121,SAT,True,3,2,5,False,bounded elimination 1; simplification 2,1
+LockLab benchmark,Mixed,mix-24-04,24,106,7,10,10,17,11,17,0.126,SAT,True,2,1,3,False,bounded elimination 1; simplification 1,1
+LockLab benchmark,Mixed,mix-24-06,24,106,6,10,11,17,11,18,0.034,SAT,True,2,1,3,False,simplification 2,1
+LockLab benchmark,Mixed,mix-24-08,24,106,7,11,10,18,11,17,0.072,SAT,True,2,1,3,False,bounded elimination 1; simplification 1,2
+LockLab benchmark,Mixed,mix-24-10,24,106,6,12,11,19,10,17,0.022,SAT,True,2,1,3,False,simplification 2,1
+LockLab benchmark,Mixed,mix-24-12,24,106,6,10,12,17,12,18,0.055,UNSAT,True,2,1,3,False,bounded elimination 1; simplification 1,
+LockLab benchmark,Mixed,mix-24-14,24,106,7,12,11,17,11,17,0.152,SAT,True,3,2,5,False,bounded elimination 1; simplification 2,3
+LockLab benchmark,Mixed,mix-24-16,24,106,6,12,11,17,11,17,0.029,SAT,True,2,1,3,False,simplification 2,2
+LockLab benchmark,Mixed,mix-24-18,24,106,6,11,11,17,10,17,0.092,SAT,True,2,1,3,False,bounded elimination 1; simplification 1,1
+LockLab benchmark,Mixed,mix-36-00,36,159,9,18,17,26,16,25,0.083,SAT,True,4,2,7,False,simplification 4,1
+LockLab benchmark,Mixed,mix-36-02,36,159,10,18,16,27,16,27,0.119,UNSAT,True,4,3,7,False,simplification 4,
+LockLab benchmark,Mixed,mix-36-04,36,159,9,16,16,27,17,27,0.111,SAT,True,4,3,7,False,simplification 4,2
+LockLab benchmark,Mixed,mix-36-06,36,159,9,18,16,26,15,26,0.109,SAT,True,5,3,9,False,simplification 5,3
+LockLab benchmark,Mixed,mix-36-08,36,159,9,18,17,25,16,25,0.136,SAT,True,5,3,9,False,simplification 5,3
+LockLab benchmark,Mixed,mix-36-10,36,159,9,17,16,27,16,26,0.118,SAT,True,5,3,9,False,simplification 5,3
+LockLab benchmark,Mixed,mix-36-12,36,159,9,15,17,27,16,26,0.189,SAT,True,5,3,9,False,simplification 5,4
+LockLab benchmark,Mixed,mix-36-14,36,159,10,16,16,25,16,25,0.144,UNSAT,True,5,3,9,False,simplification 5,
+LockLab benchmark,Mixed,mix-36-16,36,159,8,16,16,26,17,25,0.181,UNSAT,True,5,3,9,False,simplification 5,
+LockLab benchmark,Mixed,mix-36-18,36,159,9,16,16,27,16,26,0.099,UNSAT,True,4,2,7,False,simplification 4,
+LockLab benchmark,Mixed,mix-48-00,48,212,11,23,22,35,22,36,0.211,UNSAT,True,6,3,11,False,simplification 6,
+LockLab benchmark,Mixed,mix-48-02,48,212,12,23,23,33,22,34,0.505,SAT,True,14,5,27,False,simplification 14,6
+LockLab benchmark,Mixed,mix-48-04,48,212,12,22,21,35,22,34,0.294,UNSAT,True,10,4,19,False,simplification 10,
+LockLab benchmark,Mixed,mix-48-06,48,212,12,23,20,34,22,36,0.257,UNSAT,True,7,3,13,False,simplification 7,
+LockLab benchmark,Mixed,mix-48-08,48,212,12,22,21,34,23,35,0.223,SAT,True,7,3,13,False,simplification 7,5
+LockLab benchmark,Mixed,mix-48-10,48,212,13,21,22,34,21,35,0.188,SAT,True,6,3,11,False,simplification 6,2
+LockLab benchmark,Mixed,mix-48-12,48,212,15,21,21,35,21,35,0.553,SAT,True,17,6,33,False,simplification 17,6
+LockLab benchmark,Mixed,mix-48-14,48,212,13,22,22,35,22,36,0.235,UNSAT,True,8,4,15,False,simplification 8,
+LockLab benchmark,Mixed,mix-48-16,48,212,13,23,23,34,22,35,0.346,SAT,True,9,4,17,False,simplification 9,1
+LockLab benchmark,Mixed,mix-48-18,48,212,14,23,22,36,22,34,0.456,UNSAT,True,10,5,19,False,simplification 10,
+LockLab benchmark,Mixed,mix-60-00,60,265,15,28,26,45,28,44,0.919,SAT,True,23,7,45,False,simplification 23,1
+LockLab benchmark,Mixed,mix-60-02,60,265,16,26,26,43,28,45,1.334,SAT,True,28,7,55,False,simplification 28,9
+LockLab benchmark,Mixed,mix-60-04,60,265,15,27,28,42,29,42,0.924,UNSAT,True,18,6,35,False,simplification 18,
+LockLab benchmark,Mixed,mix-60-06,60,265,15,27,27,44,28,42,1.157,SAT,True,23,6,45,False,simplification 23,2
+LockLab benchmark,Mixed,mix-60-08,60,265,16,28,27,43,27,45,1.213,UNSAT,True,27,7,53,False,simplification 27,
+LockLab benchmark,Mixed,mix-60-10,60,265,15,29,28,45,27,45,1.049,SAT,True,24,8,47,False,simplification 24,6
+LockLab benchmark,Mixed,mix-60-12,60,265,17,29,27,46,28,43,0.309,UNSAT,True,8,4,15,False,simplification 8,
+LockLab benchmark,Mixed,mix-60-14,60,265,15,28,27,44,28,45,0.581,UNSAT,True,12,4,23,False,simplification 12,
+LockLab benchmark,Mixed,mix-60-16,60,265,17,30,26,45,28,45,1.298,SAT,True,28,8,55,False,simplification 28,4
+LockLab benchmark,Mixed,mix-60-18,60,265,16,26,26,44,27,45,1.692,SAT,True,38,9,75,False,simplification 38,3
+Repository CNF files,all,benchmarks/reuse/examples/cross-53-sat.cnf,53,315,17,27,26,44,34,44,0.032,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,benchmarks/reuse/examples/cross-89-unsat.cnf,89,538,29,45,44,74,58,74,0.01,UNSAT,True,1,0,1,True,bounded elimination 1,
+Repository CNF files,all,benchmarks/unified/examples/flip.cnf,9,39,2,4,4,6,4,6,0.001,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,benchmarks/unified/examples/mixed.cnf,9,30,2,4,4,6,4,5,0.001,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,benchmarks/unified-256/examples/flip.cnf,9,39,2,4,4,6,4,6,0.002,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,benchmarks/unified-256/examples/mixed.cnf,9,30,2,4,4,6,4,5,0.001,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/algebraic/results/A.cnf,6,11,2,3,3,4,3,4,0.001,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/algebraic/results/ring.cnf,12,19,3,4,5,6,6,6,0.002,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/algebraic/results/U.cnf,31,155,5,15,15,21,14,23,0.229,UNSAT,True,8,4,15,False,simplification 8,
+Repository CNF files,all,experiments/branch-repair/examples/three.cnf,3,2,1,1,2,2,2,2,0.001,SAT,True,1,0,1,True,matched 1,1
+Repository CNF files,all,experiments/choices/examples/two-by-two.cnf,116,96,20,20,34,36,36,36,0.004,SAT,True,1,0,1,True,matched 1,1
+Repository CNF files,all,experiments/compact-repairs/data/hidden-no.cnf,3,8,1,1,1,2,1,2,0.001,UNSAT,True,1,0,1,True,LockLab binary coverage 1,
+Repository CNF files,all,experiments/compact-repairs/inputs/core.cnf,4,6,1,2,2,2,2,2,0.001,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/concealed/examples/equal.cnf,81,1080,27,65,40,67,39,62,0.498,SAT,True,6,3,11,False,simplification 6,1
+Repository CNF files,all,experiments/conditional-repairs/final/barrier.cnf,27,81,9,9,13,21,12,19,0.008,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/conditional-repairs/final/even_odd.cnf,5,8,1,1,3,3,2,3,0.001,SAT,True,1,0,1,True,affine (XOR) 1,1
+Repository CNF files,all,experiments/exception-choices/results/lock128.cnf,128,545,36,67,53,80,54,80,17.363,SAT,True,162,12,323,False,simplification 162,59
+Repository CNF files,all,experiments/exception-choices/results/trial-seven.cnf,128,7168,39,106,63,117,64,118,0.809,SAT,True,2,1,3,False,simplification 2,1
+Repository CNF files,all,experiments/hidden-links/instances/B.cnf,6,12,2,3,3,3,3,4,0.001,UNSAT,True,1,0,1,True,bounded elimination 1,
+Repository CNF files,all,experiments/hidden-links/instances/lab.cnf,12,16,1,1,2,2,2,2,0.001,SAT,True,1,0,1,True,LockLab binary coverage 1,1
+Repository CNF files,all,experiments/hidden-links/instances/ringB.cnf,12,20,3,4,5,6,5,6,0.001,UNSAT,True,1,0,1,True,bounded elimination 1,
+Repository CNF files,all,experiments/hidden-links/instances/twin.cnf,12,22,4,6,6,8,6,7,0.003,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/interfaces/examples/cross-53-unsat.cnf,53,316,17,27,26,44,34,44,0.007,UNSAT,True,1,0,1,True,bounded elimination 1,
+Repository CNF files,all,experiments/interfaces/examples/cycle-no.cnf,1076,1440,96,100,218,229,212,220,2.249,UNSAT,True,1,0,1,True,bounded elimination 1,
+Repository CNF files,all,experiments/interfaces/examples/free.cnf,84,1008,23,45,39,62,41,62,14.427,SAT,True,20,5,39,False,simplification 20,2
+Repository CNF files,all,experiments/interfaces/examples/twist.cnf,84,1512,23,47,41,64,41,64,0.034,UNSAT,True,1,0,1,True,LockLab binary coverage 1,
+Repository CNF files,all,experiments/repetition/examples/cycle-no.cnf,1076,1440,96,100,218,229,212,220,2.364,UNSAT,True,1,0,1,True,bounded elimination 1,
+Repository CNF files,all,experiments/repetition/examples/grid-yes.cnf,1076,1440,97,100,210,220,227,240,2.478,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/safe-dial/instances/A.cnf,6,11,2,3,3,4,3,4,0.001,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/safe-dial/instances/lab.cnf,12,16,1,1,2,2,2,2,0.001,SAT,True,1,0,1,True,LockLab binary coverage 1,1
+Repository CNF files,all,experiments/safe-dial/instances/S.cnf,31,155,5,15,15,21,14,23,0.284,SAT,True,9,5,17,False,simplification 9,5
+Repository CNF files,all,experiments/safe-groups/instances/A.cnf,6,11,2,3,3,4,3,4,0.001,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/safe-groups/instances/lab.cnf,12,16,1,1,2,2,2,2,0.001,SAT,True,1,0,1,True,LockLab binary coverage 1,1
+Repository CNF files,all,experiments/safe-groups/instances/S.cnf,31,155,5,15,15,21,14,23,0.304,SAT,True,9,5,17,False,simplification 9,5
+Repository CNF files,all,experiments/safe-moves/examples/lock128.cnf,128,545,36,67,53,80,54,80,17.666,SAT,True,162,12,323,False,simplification 162,59
+Repository CNF files,all,experiments/safe-turns/data/core.cnf,4,6,1,2,2,2,2,2,0.001,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/safe-turns/data/scrambled101.cnf,101,200,21,41,36,44,35,45,0.021,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,experiments/safe-turns/inputs/challenge.cnf,18,57,6,6,8,12,8,12,0.004,SAT,True,1,0,1,True,bounded elimination 1,1
+Repository CNF files,all,solvers/scc/examples/chain16-strict.cnf,69,408,17,33,34,51,34,51,0.008,UNSAT,True,1,0,1,True,LockLab binary coverage 1,
+Repository CNF files,all,solvers/scc/examples/forced.cnf,3,3,0,0,0,0,1,1,0.0,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-0,100,50,17,20,18,22,19,23,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-1,100,50,19,21,16,19,23,29,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-2,100,50,17,21,23,26,21,24,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-3,100,50,17,23,18,21,22,26,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-4,100,50,17,23,17,21,20,25,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-5,100,50,17,23,17,18,23,26,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-6,100,50,16,22,17,18,18,22,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-7,100,50,17,24,22,24,15,18,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-8,100,50,14,23,18,21,20,24,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-9,100,50,18,21,21,26,17,19,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-10,100,50,17,21,18,20,23,28,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-11,100,50,18,24,19,21,21,24,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-12,100,50,16,21,20,24,15,16,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-13,100,50,19,24,14,18,20,23,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-14,100,50,16,21,17,19,17,18,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-15,100,50,16,22,20,26,17,20,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-16,100,50,21,22,16,20,22,24,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-17,100,50,18,22,20,23,18,21,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-18,100,50,16,20,19,23,15,18,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-19,100,50,17,20,22,27,19,21,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-20,100,50,15,21,20,21,14,17,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-21,100,50,17,20,12,15,23,28,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-22,100,50,18,22,21,24,13,15,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-23,100,50,15,21,21,23,17,19,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-24,100,50,16,23,19,21,22,25,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-25,100,50,16,23,16,18,17,20,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-26,100,50,18,21,17,19,21,22,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-27,100,50,18,23,21,23,19,20,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-28,100,50,16,22,14,17,21,24,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-29,100,50,17,23,22,25,16,17,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-30,100,50,16,23,14,20,20,22,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-31,100,50,15,20,25,27,16,17,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-32,100,50,16,21,20,23,15,17,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-33,100,50,19,23,19,22,21,24,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-34,100,50,16,20,18,22,16,19,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-35,100,50,16,21,15,16,21,26,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-36,100,50,17,21,17,21,22,25,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-37,100,50,16,23,19,23,20,20,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-38,100,50,15,21,16,18,17,20,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-39,100,50,17,22,20,21,19,25,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-0,100,100,23,33,31,34,30,35,0.002,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-1,100,100,22,29,24,27,26,34,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-2,100,100,19,29,28,33,29,38,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-3,100,100,23,33,31,35,27,36,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-4,100,100,22,33,29,36,27,33,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-5,100,100,23,30,28,35,31,43,0.002,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-6,100,100,22,30,28,32,25,28,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-7,100,100,21,27,29,36,27,34,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-8,100,100,22,34,27,33,27,37,0.002,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-9,100,100,21,30,25,27,26,33,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-10,100,100,18,28,26,34,23,31,0.002,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-11,100,100,23,30,30,41,27,32,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-12,100,100,20,31,30,35,26,33,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-13,100,100,21,32,30,35,30,33,0.002,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-14,100,100,19,28,29,35,26,30,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-15,100,100,22,31,27,32,27,36,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-16,100,100,20,31,26,32,27,34,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-17,100,100,21,29,27,30,26,32,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-18,100,100,22,32,29,37,24,31,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-19,100,100,24,32,26,30,24,33,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-20,100,100,23,31,32,37,24,28,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-21,100,100,20,31,21,25,32,40,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-22,100,100,22,30,25,31,26,35,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-23,100,100,22,32,30,37,27,31,0.002,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-24,100,100,20,29,26,30,24,28,0.002,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-25,100,100,20,28,24,29,29,37,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-26,100,100,21,31,22,28,31,34,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-27,100,100,22,31,27,29,28,33,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-28,100,100,24,35,27,32,27,32,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-29,100,100,22,31,27,32,25,31,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-30,100,100,23,32,27,30,32,43,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-31,100,100,20,31,26,37,27,29,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-32,100,100,22,29,30,36,29,37,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-33,100,100,22,32,23,30,29,37,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-34,100,100,21,31,26,32,31,36,0.002,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-35,100,100,23,30,27,31,31,37,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-36,100,100,21,31,32,37,28,32,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-37,100,100,21,33,32,36,31,39,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-38,100,100,21,31,27,32,27,32,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 1.0,r1.0-39,100,100,20,33,24,32,29,33,0.001,SAT,True,1,0,1,True,simplification 1,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-0,100,200,26,42,38,48,36,49,5.669,SAT,True,237,15,473,False,bounded elimination 225; matched 1; simplification 11,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-1,100,200,25,40,37,44,41,50,18.368,SAT,True,711,13,1421,False,bounded elimination 644; matched 4; simplification 63,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-2,100,200,25,43,39,51,34,44,9.834,SAT,True,410,13,819,False,bounded elimination 391; matched 5; simplification 14,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-3,100,200,25,40,34,48,35,46,2.654,SAT,True,108,12,215,False,bounded elimination 87; matched 4; simplification 17,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-4,100,200,25,40,34,47,35,48,8.824,SAT,True,368,14,735,False,bounded elimination 347; simplification 21,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-5,100,200,23,43,34,48,36,48,16.418,SAT,True,710,13,1419,False,bounded elimination 599; matched 5; simplification 106,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-6,100,200,25,42,34,44,32,45,0.993,SAT,True,45,11,89,False,bounded elimination 45,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-7,100,200,26,39,36,44,37,47,2.788,SAT,True,105,11,209,False,bounded elimination 96; matched 1; simplification 8,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-8,100,200,25,40,34,43,35,46,1.142,SAT,True,45,12,89,False,bounded elimination 43; simplification 2,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-9,100,200,25,40,34,47,40,50,1.782,SAT,True,83,9,165,False,bounded elimination 59; simplification 24,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-10,100,200,26,42,33,48,35,48,30.012,SAT,False,1266,17,2541,False,bounded elimination 1087; simplification 179,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-11,100,200,23,42,33,43,35,47,7.438,SAT,True,325,13,649,False,bounded elimination 264; matched 7; simplification 54,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-12,100,200,26,42,38,47,35,49,13.074,SAT,True,531,15,1061,False,bounded elimination 491; simplification 40,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-13,100,200,28,44,36,48,39,51,8.414,SAT,True,347,13,693,False,bounded elimination 340; simplification 7,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-14,100,200,26,41,38,50,37,51,29.023,SAT,True,1003,15,2005,False,bounded elimination 823; matched 3; simplification 177,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-15,100,200,25,41,35,47,37,47,19.618,SAT,True,790,16,1579,False,bounded elimination 701; matched 10; simplification 79,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-16,100,200,28,38,33,46,36,48,7.463,SAT,True,275,13,549,False,bounded elimination 240; matched 6; simplification 29,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-17,100,200,24,41,37,49,35,45,13.471,SAT,True,557,13,1113,False,bounded elimination 490; matched 7; simplification 60,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-18,100,200,27,41,37,47,37,47,30.013,SAT,False,1267,19,2540,False,bounded elimination 1185; matched 4; simplification 78,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-19,100,200,24,44,38,54,36,47,3.458,SAT,True,130,13,259,False,bounded elimination 127; matched 1; simplification 2,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-20,100,200,26,41,34,45,36,45,3.515,SAT,True,141,11,281,False,bounded elimination 102; simplification 39,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-21,100,200,23,41,36,47,34,45,15.111,SAT,True,531,13,1061,False,bounded elimination 498; matched 2; simplification 31,2
+"Random 3-SAT, n=100",ratio 2.0,r2.0-22,100,200,26,39,33,42,35,47,0.838,SAT,True,36,7,71,False,bounded elimination 34; simplification 2,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-23,100,200,25,43,35,45,38,48,10.354,SAT,True,404,13,807,False,bounded elimination 332; matched 4; simplification 68,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-24,100,200,25,42,31,43,36,50,30.015,SAT,False,1173,17,2350,False,bounded elimination 928; matched 12; simplification 233,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-25,100,200,24,40,37,47,35,49,21.928,SAT,True,823,15,1645,False,bounded elimination 777; matched 3; simplification 43,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-26,100,200,27,42,36,47,34,46,9.185,SAT,True,350,13,699,False,bounded elimination 328; matched 2; simplification 20,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-27,100,200,25,40,34,48,34,48,4.84,SAT,True,183,13,365,False,bounded elimination 178; matched 1; simplification 4,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-28,100,200,26,41,36,49,35,46,19.268,SAT,True,662,13,1323,False,bounded elimination 628; matched 15; simplification 19,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-29,100,200,22,40,40,52,33,45,2.507,SAT,True,98,10,195,False,bounded elimination 79; matched 1; simplification 18,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-30,100,200,25,41,38,49,32,44,14.135,SAT,True,563,14,1125,False,bounded elimination 543; simplification 20,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-31,100,200,24,38,35,49,37,48,9.539,SAT,True,366,13,731,False,bounded elimination 327; matched 21; simplification 18,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-32,100,200,24,44,35,51,34,45,0.523,SAT,True,21,7,41,False,bounded elimination 21,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-33,100,200,25,40,34,48,35,45,30.007,SAT,False,1206,15,2420,False,bounded elimination 1099; matched 4; simplification 103,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-34,100,200,24,39,35,51,35,46,29.357,SAT,True,1130,16,2259,False,bounded elimination 1003; matched 21; simplification 106,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-35,100,200,26,40,35,48,36,48,6.364,SAT,True,268,12,535,False,bounded elimination 220; matched 3; simplification 45,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-36,100,200,24,42,36,49,35,45,9.637,SAT,True,408,13,815,False,bounded elimination 394; matched 3; simplification 11,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-37,100,200,23,40,37,50,35,45,23.07,SAT,True,960,15,1919,False,bounded elimination 874; matched 2; simplification 84,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-38,100,200,25,40,35,48,38,47,1.595,SAT,True,68,9,135,False,bounded elimination 47; matched 1; simplification 20,1
+"Random 3-SAT, n=100",ratio 2.0,r2.0-39,100,200,24,41,37,45,36,49,6.963,SAT,True,293,13,585,False,bounded elimination 275; matched 5; simplification 13,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-0,100,300,25,46,39,58,41,55,30.012,SAT,False,816,21,1638,False,bounded elimination 468; matched 5; simplification 343,4
+"Random 3-SAT, n=100",ratio 3.0,r3.0-1,100,300,27,45,41,56,43,54,30.003,SAT,False,741,19,1488,False,bounded elimination 398; matched 1; simplification 342,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-2,100,300,26,48,38,57,41,57,30.023,SAT,False,749,21,1508,False,bounded elimination 460; matched 1; simplification 288,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-3,100,300,26,48,41,61,39,52,30.003,SAT,False,852,20,1710,False,bounded elimination 667; matched 1; simplification 184,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-4,100,300,25,48,41,58,36,56,30.006,SAT,False,816,18,1640,False,bounded elimination 530; matched 1; simplification 285,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-5,100,300,25,45,38,55,39,55,30.053,SAT,False,902,21,1814,False,bounded elimination 583; matched 5; simplification 314,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-6,100,300,28,47,40,58,42,59,30.011,SAT,False,809,19,1626,False,bounded elimination 419; matched 1; simplification 389,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-7,100,300,27,52,42,58,42,56,30.014,SAT,False,773,19,1553,False,bounded elimination 380; matched 1; simplification 392,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-8,100,300,26,46,39,52,38,54,30.015,SAT,False,804,19,1617,False,bounded elimination 584; simplification 220,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-9,100,300,27,47,39,49,39,57,30.007,SAT,False,728,18,1465,False,bounded elimination 370; renamable Horn 1; simplification 357,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-10,100,300,28,47,40,54,40,58,30.002,SAT,False,699,21,1403,False,bounded elimination 450; simplification 249,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-11,100,300,26,47,40,57,40,58,30.012,SAT,False,721,17,1449,False,bounded elimination 278; matched 2; simplification 441,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-12,100,300,28,48,41,56,40,60,30.003,SAT,False,749,21,1508,False,bounded elimination 369; matched 2; renamable Horn 1; simplification 377,2
+"Random 3-SAT, n=100",ratio 3.0,r3.0-13,100,300,26,48,42,55,40,55,30.01,SAT,False,783,18,1573,False,bounded elimination 370; matched 1; simplification 412,2
+"Random 3-SAT, n=100",ratio 3.0,r3.0-14,100,300,26,46,41,59,41,55,30.006,SAT,False,840,19,1691,False,bounded elimination 541; matched 1; simplification 298,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-15,100,300,30,47,40,54,41,54,30.022,SAT,False,852,19,1712,False,bounded elimination 676; matched 2; renamable Horn 2; simplification 172,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-16,100,300,26,47,40,53,41,55,30.006,SAT,False,803,19,1616,False,bounded elimination 536; matched 1; simplification 266,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-17,100,300,25,46,37,51,40,57,30.004,SAT,False,845,19,1698,False,bounded elimination 480; renamable Horn 1; simplification 364,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-18,100,300,27,47,39,58,42,56,30.019,SAT,False,897,19,1805,False,bounded elimination 563; matched 2; simplification 332,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-19,100,300,28,52,37,50,39,58,30.015,SAT,False,901,20,1814,False,bounded elimination 646; matched 6; simplification 249,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-20,100,300,28,47,38,50,41,61,30.002,SAT,False,869,23,1749,False,bounded elimination 616; matched 2; simplification 251,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-21,100,300,26,48,37,54,39,58,30.001,SAT,False,855,18,1719,False,bounded elimination 500; matched 3; renamable Horn 1; simplification 351,2
+"Random 3-SAT, n=100",ratio 3.0,r3.0-22,100,300,27,45,40,56,41,58,30.015,SAT,False,946,24,1906,False,bounded elimination 618; matched 6; simplification 322,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-23,100,300,26,49,39,53,36,52,30.016,SAT,False,903,18,1809,False,bounded elimination 549; matched 5; simplification 349,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-24,100,300,28,46,36,54,38,56,30.016,SAT,False,865,19,1736,False,bounded elimination 483; matched 2; simplification 380,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-25,100,300,27,47,37,56,44,52,30.007,SAT,False,864,19,1734,False,bounded elimination 459; simplification 405,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-26,100,300,28,48,40,52,43,57,30.007,SAT,False,911,20,1831,False,bounded elimination 513; matched 2; renamable Horn 1; simplification 395,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-27,100,300,27,48,39,55,39,54,30.005,SAT,False,878,22,1760,False,bounded elimination 579; matched 1; simplification 298,2
+"Random 3-SAT, n=100",ratio 3.0,r3.0-28,100,300,24,46,38,58,39,54,30.009,SAT,False,873,20,1756,False,bounded elimination 363; matched 3; simplification 507,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-29,100,300,26,49,37,53,41,53,30.009,SAT,False,912,18,1834,False,bounded elimination 518; simplification 394,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-30,100,300,25,47,39,55,40,57,30.02,SAT,False,915,19,1838,False,bounded elimination 667; matched 2; renamable Horn 1; simplification 245,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-31,100,300,25,47,44,58,41,55,30.003,SAT,False,834,18,1677,False,bounded elimination 593; matched 1; simplification 240,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-32,100,300,27,46,40,55,39,51,30.011,SAT,False,825,20,1661,False,bounded elimination 437; matched 6; simplification 382,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-33,100,300,29,47,44,56,39,55,30.006,SAT,False,911,21,1830,False,bounded elimination 523; matched 6; simplification 382,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-34,100,300,26,50,39,54,40,56,30.023,SAT,False,857,19,1719,False,bounded elimination 457; simplification 400,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-35,100,300,28,48,42,59,40,54,30.017,SAT,False,879,19,1767,False,bounded elimination 534; simplification 345,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-36,100,300,28,47,36,50,39,53,30.009,SAT,False,896,18,1795,False,bounded elimination 437; matched 5; simplification 454,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-37,100,300,25,47,39,55,41,56,30.029,SAT,False,794,20,1597,False,bounded elimination 279; renamable Horn 1; simplification 514,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-38,100,300,25,48,39,59,39,56,30.037,SAT,False,803,17,1610,False,bounded elimination 399; matched 2; renamable Horn 1; simplification 401,1
+"Random 3-SAT, n=100",ratio 3.0,r3.0-39,100,300,26,46,39,54,41,51,30.004,SAT,False,860,21,1728,False,bounded elimination 705; matched 1; simplification 154,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-0,100,350,27,50,41,58,42,60,23.833,SAT,True,542,18,1083,False,bounded elimination 137; simplification 405,3
+"Random 3-SAT, n=100",ratio 3.5,r3.5-1,100,350,28,53,43,59,41,61,30.02,SAT,False,763,20,1536,False,bounded elimination 362; matched 2; simplification 399,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-2,100,350,29,49,44,65,43,56,28.295,SAT,True,562,15,1123,False,bounded elimination 95; matched 1; simplification 466,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-3,100,350,27,49,41,61,40,54,23.461,SAT,True,553,19,1105,False,bounded elimination 147; simplification 406,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-4,100,350,28,50,41,63,43,59,18.836,SAT,True,356,15,711,False,bounded elimination 31; simplification 325,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-5,100,350,28,51,42,61,39,56,10.065,SAT,True,221,14,441,False,bounded elimination 25; simplification 196,3
+"Random 3-SAT, n=100",ratio 3.5,r3.5-6,100,350,27,50,39,57,44,60,25.173,SAT,True,546,19,1091,False,bounded elimination 85; matched 1; simplification 460,12
+"Random 3-SAT, n=100",ratio 3.5,r3.5-7,100,350,28,49,40,64,39,58,30.023,SAT,False,672,18,1352,False,bounded elimination 176; simplification 496,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-8,100,350,27,50,43,59,40,58,19.036,SAT,True,358,15,715,False,bounded elimination 31; simplification 327,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-9,100,350,28,48,43,63,41,58,27.105,SAT,True,637,17,1273,False,bounded elimination 181; simplification 456,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-10,100,350,27,52,41,57,40,54,7.237,SAT,True,173,14,345,False,bounded elimination 26; simplification 147,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-11,100,350,29,51,43,61,40,60,20.214,SAT,True,429,17,857,False,bounded elimination 56; matched 2; simplification 371,4
+"Random 3-SAT, n=100",ratio 3.5,r3.5-12,100,350,26,50,43,62,44,52,30.013,SAT,False,801,21,1610,False,bounded elimination 426; matched 1; simplification 374,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-13,100,350,26,49,41,63,45,62,9.414,SAT,True,202,15,403,False,bounded elimination 32; simplification 170,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-14,100,350,28,53,40,55,42,59,28.499,SAT,True,567,17,1133,False,bounded elimination 56; simplification 511,5
+"Random 3-SAT, n=100",ratio 3.5,r3.5-15,100,350,25,51,41,58,41,59,11.975,SAT,True,284,19,567,False,bounded elimination 82; simplification 202,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-16,100,350,28,51,42,63,41,60,16.198,SAT,True,405,18,809,False,bounded elimination 82; matched 1; simplification 322,9
+"Random 3-SAT, n=100",ratio 3.5,r3.5-17,100,350,29,49,41,59,41,59,30.019,SAT,False,693,19,1393,False,bounded elimination 305; matched 4; simplification 384,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-18,100,350,28,52,38,55,42,63,30.024,SAT,False,639,15,1280,False,bounded elimination 184; simplification 455,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-19,100,350,26,48,41,59,40,59,19.066,SAT,True,441,15,881,False,bounded elimination 53; simplification 388,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-20,100,350,27,52,44,56,40,56,28.714,SAT,True,678,17,1355,False,bounded elimination 252; matched 1; simplification 425,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-21,100,350,28,53,40,54,41,57,21.843,SAT,True,393,15,785,False,bounded elimination 26; simplification 367,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-22,100,350,27,48,40,60,40,57,28.824,SAT,True,655,17,1309,False,bounded elimination 235; matched 1; simplification 419,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-23,100,350,27,51,45,62,41,60,6.289,SAT,True,116,12,231,False,simplification 116,10
+"Random 3-SAT, n=100",ratio 3.5,r3.5-24,100,350,28,51,41,59,41,62,30.04,SAT,False,747,21,1501,False,bounded elimination 279; matched 2; simplification 466,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-25,100,350,27,53,42,58,41,62,5.388,SAT,True,105,11,209,False,bounded elimination 3; simplification 102,3
+"Random 3-SAT, n=100",ratio 3.5,r3.5-26,100,350,26,51,43,60,40,59,20.496,SAT,True,482,18,963,False,bounded elimination 124; simplification 358,4
+"Random 3-SAT, n=100",ratio 3.5,r3.5-27,100,350,27,50,44,61,41,57,24.901,SAT,True,543,18,1085,False,bounded elimination 77; simplification 466,4
+"Random 3-SAT, n=100",ratio 3.5,r3.5-28,100,350,26,51,41,62,40,54,30.015,SAT,False,764,21,1537,False,bounded elimination 404; simplification 360,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-29,100,350,27,49,41,57,43,58,30.042,SAT,False,629,17,1261,False,bounded elimination 186; simplification 443,3
+"Random 3-SAT, n=100",ratio 3.5,r3.5-30,100,350,25,51,42,59,38,55,30.023,SAT,False,734,20,1472,False,bounded elimination 320; matched 1; simplification 413,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-31,100,350,28,52,41,58,40,59,29.559,SAT,True,762,19,1523,False,bounded elimination 277; simplification 485,5
+"Random 3-SAT, n=100",ratio 3.5,r3.5-32,100,350,29,52,42,57,42,58,11.528,SAT,True,262,17,523,False,bounded elimination 43; simplification 219,8
+"Random 3-SAT, n=100",ratio 3.5,r3.5-33,100,350,27,49,37,55,40,61,21.915,SAT,True,508,16,1015,False,bounded elimination 152; matched 1; simplification 355,9
+"Random 3-SAT, n=100",ratio 3.5,r3.5-34,100,350,26,49,41,62,39,58,30.007,SAT,False,749,19,1504,False,bounded elimination 289; simplification 460,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-35,100,350,26,51,41,60,45,60,7.356,SAT,True,150,12,299,False,bounded elimination 8; simplification 142,29
+"Random 3-SAT, n=100",ratio 3.5,r3.5-36,100,350,28,49,43,59,39,56,29.392,SAT,True,736,20,1471,False,bounded elimination 262; matched 3; simplification 471,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-37,100,350,28,50,43,60,41,55,30.036,SAT,False,704,18,1412,False,bounded elimination 301; simplification 403,2
+"Random 3-SAT, n=100",ratio 3.5,r3.5-38,100,350,28,53,44,60,41,59,24.735,SAT,True,528,17,1055,False,bounded elimination 101; simplification 427,1
+"Random 3-SAT, n=100",ratio 3.5,r3.5-39,100,350,25,52,44,65,38,54,30.013,SAT,False,663,17,1334,False,bounded elimination 150; simplification 513,6
+"Random 3-SAT, n=100",ratio 4.26,r4.26-0,100,426,28,53,43,63,43,63,4.511,SAT,True,64,8,127,False,simplification 64,2
+"Random 3-SAT, n=100",ratio 4.26,r4.26-1,100,426,28,52,44,61,44,65,2.865,SAT,True,39,8,77,False,simplification 39,19
+"Random 3-SAT, n=100",ratio 4.26,r4.26-2,100,426,27,53,39,60,44,63,3.522,SAT,True,50,8,99,False,bounded elimination 1; simplification 49,16
+"Random 3-SAT, n=100",ratio 4.26,r4.26-3,100,426,28,52,42,65,43,63,4.966,UNSAT,True,68,9,135,False,simplification 68,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-4,100,426,28,52,44,60,42,58,5.825,SAT,True,82,10,163,False,simplification 82,71
+"Random 3-SAT, n=100",ratio 4.26,r4.26-5,100,426,30,51,46,66,44,65,2.076,UNSAT,True,29,7,57,False,simplification 29,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-6,100,426,28,54,43,64,40,64,2.912,SAT,True,39,10,77,False,simplification 39,37
+"Random 3-SAT, n=100",ratio 4.26,r4.26-7,100,426,29,55,42,62,43,65,4.576,UNSAT,True,64,9,127,False,simplification 64,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-8,100,426,27,55,40,64,42,64,1.659,UNSAT,True,23,6,45,False,simplification 23,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-9,100,426,28,54,37,60,44,67,4.547,UNSAT,True,67,9,133,False,simplification 67,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-10,100,426,26,55,44,61,45,64,2.685,SAT,True,38,9,75,False,simplification 38,2
+"Random 3-SAT, n=100",ratio 4.26,r4.26-11,100,426,28,53,44,63,44,62,4.335,SAT,True,58,9,115,False,simplification 58,2
+"Random 3-SAT, n=100",ratio 4.26,r4.26-12,100,426,26,54,44,65,43,63,2.292,UNSAT,True,32,8,63,False,simplification 32,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-13,100,426,26,52,41,60,44,63,1.434,UNSAT,True,19,6,37,False,simplification 19,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-14,100,426,28,54,42,66,44,64,2.373,UNSAT,True,31,7,61,False,simplification 31,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-15,100,426,29,54,43,61,42,65,5.639,SAT,True,77,11,153,False,simplification 77,39
+"Random 3-SAT, n=100",ratio 4.26,r4.26-16,100,426,27,52,43,61,43,64,1.888,UNSAT,True,24,7,47,False,simplification 24,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-17,100,426,27,53,42,61,45,63,2.92,UNSAT,True,40,8,79,False,simplification 40,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-18,100,426,28,52,43,60,43,64,4.298,SAT,True,64,8,127,False,bounded elimination 2; simplification 62,12
+"Random 3-SAT, n=100",ratio 4.26,r4.26-19,100,426,28,56,45,60,46,67,4.511,SAT,True,66,9,131,False,simplification 66,21
+"Random 3-SAT, n=100",ratio 4.26,r4.26-20,100,426,27,54,44,65,42,62,11.067,SAT,True,159,11,317,False,simplification 159,55
+"Random 3-SAT, n=100",ratio 4.26,r4.26-21,100,426,28,55,45,65,46,65,2.866,UNSAT,True,41,8,81,False,simplification 41,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-22,100,426,27,54,43,61,42,63,5.13,UNSAT,True,76,11,151,False,simplification 76,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-23,100,426,27,56,43,63,40,63,5.21,SAT,True,77,9,153,False,simplification 77,31
+"Random 3-SAT, n=100",ratio 4.26,r4.26-24,100,426,27,53,43,64,42,62,2.042,SAT,True,29,8,57,False,simplification 29,1
+"Random 3-SAT, n=100",ratio 4.26,r4.26-25,100,426,28,54,43,63,43,64,2.144,UNSAT,True,29,6,57,False,simplification 29,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-26,100,426,28,53,43,62,42,61,4.086,SAT,True,60,9,119,False,bounded elimination 3; simplification 57,4
+"Random 3-SAT, n=100",ratio 4.26,r4.26-27,100,426,28,49,43,62,47,66,3.335,UNSAT,True,48,9,95,False,simplification 48,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-28,100,426,27,53,43,63,41,63,2.432,UNSAT,True,32,7,63,False,simplification 32,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-29,100,426,28,52,42,64,42,67,2.818,SAT,True,38,8,75,False,simplification 38,32
+"Random 3-SAT, n=100",ratio 4.26,r4.26-30,100,426,29,53,44,63,42,62,2.962,UNSAT,True,44,8,87,False,simplification 44,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-31,100,426,27,52,41,62,41,62,5.413,UNSAT,True,73,9,145,False,simplification 73,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-32,100,426,28,55,42,61,41,58,1.596,SAT,True,23,5,45,False,simplification 23,20
+"Random 3-SAT, n=100",ratio 4.26,r4.26-33,100,426,28,54,42,62,43,66,2.124,SAT,True,29,7,57,False,simplification 29,7
+"Random 3-SAT, n=100",ratio 4.26,r4.26-34,100,426,27,54,43,61,43,65,3.313,UNSAT,True,48,8,95,False,simplification 48,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-35,100,426,26,54,42,61,44,62,2.302,SAT,True,39,10,77,False,bounded elimination 9; simplification 30,3
+"Random 3-SAT, n=100",ratio 4.26,r4.26-36,100,426,28,51,42,63,43,61,1.958,UNSAT,True,29,7,57,False,simplification 29,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-37,100,426,28,54,45,65,43,66,2.855,UNSAT,True,39,7,77,False,simplification 39,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-38,100,426,26,55,46,64,41,61,5.316,UNSAT,True,77,9,153,False,simplification 77,
+"Random 3-SAT, n=100",ratio 4.26,r4.26-39,100,426,29,54,44,66,43,62,4.513,SAT,True,66,10,131,False,simplification 66,17
+"Random 3-SAT, n=100",ratio 5.0,r5.0-0,100,500,29,57,43,64,46,67,0.998,UNSAT,True,13,4,25,False,simplification 13,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-1,100,500,26,57,43,67,46,65,1.476,UNSAT,True,20,5,39,False,simplification 20,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-2,100,500,28,54,46,67,43,65,1.603,UNSAT,True,21,6,41,False,simplification 21,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-3,100,500,27,59,42,65,45,67,1.273,UNSAT,True,17,5,33,False,simplification 17,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-4,100,500,28,59,43,67,45,65,0.991,UNSAT,True,13,5,25,False,simplification 13,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-5,100,500,28,57,42,65,45,66,2.316,UNSAT,True,31,7,61,False,simplification 31,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-6,100,500,29,55,43,66,42,68,0.718,UNSAT,True,9,4,17,False,simplification 9,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-7,100,500,27,56,44,69,43,68,1.494,UNSAT,True,20,6,39,False,simplification 20,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-8,100,500,28,55,43,69,46,66,0.928,UNSAT,True,13,6,25,False,simplification 13,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-9,100,500,28,57,42,64,44,65,1.476,UNSAT,True,20,6,39,False,simplification 20,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-10,100,500,27,55,44,66,43,64,1.087,UNSAT,True,15,7,29,False,simplification 15,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-11,100,500,27,55,45,65,44,66,1.883,UNSAT,True,26,7,51,False,simplification 26,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-12,100,500,29,55,43,65,45,64,0.826,UNSAT,True,11,4,21,False,simplification 11,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-13,100,500,28,56,45,62,44,67,1.692,UNSAT,True,22,6,43,False,simplification 22,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-14,100,500,30,57,43,66,43,65,1.168,UNSAT,True,16,5,31,False,simplification 16,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-15,100,500,28,55,43,67,43,67,1.378,UNSAT,True,19,8,37,False,simplification 19,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-16,100,500,27,56,43,63,43,66,1.26,UNSAT,True,16,6,31,False,simplification 16,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-17,100,500,29,55,45,65,43,66,1.162,UNSAT,True,16,5,31,False,simplification 16,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-18,100,500,30,55,43,63,43,63,0.758,UNSAT,True,10,5,19,False,simplification 10,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-19,100,500,28,53,45,66,44,65,0.603,UNSAT,True,8,4,15,False,simplification 8,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-20,100,500,27,54,41,72,41,60,1.452,UNSAT,True,19,6,37,False,simplification 19,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-21,100,500,28,56,43,64,45,69,1.511,UNSAT,True,19,7,37,False,simplification 19,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-22,100,500,28,57,43,64,45,66,0.691,UNSAT,True,10,4,19,False,simplification 10,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-23,100,500,28,57,44,65,42,64,0.885,UNSAT,True,12,5,23,False,simplification 12,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-24,100,500,27,53,44,67,45,68,1.003,UNSAT,True,13,4,25,False,simplification 13,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-25,100,500,29,57,46,66,43,67,2.317,UNSAT,True,31,8,61,False,simplification 31,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-26,100,500,28,57,44,67,45,65,2.138,UNSAT,True,29,7,57,False,simplification 29,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-27,100,500,28,55,45,66,42,63,1.95,UNSAT,True,26,6,51,False,simplification 26,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-28,100,500,28,55,46,67,43,66,0.659,UNSAT,True,9,4,17,False,simplification 9,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-29,100,500,27,57,43,63,47,67,1.765,UNSAT,True,23,6,45,False,simplification 23,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-30,100,500,26,57,45,68,45,66,1.303,UNSAT,True,17,6,33,False,simplification 17,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-31,100,500,28,56,45,65,44,67,1.159,UNSAT,True,15,6,29,False,simplification 15,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-32,100,500,28,54,44,65,44,68,1.392,UNSAT,True,19,5,37,False,simplification 19,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-33,100,500,29,56,45,67,44,65,1.662,UNSAT,True,22,5,43,False,simplification 22,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-34,100,500,26,54,43,65,44,66,2.297,UNSAT,True,30,6,59,False,simplification 30,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-35,100,500,29,56,46,66,41,63,0.94,UNSAT,True,14,6,27,False,simplification 14,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-36,100,500,28,53,44,65,42,65,1.566,UNSAT,True,21,5,41,False,simplification 21,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-37,100,500,29,55,46,65,43,64,1.403,UNSAT,True,19,6,37,False,simplification 19,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-38,100,500,29,54,41,63,44,63,0.92,UNSAT,True,12,4,23,False,simplification 12,
+"Random 3-SAT, n=100",ratio 5.0,r5.0-39,100,500,27,52,43,64,43,66,1.738,UNSAT,True,23,6,45,False,simplification 23,
+Generated families,"hidden Horn, n=200, ratio 4",horn-0,200,812,55,103,66,98,69,93,0.019,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-1,200,812,55,103,72,95,72,97,0.018,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-2,200,812,55,105,72,100,69,92,0.015,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-3,200,812,55,104,73,98,69,92,0.016,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-4,200,812,53,103,70,92,72,100,0.016,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-5,200,812,53,105,73,104,65,87,0.018,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-6,200,812,52,106,77,105,68,92,0.014,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-7,200,812,54,106,69,92,71,94,0.016,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-8,200,812,54,101,64,79,75,101,0.014,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-9,200,812,54,103,74,100,67,95,0.019,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-10,200,812,54,99,63,84,71,101,0.015,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-11,200,812,52,101,71,104,65,88,0.014,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-12,200,812,54,104,69,96,67,93,0.017,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-13,200,812,56,100,71,99,69,92,0.003,UNSAT,True,1,0,1,True,simplification 1,
+Generated families,"hidden Horn, n=200, ratio 4",horn-14,200,812,53,98,73,103,67,86,0.003,UNSAT,True,1,0,1,True,simplification 1,
+Generated families,"hidden Horn, n=200, ratio 4",horn-15,200,812,54,106,72,97,67,95,0.015,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-16,200,812,51,104,70,99,69,97,0.017,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-17,200,812,51,103,68,96,73,99,0.014,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-18,200,812,56,106,75,103,68,94,0.015,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-19,200,812,54,106,67,88,72,107,0.013,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-20,200,812,57,103,68,95,70,98,0.019,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-21,200,812,53,102,69,92,72,97,0.017,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-22,200,812,55,104,68,94,69,96,0.015,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-23,200,812,54,103,67,90,73,98,0.02,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-24,200,812,56,105,76,108,65,87,0.016,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-25,200,812,55,103,74,100,68,87,0.015,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-26,200,812,57,106,69,97,68,92,0.017,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-27,200,812,55,99,73,104,64,86,0.012,SAT,True,1,0,1,True,simplification 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-28,200,812,57,105,76,106,64,86,0.016,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-29,200,812,58,109,70,92,67,98,0.013,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-30,200,812,57,104,69,90,72,99,0.014,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-31,200,812,58,104,70,103,64,85,0.015,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-32,200,812,55,106,66,90,72,107,0.013,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-33,200,812,56,104,72,102,65,85,0.015,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-34,200,812,56,102,74,101,69,94,0.02,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-35,200,812,55,102,64,85,73,108,0.016,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-36,200,812,57,104,69,98,71,94,0.017,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-37,200,812,53,103,65,83,75,102,0.015,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-38,200,812,56,103,71,95,68,96,0.013,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"hidden Horn, n=200, ratio 4",horn-39,200,812,55,101,69,93,73,98,0.01,SAT,True,1,0,1,True,renamable Horn 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-0,150,360,28,35,45,69,51,69,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-1,150,360,30,38,51,75,51,76,0.013,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-2,150,360,27,38,52,79,52,77,0.014,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-3,150,360,27,35,50,73,48,73,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-4,150,360,27,36,52,73,49,73,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-5,150,360,25,36,50,74,48,74,0.01,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-6,150,360,28,38,53,76,50,76,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-7,150,360,28,37,51,75,52,75,0.011,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-8,150,360,26,36,51,73,48,74,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-9,150,360,28,35,54,76,55,76,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-10,150,360,26,33,50,70,50,69,0.01,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-11,150,360,23,34,51,67,53,67,0.013,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-12,150,360,31,37,57,78,54,78,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-13,150,360,29,37,51,74,50,74,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-14,150,360,26,34,52,72,49,72,0.013,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-15,150,360,29,36,52,74,51,73,0.011,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-16,150,360,26,38,47,72,51,72,0.01,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-17,150,360,29,36,55,77,52,75,0.01,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-18,150,360,25,36,50,69,51,68,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-19,150,360,30,37,52,74,51,75,0.011,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-20,150,360,24,33,50,69,50,69,0.013,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-21,150,360,31,41,55,81,55,81,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-22,150,360,26,35,53,69,48,70,0.011,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-23,150,360,31,39,56,75,55,76,0.012,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-24,150,360,27,35,52,77,51,77,0.014,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-25,150,360,26,36,52,72,55,72,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-26,150,360,24,35,54,73,52,73,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-27,150,360,27,35,51,72,50,70,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-28,150,360,29,34,50,72,51,70,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-29,150,360,29,36,48,70,49,70,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-30,150,360,30,37,52,75,52,73,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-31,150,360,30,39,52,76,57,76,0.013,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-32,150,360,27,35,55,75,53,74,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-33,150,360,27,38,50,71,48,72,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-34,150,360,29,38,47,71,51,71,0.013,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-35,150,360,29,38,52,73,51,71,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-36,150,360,29,35,56,76,55,75,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-37,150,360,30,38,50,74,50,74,0.009,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-38,150,360,25,35,49,75,50,75,0.011,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-39,150,360,29,35,51,76,51,75,0.014,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-0,150,568,33,44,58,84,56,83,0.015,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-1,150,568,33,48,59,93,62,91,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-2,150,568,34,46,63,91,62,93,0.017,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-3,150,568,29,45,60,87,56,88,0.011,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-4,150,568,32,43,61,87,59,88,0.014,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-5,150,568,33,46,59,86,60,88,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-6,150,568,29,47,55,88,58,89,0.012,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-7,150,568,32,45,56,87,57,88,0.016,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-8,150,568,30,43,58,87,58,86,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-9,150,568,31,48,58,89,61,91,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-10,150,568,28,41,59,86,61,86,0.012,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-11,150,568,30,43,59,87,59,85,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-12,150,568,30,43,60,89,62,88,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-13,150,568,30,50,60,90,62,93,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-14,150,568,30,46,59,92,62,91,0.017,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-15,150,568,32,44,60,90,59,90,0.014,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-16,150,568,32,45,58,87,57,85,0.012,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-17,150,568,31,46,58,90,59,88,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-18,150,568,34,46,60,87,58,88,0.016,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-19,150,568,35,47,59,92,61,90,0.012,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-20,150,568,31,42,57,86,56,86,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-21,150,568,33,46,61,90,59,91,0.012,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-22,150,568,31,43,58,88,59,89,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-23,150,568,27,45,57,89,59,88,0.013,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-24,150,568,31,44,61,89,62,89,0.013,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-25,150,568,34,47,59,87,58,87,0.012,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-26,150,568,33,46,62,88,61,88,0.017,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-27,150,568,32,45,57,85,54,87,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-28,150,568,36,46,58,91,62,90,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-29,150,568,32,47,59,88,58,87,0.012,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-30,150,568,34,47,57,88,58,88,0.015,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-31,150,568,30,47,61,92,62,90,0.014,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-32,150,568,29,47,60,91,60,89,0.013,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-33,150,568,30,46,61,90,57,90,0.012,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-34,150,568,31,44,57,83,57,83,0.014,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-35,150,568,30,43,57,86,58,87,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-36,150,568,36,47,61,93,60,95,0.018,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-37,150,568,32,45,59,93,63,91,0.012,SAT,True,1,0,1,True,affine (XOR) 1,1
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-38,150,568,27,43,59,84,58,85,0.011,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-39,150,568,29,43,58,86,59,87,0.012,UNSAT,True,1,0,1,True,affine (XOR) 1,
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-0,200,600,49,90,78,112,83,113,0.079,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-1,200,600,52,90,79,105,79,111,0.093,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-2,200,600,53,91,74,106,77,112,0.089,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-3,200,600,54,92,78,113,79,113,0.089,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-4,200,600,52,91,83,111,82,112,0.091,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-5,200,600,50,95,76,106,81,111,0.097,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-6,200,600,48,94,82,111,81,112,0.105,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-7,200,600,49,95,81,112,81,113,0.086,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-8,200,600,51,89,76,109,78,111,0.095,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-9,200,600,52,92,77,108,76,109,0.085,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-10,200,600,54,91,80,107,80,113,0.103,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-11,200,600,53,94,78,109,84,111,0.097,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-12,200,600,50,93,81,108,85,119,0.058,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-13,200,600,54,92,73,107,77,113,0.097,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-14,200,600,50,89,79,107,79,110,0.097,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-15,200,600,51,90,78,109,80,112,0.095,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-16,200,600,54,93,81,109,78,108,0.087,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-17,200,600,53,92,82,108,81,107,0.114,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-18,200,600,51,90,79,112,79,108,0.087,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-19,200,600,50,90,79,112,80,116,0.1,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-20,200,600,51,91,79,113,79,105,0.109,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-21,200,600,52,87,76,109,79,107,0.09,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-22,200,600,52,92,80,109,73,102,0.092,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-23,200,600,52,91,80,116,79,109,0.098,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-24,200,600,53,97,83,112,77,112,0.098,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-25,200,600,54,89,79,110,81,114,0.11,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-26,200,600,48,92,84,116,81,112,0.049,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-27,200,600,52,94,84,114,75,104,0.108,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-28,200,600,54,92,78,109,80,109,0.101,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-29,200,600,53,89,76,108,78,113,0.102,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-30,200,600,53,90,77,108,78,111,0.092,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-31,200,600,53,92,77,117,78,113,0.094,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-32,200,600,52,89,82,120,79,112,0.099,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-33,200,600,54,93,81,115,77,116,0.097,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-34,200,600,52,92,79,112,73,102,0.098,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-35,200,600,51,92,76,114,80,109,0.09,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-36,200,600,54,93,78,117,76,110,0.081,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-37,200,600,52,94,76,113,75,109,0.095,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-38,200,600,50,90,76,107,81,113,0.092,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-39,200,600,49,95,78,112,79,118,0.104,SAT,True,1,0,1,True,bounded elimination 1,1
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-0,200,852,53,100,78,123,85,123,0.049,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-1,200,852,53,103,87,124,80,126,0.082,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-2,200,852,50,99,84,122,84,128,0.105,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-3,200,852,55,99,86,125,83,123,0.044,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-4,200,852,55,102,87,128,87,124,0.087,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-5,200,852,54,100,84,125,84,120,0.083,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-6,200,852,53,103,82,123,84,124,0.058,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-7,200,852,51,102,85,115,86,129,0.067,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-8,200,852,52,99,83,123,80,122,0.049,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-9,200,852,54,102,82,123,86,125,0.076,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-10,200,852,52,102,81,123,83,121,0.104,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-11,200,852,58,99,84,125,82,121,0.094,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-12,200,852,53,98,83,126,88,125,0.06,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-13,200,852,56,99,84,120,83,126,0.07,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-14,200,852,54,101,82,115,85,123,0.083,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-15,200,852,52,99,85,121,84,118,0.12,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-16,200,852,53,104,85,130,85,128,0.048,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-17,200,852,54,100,83,121,81,126,0.083,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-18,200,852,52,101,83,123,85,127,0.046,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-19,200,852,53,101,84,119,85,124,0.065,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-20,200,852,55,100,87,127,85,118,0.102,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-21,200,852,52,98,80,119,82,123,0.121,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-22,200,852,55,105,83,118,84,124,0.096,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-23,200,852,54,97,85,123,87,130,0.093,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-24,200,852,54,104,83,124,85,123,0.07,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-25,200,852,53,98,90,127,85,122,0.059,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-26,200,852,48,100,83,125,83,121,0.066,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-27,200,852,54,100,83,123,86,121,0.071,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-28,200,852,52,98,80,122,83,126,0.06,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-29,200,852,52,101,80,123,81,124,0.055,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-30,200,852,56,98,85,124,81,120,0.074,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-31,200,852,51,102,85,126,83,127,0.067,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-32,200,852,53,100,84,126,84,119,0.069,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-33,200,852,57,102,85,123,85,125,0.069,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-34,200,852,54,98,81,124,82,123,0.077,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-35,200,852,53,101,87,124,80,119,0.055,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-36,200,852,51,102,84,127,90,123,0.079,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-37,200,852,53,101,86,125,81,116,0.075,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-38,200,852,54,100,82,122,86,122,0.106,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-39,200,852,56,102,83,126,79,125,0.055,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-0,200,852,54,103,80,119,86,128,0.269,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-1,200,852,53,100,84,123,82,123,0.178,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-2,200,852,54,99,87,122,82,122,0.151,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-3,200,852,51,102,81,120,81,120,0.26,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-4,200,852,55,105,80,121,87,129,0.107,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-5,200,852,55,101,76,118,88,122,0.195,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-6,200,852,52,97,81,119,86,128,0.154,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-7,200,852,54,101,80,120,81,122,0.131,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-8,200,852,52,100,82,121,86,124,0.112,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-9,200,852,52,102,83,124,86,126,0.124,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-10,200,852,52,100,83,121,83,120,0.137,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-11,200,852,54,101,82,127,82,124,0.134,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-12,200,852,49,105,84,118,84,131,0.119,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-13,200,852,54,102,80,119,83,126,0.099,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-14,200,852,54,102,86,126,85,119,0.199,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-15,200,852,52,100,83,122,83,125,0.18,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-16,200,852,53,100,88,124,86,122,0.13,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-17,200,852,55,99,81,119,85,124,0.242,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-18,200,852,55,100,79,119,85,121,0.163,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-19,200,852,54,102,82,118,82,125,0.099,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-20,200,852,56,100,87,125,85,117,0.233,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-21,200,852,55,100,80,122,83,121,0.121,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-22,200,852,54,105,79,120,80,123,0.252,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-23,200,852,55,103,88,128,84,121,0.127,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-24,200,852,53,98,84,123,83,121,0.155,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-25,200,852,51,101,83,123,81,122,0.084,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-26,200,852,52,104,86,123,79,122,0.072,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-27,200,852,55,104,83,125,82,119,0.165,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-28,200,852,53,104,84,122,85,123,0.176,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-29,200,852,54,100,84,128,84,120,0.16,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-30,200,852,55,101,86,122,85,128,0.232,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-31,200,852,52,100,88,126,77,124,0.132,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-32,200,852,53,102,86,123,86,122,0.144,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-33,200,852,53,100,83,123,84,128,0.094,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-34,200,852,50,102,82,123,84,120,0.192,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-35,200,852,52,104,81,124,82,122,0.084,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-36,200,852,53,101,84,124,83,122,0.166,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-37,200,852,54,100,87,119,84,122,0.146,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-38,200,852,52,104,82,121,83,126,0.154,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-39,200,852,57,104,85,125,86,124,0.084,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-0,180,604,47,73,65,94,67,95,0.025,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-1,180,604,43,73,70,95,70,91,0.021,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-2,180,604,43,76,61,89,64,94,0.02,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-3,180,604,42,74,67,95,68,94,0.023,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-4,180,604,44,75,67,98,70,102,0.02,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-5,180,604,43,75,66,94,66,98,0.019,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-6,180,604,43,73,63,95,65,94,0.026,SAT,True,1,0,1,True,affine (XOR)+bounded elimination+renamable Horn 1,1
+Generated families,"mixture Horn + XOR + banded, n=180",mix-7,180,604,44,70,68,95,66,91,0.026,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-8,180,604,43,75,66,97,67,96,0.022,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-9,180,604,41,73,63,97,65,94,0.017,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-10,180,604,45,76,68,91,67,98,0.019,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-11,180,604,42,75,64,90,63,89,0.023,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-12,180,604,45,72,67,101,62,92,0.019,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-13,180,604,45,73,68,93,68,100,0.026,SAT,True,1,0,1,True,affine (XOR)+bounded elimination 1,1
+Generated families,"mixture Horn + XOR + banded, n=180",mix-14,180,604,43,77,67,96,69,91,0.023,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-15,180,604,42,72,66,98,67,89,0.03,SAT,True,1,0,1,True,affine (XOR)+bounded elimination+renamable Horn 1,1
+Generated families,"mixture Horn + XOR + banded, n=180",mix-16,180,604,42,71,69,98,61,87,0.015,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-17,180,604,45,72,66,96,68,97,0.017,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-18,180,604,41,75,69,96,67,97,0.021,SAT,True,1,0,1,True,affine (XOR)+bounded elimination 1,1
+Generated families,"mixture Horn + XOR + banded, n=180",mix-19,180,604,40,69,66,94,65,95,0.024,SAT,True,1,0,1,True,affine (XOR)+bounded elimination 1,1
+Generated families,"mixture Horn + XOR + banded, n=180",mix-20,180,604,45,73,65,90,69,97,0.02,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-21,180,604,45,76,64,90,68,94,0.022,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-22,180,604,42,74,70,98,64,95,0.02,SAT,True,1,0,1,True,affine (XOR)+bounded elimination 1,1
+Generated families,"mixture Horn + XOR + banded, n=180",mix-23,180,604,43,74,64,91,69,99,0.026,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-24,180,604,44,72,69,100,61,94,0.019,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-25,180,604,40,76,68,94,60,89,0.023,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-26,180,604,43,73,66,96,68,95,0.018,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-27,180,604,44,73,68,95,74,99,0.022,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-28,180,604,43,74,69,102,61,84,0.024,SAT,True,1,0,1,True,affine (XOR)+bounded elimination+renamable Horn 1,1
+Generated families,"mixture Horn + XOR + banded, n=180",mix-29,180,604,46,74,66,97,68,99,0.02,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-30,180,604,41,75,62,91,69,100,0.027,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-31,180,604,44,75,68,94,64,89,0.028,SAT,True,1,0,1,True,affine (XOR)+bounded elimination+renamable Horn 1,1
+Generated families,"mixture Horn + XOR + banded, n=180",mix-32,180,604,41,72,65,90,72,102,0.024,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-33,180,604,44,76,67,101,65,93,0.016,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-34,180,604,42,74,67,96,68,99,0.017,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-35,180,604,45,73,65,95,69,97,0.018,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-36,180,604,43,71,68,98,63,94,0.018,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-37,180,604,42,72,64,93,71,100,0.024,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-38,180,604,43,73,69,98,67,99,0.02,UNSAT,True,1,0,1,True,bounded elimination 1,
+Generated families,"mixture Horn + XOR + banded, n=180",mix-39,180,604,41,73,63,91,66,94,0.031,UNSAT,True,1,0,1,True,bounded elimination 1,
+Known hard,pigeonhole 5->4,php4,20,45,10,10,15,15,8,16,0.005,UNSAT,True,1,0,1,True,bounded elimination 1,
+Known hard,pigeonhole 6->5,php5,30,81,18,18,24,24,15,25,0.055,UNSAT,True,7,6,13,False,bounded elimination 7,
+Known hard,pigeonhole 7->6,php6,42,133,28,28,35,35,18,36,0.337,UNSAT,True,45,11,89,False,bounded elimination 45,
+Known hard,pigeonhole 8->7,php7,56,204,40,40,48,48,28,49,60,LIMIT,False,,,,False,,
+Known hard,pigeonhole 9->8,php8,72,297,54,54,63,63,32,64,60,LIMIT,False,,,,False,,

@@ -1,0 +1,726 @@
+group,family,name,n,2cnf_exact,2cnf_lower,2cnf_upper,horn_exact,horn_lower,horn_upper,dual_horn_exact,dual_horn_lower,dual_horn_upper
+LockLab benchmark,SATLIB,uf50-01,50,False,19,28,True,31,31,True,31,31
+LockLab benchmark,SATLIB,uf50-0143,50,False,18,27,True,31,31,True,30,30
+LockLab benchmark,SATLIB,uf50-0189,50,False,19,28,True,31,31,True,30,30
+LockLab benchmark,SATLIB,uf50-0233,50,False,18,25,True,29,29,True,28,28
+LockLab benchmark,SATLIB,uf50-0279,50,False,18,27,True,28,28,True,31,31
+LockLab benchmark,SATLIB,uf50-0323,50,False,19,24,True,27,27,True,31,31
+LockLab benchmark,SATLIB,uf50-0369,50,False,18,26,True,30,30,True,31,31
+LockLab benchmark,SATLIB,uf50-0413,50,False,19,26,True,31,31,True,30,30
+LockLab benchmark,SATLIB,uf50-0459,50,False,19,26,True,29,29,True,31,31
+LockLab benchmark,SATLIB,uf50-0503,50,False,19,27,True,30,30,True,31,31
+LockLab benchmark,SATLIB,uf50-0549,50,False,18,25,True,30,30,True,30,30
+LockLab benchmark,SATLIB,uf50-0594,50,False,18,25,True,30,30,True,31,31
+LockLab benchmark,SATLIB,uf50-0639,50,False,18,26,True,31,31,True,31,31
+LockLab benchmark,SATLIB,uf50-0684,50,False,18,25,True,32,32,True,30,30
+LockLab benchmark,SATLIB,uf50-0729,50,False,19,27,True,28,28,True,32,32
+LockLab benchmark,SATLIB,uf50-0774,50,False,19,28,True,31,31,True,29,29
+LockLab benchmark,SATLIB,uf50-0819,50,False,19,25,True,31,31,True,30,30
+LockLab benchmark,SATLIB,uf50-0864,50,False,18,25,True,28,28,True,31,31
+LockLab benchmark,SATLIB,uf50-0909,50,False,19,29,True,30,30,True,33,33
+LockLab benchmark,SATLIB,uf50-0954,50,False,18,26,True,31,31,True,32,32
+LockLab benchmark,SATLIB,uuf50-01,50,False,18,26,True,33,33,True,30,30
+LockLab benchmark,SATLIB,uuf50-0143,50,False,18,26,True,31,31,True,31,31
+LockLab benchmark,SATLIB,uuf50-0189,50,False,19,27,True,30,30,True,31,31
+LockLab benchmark,SATLIB,uuf50-0233,50,False,19,26,True,29,29,True,32,32
+LockLab benchmark,SATLIB,uuf50-0279,50,False,18,25,True,28,28,True,31,31
+LockLab benchmark,SATLIB,uuf50-0323,50,False,18,27,True,30,30,True,31,31
+LockLab benchmark,SATLIB,uuf50-0369,50,False,19,25,True,29,29,True,31,31
+LockLab benchmark,SATLIB,uuf50-0413,50,False,19,26,True,32,32,True,31,31
+LockLab benchmark,SATLIB,uuf50-0459,50,False,18,25,True,32,32,True,30,30
+LockLab benchmark,SATLIB,uuf50-0503,50,False,18,26,True,32,32,True,30,30
+LockLab benchmark,SATLIB,uuf50-0549,50,False,19,26,True,27,27,True,31,31
+LockLab benchmark,SATLIB,uuf50-0594,50,False,19,28,True,31,31,True,30,30
+LockLab benchmark,SATLIB,uuf50-0639,50,False,18,26,True,30,30,True,29,29
+LockLab benchmark,SATLIB,uuf50-0684,50,False,19,28,True,30,30,True,29,29
+LockLab benchmark,SATLIB,uuf50-0729,50,False,19,26,True,31,31,True,30,30
+LockLab benchmark,SATLIB,uuf50-0774,50,False,18,28,True,29,29,True,31,31
+LockLab benchmark,SATLIB,uuf50-0819,50,False,18,27,True,28,28,True,33,33
+LockLab benchmark,SATLIB,uuf50-0864,50,False,19,28,True,32,32,True,30,30
+LockLab benchmark,SATLIB,uuf50-0909,50,False,18,25,True,31,31,True,30,30
+LockLab benchmark,SATLIB,uuf50-0954,50,False,18,26,True,30,30,True,30,30
+LockLab benchmark,Parity,xor-24-00-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-24-01-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-24-02-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-24-03-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-24-04-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-24-05-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-24-06-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-24-07-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-24-08-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-24-09-0,24,True,8,8,True,16,16,True,16,16
+LockLab benchmark,Parity,xor-36-00-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-36-01-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-36-02-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-36-03-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-36-04-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-36-05-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-36-06-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-36-07-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-36-08-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-36-09-0,36,True,12,12,True,24,24,True,24,24
+LockLab benchmark,Parity,xor-48-00-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-48-01-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-48-02-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-48-03-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-48-04-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-48-05-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-48-06-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-48-07-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-48-08-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-48-09-0,48,True,16,16,True,32,32,True,32,32
+LockLab benchmark,Parity,xor-60-00-0,60,False,19,23,True,40,40,True,40,40
+LockLab benchmark,Parity,xor-60-01-0,60,False,19,23,True,40,40,True,40,40
+LockLab benchmark,Parity,xor-60-02-0,60,False,19,22,True,40,40,True,40,40
+LockLab benchmark,Parity,xor-60-03-0,60,False,19,22,True,40,40,True,40,40
+LockLab benchmark,Parity,xor-60-04-0,60,False,19,23,True,40,40,True,40,40
+LockLab benchmark,Parity,xor-60-05-0,60,False,19,21,True,40,40,True,40,40
+LockLab benchmark,Parity,xor-60-06-0,60,False,19,22,True,40,40,True,40,40
+LockLab benchmark,Parity,xor-60-07-0,60,False,19,24,True,40,40,True,40,40
+LockLab benchmark,Parity,xor-60-08-0,60,False,19,24,True,40,40,True,40,40
+LockLab benchmark,Parity,xor-60-09-0,60,False,19,23,True,40,40,True,40,40
+LockLab benchmark,Mixed,mix-24-00,24,True,10,10,True,16,16,True,17,17
+LockLab benchmark,Mixed,mix-24-02,24,True,11,11,True,17,17,True,17,17
+LockLab benchmark,Mixed,mix-24-04,24,True,10,10,True,16,16,True,16,16
+LockLab benchmark,Mixed,mix-24-06,24,True,10,10,True,16,16,True,17,17
+LockLab benchmark,Mixed,mix-24-08,24,True,10,10,True,16,16,True,17,17
+LockLab benchmark,Mixed,mix-24-10,24,True,10,10,True,16,16,True,16,16
+LockLab benchmark,Mixed,mix-24-12,24,True,10,10,True,16,16,True,16,16
+LockLab benchmark,Mixed,mix-24-14,24,True,11,11,True,16,16,True,16,16
+LockLab benchmark,Mixed,mix-24-16,24,True,10,10,True,17,17,True,17,17
+LockLab benchmark,Mixed,mix-24-18,24,True,10,10,True,17,17,True,17,17
+LockLab benchmark,Mixed,mix-36-00,36,False,15,18,True,24,24,True,24,24
+LockLab benchmark,Mixed,mix-36-02,36,False,14,18,True,26,26,True,24,24
+LockLab benchmark,Mixed,mix-36-04,36,False,14,16,True,24,24,True,25,25
+LockLab benchmark,Mixed,mix-36-06,36,False,14,18,True,24,24,True,25,25
+LockLab benchmark,Mixed,mix-36-08,36,False,14,18,True,25,25,True,24,24
+LockLab benchmark,Mixed,mix-36-10,36,False,14,17,True,25,25,True,25,25
+LockLab benchmark,Mixed,mix-36-12,36,False,14,15,True,25,25,True,24,24
+LockLab benchmark,Mixed,mix-36-14,36,False,14,16,True,25,25,True,24,24
+LockLab benchmark,Mixed,mix-36-16,36,False,14,16,True,24,24,True,25,25
+LockLab benchmark,Mixed,mix-36-18,36,False,14,16,True,25,25,True,25,25
+LockLab benchmark,Mixed,mix-48-00,48,False,17,23,True,33,33,True,33,33
+LockLab benchmark,Mixed,mix-48-02,48,False,17,23,True,33,33,True,32,32
+LockLab benchmark,Mixed,mix-48-04,48,False,17,22,True,32,32,True,32,32
+LockLab benchmark,Mixed,mix-48-06,48,False,17,23,True,33,33,True,33,33
+LockLab benchmark,Mixed,mix-48-08,48,False,17,22,True,33,33,True,33,33
+LockLab benchmark,Mixed,mix-48-10,48,False,17,21,True,33,33,True,33,33
+LockLab benchmark,Mixed,mix-48-12,48,False,17,21,True,33,33,True,33,33
+LockLab benchmark,Mixed,mix-48-14,48,False,17,22,True,33,33,True,33,33
+LockLab benchmark,Mixed,mix-48-16,48,False,18,23,True,33,33,True,33,33
+LockLab benchmark,Mixed,mix-48-18,48,False,17,23,True,33,33,True,33,33
+LockLab benchmark,Mixed,mix-60-00,60,False,20,28,True,41,41,True,41,41
+LockLab benchmark,Mixed,mix-60-02,60,False,20,26,True,41,41,True,41,41
+LockLab benchmark,Mixed,mix-60-04,60,False,20,27,True,40,40,True,42,42
+LockLab benchmark,Mixed,mix-60-06,60,False,20,27,True,42,42,True,41,41
+LockLab benchmark,Mixed,mix-60-08,60,False,20,28,True,41,41,True,42,42
+LockLab benchmark,Mixed,mix-60-10,60,False,20,29,True,41,41,True,41,41
+LockLab benchmark,Mixed,mix-60-12,60,False,20,29,True,42,42,True,41,41
+LockLab benchmark,Mixed,mix-60-14,60,False,20,28,True,41,41,True,41,41
+LockLab benchmark,Mixed,mix-60-16,60,False,21,30,True,41,41,True,40,40
+LockLab benchmark,Mixed,mix-60-18,60,False,21,26,True,41,41,True,40,40
+Repository CNF files,all,benchmarks/reuse/examples/cross-53-sat.cnf,53,False,17,27,False,40,44,False,40,44
+Repository CNF files,all,benchmarks/reuse/examples/cross-89-unsat.cnf,89,False,29,45,False,58,74,False,58,74
+Repository CNF files,all,benchmarks/unified/examples/flip.cnf,9,True,4,4,True,6,6,True,6,6
+Repository CNF files,all,benchmarks/unified/examples/mixed.cnf,9,True,4,4,True,5,5,True,5,5
+Repository CNF files,all,benchmarks/unified-256/examples/flip.cnf,9,True,4,4,True,6,6,True,6,6
+Repository CNF files,all,benchmarks/unified-256/examples/mixed.cnf,9,True,4,4,True,5,5,True,5,5
+Repository CNF files,all,experiments/algebraic/results/A.cnf,6,True,3,3,True,3,3,True,4,4
+Repository CNF files,all,experiments/algebraic/results/ring.cnf,12,True,4,4,True,6,6,True,6,6
+Repository CNF files,all,experiments/algebraic/results/U.cnf,31,False,12,15,True,20,20,True,22,22
+Repository CNF files,all,experiments/branch-repair/examples/three.cnf,3,True,1,1,True,2,2,True,2,2
+Repository CNF files,all,experiments/choices/examples/two-by-two.cnf,116,True,20,20,True,36,36,True,36,36
+Repository CNF files,all,experiments/compact-repairs/data/hidden-no.cnf,3,True,1,1,True,2,2,True,2,2
+Repository CNF files,all,experiments/compact-repairs/inputs/core.cnf,4,True,2,2,True,2,2,True,2,2
+Repository CNF files,all,experiments/concealed/examples/equal.cnf,81,False,30,65,True,62,62,True,61,61
+Repository CNF files,all,experiments/conditional-repairs/final/barrier.cnf,27,True,9,9,True,18,18,True,18,18
+Repository CNF files,all,experiments/conditional-repairs/final/even_odd.cnf,5,True,1,1,True,3,3,True,3,3
+Repository CNF files,all,experiments/exception-choices/results/lock128.cnf,128,False,40,67,True,78,78,True,77,77
+Repository CNF files,all,experiments/exception-choices/results/trial-seven.cnf,128,,,,,,,,,
+Repository CNF files,all,experiments/hidden-links/instances/B.cnf,6,True,3,3,True,3,3,True,4,4
+Repository CNF files,all,experiments/hidden-links/instances/lab.cnf,12,True,1,1,True,2,2,True,2,2
+Repository CNF files,all,experiments/hidden-links/instances/ringB.cnf,12,True,4,4,True,6,6,True,6,6
+Repository CNF files,all,experiments/hidden-links/instances/twin.cnf,12,True,6,6,True,6,6,True,7,7
+Repository CNF files,all,experiments/interfaces/examples/cross-53-unsat.cnf,53,False,17,27,False,40,44,False,40,44
+Repository CNF files,all,experiments/interfaces/examples/cycle-no.cnf,1076,False,98,100,True,229,229,True,220,220
+Repository CNF files,all,experiments/interfaces/examples/free.cnf,84,False,28,45,True,59,59,True,59,59
+Repository CNF files,all,experiments/interfaces/examples/twist.cnf,84,False,28,47,True,61,61,True,61,61
+Repository CNF files,all,experiments/repetition/examples/cycle-no.cnf,1076,False,98,100,True,229,229,True,220,220
+Repository CNF files,all,experiments/repetition/examples/grid-yes.cnf,1076,False,98,100,True,220,220,True,240,240
+Repository CNF files,all,experiments/safe-dial/instances/A.cnf,6,True,3,3,True,3,3,True,4,4
+Repository CNF files,all,experiments/safe-dial/instances/lab.cnf,12,True,1,1,True,2,2,True,2,2
+Repository CNF files,all,experiments/safe-dial/instances/S.cnf,31,False,12,15,True,20,20,True,22,22
+Repository CNF files,all,experiments/safe-groups/instances/A.cnf,6,True,3,3,True,3,3,True,4,4
+Repository CNF files,all,experiments/safe-groups/instances/lab.cnf,12,True,1,1,True,2,2,True,2,2
+Repository CNF files,all,experiments/safe-groups/instances/S.cnf,31,False,12,15,True,20,20,True,22,22
+Repository CNF files,all,experiments/safe-moves/examples/lock128.cnf,128,False,40,67,True,78,78,True,77,77
+Repository CNF files,all,experiments/safe-turns/data/core.cnf,4,True,2,2,True,2,2,True,2,2
+Repository CNF files,all,experiments/safe-turns/data/scrambled101.cnf,101,False,28,41,True,43,43,True,45,45
+Repository CNF files,all,experiments/safe-turns/inputs/challenge.cnf,18,True,6,6,True,12,12,True,12,12
+Repository CNF files,all,solvers/scc/examples/chain16-strict.cnf,69,False,25,33,False,43,51,False,40,51
+Repository CNF files,all,solvers/scc/examples/forced.cnf,3,True,0,0,True,0,0,True,1,1
+"Random 3-SAT, n=100",ratio 0.5,r0.5-0,100,True,20,20,True,22,22,True,23,23
+"Random 3-SAT, n=100",ratio 0.5,r0.5-1,100,True,20,20,True,19,19,True,29,29
+"Random 3-SAT, n=100",ratio 0.5,r0.5-2,100,True,19,19,True,26,26,True,23,23
+"Random 3-SAT, n=100",ratio 0.5,r0.5-3,100,False,21,23,True,21,21,True,25,25
+"Random 3-SAT, n=100",ratio 0.5,r0.5-4,100,True,21,21,True,21,21,True,25,25
+"Random 3-SAT, n=100",ratio 0.5,r0.5-5,100,True,22,22,True,18,18,True,26,26
+"Random 3-SAT, n=100",ratio 0.5,r0.5-6,100,True,20,20,True,18,18,True,22,22
+"Random 3-SAT, n=100",ratio 0.5,r0.5-7,100,False,21,24,True,24,24,True,18,18
+"Random 3-SAT, n=100",ratio 0.5,r0.5-8,100,False,19,23,True,21,21,True,24,24
+"Random 3-SAT, n=100",ratio 0.5,r0.5-9,100,True,20,20,True,26,26,True,19,19
+"Random 3-SAT, n=100",ratio 0.5,r0.5-10,100,True,20,20,True,20,20,True,28,28
+"Random 3-SAT, n=100",ratio 0.5,r0.5-11,100,True,21,21,True,21,21,True,24,24
+"Random 3-SAT, n=100",ratio 0.5,r0.5-12,100,True,19,19,True,24,24,True,16,16
+"Random 3-SAT, n=100",ratio 0.5,r0.5-13,100,False,21,24,True,17,17,True,23,23
+"Random 3-SAT, n=100",ratio 0.5,r0.5-14,100,True,20,20,True,19,19,True,18,18
+"Random 3-SAT, n=100",ratio 0.5,r0.5-15,100,True,19,19,True,26,26,True,19,19
+"Random 3-SAT, n=100",ratio 0.5,r0.5-16,100,True,21,21,True,20,20,True,24,24
+"Random 3-SAT, n=100",ratio 0.5,r0.5-17,100,True,21,21,True,23,23,True,21,21
+"Random 3-SAT, n=100",ratio 0.5,r0.5-18,100,True,18,18,True,22,22,True,18,18
+"Random 3-SAT, n=100",ratio 0.5,r0.5-19,100,True,19,19,True,27,27,True,21,21
+"Random 3-SAT, n=100",ratio 0.5,r0.5-20,100,True,20,20,True,21,21,True,17,17
+"Random 3-SAT, n=100",ratio 0.5,r0.5-21,100,False,19,20,True,15,15,True,26,26
+"Random 3-SAT, n=100",ratio 0.5,r0.5-22,100,True,21,21,True,24,24,True,15,15
+"Random 3-SAT, n=100",ratio 0.5,r0.5-23,100,True,20,20,True,23,23,True,18,18
+"Random 3-SAT, n=100",ratio 0.5,r0.5-24,100,False,21,23,True,21,21,True,25,25
+"Random 3-SAT, n=100",ratio 0.5,r0.5-25,100,False,20,23,True,18,18,True,20,20
+"Random 3-SAT, n=100",ratio 0.5,r0.5-26,100,True,20,20,True,19,19,True,22,22
+"Random 3-SAT, n=100",ratio 0.5,r0.5-27,100,True,22,22,True,23,23,True,20,20
+"Random 3-SAT, n=100",ratio 0.5,r0.5-28,100,True,20,20,True,17,17,True,24,24
+"Random 3-SAT, n=100",ratio 0.5,r0.5-29,100,False,21,23,True,25,25,True,17,17
+"Random 3-SAT, n=100",ratio 0.5,r0.5-30,100,False,21,23,True,20,20,True,22,22
+"Random 3-SAT, n=100",ratio 0.5,r0.5-31,100,False,19,20,True,27,27,True,17,17
+"Random 3-SAT, n=100",ratio 0.5,r0.5-32,100,True,20,20,True,23,23,True,17,17
+"Random 3-SAT, n=100",ratio 0.5,r0.5-33,100,False,22,23,True,22,22,True,24,24
+"Random 3-SAT, n=100",ratio 0.5,r0.5-34,100,True,20,20,True,22,22,True,19,19
+"Random 3-SAT, n=100",ratio 0.5,r0.5-35,100,False,20,21,True,16,16,True,26,26
+"Random 3-SAT, n=100",ratio 0.5,r0.5-36,100,True,21,21,True,21,21,True,25,25
+"Random 3-SAT, n=100",ratio 0.5,r0.5-37,100,False,20,23,True,22,22,True,20,20
+"Random 3-SAT, n=100",ratio 0.5,r0.5-38,100,True,19,19,True,18,18,True,20,20
+"Random 3-SAT, n=100",ratio 0.5,r0.5-39,100,True,20,20,True,21,21,True,24,24
+"Random 3-SAT, n=100",ratio 1.0,r1.0-0,100,False,25,33,True,34,34,True,35,35
+"Random 3-SAT, n=100",ratio 1.0,r1.0-1,100,False,25,29,True,27,27,True,33,33
+"Random 3-SAT, n=100",ratio 1.0,r1.0-2,100,False,23,29,True,33,33,True,37,37
+"Random 3-SAT, n=100",ratio 1.0,r1.0-3,100,False,25,33,True,35,35,True,34,34
+"Random 3-SAT, n=100",ratio 1.0,r1.0-4,100,False,24,33,True,35,35,True,33,33
+"Random 3-SAT, n=100",ratio 1.0,r1.0-5,100,False,25,30,True,34,34,True,41,41
+"Random 3-SAT, n=100",ratio 1.0,r1.0-6,100,False,25,30,True,32,32,True,28,28
+"Random 3-SAT, n=100",ratio 1.0,r1.0-7,100,False,23,27,True,35,35,True,32,32
+"Random 3-SAT, n=100",ratio 1.0,r1.0-8,100,False,25,34,True,33,33,True,35,35
+"Random 3-SAT, n=100",ratio 1.0,r1.0-9,100,False,24,30,True,26,26,True,32,32
+"Random 3-SAT, n=100",ratio 1.0,r1.0-10,100,False,22,28,True,34,34,True,30,30
+"Random 3-SAT, n=100",ratio 1.0,r1.0-11,100,False,26,30,True,37,37,True,32,32
+"Random 3-SAT, n=100",ratio 1.0,r1.0-12,100,False,24,31,True,34,34,True,33,33
+"Random 3-SAT, n=100",ratio 1.0,r1.0-13,100,False,24,32,True,35,35,True,32,32
+"Random 3-SAT, n=100",ratio 1.0,r1.0-14,100,False,25,28,True,34,34,True,30,30
+"Random 3-SAT, n=100",ratio 1.0,r1.0-15,100,False,25,31,True,31,31,True,35,35
+"Random 3-SAT, n=100",ratio 1.0,r1.0-16,100,False,25,31,True,32,32,True,33,33
+"Random 3-SAT, n=100",ratio 1.0,r1.0-17,100,False,25,29,True,30,30,True,31,31
+"Random 3-SAT, n=100",ratio 1.0,r1.0-18,100,False,25,32,True,35,35,True,31,31
+"Random 3-SAT, n=100",ratio 1.0,r1.0-19,100,False,26,32,True,30,30,True,32,32
+"Random 3-SAT, n=100",ratio 1.0,r1.0-20,100,False,24,31,True,37,37,True,28,28
+"Random 3-SAT, n=100",ratio 1.0,r1.0-21,100,False,25,31,True,24,24,True,38,38
+"Random 3-SAT, n=100",ratio 1.0,r1.0-22,100,False,25,30,True,29,29,True,33,33
+"Random 3-SAT, n=100",ratio 1.0,r1.0-23,100,False,26,32,True,36,36,True,30,30
+"Random 3-SAT, n=100",ratio 1.0,r1.0-24,100,False,23,29,True,29,29,True,28,28
+"Random 3-SAT, n=100",ratio 1.0,r1.0-25,100,False,23,28,True,29,29,True,35,35
+"Random 3-SAT, n=100",ratio 1.0,r1.0-26,100,False,24,31,True,28,28,True,34,34
+"Random 3-SAT, n=100",ratio 1.0,r1.0-27,100,False,25,31,True,29,29,True,32,32
+"Random 3-SAT, n=100",ratio 1.0,r1.0-28,100,False,27,35,True,32,32,True,32,32
+"Random 3-SAT, n=100",ratio 1.0,r1.0-29,100,False,25,31,True,32,32,True,30,30
+"Random 3-SAT, n=100",ratio 1.0,r1.0-30,100,False,26,32,True,30,30,True,42,42
+"Random 3-SAT, n=100",ratio 1.0,r1.0-31,100,False,25,31,True,36,36,True,28,28
+"Random 3-SAT, n=100",ratio 1.0,r1.0-32,100,False,25,29,True,36,36,True,36,36
+"Random 3-SAT, n=100",ratio 1.0,r1.0-33,100,False,26,32,True,29,29,True,37,37
+"Random 3-SAT, n=100",ratio 1.0,r1.0-34,100,False,26,31,True,32,32,True,36,36
+"Random 3-SAT, n=100",ratio 1.0,r1.0-35,100,False,26,30,True,30,30,True,37,37
+"Random 3-SAT, n=100",ratio 1.0,r1.0-36,100,False,25,31,True,35,35,True,32,32
+"Random 3-SAT, n=100",ratio 1.0,r1.0-37,100,False,25,33,True,35,35,True,37,37
+"Random 3-SAT, n=100",ratio 1.0,r1.0-38,100,False,24,31,True,32,32,True,32,32
+"Random 3-SAT, n=100",ratio 1.0,r1.0-39,100,False,24,33,True,31,31,True,33,33
+"Random 3-SAT, n=100",ratio 2.0,r2.0-0,100,False,29,42,True,48,48,True,47,47
+"Random 3-SAT, n=100",ratio 2.0,r2.0-1,100,False,28,40,True,42,42,True,49,49
+"Random 3-SAT, n=100",ratio 2.0,r2.0-2,100,False,27,43,True,48,48,True,42,42
+"Random 3-SAT, n=100",ratio 2.0,r2.0-3,100,False,28,40,True,47,47,True,46,46
+"Random 3-SAT, n=100",ratio 2.0,r2.0-4,100,False,28,40,True,46,46,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-5,100,False,28,43,True,44,44,True,47,47
+"Random 3-SAT, n=100",ratio 2.0,r2.0-6,100,False,28,42,True,43,43,True,43,43
+"Random 3-SAT, n=100",ratio 2.0,r2.0-7,100,False,28,39,True,44,44,True,43,43
+"Random 3-SAT, n=100",ratio 2.0,r2.0-8,100,False,28,40,True,42,42,True,44,44
+"Random 3-SAT, n=100",ratio 2.0,r2.0-9,100,False,29,40,True,46,46,True,49,49
+"Random 3-SAT, n=100",ratio 2.0,r2.0-10,100,False,30,42,True,44,44,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-11,100,False,28,42,True,43,43,True,47,47
+"Random 3-SAT, n=100",ratio 2.0,r2.0-12,100,False,29,42,True,47,47,True,48,48
+"Random 3-SAT, n=100",ratio 2.0,r2.0-13,100,False,30,44,True,47,47,True,46,46
+"Random 3-SAT, n=100",ratio 2.0,r2.0-14,100,False,30,41,True,48,48,True,48,48
+"Random 3-SAT, n=100",ratio 2.0,r2.0-15,100,False,29,41,True,46,46,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-16,100,False,29,38,True,43,43,True,47,47
+"Random 3-SAT, n=100",ratio 2.0,r2.0-17,100,False,29,41,True,48,48,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-18,100,False,29,41,True,47,47,True,46,46
+"Random 3-SAT, n=100",ratio 2.0,r2.0-19,100,False,29,44,True,50,50,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-20,100,False,28,41,True,43,43,True,43,43
+"Random 3-SAT, n=100",ratio 2.0,r2.0-21,100,False,29,41,True,44,44,True,44,44
+"Random 3-SAT, n=100",ratio 2.0,r2.0-22,100,False,29,39,True,41,41,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-23,100,False,29,43,True,43,43,True,46,46
+"Random 3-SAT, n=100",ratio 2.0,r2.0-24,100,False,29,42,True,41,41,True,48,48
+"Random 3-SAT, n=100",ratio 2.0,r2.0-25,100,False,29,40,True,46,46,True,48,48
+"Random 3-SAT, n=100",ratio 2.0,r2.0-26,100,False,29,42,True,46,46,True,46,46
+"Random 3-SAT, n=100",ratio 2.0,r2.0-27,100,False,29,40,True,47,47,True,46,46
+"Random 3-SAT, n=100",ratio 2.0,r2.0-28,100,False,29,41,True,48,48,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-29,100,False,27,40,True,51,51,True,43,43
+"Random 3-SAT, n=100",ratio 2.0,r2.0-30,100,False,29,41,True,47,47,True,43,43
+"Random 3-SAT, n=100",ratio 2.0,r2.0-31,100,False,28,38,True,45,45,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-32,100,False,29,44,True,47,47,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-33,100,False,28,40,True,46,46,True,43,43
+"Random 3-SAT, n=100",ratio 2.0,r2.0-34,100,False,28,39,True,48,48,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-35,100,False,30,40,True,45,45,True,45,45
+"Random 3-SAT, n=100",ratio 2.0,r2.0-36,100,False,29,42,True,46,46,True,44,44
+"Random 3-SAT, n=100",ratio 2.0,r2.0-37,100,False,28,40,True,48,48,True,44,44
+"Random 3-SAT, n=100",ratio 2.0,r2.0-38,100,False,28,40,True,46,46,True,47,47
+"Random 3-SAT, n=100",ratio 2.0,r2.0-39,100,False,30,41,True,45,45,True,45,45
+"Random 3-SAT, n=100",ratio 3.0,r3.0-0,100,False,30,46,True,56,56,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-1,100,False,31,45,True,54,54,True,52,52
+"Random 3-SAT, n=100",ratio 3.0,r3.0-2,100,False,32,48,True,54,54,True,55,55
+"Random 3-SAT, n=100",ratio 3.0,r3.0-3,100,False,31,48,True,57,57,True,49,49
+"Random 3-SAT, n=100",ratio 3.0,r3.0-4,100,False,31,48,True,54,54,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-5,100,False,30,45,True,53,53,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-6,100,False,31,47,True,53,53,True,56,56
+"Random 3-SAT, n=100",ratio 3.0,r3.0-7,100,False,31,52,True,55,55,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-8,100,False,31,46,True,50,50,True,49,49
+"Random 3-SAT, n=100",ratio 3.0,r3.0-9,100,False,31,47,True,48,48,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-10,100,False,32,47,True,52,52,True,55,55
+"Random 3-SAT, n=100",ratio 3.0,r3.0-11,100,False,30,47,True,56,56,True,56,56
+"Random 3-SAT, n=100",ratio 3.0,r3.0-12,100,False,31,48,True,54,54,True,56,56
+"Random 3-SAT, n=100",ratio 3.0,r3.0-13,100,False,31,48,True,53,53,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-14,100,False,30,46,True,56,56,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-15,100,False,31,47,True,53,53,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-16,100,False,31,47,True,53,53,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-17,100,False,29,46,True,50,50,True,51,51
+"Random 3-SAT, n=100",ratio 3.0,r3.0-18,100,False,30,47,True,56,56,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-19,100,False,30,52,True,49,49,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-20,100,False,31,47,True,49,49,True,57,57
+"Random 3-SAT, n=100",ratio 3.0,r3.0-21,100,False,30,48,True,53,53,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-22,100,False,30,45,True,54,54,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-23,100,False,30,49,True,53,53,True,50,50
+"Random 3-SAT, n=100",ratio 3.0,r3.0-24,100,False,31,46,True,52,52,True,55,55
+"Random 3-SAT, n=100",ratio 3.0,r3.0-25,100,False,29,47,True,54,54,True,51,51
+"Random 3-SAT, n=100",ratio 3.0,r3.0-26,100,False,31,48,True,50,50,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-27,100,False,31,48,True,54,54,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-28,100,False,30,46,True,54,54,True,52,52
+"Random 3-SAT, n=100",ratio 3.0,r3.0-29,100,False,30,49,True,50,50,True,52,52
+"Random 3-SAT, n=100",ratio 3.0,r3.0-30,100,False,30,47,True,53,53,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-31,100,False,30,47,True,56,56,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-32,100,False,30,46,True,54,54,True,50,50
+"Random 3-SAT, n=100",ratio 3.0,r3.0-33,100,False,32,47,True,55,55,True,52,52
+"Random 3-SAT, n=100",ratio 3.0,r3.0-34,100,False,31,50,True,52,52,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-35,100,False,31,48,True,56,56,True,53,53
+"Random 3-SAT, n=100",ratio 3.0,r3.0-36,100,False,30,47,True,49,49,True,52,52
+"Random 3-SAT, n=100",ratio 3.0,r3.0-37,100,False,30,47,True,52,52,True,54,54
+"Random 3-SAT, n=100",ratio 3.0,r3.0-38,100,False,30,48,True,55,55,True,56,56
+"Random 3-SAT, n=100",ratio 3.0,r3.0-39,100,False,30,46,True,54,54,True,51,51
+"Random 3-SAT, n=100",ratio 3.5,r3.5-0,100,False,31,50,True,57,57,True,58,58
+"Random 3-SAT, n=100",ratio 3.5,r3.5-1,100,False,32,53,True,57,57,True,58,58
+"Random 3-SAT, n=100",ratio 3.5,r3.5-2,100,False,31,49,True,60,60,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-3,100,False,31,49,True,58,58,True,54,54
+"Random 3-SAT, n=100",ratio 3.5,r3.5-4,100,False,31,50,True,57,57,True,56,56
+"Random 3-SAT, n=100",ratio 3.5,r3.5-5,100,False,31,51,True,57,57,True,54,54
+"Random 3-SAT, n=100",ratio 3.5,r3.5-6,100,False,31,50,True,55,55,True,57,57
+"Random 3-SAT, n=100",ratio 3.5,r3.5-7,100,False,32,49,True,59,59,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-8,100,False,32,50,True,55,55,True,56,56
+"Random 3-SAT, n=100",ratio 3.5,r3.5-9,100,False,31,48,True,59,59,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-10,100,False,32,52,True,55,55,True,52,52
+"Random 3-SAT, n=100",ratio 3.5,r3.5-11,100,False,32,51,True,57,57,True,57,57
+"Random 3-SAT, n=100",ratio 3.5,r3.5-12,100,False,31,50,True,60,60,True,52,52
+"Random 3-SAT, n=100",ratio 3.5,r3.5-13,100,False,31,49,True,59,59,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-14,100,False,31,53,True,53,53,True,56,56
+"Random 3-SAT, n=100",ratio 3.5,r3.5-15,100,False,30,51,True,54,54,True,57,57
+"Random 3-SAT, n=100",ratio 3.5,r3.5-16,100,False,31,51,True,60,60,True,57,57
+"Random 3-SAT, n=100",ratio 3.5,r3.5-17,100,False,32,49,True,57,57,True,56,56
+"Random 3-SAT, n=100",ratio 3.5,r3.5-18,100,False,31,52,True,54,54,True,60,60
+"Random 3-SAT, n=100",ratio 3.5,r3.5-19,100,False,31,48,True,56,56,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-20,100,False,31,52,True,56,56,True,54,54
+"Random 3-SAT, n=100",ratio 3.5,r3.5-21,100,False,31,53,True,53,53,True,56,56
+"Random 3-SAT, n=100",ratio 3.5,r3.5-22,100,False,31,48,True,57,57,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-23,100,False,30,51,True,59,59,True,57,57
+"Random 3-SAT, n=100",ratio 3.5,r3.5-24,100,False,31,51,True,57,57,True,58,58
+"Random 3-SAT, n=100",ratio 3.5,r3.5-25,100,False,32,53,True,56,56,True,57,57
+"Random 3-SAT, n=100",ratio 3.5,r3.5-26,100,False,31,51,True,57,57,True,56,56
+"Random 3-SAT, n=100",ratio 3.5,r3.5-27,100,False,31,50,True,58,58,True,57,57
+"Random 3-SAT, n=100",ratio 3.5,r3.5-28,100,False,32,51,True,58,58,True,54,54
+"Random 3-SAT, n=100",ratio 3.5,r3.5-29,100,False,31,49,True,54,54,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-30,100,False,32,51,True,56,56,True,54,54
+"Random 3-SAT, n=100",ratio 3.5,r3.5-31,100,False,31,52,True,54,54,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-32,100,False,32,52,True,54,54,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-33,100,False,31,49,True,53,53,True,58,58
+"Random 3-SAT, n=100",ratio 3.5,r3.5-34,100,False,32,49,True,58,58,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-35,100,False,32,51,True,57,57,True,59,59
+"Random 3-SAT, n=100",ratio 3.5,r3.5-36,100,False,31,49,True,58,58,True,53,53
+"Random 3-SAT, n=100",ratio 3.5,r3.5-37,100,False,32,50,True,56,56,True,54,54
+"Random 3-SAT, n=100",ratio 3.5,r3.5-38,100,False,31,53,True,57,57,True,55,55
+"Random 3-SAT, n=100",ratio 3.5,r3.5-39,100,False,32,52,True,59,59,True,52,52
+"Random 3-SAT, n=100",ratio 4.26,r4.26-0,100,False,32,53,True,58,58,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-1,100,False,32,52,True,59,59,True,62,62
+"Random 3-SAT, n=100",ratio 4.26,r4.26-2,100,False,32,53,True,57,57,True,62,62
+"Random 3-SAT, n=100",ratio 4.26,r4.26-3,100,False,33,52,True,62,62,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-4,100,False,33,52,True,60,60,True,57,57
+"Random 3-SAT, n=100",ratio 4.26,r4.26-5,100,False,32,51,True,62,62,True,62,62
+"Random 3-SAT, n=100",ratio 4.26,r4.26-6,100,False,33,54,True,60,60,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-7,100,False,32,55,True,59,59,True,62,62
+"Random 3-SAT, n=100",ratio 4.26,r4.26-8,100,False,32,55,True,60,60,True,61,61
+"Random 3-SAT, n=100",ratio 4.26,r4.26-9,100,False,32,54,True,58,58,True,65,65
+"Random 3-SAT, n=100",ratio 4.26,r4.26-10,100,False,32,55,True,59,59,True,61,61
+"Random 3-SAT, n=100",ratio 4.26,r4.26-11,100,False,32,53,True,60,60,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-12,100,False,32,54,True,62,62,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-13,100,False,32,52,True,57,57,True,61,61
+"Random 3-SAT, n=100",ratio 4.26,r4.26-14,100,False,32,54,True,62,62,True,59,59
+"Random 3-SAT, n=100",ratio 4.26,r4.26-15,100,False,32,54,True,60,60,True,62,62
+"Random 3-SAT, n=100",ratio 4.26,r4.26-16,100,False,33,52,True,58,58,True,61,61
+"Random 3-SAT, n=100",ratio 4.26,r4.26-17,100,False,32,53,True,58,58,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-18,100,False,32,52,True,58,58,True,61,61
+"Random 3-SAT, n=100",ratio 4.26,r4.26-19,100,False,32,56,True,58,58,True,63,63
+"Random 3-SAT, n=100",ratio 4.26,r4.26-20,100,False,32,54,True,61,61,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-21,100,False,32,55,True,62,62,True,63,63
+"Random 3-SAT, n=100",ratio 4.26,r4.26-22,100,False,32,54,True,59,59,True,59,59
+"Random 3-SAT, n=100",ratio 4.26,r4.26-23,100,False,32,56,True,59,59,True,57,57
+"Random 3-SAT, n=100",ratio 4.26,r4.26-24,100,False,31,53,True,59,59,True,61,61
+"Random 3-SAT, n=100",ratio 4.26,r4.26-25,100,False,32,54,True,59,59,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-26,100,False,32,53,True,59,59,True,58,58
+"Random 3-SAT, n=100",ratio 4.26,r4.26-27,100,False,31,49,True,58,58,True,62,62
+"Random 3-SAT, n=100",ratio 4.26,r4.26-28,100,False,33,53,True,61,61,True,61,61
+"Random 3-SAT, n=100",ratio 4.26,r4.26-29,100,False,32,52,True,61,61,True,64,64
+"Random 3-SAT, n=100",ratio 4.26,r4.26-30,100,False,32,53,True,61,61,True,59,59
+"Random 3-SAT, n=100",ratio 4.26,r4.26-31,100,False,31,52,True,60,60,True,59,59
+"Random 3-SAT, n=100",ratio 4.26,r4.26-32,100,False,33,55,True,59,59,True,58,58
+"Random 3-SAT, n=100",ratio 4.26,r4.26-33,100,False,33,54,True,60,60,True,61,61
+"Random 3-SAT, n=100",ratio 4.26,r4.26-34,100,False,32,54,True,58,58,True,62,62
+"Random 3-SAT, n=100",ratio 4.26,r4.26-35,100,False,33,54,True,59,59,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-36,100,False,32,51,True,60,60,True,59,59
+"Random 3-SAT, n=100",ratio 4.26,r4.26-37,100,False,33,54,True,62,62,True,62,62
+"Random 3-SAT, n=100",ratio 4.26,r4.26-38,100,False,31,55,True,61,61,True,60,60
+"Random 3-SAT, n=100",ratio 4.26,r4.26-39,100,False,32,54,True,63,63,True,61,61
+"Random 3-SAT, n=100",ratio 5.0,r5.0-0,100,False,33,57,True,62,62,True,65,65
+"Random 3-SAT, n=100",ratio 5.0,r5.0-1,100,False,33,57,True,63,63,True,62,62
+"Random 3-SAT, n=100",ratio 5.0,r5.0-2,100,False,32,54,True,64,64,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-3,100,False,33,59,True,62,62,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-4,100,False,33,59,True,64,64,True,63,63
+"Random 3-SAT, n=100",ratio 5.0,r5.0-5,100,False,32,57,True,63,63,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-6,100,False,33,55,True,64,64,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-7,100,False,32,56,True,64,64,True,62,62
+"Random 3-SAT, n=100",ratio 5.0,r5.0-8,100,False,32,55,True,65,65,True,63,63
+"Random 3-SAT, n=100",ratio 5.0,r5.0-9,100,False,32,57,True,61,61,True,60,60
+"Random 3-SAT, n=100",ratio 5.0,r5.0-10,100,False,33,55,True,63,63,True,60,60
+"Random 3-SAT, n=100",ratio 5.0,r5.0-11,100,False,33,55,True,61,61,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-12,100,False,32,55,True,63,63,True,63,63
+"Random 3-SAT, n=100",ratio 5.0,r5.0-13,100,False,32,56,True,60,60,True,65,65
+"Random 3-SAT, n=100",ratio 5.0,r5.0-14,100,False,33,57,True,62,62,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-15,100,False,32,55,True,64,64,True,63,63
+"Random 3-SAT, n=100",ratio 5.0,r5.0-16,100,False,33,56,True,62,62,True,63,63
+"Random 3-SAT, n=100",ratio 5.0,r5.0-17,100,False,33,55,True,61,61,True,62,62
+"Random 3-SAT, n=100",ratio 5.0,r5.0-18,100,False,34,55,True,62,62,True,62,62
+"Random 3-SAT, n=100",ratio 5.0,r5.0-19,100,False,33,53,True,63,63,True,62,62
+"Random 3-SAT, n=100",ratio 5.0,r5.0-20,100,False,32,54,True,66,66,True,59,59
+"Random 3-SAT, n=100",ratio 5.0,r5.0-21,100,False,33,56,True,61,61,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-22,100,False,33,57,True,61,61,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-23,100,False,32,57,True,64,64,True,62,62
+"Random 3-SAT, n=100",ratio 5.0,r5.0-24,100,False,32,53,True,65,65,True,65,65
+"Random 3-SAT, n=100",ratio 5.0,r5.0-25,100,False,33,57,True,62,62,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-26,100,False,33,57,True,63,63,True,63,63
+"Random 3-SAT, n=100",ratio 5.0,r5.0-27,100,False,33,55,True,62,62,True,62,62
+"Random 3-SAT, n=100",ratio 5.0,r5.0-28,100,False,33,55,True,64,64,True,63,63
+"Random 3-SAT, n=100",ratio 5.0,r5.0-29,100,False,33,57,True,61,61,True,65,65
+"Random 3-SAT, n=100",ratio 5.0,r5.0-30,100,False,32,57,True,64,64,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-31,100,False,32,56,True,62,62,True,61,61
+"Random 3-SAT, n=100",ratio 5.0,r5.0-32,100,False,32,54,True,62,62,True,65,65
+"Random 3-SAT, n=100",ratio 5.0,r5.0-33,100,False,32,56,True,62,62,True,63,63
+"Random 3-SAT, n=100",ratio 5.0,r5.0-34,100,False,32,54,True,63,63,True,64,64
+"Random 3-SAT, n=100",ratio 5.0,r5.0-35,100,False,33,56,True,63,63,True,59,59
+"Random 3-SAT, n=100",ratio 5.0,r5.0-36,100,False,32,53,True,64,64,True,62,62
+"Random 3-SAT, n=100",ratio 5.0,r5.0-37,100,False,33,55,True,64,64,True,61,61
+"Random 3-SAT, n=100",ratio 5.0,r5.0-38,100,False,33,54,True,62,62,True,62,62
+"Random 3-SAT, n=100",ratio 5.0,r5.0-39,100,False,32,52,True,64,64,True,64,64
+Generated families,"hidden Horn, n=200, ratio 4",horn-0,200,False,59,103,True,95,95,True,92,92
+Generated families,"hidden Horn, n=200, ratio 4",horn-1,200,False,59,103,True,92,92,True,95,95
+Generated families,"hidden Horn, n=200, ratio 4",horn-2,200,False,60,105,True,98,98,True,91,91
+Generated families,"hidden Horn, n=200, ratio 4",horn-3,200,False,59,104,True,97,97,True,91,91
+Generated families,"hidden Horn, n=200, ratio 4",horn-4,200,False,58,103,True,91,91,True,99,99
+Generated families,"hidden Horn, n=200, ratio 4",horn-5,200,False,58,105,True,101,101,True,85,85
+Generated families,"hidden Horn, n=200, ratio 4",horn-6,200,False,58,106,True,102,102,True,90,90
+Generated families,"hidden Horn, n=200, ratio 4",horn-7,200,False,60,106,True,91,91,True,94,94
+Generated families,"hidden Horn, n=200, ratio 4",horn-8,200,False,59,101,True,79,79,True,101,101
+Generated families,"hidden Horn, n=200, ratio 4",horn-9,200,False,58,103,True,98,98,True,94,94
+Generated families,"hidden Horn, n=200, ratio 4",horn-10,200,False,58,99,True,84,84,True,100,100
+Generated families,"hidden Horn, n=200, ratio 4",horn-11,200,False,58,101,True,100,100,True,87,87
+Generated families,"hidden Horn, n=200, ratio 4",horn-12,200,False,60,104,True,92,92,True,91,91
+Generated families,"hidden Horn, n=200, ratio 4",horn-13,200,False,60,100,True,95,95,True,91,91
+Generated families,"hidden Horn, n=200, ratio 4",horn-14,200,False,57,98,True,100,100,True,85,85
+Generated families,"hidden Horn, n=200, ratio 4",horn-15,200,False,59,106,True,95,95,True,90,90
+Generated families,"hidden Horn, n=200, ratio 4",horn-16,200,False,58,104,True,97,97,True,94,94
+Generated families,"hidden Horn, n=200, ratio 4",horn-17,200,False,57,103,True,95,95,True,96,96
+Generated families,"hidden Horn, n=200, ratio 4",horn-18,200,False,60,106,True,100,100,True,90,90
+Generated families,"hidden Horn, n=200, ratio 4",horn-19,200,False,58,106,True,86,86,True,103,103
+Generated families,"hidden Horn, n=200, ratio 4",horn-20,200,False,60,103,True,95,95,True,97,97
+Generated families,"hidden Horn, n=200, ratio 4",horn-21,200,False,59,102,True,91,91,True,95,95
+Generated families,"hidden Horn, n=200, ratio 4",horn-22,200,False,58,104,True,94,94,True,93,93
+Generated families,"hidden Horn, n=200, ratio 4",horn-23,200,False,59,103,True,88,88,True,98,98
+Generated families,"hidden Horn, n=200, ratio 4",horn-24,200,False,58,105,True,105,105,True,87,87
+Generated families,"hidden Horn, n=200, ratio 4",horn-25,200,False,59,103,True,98,98,True,87,87
+Generated families,"hidden Horn, n=200, ratio 4",horn-26,200,False,60,106,True,94,94,True,90,90
+Generated families,"hidden Horn, n=200, ratio 4",horn-27,200,False,59,99,True,102,102,True,86,86
+Generated families,"hidden Horn, n=200, ratio 4",horn-28,200,False,59,105,True,102,102,True,85,85
+Generated families,"hidden Horn, n=200, ratio 4",horn-29,200,False,59,109,True,89,89,True,96,96
+Generated families,"hidden Horn, n=200, ratio 4",horn-30,200,False,60,104,True,90,90,True,95,95
+Generated families,"hidden Horn, n=200, ratio 4",horn-31,200,False,60,104,True,100,100,True,84,84
+Generated families,"hidden Horn, n=200, ratio 4",horn-32,200,False,58,106,True,89,89,True,103,103
+Generated families,"hidden Horn, n=200, ratio 4",horn-33,200,False,58,104,True,101,101,True,85,85
+Generated families,"hidden Horn, n=200, ratio 4",horn-34,200,False,59,102,True,97,97,True,93,93
+Generated families,"hidden Horn, n=200, ratio 4",horn-35,200,False,58,102,True,85,85,True,104,104
+Generated families,"hidden Horn, n=200, ratio 4",horn-36,200,False,60,104,True,95,95,True,90,90
+Generated families,"hidden Horn, n=200, ratio 4",horn-37,200,False,58,103,True,82,82,True,101,101
+Generated families,"hidden Horn, n=200, ratio 4",horn-38,200,False,60,103,True,93,93,True,95,95
+Generated families,"hidden Horn, n=200, ratio 4",horn-39,200,False,58,101,True,91,91,True,97,97
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-0,150,False,30,35,True,67,67,True,67,67
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-1,150,False,31,38,True,73,73,True,73,73
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-2,150,False,30,38,True,75,75,True,75,75
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-3,150,False,30,35,True,72,72,True,72,72
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-4,150,False,31,36,True,72,72,True,72,72
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-5,150,False,29,36,True,69,69,True,69,69
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-6,150,False,31,38,True,75,75,True,75,75
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-7,150,False,30,37,True,73,73,True,73,73
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-8,150,False,31,36,True,71,71,True,71,71
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-9,150,False,32,35,True,74,74,True,74,74
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-10,150,False,28,33,True,68,68,True,68,68
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-11,150,False,28,34,True,66,66,True,66,66
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-12,150,False,33,37,True,76,76,True,76,76
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-13,150,False,31,37,True,71,71,True,71,71
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-14,150,False,30,34,True,71,71,True,71,71
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-15,150,False,31,36,True,71,71,True,71,71
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-16,150,False,30,38,True,71,71,True,71,71
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-17,150,False,31,36,True,73,73,True,73,73
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-18,150,False,29,36,True,68,68,True,68,68
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-19,150,False,31,37,True,74,74,True,74,74
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-20,150,False,29,33,True,69,69,True,69,69
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-21,150,False,34,41,True,80,80,True,80,80
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-22,150,False,32,35,True,68,68,True,68,68
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-23,150,False,33,39,True,75,75,True,75,75
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-24,150,False,30,35,True,74,74,True,74,74
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-25,150,False,30,36,True,69,69,True,69,69
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-26,150,False,28,35,True,70,70,True,70,70
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-27,150,False,29,35,True,69,69,True,69,69
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-28,150,False,30,34,True,69,69,True,69,69
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-29,150,False,31,36,True,70,70,True,70,70
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-30,150,False,31,37,True,73,73,True,73,73
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-31,150,False,32,39,True,73,73,True,73,73
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-32,150,False,30,35,True,73,73,True,73,73
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-33,150,False,31,38,True,71,71,True,71,71
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-34,150,False,31,38,True,68,68,True,68,68
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-35,150,False,33,38,True,70,70,True,70,70
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-36,150,False,31,35,True,73,73,True,73,73
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-37,150,False,32,38,True,74,74,True,74,74
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-38,150,False,28,35,True,72,72,True,72,72
+Generated families,"3-XOR, n=150, density 0.6",xor0.6-39,150,False,30,35,True,73,73,True,73,73
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-0,150,False,35,44,True,79,79,True,79,79
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-1,150,False,36,48,True,87,87,True,87,87
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-2,150,False,37,46,True,89,89,True,89,89
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-3,150,False,33,45,True,83,83,True,83,83
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-4,150,False,35,43,True,85,85,True,85,85
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-5,150,False,35,46,True,85,85,True,85,85
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-6,150,False,33,47,True,86,86,True,86,86
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-7,150,False,34,45,True,85,85,True,85,85
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-8,150,False,35,43,True,83,83,True,83,83
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-9,150,False,35,48,True,86,86,True,86,86
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-10,150,False,32,41,True,83,83,True,83,83
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-11,150,False,33,43,True,83,83,True,83,83
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-12,150,False,33,43,True,86,86,True,86,86
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-13,150,False,35,50,True,88,88,True,88,88
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-14,150,False,35,46,True,89,89,True,89,89
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-15,150,False,36,44,True,87,87,True,87,87
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-16,150,False,35,45,True,83,83,True,83,83
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-17,150,False,35,46,True,85,85,True,85,85
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-18,150,False,36,46,True,85,85,True,85,85
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-19,150,False,37,47,True,88,88,True,88,88
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-20,150,False,34,42,True,84,84,True,84,84
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-21,150,False,36,46,True,90,90,True,90,90
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-22,150,False,34,43,True,85,85,True,85,85
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-23,150,False,32,45,True,85,85,True,85,85
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-24,150,False,35,44,True,86,86,True,86,86
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-25,150,False,35,47,True,85,85,True,85,85
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-26,150,False,34,46,True,83,83,True,83,83
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-27,150,False,35,45,True,84,84,True,84,84
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-28,150,False,38,46,True,88,88,True,88,88
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-29,150,False,35,47,True,85,85,True,85,85
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-30,150,False,35,47,True,84,84,True,84,84
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-31,150,False,33,47,True,86,86,True,86,86
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-32,150,False,35,47,True,87,87,True,87,87
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-33,150,False,34,46,True,84,84,True,84,84
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-34,150,False,35,44,True,81,81,True,81,81
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-35,150,False,33,43,True,84,84,True,84,84
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-36,150,False,37,47,True,89,89,True,89,89
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-37,150,False,36,45,True,87,87,True,87,87
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-38,150,False,34,43,True,82,82,True,82,82
+Generated families,"3-XOR, n=150, density 0.95",xor0.95-39,150,False,33,43,True,83,83,True,83,83
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-0,200,False,53,90,True,106,106,False,105,113
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-1,200,False,56,90,True,105,105,False,107,111
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-2,200,False,56,91,True,100,100,False,105,112
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-3,200,False,57,92,True,106,106,False,108,113
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-4,200,False,54,91,False,108,111,True,108,108
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-5,200,False,54,95,True,100,100,True,104,104
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-6,200,False,53,94,True,107,107,True,106,106
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-7,200,False,53,95,True,109,109,True,107,107
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-8,200,False,54,89,True,101,101,True,108,108
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-9,200,False,55,92,True,105,105,True,105,105
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-10,200,False,56,91,True,103,103,False,107,113
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-11,200,False,56,94,False,103,109,True,108,108
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-12,200,False,54,93,False,105,108,False,108,119
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-13,200,False,58,92,True,103,103,False,106,113
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-14,200,False,55,89,True,104,104,True,103,103
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-15,200,False,56,90,True,107,107,True,108,108
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-16,200,False,56,93,True,106,106,True,106,106
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-17,200,False,58,92,True,105,105,True,105,105
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-18,200,False,55,90,False,108,112,True,104,104
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-19,200,False,54,90,False,105,112,False,107,116
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-20,200,False,55,91,True,108,108,True,104,104
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-21,200,False,54,87,False,103,109,True,103,103
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-22,200,False,58,92,True,107,107,True,98,98
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-23,200,False,55,91,False,110,116,False,107,109
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-24,200,False,57,97,True,108,108,True,106,106
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-25,200,False,57,89,True,109,109,True,106,106
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-26,200,False,53,92,True,110,110,False,108,112
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-27,200,False,55,94,False,108,114,True,101,101
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-28,200,False,56,92,True,106,106,True,105,105
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-29,200,False,56,89,True,103,103,False,107,113
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-30,200,False,57,90,True,103,103,False,106,111
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-31,200,False,55,92,False,109,117,False,105,113
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-32,200,False,56,89,False,108,120,True,107,107
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-33,200,False,57,93,False,107,115,True,111,111
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-34,200,False,58,92,False,107,112,True,101,101
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-35,200,False,56,92,False,106,114,True,106,106
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-36,200,False,58,93,False,109,117,True,105,105
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-37,200,False,56,94,True,107,107,True,105,105
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-38,200,False,53,90,True,102,102,False,108,113
+Generated families,"banded, n=200, ratio 3.0, band 8",band3.0-8-39,200,False,54,95,False,106,112,False,107,118
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-0,200,False,58,100,False,112,123,False,111,123
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-1,200,False,59,103,False,113,124,False,112,126
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-2,200,False,55,99,False,111,122,False,113,128
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-3,200,False,57,99,False,114,125,False,111,123
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-4,200,False,60,102,False,114,128,False,113,124
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-5,200,False,59,100,False,113,125,False,113,120
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-6,200,False,57,103,False,113,123,False,112,124
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-7,200,False,56,102,True,111,111,False,115,129
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-8,200,False,56,99,False,114,123,False,114,122
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-9,200,False,57,102,False,113,123,False,113,125
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-10,200,False,57,102,False,111,123,False,113,121
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-11,200,False,61,99,False,115,125,False,110,121
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-12,200,False,57,98,False,114,126,False,115,125
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-13,200,False,58,99,False,114,120,False,111,126
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-14,200,False,57,101,True,112,112,False,112,123
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-15,200,False,56,99,False,112,121,False,112,118
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-16,200,False,56,104,False,113,130,False,114,128
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-17,200,False,58,100,False,112,121,False,115,126
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-18,200,False,56,101,False,113,123,False,113,127
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-19,200,False,57,101,False,110,119,False,114,124
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-20,200,False,59,100,False,114,127,False,112,118
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-21,200,False,57,98,False,112,119,False,110,123
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-22,200,False,59,105,False,109,118,False,114,124
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-23,200,False,58,97,False,113,123,False,113,130
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-24,200,False,58,104,False,113,124,False,110,123
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-25,200,False,58,98,False,113,127,False,113,122
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-26,200,False,54,100,False,115,125,False,112,121
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-27,200,False,57,100,False,110,123,False,112,121
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-28,200,False,58,98,False,112,122,False,114,126
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-29,200,False,56,101,False,113,123,False,112,124
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-30,200,False,59,98,False,111,124,False,112,120
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-31,200,False,57,102,False,110,126,False,113,127
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-32,200,False,57,100,False,112,126,False,112,119
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-33,200,False,61,102,False,113,123,False,113,125
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-34,200,False,57,98,False,112,124,False,113,123
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-35,200,False,59,101,False,113,124,False,112,119
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-36,200,False,57,102,False,113,127,False,113,123
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-37,200,False,59,101,False,113,125,False,110,116
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-38,200,False,58,100,False,113,122,False,114,122
+Generated families,"banded, n=200, ratio 4.26, band 8",band4.26-8-39,200,False,59,102,False,115,126,False,112,125
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-0,200,False,59,103,True,112,112,False,115,128
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-1,200,False,57,100,False,115,123,False,113,123
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-2,200,False,58,99,False,117,122,False,114,122
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-3,200,False,57,102,False,113,120,False,113,120
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-4,200,False,58,105,False,113,121,False,116,129
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-5,200,False,58,101,True,113,113,False,114,122
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-6,200,False,55,97,False,112,119,False,115,128
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-7,200,False,58,101,True,115,115,True,115,115
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-8,200,False,56,100,False,114,121,False,115,124
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-9,200,False,56,102,False,113,124,False,117,126
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-10,200,False,57,100,False,114,121,False,113,120
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-11,200,False,56,101,False,116,127,False,113,124
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-12,200,False,54,105,True,115,115,False,115,131
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-13,200,False,58,102,True,113,113,False,115,126
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-14,200,False,58,102,False,114,126,False,114,119
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-15,200,False,57,100,False,114,122,False,114,125
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-16,200,False,57,100,False,115,124,False,114,122
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-17,200,False,58,99,False,112,119,False,114,124
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-18,200,False,56,100,False,112,119,False,113,121
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-19,200,False,58,102,False,112,118,False,114,125
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-20,200,False,59,100,False,117,125,True,112,112
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-21,200,False,58,100,False,112,122,False,113,121
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-22,200,False,58,105,False,114,120,False,115,123
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-23,200,False,57,103,False,115,128,False,113,121
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-24,200,False,57,98,False,114,123,False,113,121
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-25,200,False,58,101,False,115,123,False,115,122
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-26,200,False,57,104,False,114,123,False,112,122
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-27,200,False,57,104,False,113,125,False,113,119
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-28,200,False,57,104,False,114,122,False,113,123
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-29,200,False,58,100,False,114,128,False,115,120
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-30,200,False,58,101,False,113,122,False,114,128
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-31,200,False,56,100,False,116,126,False,112,124
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-32,200,False,58,102,False,115,123,False,115,122
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-33,200,False,56,100,False,114,123,False,113,128
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-34,200,False,55,102,False,115,123,False,113,120
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-35,200,False,57,104,False,113,124,False,115,122
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-36,200,False,59,101,False,113,124,False,114,122
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-37,200,False,58,100,False,113,119,False,114,122
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-38,200,False,57,104,False,115,121,False,117,126
+Generated families,"banded, n=200, ratio 4.26, band 14",band4.26-14-39,200,False,59,104,False,115,125,False,115,124
+Generated families,"mixture Horn + XOR + banded, n=180",mix-0,180,False,49,73,True,91,91,True,91,91
+Generated families,"mixture Horn + XOR + banded, n=180",mix-1,180,False,48,73,True,93,93,True,90,90
+Generated families,"mixture Horn + XOR + banded, n=180",mix-2,180,False,45,76,True,88,88,True,92,92
+Generated families,"mixture Horn + XOR + banded, n=180",mix-3,180,False,46,74,True,90,90,True,90,90
+Generated families,"mixture Horn + XOR + banded, n=180",mix-4,180,False,49,75,True,92,92,True,99,99
+Generated families,"mixture Horn + XOR + banded, n=180",mix-5,180,False,46,75,True,93,93,True,95,95
+Generated families,"mixture Horn + XOR + banded, n=180",mix-6,180,False,46,73,True,93,93,True,91,91
+Generated families,"mixture Horn + XOR + banded, n=180",mix-7,180,False,47,70,True,94,94,True,90,90
+Generated families,"mixture Horn + XOR + banded, n=180",mix-8,180,False,46,75,True,95,95,True,93,93
+Generated families,"mixture Horn + XOR + banded, n=180",mix-9,180,False,46,73,True,92,92,True,92,92
+Generated families,"mixture Horn + XOR + banded, n=180",mix-10,180,False,49,76,True,91,91,True,95,95
+Generated families,"mixture Horn + XOR + banded, n=180",mix-11,180,False,45,75,True,88,88,True,89,89
+Generated families,"mixture Horn + XOR + banded, n=180",mix-12,180,False,47,72,True,97,97,True,90,90
+Generated families,"mixture Horn + XOR + banded, n=180",mix-13,180,False,49,73,True,89,89,True,95,95
+Generated families,"mixture Horn + XOR + banded, n=180",mix-14,180,False,46,77,True,93,93,True,89,89
+Generated families,"mixture Horn + XOR + banded, n=180",mix-15,180,False,44,72,True,96,96,True,87,87
+Generated families,"mixture Horn + XOR + banded, n=180",mix-16,180,False,45,71,True,96,96,True,86,86
+Generated families,"mixture Horn + XOR + banded, n=180",mix-17,180,False,48,72,True,95,95,True,94,94
+Generated families,"mixture Horn + XOR + banded, n=180",mix-18,180,False,46,75,True,93,93,True,94,94
+Generated families,"mixture Horn + XOR + banded, n=180",mix-19,180,False,44,69,True,91,91,True,91,91
+Generated families,"mixture Horn + XOR + banded, n=180",mix-20,180,False,48,73,True,88,88,True,93,93
+Generated families,"mixture Horn + XOR + banded, n=180",mix-21,180,False,48,76,True,87,87,True,92,92
+Generated families,"mixture Horn + XOR + banded, n=180",mix-22,180,False,48,74,True,96,96,True,92,92
+Generated families,"mixture Horn + XOR + banded, n=180",mix-23,180,False,47,74,True,89,89,True,98,98
+Generated families,"mixture Horn + XOR + banded, n=180",mix-24,180,False,48,72,True,96,96,True,90,90
+Generated families,"mixture Horn + XOR + banded, n=180",mix-25,180,False,45,76,True,91,91,True,85,85
+Generated families,"mixture Horn + XOR + banded, n=180",mix-26,180,False,46,73,True,94,94,True,91,91
+Generated families,"mixture Horn + XOR + banded, n=180",mix-27,180,False,47,73,True,92,92,True,93,93
+Generated families,"mixture Horn + XOR + banded, n=180",mix-28,180,False,46,74,True,97,97,True,83,83
+Generated families,"mixture Horn + XOR + banded, n=180",mix-29,180,False,48,74,True,94,94,True,96,96
+Generated families,"mixture Horn + XOR + banded, n=180",mix-30,180,False,45,75,True,89,89,True,96,96
+Generated families,"mixture Horn + XOR + banded, n=180",mix-31,180,False,47,75,True,93,93,True,88,88
+Generated families,"mixture Horn + XOR + banded, n=180",mix-32,180,False,46,72,True,87,87,True,97,97
+Generated families,"mixture Horn + XOR + banded, n=180",mix-33,180,False,48,76,True,96,96,True,91,91
+Generated families,"mixture Horn + XOR + banded, n=180",mix-34,180,False,47,74,True,95,95,True,95,95
+Generated families,"mixture Horn + XOR + banded, n=180",mix-35,180,False,48,73,True,93,93,True,94,94
+Generated families,"mixture Horn + XOR + banded, n=180",mix-36,180,False,45,71,True,95,95,True,91,91
+Generated families,"mixture Horn + XOR + banded, n=180",mix-37,180,False,47,72,True,91,91,True,95,95
+Generated families,"mixture Horn + XOR + banded, n=180",mix-38,180,False,47,73,True,95,95,True,96,96
+Generated families,"mixture Horn + XOR + banded, n=180",mix-39,180,False,45,73,True,87,87,True,91,91
+Known hard,pigeonhole 5->4,php4,20,True,10,10,True,15,15,True,16,16
+Known hard,pigeonhole 6->5,php5,30,True,18,18,True,24,24,True,25,25
+Known hard,pigeonhole 7->6,php6,42,True,28,28,True,35,35,True,36,36
+Known hard,pigeonhole 8->7,php7,56,True,40,40,True,48,48,False,45,49
+Known hard,pigeonhole 9->8,php8,72,True,54,54,True,63,63,False,55,64
