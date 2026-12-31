@@ -4,6 +4,8 @@
 
 [Report (PDF)](LockLab-Mixed-60.pdf) · [180 results](LockLab-Mixed-180.csv) · [60 new certificates and verification scripts (ZIP)](LockLab-Mixed-60-Checks.zip) · [Source](../bounded_mixed.py) · [Checksums](SHA256SUMS)
 
+> The [follow-up search depth study](../mixed-depth/) certified **200 of 220 records**. It included all 180 inputs below, 20 new certifications at 132 variables and 20 pre-search declines at 144 variables.
+
 **Frontier certified 180/180 archived Mixed formulas.** [Direct method 10](../PARITY-PLUS.md) produced 120 certificates. The bounded backdoor produced another 19 satisfying assignments and 41 UNSAT refutations. Every verdict matched the independently checked reference for the same ordered input.
 
 | Source of certificate | Variables | SAT | UNSAT | Total |

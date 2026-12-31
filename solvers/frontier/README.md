@@ -2,7 +2,9 @@
 
 **Experimental · December 2026 · pending independent review**
 
-**[180/180 Mixed formulas certified](bounded-mixed/)** · 98 SAT and 82 UNSAT. The [opt-in bounded backdoor](bounded_mixed.py) certified the 60 growth samples that exceeded method 10’s projection cutoff. Its polynomial bound requires a recognized graph within the stated size limit. [Report](bounded-mixed/LockLab-Mixed-60.pdf) · [All 180 records](bounded-mixed/LockLab-Mixed-180.csv) · [Verification package](bounded-mixed/LockLab-Mixed-60-Checks.zip)
+**[Mixed search depth · 200 of 220 certified](mixed-depth/)** · 105 SAT and 95 UNSAT. The [bounded backdoor](bounded_mixed.py) certified all 200 admitted inputs and declined all 20 at 144 variables before branching. Its logarithmic depth guarantee requires a recognized graph within the size limit. [Report](mixed-depth/LockLab-Mixed-Depth.pdf) · [Results by size](mixed-depth/by-size.csv) · [Verification ZIP](mixed-depth/LockLab-Mixed-Depth-Checks.zip)
+
+**[Earlier Mixed study · 180/180 certified](bounded-mixed/)** · Direct method 10 certified 120 inputs. The bounded backdoor supplied the remaining 19 SAT assignments and 41 UNSAT refutations. The depth study rechecked these inputs and added 40 larger ones.
 
 **[Method 10 with multiple clauses](PARITY-PLUS.md)** certified 120 of the 180 Mixed formulas directly. These include all 80 original Mixed inputs, which raised direct benchmark coverage from 545 to **625 of 2,855**. The 60 additional backdoor cases are outside that benchmark. [Compare all 23 families](results/multi-families.csv) · [Reproduce the direct results](multi-clause/)
 
