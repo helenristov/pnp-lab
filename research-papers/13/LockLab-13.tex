@@ -1,0 +1,341 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr,xurl}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={Linear localization for sublinear-width propagation redundancy},
+  pdfsubject={LockLab working paper 13 pending independent review, 30 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Linear localization for propagation redundancy}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace 13  ·  Pending independent review\enspace $\cdot$ \enspace 30 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vars}{\operatorname{vars}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\upto}{\vdash_1}
+\newcommand{\bd}{\partial}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\PRm}{\mathrm{PR}^{-}}
+\newcommand{\SPRm}{\mathrm{SPR}^{-}}
+\newcommand{\DPRm}{\mathrm{DPR}^{-}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\color{accent}LOCKLAB \quad / \quad PAPER 13 \hfill WORKING PAPER}\\[15pt]
+{\noindent\LARGE\bfseries\color{navy}Linear localization for propagation redundancy without new variables\par}
+\medskip
+{\noindent\large\color{accent}Exponential lower bounds at sublinear width on random parity systems\par}
+\bigskip
+\noindent Helena Ristov \hfill 30 December 2026\\
+{\small\color{slate}Working paper pending independent review. Priority assessment pending.}
+
+\heading{Abstract} A parity equation partly assigned by a propagation-redundancy witness forces a local inconsistency certificate while a resolution simulation stays small. We bound the union of selected certificates by charging at most two new boundary variables per certificate. The remaining certificates extend at most ten equations beyond this union. This replaces a radius growing with clause width by a constant radius around a set of linear size. We give the deterministic simulation and random-instance estimates separately, including a binary small-support argument.
+
+\begin{theorem}[Main claim]\label{main}
+Let $3\mid n$. Choose uniformly a simple bipartite incidence graph with $n$ variables of degree four and $m=4n/3$ labelled equations of degree three. Choose independent fair parity bits. Let $F$ encode each equation by the four clauses forbidding its four incorrect assignments. For any integer sequence $1\le w=w(n)=o(n)$, with probability $1-o(1)$, $F$ is unsatisfiable and every keep-$F$ $\DPRm$ refutation whose non-RUP additions have width at most $w$ has at least
+\[
+ 2^{cn-o(n)}\quad\text{additions},\qquad
+ c=\frac{\rho^2}{800\ln 2},\quad
+ \rho=(2\kappa)^{-5/2},\quad
+ \kappa=\frac{4\e}{3}(\e/1.6)^{1.6}1.6^3 .
+\]
+\end{theorem}
+\noindent Here $c\approx1.126\cdot10^{-12}$. The statement is asymptotic. All RUP widths are allowed. Derived clauses can be deleted, but all input clauses remain available.
+
+\heading{Context} Paper 12 \cite{LL} used width $\floor{(\ln n)/25}-2$. We retain its closing-tree simulation and local soundness argument. We give full arguments so the reader can check the extension without assuming Paper 12's main theorem. The restriction concerns the added clause, with no imposed bound on witness length.
+
+\heading{Scope} No claim is made for unrestricted width, arbitrary input deletion, or the running time of SAT algorithms. Gaussian elimination decides the underlying parity systems in polynomial time.
+
+\page{Definitions and the simulation invariant}
+A clause is a non-tautological set of literals. For a clause $C$, write $X=\vars(C)$ and $\alpha_C$ for the assignment on $X$ falsifying $C$. For an assignment $b$, $\neg b$ denotes its falsified clause on $\dom b$. Restriction removes satisfied clauses and false literals. Write $G\upto D$ if unit propagation from $\alpha_D$ on $G$ reaches a conflict. Propagation repeatedly assigns the sole unassigned literal of an otherwise false clause. An empty clause is a conflict.
+
+A RUP addition satisfies $\Gamma\upto C$. A PR addition has a partial assignment $\tau$ satisfying $C$ such that for every $D\in\Gamma$ not satisfied by $\tau$,
+\[
+                  \Gamma|_{\alpha_C}\upto D|_\tau .
+\]
+This includes clauses still undecided. We follow the restriction convention of \cite{BT,LL}. A keep-$F$ $\DPRm$ proof starts at $F$, uses only its variables, adds RUP or PR clauses, and may delete clauses while retaining $F$. A refutation reaches the empty clause. Length counts additions. A PR witness cannot satisfy the empty clause.
+
+\begin{lemma}[Witness completion]\label{complete}
+A PR witness can be extended on $X\setminus\dom\tau$ by the values of $\alpha_C$, without changing its assignments off $X$.
+\end{lemma}
+\begin{proof}
+Put $G=\Gamma|_{\alpha_C}$. No variable of $X$ occurs in $G$. For a clause still unsatisfied after extension, its old residual loses only literals on $X$. Dropping these literals from the target removes initial assignments on variables absent from $G$, so exactly the same propagation conflict remains. Previously satisfied clauses stay satisfied and newly satisfied clauses require no test. The original true literal in $C$ persists.
+\end{proof}
+
+\begin{lemma}[Propagation and resolution]\label{up}
+If every clause of $\Gamma$ contains a clause of $H$, then $\Gamma\upto E$ implies $H\upto E$. From $H\upto E$ one can derive a subclause of $E$ by at most $n$ resolution inferences. If $\Gamma|_{\alpha_C}\upto D$ and $\vars(D)\cap X=\varnothing$, then $\Gamma\upto C\vee D$.
+\end{lemma}
+\begin{proof}
+Follow the propagation sequence. A subsuming clause either already conflicts or forces the same literal, unless already true by that literal. Resolve the conflict clause backwards against the reason for each propagated literal still represented in it, in reverse order. Each pivot disappears permanently since reasons use only earlier assignments. The remaining clause is falsified by the initial assignment alone. At most $n$ pivots were used. Finally, imposing $\alpha_C$ first gives precisely the restricted propagation problem, with compatible initial assignments by disjointness.
+\end{proof}
+
+\noindent We store all inputs and all lines derived by resolution in $H$. Each active clause must contain a stored clause. Deletion preserves this invariant. Resolution resolves two clauses on opposite signs of one pivot by taking the union of the remaining literals. We count resolution lines including input clauses, with repeated uses of earlier lines free.
+
+\page{Closing trees and the two witness cases}
+A closing tree for $(C,\tau)$ queries fresh variables outside $X$ along each path. Write $\alpha=\alpha_C$, let $b$ be a leaf assignment and let $b'$ be its restriction outside $\dom\tau$. At each leaf either $\alpha\cup b$ or $\tau\cup b'$ must falsify a clause of $F$. The witness is completed by Lemma~\ref{complete}.
+
+\begin{lemma}[Simulation]\label{tree}
+With the invariant of Section 1, a closing tree with $s$ leaves allows a subclause of $C$ to be stored in at most $s(n+1)$ more lines.
+\end{lemma}
+\begin{proof}
+At a leaf closed by $\alpha\cup b$, the falsified input lies in $C\vee\neg b$. Otherwise take the input $D$ falsified by $\tau\cup b'$. Its residual $D|_\tau$ lies in $\neg b$ and avoids $X$. Since $D$ is active, PR and Lemma~\ref{up} give $H\upto C\vee D|_\tau$, including the case of an empty residual. In at most $n$ inferences we obtain a subclause of $C\vee\neg b$. Moving up the tree, at a split on $y$ retain a child clause if it omits the pivot, or resolve the two child clauses on $y$. The remaining literals lie in the parent target. There are $s-1$ splits, giving the stated bound.
+\end{proof}
+
+Write $M$ for the binary incidence matrix. For $h\ge1$, define $D(h)$ to mean that every nonempty set of at most $h$ variables meets some equation in an odd number of variables. Equivalently, no nonzero binary kernel vector has weight at most $h$.
+
+\begin{lemma}[Two closing trees]\label{trees}
+Suppose $F$ is unsatisfiable. If $\tau$ leaves $u$ variables unset there is a tree with $2^u$ leaves. If $d=|\dom\tau\setminus X|$ and $D(|X|+d)$ holds, there is one with at most $2^{d+2}$ leaves.
+\end{lemma}
+\begin{proof}
+In the first case query every unset variable. They avoid $X$. The completed total assignment violates an equation and hence one of its four input clauses.
+
+In the second case first query $Y=\dom\tau\setminus X$. For each answer $b$ on $Y$, let $L$ be the positions where $\alpha\cup b$ and $\tau$ differ. It contains a variable of $X$ because $\tau$ satisfies $C$. Its size is at most $|X|+d$. Choose an equation meeting $L$ oddly. Query its at most two variables outside $X\cup Y$. The two assignments on this equation now use the same fresh answers and differ in odd parity. Exactly one violates the equation. The corresponding input clause closes the leaf by the required rule. The second stage costs at most four leaves per first-stage answer.
+\end{proof}
+
+\heading{Why the binary condition suffices} Only the nonempty difference set for a single leaf must be detected. No argument here deduces binary rank from singular values over the real numbers.
+\page{Local inconsistency and boundary expansion}
+For an equation set $J$, let $V(J)$ be its variables, $\partial J$ the variables occurring exactly once, and $\Sigma J$ the sum over $\mathbb F_2$, including right-hand sides. Its support consists of odd-occurrence variables, hence contains $\partial J$. Join equations if they share a variable. Maximum degree is at most nine. Assume $r\ge 10$ and
+\begin{align*}
+ \text{E0(10)} &\quad |V(J)|\ge 2|J| && (|J|\le10),\\
+ \text{E1} &\quad |\partial J|\ge |J|/5 && (|J|\le r).
+\end{align*}
+E0(10) implies $|\partial J|\ge |J|$ in its range by counting the $3|J|$ incidences. Call $\pi$ locally inconsistent if it violates $\Sigma J$ for some $|J|\le r$ with support in $\dom\pi$. Otherwise it is locally consistent. A database is $s$-sound if propagation refutes no locally consistent assignment of size at most $s$.
+
+\begin{lemma}[Local implication]\label{local}
+If $\alpha_C$ is locally inconsistent and $|C|\le w$, any PR witness has a closing tree of at most $2^{15w}$ leaves.
+\end{lemma}
+\begin{proof}
+For a witnessing $J$, E1 gives $|J|\le 5|\partial J|\le5w$. Query $V(J)\setminus X$. Every leaf violates the sum and thus falsifies an input clause in $J$ under $\alpha_C$ and the answers. At most $3|J|$ queries suffice.
+\end{proof}
+
+For the next three lemmas assume $|C|\le w$, $\Gamma\supseteq F$ is $(w+2)$-sound, $\alpha_C$ is locally consistent, and $\tau$ is a completed PR witness. A bad equation is partly assigned by $\tau$. Write $R$ for their set and $A_X$ for equations incident to $X$.
+
+\begin{lemma}[Local certificates]\label{cert}
+Every fully assigned equation is satisfied. Each $e\in R$ admits a nonempty connected $K_e$ with $|K_e|\le5(w+2)$, within distance one of $e$, and
+\[
+ \partial K_e\subseteq\supp\Sigma K_e\subseteq X\cup Y_e,
+ \qquad Y_e\subseteq V(\{e\})\setminus X,\quad |Y_e|\le2 .
+\]
+\end{lemma}
+\begin{proof}
+A falsified input would yield an empty residual and hence a conflict from $\alpha_C$. For a partly assigned equation extend its assigned bits to a wrong parity. The clause forbidding that extension has residual $D$ on the one or two unset variables $Y_e$. By PR, propagation conflicts from $\pi=\alpha_C\cup\alpha_D$. Soundness gives a violated sum on at most $r$ equations. Its components have disjoint variables, so some component sum is violated and has support in $\dom\pi$. Take this component as $K_e$. Its support meets $Y_e$ by local consistency of $\alpha_C$, giving the distance assertion. E1 gives the size bound.
+\end{proof}
+
+\page{The linear localization argument}
+\begin{lemma}[Collective boundary and selection]\label{pack}
+If $60w+10\le r$, there is a union $U$ of certificates with $|U|\le55w$ and $|K_e\setminus U|\le10$ for all $e\in R$.
+\end{lemma}
+\begin{proof}
+For a union of $t$ selected certificates, each variable occurring once in the union occurs once in any selected certificate containing its unique equation. Therefore
+\[
+ \partial U\subseteq\bigcup_{i=1}^t\partial K_{e_i}
+ \subseteq X\cup\bigcup_{i=1}^tY_{e_i},
+ \qquad |\partial U|\le w+2t .
+\]
+This uses the boundary of a set union. There is no assumption about cancellations between sums of overlapping certificates.
+
+Start with the empty union. Whenever possible, add a certificate contributing at least eleven new equations. If the old union has size at most $55w$, the enlarged union has size at most $55w+5(w+2)\le r$ by Lemma~\ref{cert}. E1 applies to this enlarged set. After $t$ selections $11t\le |U|$, so
+\[
+ |U|/5\le w+2t\le w+2|U|/11,\qquad |U|\le55w.
+\]
+This proves the inductive bound. The finite process stops exactly when no certificate can add eleven equations.
+\end{proof}
+
+\begin{lemma}[Linear localization]\label{linear}
+Under the preceding hypotheses, $|R|\le Bw$ where $B=59\sum_{j=0}^{11}9^j$.
+\end{lemma}
+\begin{proof}
+If $K_e$ meets $U$, choose an equation of $K_e$ within distance one of $e$. A shortest path inside $K_e$ from it to $U\cap K_e$ has at most ten edges, since every vertex before its first hit lies outside $U$. Thus $e$ is within eleven edges of $U$.
+
+Otherwise $|K_e|\le10$. If its sum support missed $X$, it would lie in $Y_e$. E0(10) gives $|K_e|\le|\partial K_e|\le2$. A single equation has support three. For two equations, writing $a$ for their intersection size, E0 gives $6-a\ge4$ and the support bound gives $6-2a\le2$. Thus $a=2$. The two exclusive variables are the sum support and both must lie in $e$. If $e$ is one of the pair, it misses the other's exclusive variable. Otherwise the three equations use at most five variables, contradicting E0(10). Hence the support meets $X$. Connectivity places $e$ within ten edges of $A_X$.
+
+In both cases $e$ lies in a radius-eleven ball about some member of $U\cup A_X$. There are at most $55w+4w$ centers. Counting walks from each center gives the stated bound.
+\end{proof}
+
+\page{From localization to a small simulation}
+Use the following large-set condition, with $b>0$ independent of $n$.
+\[
+ \text{E2}\quad r<|A|\le m/2\ \Longrightarrow\
+ |V(A)\cap V(\overline A)|\ge b|A|.
+\]
+Here $\overline A$ is the complement in the set of equations. We need no optimized value of $b$.
+
+\begin{lemma}[Component dichotomy]\label{comp}
+Assume E1, E2, $30Bw\le r$, $3Bw<br$, $r\le m/2$ and $|R|\le Bw$. Then either at most $\delta=48Bw$ variables are assigned by $\tau$, or at most $\delta$ are unassigned.
+\end{lemma}
+\begin{proof}
+Delete the vertices in $R$ from the equation graph. Each surviving equation is fully assigned or untouched. Adjacent surviving equations have the same type by their shared variable. Each component is uniform.
+
+For a union $A$ of surviving components, every variable shared with its complement occurs in $R$. Every variable in $\partial A$ is shared because its full degree is four. When $|A|\le r$, E1 therefore gives $|A|\le15|R|=:a$. In particular each component of size at most $r$ has size at most $a$. If those components together exceeded $a$, the first partial union exceeding $a$ would have size at most $2a\le r$, impossible. This also covers $a=0$ since then no such component exists.
+
+At least one larger component remains because $|R|+a\le16Bw<m$. If two remained, the smaller would have size between $r$ (exclusive) and $m/2$, and at most $3|R|<br$ shared variables, contradicting E2. The unique large component is uniform. Any variable of the opposite type occurs in the removed equations or the small components. Their total number of variables is at most $3(|R|+a)=48|R|$.
+\end{proof}
+
+\begin{corollary}[Cost per addition]\label{cost}
+Suppose $F$ is unsatisfiable, the preceding numerical and expansion hypotheses hold, and $D(w+\delta)$ holds. While $\Gamma$ is $(w+2)$-sound, each allowed addition costs at most $(n+1)2^T$ resolution lines, where
+\[
+                    T=\max\{15w,\delta+2\}.
+\]
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{up} for RUP at any width. Otherwise complete the witness. If $\alpha_C$ is locally inconsistent use Lemma~\ref{local}. If it is locally consistent, Lemmas~\ref{cert}--\ref{comp} give either discrepancy at most $\delta$ or at most $\delta$ unset variables. Apply Lemma~\ref{trees} and then Lemma~\ref{tree} in the PR cases.
+\end{proof}
+\page{Resolution cost of a locally consistent restriction}
+Write $W(G)$ for the minimum maximum width of a resolution refutation of $G$ and $\Res(G)$ for its minimum number of lines. We include the counting argument behind the size--width method of Ben-Sasson and Wigderson \cite{BSW} to specify the constant.
+
+\begin{lemma}[Size versus width]\label{width}
+If $G$ on at most $n$ variables has input width at most three and $W=W(G)\ge8$, then $\ln\Res(G)\ge (W-4)^2/(8n)$.
+\end{lemma}
+\begin{proof}
+Fix $d=\floor{W/2}$ and $p=d/(2n)$. For a proof with $z$ lines of width greater than $d$, we claim a refutation of width at most $d+f(z)$ where $f(0)=0$ and $f(z)=1+\floor{\ln z/(-\ln(1-p))}$ for $z>0$. Use induction on the number of remaining variables, holding $n,d$ fixed. If $z=0$ use the given proof. Otherwise some literal appears in at least $pz$ wide lines by averaging over $2n$ literals.
+
+Set that literal true. The restricted proof has at most $(1-p)z$ wide lines. Setting it false leaves at most $z$. Indeed, discard satisfied lines and derive a subclause of each residual line. At a resolved pivot fixed by the restriction, the parent with false pivot suffices. At an unfixed pivot resolve the two retained subclauses if needed. No width increases.
+
+The true branch has $f$-value at most $f(z)-1$, including when no wide lines remain. Lift its inductively obtained refutation by adjoining the negated chosen literal to each line. Each lifted input contains the corresponding original input, so retaining subclauses through the resolutions derives either a contradiction or the negated unit at cost at most one extra unit of width. With that unit the false branch's restricted axioms follow directly from the original axioms by at most one resolution each. Append its inductive proof with no extra width. This proves the claim.
+
+Applying the claim to a shortest proof of length $L$ gives $W\le d+1+(2n/d)\ln L$ since $-\ln(1-p)\ge p$. Hence $\ln L\ge d(W-d-1)/(2n)\ge(W-4)^2/(8n)$.
+\end{proof}
+
+\begin{lemma}[Local width]\label{middle}
+For locally consistent $\pi$, $W(F\wedge\pi) > r/10-|\pi|$, treating the assignment as unit inputs.
+\end{lemma}
+\begin{proof}
+Measure a clause by the minimum number of equations entailing it together with $\pi$. Inputs have measure at most one. Resolution is subadditive by union. The empty clause has measure greater than $r$, since eliminating assigned variables from an inconsistent subsystem and summing rows to obtain $0=1$ would otherwise violate local consistency. The first line of measure above $r/2$ has measure at most $r$. For a minimizing set $J$, every boundary variable outside $\dom\pi$ must occur in the line. Otherwise a countermodel after removing its unique equation can be adjusted at that variable to satisfy the equation while still falsifying the line. E1 gives the bound.
+\end{proof}
+
+\page{The deterministic length bound}
+\begin{theorem}[Deterministic form]\label{det}
+Let $F$ encode an unsatisfiable binary parity system of triples on $n$ variables of degree four. Assume E0(10), E1, E2 and $D(w+48Bw)$, and impose
+\[
+ 60w+10\le r,\quad 30Bw\le r,\quad 3Bw<br,\quad
+ r\le m/2,\quad r/10-w-2\ge8 .
+\]
+For $T$ as in Corollary~\ref{cost} and $Q=\exp((r/10-w-6)^2/(8n))$, every refutation described in Theorem~\ref{main} has length
+\[
+                 S\ \ge\ \frac{Q-|F|-n-w-2}{(n+1)2^T}.
+\]
+\end{theorem}
+\begin{proof}
+Lemmas~\ref{width} and~\ref{middle} give $\Res(F\wedge\pi)\ge Q$ for every locally consistent $\pi$ of size at most $w+2$. Simulate additions in order. Let $P$ count all lines stored so far, initially $|F|$. Maintain the subclause invariant of Section 1.
+
+Suppose $P+n+w+2<Q$. If propagation in the active database refuted such a $\pi$, Lemma~\ref{up} would yield a subclause of $\neg\pi$ from storage using at most $n$ more lines. Resolving it against the units of $\pi$ would take at most $|\pi|$ inferences. Count those units as initial lines as well. The propagation proof uses at most $n-|\pi|$ inferences, since none of the initially assigned variables needs a reason. Thus the combined count, including unit inputs, is at most
+\[
+                P+|\pi|+(n-|\pi|)+|\pi|\le P+n+w+2<Q ,
+\]
+a contradiction. The current database is therefore $(w+2)$-sound, so the next addition costs at most $(n+1)2^T$ lines by Corollary~\ref{cost}. Deletions have zero cost.
+
+If the threshold is reached, every addition up to and including the first crossing obeys that cost bound. The stated inequality follows by summation, including a vacuous bound if the initial count already crosses it. Otherwise simulation reaches the empty clause. The empty assignment is locally consistent by E1, since a nonempty set of at most $r$ equations has nonempty boundary. Thus $\Res(F)\ge Q$ and the same bound follows.
+\end{proof}
+
+\heading{Logical order} The lower bound for restrictions uses only the inputs and E1. It implies soundness of the current database under the line budget. Only then is localization used. No step assumes that all PR additions are logical consequences in an arbitrary satisfiable instance.
+
+\page{Random instances and small sets}
+In the configuration model match the $4n$ variable sockets uniformly to the $3m=4n$ equation slots. Given simplicity, each labelled simple graph corresponds to $(4!)^n(3!)^m$ matchings. Write $(a)_k$ for a falling factorial.
+
+\begin{lemma}[Conditioning]\label{simple}
+The probability of simplicity tends to $\e^{-3}$.
+\end{lemma}
+\begin{proof}
+Count matched parallel pairs $Z$. A specified pair selects a variable, an equation, two sockets at each and one of two bijections. Its expected total is $nm\binom42\binom32 2/(4n)_2\to3$. For each fixed $k$, ordered lists of $k$ pairs with distinct variable and distinct equation endpoints contribute $(n)_k(m)_k36^k/(4n)_{2k}\to3^k$ to $\Ex(Z)_k$. In a compatible overlap pattern let $v$ be the total distinct vertices and $a$ the distinct prescribed edges. Each vertex has degree at least two and a component with two distinct overlapping pairs has some degree at least three. Otherwise each double edge exhausts both endpoints. Hence $a>v$ for overlapping lists. There are finitely many patterns, each contributing $O(n^{v-a})$. Incompatible lists contribute zero. Inclusion-exclusion truncated at successive even and odd orders bounds $\Prob(Z=0)$ by partial sums tending to $\sum_{k\ge0}(-3)^k/k!=\e^{-3}$.
+\end{proof}
+
+\begin{lemma}[Small-set expansion]\label{small}
+E0(10) and E1 for $r=\floor{\rho n}$ hold with probability $1-o(1)$ conditioned on simplicity.
+\end{lemma}
+\begin{proof}
+For $s$ equations to occupy at most $t$ variables, a union bound gives
+\[
+ \binom ms\binom nt\frac{(4t)_{3s}}{(4n)_{3s}}
+ \le \binom ms\binom nt(t/n)^{3s}.
+\]
+For $s\le10$ take $t=2s-1$ to obtain $O(n^{-1})$ at each size. For E1, fewer than $s/5$ variables receiving exactly one slot forces fewer than $1.6s$ occupied variables by counting incidences. Use $t=\floor{1.6s}$, bounding $\binom nt$ by $(\e n/t)^t$, increasing as a function of $t\le n$. Replacing $t$ by $1.6s$ gives
+\[
+  \left[\kappa(s/n)^{2/5}\right]^s\le2^{-s}\qquad(1\le s\le r).
+\]
+For $s\le\sqrt n$ the base is at most $\kappa n^{-1/5}$, giving a vanishing geometric sum. The remaining geometric tail vanishes as well. Lemma~\ref{simple} transfers both estimates.
+\end{proof}
+\page{Large cuts and binary detection}
+\begin{lemma}[Large cuts]\label{cut}
+There exists a fixed $b>0$ for which E2 holds with probability $1-o(1)$ conditioned on simplicity.
+\end{lemma}
+\begin{proof}
+Write $H(x)=-x\ln x-(1-x)\ln(1-x)$, with $0\ln0=0$. We use
+$\e^{NH(x)}/(N+1)\le\binom Nk\le \e^{NH(x)}$ for $x=k/N$. These follow because the $k$th term of the binomial distribution of parameter $x$ is maximal, hence between $1/(N+1)$ and one.
+
+For $s>r$, $s\le m/2$, put $p=s/m\in[3\rho/4,1/2]$. The $3s$ sockets matched to a fixed set of $s$ equations form a uniform size-$4np$ subset. If at most $bs$ variables are shared, this subset differs in at most $4bs$ sockets from the union of all socket blocks wholly inside it. The latter uses $j$ blocks with $|j/n-p|\le bs/n\le b$. For $0<b<1/2$, the possible differences number at most $(4n+1)\exp(4nH(b))$. Union bounding over equation sets and choices of blocks, the probability for this $s$ is at most a polynomial in $n$ times
+\[
+ \exp\left(n\left[\tfrac43H(p)+
+ \max_{|x-p|\le b,\ x\in[0,1]}H(x)+4H(b)-4H(p)\right]\right).
+\]
+At $b=0$ the bracket is $-5H(p)/3$, uniformly negative on the displayed compact interval. Uniform continuity keeps it uniformly negative for a fixed sufficiently small positive $b$. Summing over $s$ and applying Lemma~\ref{simple} proves the result.
+\end{proof}
+
+\begin{lemma}[Binary detection]\label{binary}
+For some fixed $\eta>0$, $D(\floor{\eta n})$ holds with probability $1-o(1)$ conditioned on simplicity.
+\end{lemma}
+\begin{proof}
+For $s$ variables to have even incidence in every triple, their $4s$ sockets must touch exactly $2s$ equations, twice each. A union bound, allowing any placement inside those equations, gives for $1\le s\le\eta n$ with $\eta<1/2$
+\[
+ \binom ns\binom{4n/3}{2s}
+ \left(\frac{6s}{4n}\right)^{4s}
+ \le\left(\frac{9\e^3}{4}\frac{s}{n}\right)^s.
+\]
+The probability bound uses sampling without replacement. Take $\eta=1/100$. The base is uniformly less than one and is $O(n^{-1/2})$ for $s\le\sqrt n$. The two geometric sums vanish as in Lemma~\ref{small}. Condition using Lemma~\ref{simple}.
+\end{proof}
+
+\page{Conclusion and limits}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take the intersection of the high-probability events of Lemmas~\ref{small}, \ref{cut} and \ref{binary}. No independence between these events is needed. Given any matrix, the image of the binary linear map has at most $2^n$ elements among $2^m$ possible right-hand sides. Thus satisfiability has probability at most $2^{-n/3}$.
+
+Fix $w=o(n)$ with $w\ge1$. Since $B,b,\eta,\rho$ are positive constants and $r=\floor{\rho n}$, all the numerical hypotheses of Theorem~\ref{det} hold eventually. In particular $(1+48B)w\le\floor{\eta n}$ so the binary condition holds. We have
+\[
+ \log_2 Q=\frac{(\rho n/10-O(w+1))^2}{8n\ln2}
+          =cn-o(n),\qquad
+ T+\log_2(n+1)=o(n).
+\]
+Since $|F|\le4m$, subtracting $|F|+n+w+2$ changes $\log_2 Q$ by $o(1)$. Apply Theorem~\ref{det}. The graph event is independent of the width sequence. The point from which its inequalities apply can depend on that sequence.
+\end{proof}
+
+\heading{Interpretation} For example, the width schedules $\lceil(\ln n)^2\rceil$, $\lceil n^{0.9}\rceil$ and $\lceil n/\ln n\rceil$ all qualify eventually. The proof gives no useful empirical threshold from these constants. In particular the factor $59\sum_{j=0}^{11}9^j$ is a walk-count bound, with extensive overcounting possible.
+
+\heading{Dependence on prior work} We follow the proof-system framework of Buss and Thapen and the resolution method of Ben-Sasson and Wigderson. The family, simulation framework and predecessor localization argument follow Paper 12, which attributes the random family and related SPR work to N. Podgorski \cite{P}. That attribution is carried over for traceability. The cited preprint was not independently verified for this paper. No priority claim is made. All estimates used in the theorem are proved above.
+
+\begin{thebibliography}{9}\small
+\bibitem{BSW} E. Ben-Sasson and A. Wigderson. \href{https://doi.org/10.1145/375827.375835}{Short proofs are narrow---resolution made simple}. JACM 48 (2001), 149--169.
+\bibitem{BT} S. Buss and N. Thapen. \href{https://doi.org/10.23638/LMCS-17(2:12)2021}{DRAT and propagation redundancy proofs without new variables}. LMCS 17 (2021), 2:12.
+\bibitem{LL} H. Ristov. \href{https://github.com/helenristov/pnp-lab/tree/cb525633c8579f1dfc4bbc19c3e73e145400d341/research-papers/12}{Toward lower bounds for propagation redundancy without new variables}. LockLab working paper 12 (2026).
+\bibitem{P} N. Podgorski. Exponential lower bounds for subset propagation redundancy without new variables. Preprint as cited in \cite{LL}, \href{https://doi.org/10.5281/zenodo.24883939}{Zenodo 24883939}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr,xurl}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={Linear localization for sublinear-width propagation redundancy},
+  pdfsubject={LockLab working paper 13 pending independent review, 30 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Paper 13  ·  Adversarial audit}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace 13  ·  Pending independent review\enspace $\cdot$ \enspace 30 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vars}{\operatorname{vars}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\upto}{\vdash_1}
+\newcommand{\bd}{\partial}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\PRm}{\mathrm{PR}^{-}}
+\newcommand{\SPRm}{\mathrm{SPR}^{-}}
+\newcommand{\DPRm}{\mathrm{DPR}^{-}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\color{accent}LOCKLAB \quad / \quad PAPER 13 \hfill ADVERSARIAL AUDIT}\\[12pt]
+{\noindent\LARGE\bfseries\color{navy}Adversarial audit of the proposed proof\par}
+\noindent 30 December 2026 \hfill Working paper pending independent review
+
+\heading{Assessment} The argument survives the objections below under the stated semantics. The strongest remaining review targets are the transition from local consistency to a connected certificate and the use of resolution subsumption under deletions. This is a same-authoring-process audit. No external referee or proof assistant has certified the theorem.
+
+\section{Can the simulation silently change the proof system?}
+\heading{Lemma 2 / Missing variables} A witness satisfying $x\vee y$ by $x$ can leave $y$ unset. A tree forbidden to query $y$ cannot then simply complete the witness at a leaf. The draft completes it before defining the bad equations. Deleting target literals is generally unsafe in RUP, but here those variables are absent from the restricted premise. Assigning any of them cannot aid propagation. This proof depends on the precise PR definition in Section 1.
+
+\heading{Lemma 3 / Subsumption and counting} Replacing a reason with its subclause may remove the propagated literal. In that case the shortened reason conflicts immediately. In the reverse derivation, check the order of reasons. Forward order can reintroduce eliminated variables. Reverse order leaves only initial assumptions, with at most $n-|\pi|$ pivots when starting from $\pi$.
+
+\heading{Lemma 4 / Deletions and overwritten values} A proof that deletes an original clause might use a leaf whose input no longer has a PR obligation. Keeping every original clause active is essential. For derived clauses the simulation can retain extra lines forever, since stronger storage preserves RUP. In a witness-closed leaf only answers outside the witness domain may be copied into the witness. Copying overwritten answers too could create inconsistent assignments.
+
+\heading{Lemma 5 / Odd detection} A real rank argument cannot justify an odd intersection. The binary matrix with rows $110,101,011$ has determinant of magnitude two and binary kernel vector $111$. This example tests the field inference, not the random ensemble. The draft checks the actual difference set, whose size includes $X$, and permits a different detecting equation at each leaf. The near-total argument separately needs unsatisfiability.
+
+\heading{Lemma 6 / Hidden use of E0} A small support need not imply an equally small equation set. The old $3w$ query budget cannot be carried over on the basis of E1. The revised proof pays $15w$ using only the boundary and the three positions per equation.
+
+\page{Can the selected union miss distant bad equations?}
+\heading{Lemma 7 / Direction of the implication} An assignment on $X$ and an assignment falsifying a residual could conflict before any propagation. Completion makes their domains disjoint. Select a wrong completion of a partly assigned parity row to obtain an actual input residual on one or two fresh variables. Check that the certificate is obtained for the combined assignment, then pass to a violated component. The support cannot disappear into $X$ alone, since that would contradict the starting local consistency. The certificate must meet the row through a residual variable, but need not contain the row itself.
+
+\heading{Lemma 8 / Shared equations} XOR of the selected sums can cancel rows occurring in multiple witnesses. That operation would be unsafe here. A union counts each row once. A variable of union degree one has degree one in every selected certificate containing its only row, even under complete overlap. This proves the required inclusion in the correct direction.
+
+\heading{Lemma 8 / Crossing the expansion cutoff} A greedy step might cross $r$ before the expansion estimate is available. The prior bound plus the single-certificate estimate is $55w+5(w+2)$. The explicit condition $60w+10\le r$ closes that gap. The threshold eleven matters. At ten the difference $1/5-2/10$ vanishes, so that calculation would give no control.
+
+\heading{Lemma 9 / A path that keeps leaving the union} Stop the path at its first hit. Only vertices before that hit count, and all are outside $U$. An additional edge may be needed to get from the bad row to the certificate. This explains radius eleven. An empty selected union causes no exception because all certificates then have size at most ten.
+
+\heading{Lemma 9 / Negative control for E0} Take rows $\{1,2,3\}$ and $\{1,2,4\}$ and a third row $\{3,4,5\}$. The support of the first two rows' sum lies inside the third. Pair expansion holds, but the three rows occupy just five variables. This defeats the support-only argument without a three-row check. It does not give a counterexample to the theorem. E0(10) also shrinks any disjoint certificate with support of size two to at most two rows.
+
+\heading{Lemma 10 / Many small components} Bounding each component individually does not bound their union. The first partial union above $15|R|$ has at most $30|R|$ rows. E1 excludes it. For the two-large-component test, shared variables have to occur in the removed rows, since remaining adjacent rows cannot be in distinct components. Degree four is used to turn boundary variables into shared variables.
+
+\heading{Corollary 11 / Width bookkeeping} Actual clause widths may vary below $w$. All caps increase with $w$. RUP bypasses the width test entirely. Detection is required up to $w+\delta$, since the flipped variables can include both the clause and extra witness positions.
+
+\page{Counting, randomness and falsification checks}
+\heading{Lemma 12 / Asymmetric branches} Lifting both branches with one extra literal would lose the width estimate. Lift only the branch that reduces the number of wide lines. Use its derived unit for the other branch. Hold the original $n$ and $d$ fixed throughout the induction. When the favorable count falls to zero, $f(0)=0$ handles the endpoint.
+
+\heading{Lemma 13 / Minimality} Count whole equations, including all four clauses, rather than individual clauses. A boundary variable outside both the measured clause and the assumptions can be changed without affecting other rows. The empty clause has measure above $r$ by elimination over the binary field, even if $\pi$ is empty.
+
+\heading{Theorem 14 / Circularity and line counts} The storage threshold is evaluated before the next addition. The assumption units also count as input lines. Charging $n-|\pi|$ instead of $n$ for reason pivots pays for those units. The proof explicitly treats an immediate crossing and a simulation with no crossing.
+
+\heading{Lemma 15 / Overlapping parallel pairs} A triple edge creates three distinct parallel-pair events. Counting these as independent would be wrong. In any compatible overlap a vertex has degree at least three, giving strictly more prescribed edges than vertices in that pattern. The conditioning denominator stays positive.
+
+\heading{Lemma 16 / Small-set tail} The estimate $2^{-s}$ alone does not vanish after summation from one. The split at $\sqrt n$ gives a vanishing bound for small $s$. The slot count uses exactly-once incidence before conditioning and matches boundary degree after conditioning.
+
+\heading{Lemma 17 / Uniformity of the cut bound} If $p$ approached zero, continuity alone would give no uniform entropy gap. Here $p\ge3\rho/4$ is fixed away from zero. Every partially occupied socket block contributes at most four differences. Counting all bit changes up to that radius overcounts the possibilities safely.
+
+\heading{Lemma 18 / Binary support count} Even occupancy in a triple is zero or two. Hence $4s$ sockets touch exactly $2s$ rows. Sampling without replacement makes the bound by the initial fraction raised to $4s$ conservative. The proof allows arbitrary occupancy inside the selected rows in the upper bound only.
+
+\heading{Theorem 1 / Quantifiers} All graph events are width independent. For each sequence $w=o(n)$, the deterministic inequalities eventually hold. There is no common starting index for every possible sequence. No lower bound follows here for arbitrary non-RUP widths.
+
+\page{Finite checks and remaining review questions}
+\noindent The accompanying Python file reproduces these finite tests with standard-library functions. They are designed to catch direction errors, boundary exceptions and arithmetic slips. They do not establish asymptotic claims.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Check & Count\\
+\midrule
+Two-variable partial witness candidates & 2,048\\
+Three-variable partial witness candidates & 59,136\\
+Valid PR pairs among both sets & 34,544\\
+Valid pairs for non-RUP additions & 10,744\\
+Completion failures & 0\\
+Ordered pairs of equation subfamilies on five variables & 1,048,576\\
+Collective boundary inclusion failures & 0\\
+Two-row support tests with a target triple & 1,800\\
+Support containments excluded by three-row E0 & 360\\
+Integer width rounding tests, $8\le W\le10,000$ & 9,993\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Domains} The witness checks enumerate all formulas over nonempty non-tautological clauses on two variables and all such formulas with at most two clauses on three variables. They consider witnesses satisfying the target while leaving some target variable unset. The union check uses all ten distinct triples on five variables, with each subfamily encoded by a bit mask. The support test uses distinct pairs of triples on six variables sharing two positions, against every possible target triple.
+
+\heading{Cost of the constants} The walk-count estimate gives $B=2{,}082{,}917{,}831{,}540$. The condition $30Bw\le r$ alone requires $w/n$ below about $4.0\cdot10^{-19}$. Other thresholds can be much tighter. No finite benchmark scale is inferred.
+
+\heading{External review requested} First, independently trace a completed general PR witness through Lemmas 2, 4 and 7. Second, try to violate Lemma 9 with a connected certificate that touches the union more than once. Third, check the restriction and lifting conventions in Lemma 12 against the stated resolution calculus. Finally, check priority against the cited companion preprint. The theorem is presented for review, with no claim of external validation.
+\end{document}

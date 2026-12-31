@@ -98,6 +98,14 @@ Exponential size for narrow PR refutations of random parity systems. Proving sup
 
 **[Read the PDF](12/LockLab-12-Toward-PR-Lower-Bounds.pdf)** · [Results and supporting notes](12/) · [LaTeX](12/LockLab-12-Toward-PR-Lower-Bounds.tex) · [Proof notes and checks](../research-notes/repair-proofs/)
 
+## 13 · [Linear localization for propagation redundancy without new variables](13/)
+
+**Helena Ristov** · Working paper pending independent review · 30 December 2026 · 11 pages
+
+Paper 13 proposes extending Paper 12’s exponential lower bound to all sublinear widths $w(n)=o(n)$ for non-RUP additions on random 4-regular 3-XOR systems. The proof retains every input clause and introduces no new variables. The accompanying audit examines each lemma and documents the scope of the finite checks.
+
+**[Read the PDF](13/LockLab-13.pdf)** · [Adversarial audit](13/LockLab-13-Audit.pdf) · [LaTeX](13/LockLab-13.tex) · [Full verification package](13/LockLab-13-Source-and-Checks.zip)
+
 ## Additional research and verification
 
 - [Research Note 47 · One easy family with three restricted costs](../research-notes/LockLab-Note-47.pdf) — conditional on Paper 04; combines the restricted representation, resolution and specified search-tree costs on an immediately satisfiable family.

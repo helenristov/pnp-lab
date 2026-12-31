@@ -15,6 +15,11 @@ What started as an interactive experiment with Boolean locks grew into a researc
 | **100%** | **5,403** | **38.8×** |
 | 2,855 records across 23 families, including six supplemental decisions | Every answer returned by the two flagships checked out | 543 inputs certified before search, up from 14 |
 
+> **[Paper 13 · Extending the lower bound to all sublinear widths](research-papers/13/)**<br>
+> *Working paper pending independent review*<br>
+> Paper 13 proposes an exponential lower bound on refutation length for random parity systems at every sublinear width, including $\sqrt n$ and $n/\ln n$. It applies to proofs that keep the input clauses and introduce no new variables. Only non-RUP steps are width-limited.<br>
+> [Read the paper](research-papers/13/LockLab-13.pdf) · [Adversarial audit](research-papers/13/LockLab-13-Audit.pdf) · [Verification package](research-papers/13/LockLab-13-Source-and-Checks.zip)
+
 > ### ▶ [Open the interactive guide to the solvers](https://helenristov.github.io/pnp-lab/solver-guide.html)
 > Step through how Unified-SCC, Native-SCC and Frontier solve real formulas: hidden 2-SAT, hidden parity, Horn chaining, model repair, and a 22-variable formula where Frontier says UNKNOWN and both general solvers search. Every solver result is a recorded run, and solution counts are recomputed in your browser.
 
@@ -62,7 +67,7 @@ One central finding was that the requirements placed on a representation can cha
 | Complete solution set | Exactly which combinations work |
 | Satisfiability | Whether at least one combination works |
 
-A limit on compression under one requirement does not automatically carry over to another. This distinction runs through LockLab’s **44 research notes and 12 working papers**.
+A limit on compression under one requirement does not automatically carry over to another. This distinction runs through LockLab’s **44 research notes and 13 working papers**.
 
 [Research notes](research-notes/) · [Working papers](research-papers/) · [Evidence and open claims](research-notes/REVIEW.md)
 
@@ -292,7 +297,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 |---|---|
 | Interactive Boolean satisfiability laboratory | ✅ Published |
 | 44 research notes | ✅ Published |
-| 12 working papers | ✅ Published, pending independent review |
+| 13 working papers | ✅ Published, pending independent review |
 | Three principal research solvers | ✅ Implemented |
 | Restricted polynomial-time guarantees | ✅ Established under stated assumptions |
 | Seven structural recognition methods | ✅ Implemented |
@@ -300,6 +305,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 | Mathematical model repair | ✅ Demonstrated |
 | Machine-checked mathematical verification | ✅ Established within verified models |
 | [Exponential lower bound for narrow PR refutations of random parity systems](research-papers/12/) | ✅ Proved, pending independent review |
+| [Paper 13 · Extension to all sublinear widths in the same restricted proof system](research-papers/13/) | Working paper pending independent review |
 | Independent certificate verification | ✅ Demonstrated |
 | 5,403 verified flagship answers | ✅ Completed |
 | 100% combined benchmark coverage | ✅ Achieved |
@@ -328,7 +334,9 @@ A fifth question continues to motivate the research.
 
 **How much computational effort is fundamentally necessary to find that answer?**
 
-[Paper 12](research-papers/12/) takes a first step on this question for one proof system. It proves that narrow propagation-redundancy (PR) refutations of random parity systems must be exponentially long, as a step toward PR lower bounds without new variables. The general question remains open.
+[Paper 12](research-papers/12/) studies how many steps are needed to prove that a random parity system has no solution. [Paper 13](research-papers/13/) proposes extending its exponential lower bound from a logarithmic width limit to **every sublinear width** $w(n)=o(n)$. In this setting, proofs using propagation redundancy (PR) must keep the original clauses and use only the original variables. Additions justified by reverse unit propagation (RUP) can have any width.
+
+Gaussian elimination solves these systems in polynomial time. The lower bound concerns the length of a proof in this restricted system. The unrestricted question remains open.
 
 LockLab brings these questions together in a public research project with mathematical arguments, executable software, reproducible experiments and independently checkable evidence.
 

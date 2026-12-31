@@ -1,0 +1,7 @@
+completion n, tested, PR, non-RUP PR: 2 2048 1808 16
+completion n, tested, PR, non-RUP PR: 3 59136 32736 10728
+two-row tests, excluded by triple expansion: 1800 360
+ordered pairs of subfamilies: 1048576
+width rounding checks: 9993
+B, rho, c: 2082917831540 2.498872499844499e-05 1.1260890806471125e-12
+PASS
