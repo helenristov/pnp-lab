@@ -17,6 +17,12 @@ A proof-logging build of LockLab's released Native engine writes every UNSAT ans
 
 Use midpoint medians for the 20 verified parity cases (6,591 added lines and 4,351 nodes). Positive engine counters and proof lines have separate columns. The 451/457 result measures removal of a whole witness. [Reproduction record and provenance](../../REVIEW-5-12.md).
 
+## Reproducibility addendum · 30 December 2026
+
+[Read the reconciliation](REPRODUCIBILITY.md) · [Run the verification script](../../research-notes/repair-proofs/reconcile_lines.py)
+
+Suppressing the final cleanup registration for successful repairs reproduced all 3,583 archived counts. Both checkers accepted both versions of the 202 affected proofs. All 238 extra deletions followed the empty clause. The exact historical build remains unidentified.
+
 ## Supporting material
 
 Scripts, data and the full design notes are in [`research-notes/repair-proofs/`](../../research-notes/repair-proofs/). The paper's "Reproducing" section lists the scripts to reproduce each table. The archived writer is not fully identified. See the linked reproduction record before interpreting total line counts.

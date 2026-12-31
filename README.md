@@ -194,6 +194,10 @@ Paper 11 introduced a proof-logging build of Native. Two checkers accepted the r
 
 Proof length is one measure of the size of a mathematical argument. Verification time, computational cost and storage must be measured separately.
 
+**[Paper 11 reproducibility addendum](research-papers/11/REPRODUCIBILITY.md)** · [Verification script](research-notes/repair-proofs/reconcile_lines.py)
+
+A controlled replay matched all 3,583 archived line counts. The 238 extra lines in the default build were cleanup instructions after the empty clause. They leave the added-line comparison above unchanged.
+
 [Proof scripts and data](research-notes/repair-proofs/) · [Production verification audit](research-papers/09/studies/S42/LockLab-09-Study-42.pdf)
 
 ---

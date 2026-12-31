@@ -36,6 +36,8 @@ The default writer replay checked **3,583 of 3,583** undamaged refutations with 
 * Replaying the 53 disputed and 98 timing-only records with [dpr-trim 2dff405](https://github.com/marijnheule/dpr-trim/tree/2dff40530dbc6ac78e52bfe917f872cb16780418) recovered 98 DERIVATION statuses. These do not certify a refutation. The archived 451/457 result concerns removal of the whole witness. This review did not replay every one of the 10,875 damaged copies.
 * [a8d07a5](https://github.com/helenristov/pnp-lab/commit/a8d07a54d83bf8eca7226f5400ef238017662c8a) first records the historical CSV. That dates the record, but does not identify the exact build that generated it. Total proof lines including deletions were 390,940 archived and 391,178 replayed. Of 202 changed rows, 201 were benchmark rows. Across all 1,045 comparable inputs the line delta equals the recorded repair counter (237 in aggregate). The other change was php-3 (+1). This association does not establish why the historical writer differed. The current default generated C++ source SHA-256 is `2dfd017af4e8a589cd85de7e32b7f62cbec1283f69ce6a87d84a8a9874922a73`. Keep the historical CSV distinct from a fresh run.
 
+**Follow-up to issue #7** · The [Paper 11 addendum](research-papers/11/REPRODUCIBILITY.md) reproduces every archived count in a controlled comparison and explains the 238-line difference. The historical build remains unidentified.
+
 ## Regression and replay commands
 
 Run from the repository root with Python 3.12, Node, GNU coreutils, Poppler and a C++17 compiler. The two external proof tools are distinct.
