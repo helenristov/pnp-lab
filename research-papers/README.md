@@ -106,6 +106,14 @@ Paper 13 proposes extending Paper 12’s exponential lower bound to all sublinea
 
 **[Read the PDF](13/LockLab-13.pdf)** · [Adversarial audit](13/LockLab-13-Audit.pdf) · [LaTeX](13/LockLab-13.tex) · [Full verification package](13/LockLab-13-Source-and-Checks.zip)
 
+## 14 · [Robust exponential lower bounds for propagation redundancy with exceptional wide inferences](14/)
+
+**Helena Ristov** · Working paper pending independent review · 30 December 2026 · 17 pages
+
+Paper 14 proposes that Paper 13’s exponential lower bound survives any fixed number of arbitrary-width non-RUP additions. Corollary 12 also covers a growing exception budget $k$ when $5^k(w+k+2)=o(n)$, where $w$ is the ordinary width limit. Both results retain the original input clauses and allow no new variables.
+
+**[Read the PDF](14/LockLab-14.pdf)** · [Adversarial audit](14/LockLab-14-Audit.pdf) · [LaTeX](14/LockLab-14.tex) · [Full verification package](14/LockLab-14-Source-and-Checks.zip)
+
 ## Additional research and verification
 
 - [Research Note 47 · One easy family with three restricted costs](../research-notes/LockLab-Note-47.pdf) — conditional on Paper 04; combines the restricted representation, resolution and specified search-tree costs on an immediately satisfiable family.

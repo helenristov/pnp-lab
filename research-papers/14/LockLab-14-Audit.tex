@@ -1,0 +1,174 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1.04in,
+            headheight=23pt,headsep=20pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr,xurl}
+\definecolor{accent}{HTML}{065E63}
+\definecolor{navy}{HTML}{142F44}
+\definecolor{slate}{HTML}{455F70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Helena Ristov},pdftitle={Adversarial audit of Paper 14},
+  pdfsubject={LockLab working paper 14 pending independent review, 30 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{slate}Adversarial audit of Paper 14}
+\fancyhead[R]{\small\scshape\color{slate}H. Ristov}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}LockLab\enspace $\cdot$ \enspace 14  ·  Pending independent review\enspace $\cdot$ \enspace 30 December 2026}
+\fancyfoot[R]{\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!50}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.4ex minus -.2ex}{1ex}{\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\newtheoremstyle{claimstyle}{7pt}{5pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{claimstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vars}{\operatorname{vars}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\upto}{\vdash_1}
+\newcommand{\bd}{\partial}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\PRm}{\mathrm{PR}^{-}}
+\newcommand{\SPRm}{\mathrm{SPR}^{-}}
+\newcommand{\DPRm}{\mathrm{DPR}^{-}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\color{accent}LOCKLAB \quad / \quad PAPER 14 \hfill ADVERSARIAL AUDIT}\\[15pt]
+{\noindent\LARGE\bfseries\color{navy}Adversarial audit of exceptional wide inferences\par}
+\medskip
+\noindent 30 December 2026 \hfill Working paper pending independent review
+
+\heading{Assessment} I found no unresolved logical gap in the fixed-budget theorem or in the stated sufficient growing-budget condition after the revisions described here. This review is part of the drafting process. It is neither an independent referee report nor a machine-checked derivation. It does not establish originality.
+
+\section{Attacks on the forcing argument}
+\heading{Theorem 1 / Adaptivity} A proof can choose exceptional clauses after inspecting the entire instance. A probability estimate valid for one predetermined list of clauses would fail to justify the conclusion. The proof instead establishes uniform graph properties. Everything after conditioning on these properties is deterministic and works for an arbitrary proof. Exception counts refer to additions, including repeats. The assumed bound on occurrences also bounds the number of distinct premises.
+
+\heading{Lemma 2 / Failure on both branches} A definition that assumes each variable has a consistent extension risks begging the question. Even if both values produce conflicts, one failed value suffices to select a certificate. The selected sum has to involve the fresh variable. Otherwise the original assignment already violates it. Right-hand sides matter for selecting a violated sum, but the later rank argument uses its support only.
+
+\heading{Lemma 3 / Overlap and rank} Suppose the certificates share almost all their rows. Adding all their sums modulo two could erase shared rows. The proof uses set union for the boundary count and distinct row-selector vectors for rank. Projecting the latter products to the forced positions gives an identity matrix. Each selected combination vanishes on internal columns. The row basis used in the coverage estimate must be chosen from the original sparse rows. A general row-reduced basis can be dense. The manuscript specifies the former. Substitution gives $16t\le11t+19s$, hence $5t\le19s$.
+
+\heading{Lemma 4 / Premature use of expansion} The entire union might exceed $r_*$. The proof selects at most $4s$ certificates and bounds the next union before invoking E*. The charge is $25s/4+5(s+1)=45s/4+5$. At $s=0$, selecting $4s$ proves nothing. A single putative certificate fits the cutoff and contradicts Lemma 3. No assumption that $r_*=r$ is needed.
+
+\page{Attacks on handling wide premises}
+\heading{Lemma 5 / Conflicting exceptional clauses} Fresh variables must be chosen one at a time. A variable that was unforced can become forced after a choice. The proof recomputes the bound at the current assignment. Every clause processed either already has a true literal or receives one on a fresh variable. That literal survives all later choices. The proof counts distinct variables because clauses are sets without complementary pairs. It does not assume disjointness of different clauses.
+
+\heading{Lemma 6 / A width just above the cap} A width-$w+1$ exceptional clause can be falsified by the assignment used in the soundness test. For example, a test on $w+1$ variables can set every positive literal in such a clause false. Nothing in the width inequality alone rules this out. Hence admitting all exceptions as free premises without a gap is unjustified. The absorption interval includes equality at the upper endpoint. The threshold increases strictly and some previously exceptional occurrence leaves the list on every increase. No removed occurrence returns. At $k=0$ the formula for $H_k$ gives exactly $w$.
+
+\heading{Lemma 7 / A missing pivot} A restricted resolution inference may cease to be a resolution inference. When the pivot is fixed, the false-pivot parent gives a subclause if the child survives. When the pivot is unset, a surviving child rules out satisfied nonpivot literals in both parents. Subsumption allows reuse if a parent already lost its pivot. This argument preserves proof length for resolution. It makes no restriction-closure assumption about PR.
+
+\heading{Lemma 8 / Counting equations} A restricted equation can become an empty constraint, a unit or a tautology. The measure counts original equation indices, so a surviving input still has cost at most one. A small inconsistent subsystem would yield a sum supported on the assigned positions, contrary to local consistency. The minimality argument may change only a boundary variable outside the assignment and outside the line. Both exclusions are necessary.
+
+\heading{Lemma 9 / Input width trap} Applying the size--width inequality to $F\wedge A$ directly would give an uncontrolled input-width term. After restriction by the locally consistent extension, every exceptional clause is satisfied and each test unit disappears. The remaining input width is at most three. The manuscript requires $r/10-h-k-2\ge8$ before squaring the width gap. The hard restricted instance may depend on the particular test assignment.
+
+\page{Attacks on the simulation and random estimates}
+\heading{Theorem 10 / PR is not monotone under added premises} Consider the database containing just $x\vee y$. The clause $x$ is PR with witness $x=1$ since the witness satisfies the entire database. Add the premise $\neg x$. The same witness now falsifies an input, but the database restricted by $x=0$ has only the unit $y$ and no conflict. In fact every witness satisfying $x$ fails. This is a counterexample to a tempting shortcut. The two-database proof keeps the extra premises out of the active PR test.
+
+\heading{Theorem 10 / Deletion and future premises} Exceptional clauses can be deleted, rederived, or first appear after an ordinary proof step. The resolution derivation is allowed to use them as inputs from the outset because Lemma 9 lower-bounds that strengthened problem. Its storage persists across deletions. An ordinary PR step needs a witness relative to the active database only. Every use of its witness in the simulation first yields a propagation consequence in that database, before transfer by subsumption. Deleting an original input would invalidate this reasoning.
+
+\heading{Theorem 10 / Crossing the threshold} The next ordinary step is bounded using the storage length \emph{before} the addition. Unit assumptions cost $|\pi|$ lines and consuming them costs at most $|\pi|$ more. The conflict analysis pivots at most $n-|\pi|$ times. The total overhead is therefore at most $n+|\pi|$. Immediate crossing gives a vacuous inequality. With no crossing, Lemma 9 is invoked on the empty assignment, whose local consistency follows from E1.
+
+\heading{Lemma 11 / Probability at small sizes} The geometric majorant $2^{-j}$ by itself does not have a vanishing sum starting at one. The split at $\sqrt n$ is needed. Replacing $\floor{1.9j}$ by $1.9j$ in an upper estimate is valid because both relevant real bounds increase there. When $1.9j$ is integral the union bound includes equality, a harmless enlargement. Sampling slots without replacement makes the successive fractions no larger. The cutoff is about $1.20\cdot10^{-20}n$ and can be zero at realistic sizes.
+
+\heading{Theorem 1 / Loss of the leading exponent} The new small cutoff limits forcing certificates. It does not replace $r$ in the local resolution argument. The latter still uses Paper 13's linear radius $\floor{\rho n}$. The width and exception losses are sublinear. Replacing $r$ everywhere by $r_*$ would unnecessarily weaken the exponent.
+
+\page{Adversarial audit of Corollary 12}
+\heading{Test 1 / Hidden dependence on a fixed budget} The fixed-budget statement $H_k=O_k(w+1)$ is unusable when $k$ grows. Expanding the recurrence without dropping the additive term gives
+\[
+ H_k+k+2=5^k\bigl(w+\tfrac54(k+2)\bigr)-\tfrac14(k+2).
+\]
+Every numerical cutoff in Theorem 10 follows eventually from $H_k+k+2=o(n)$. The number of exceptional premises is at most $k$, and the logarithmic simulation cost is linear in $H_k$ plus $O(\log n)$. The estimates include the extension of each test assignment by up to $k$ variables.
+
+\heading{Test 2 / Dropping the additive term} Take $w=1$ and
+$k=\floor{\log_5(n/\ln n)}$. Then $5^kw=o(n)$, but $5^kk/n$ is bounded away from zero because $5^k\ge n/(5\ln n)$ and $k/\ln n\to1/\ln5$. The proposed proof cannot replace its joint condition by $5^kw=o(n)$.
+
+\heading{Test 3 / Equality at the boundary} For $w=\lceil n^\alpha\rceil$ and $k=\floor{\beta\ln n}$, with $0\le\alpha<1$, the sufficient condition holds for $\beta<(1-\alpha)/\ln5$. At equality the normalized product is at least $1/5$. Floors do not restore convergence to zero. For $n=5^{2q}$, $w=5^q$, $k=q$, the normalized product is strictly above one. With $k=\floor{q/2}$ instead, it tends to zero.
+
+\heading{Test 4 / Near-linear width} For $w=\lceil n/\ln n\rceil$ the schedule $k=\floor{0.25\ln\ln n}$ passes, since $0.25\ln5<1$. In contrast, $k=\floor{0.2\ln n}$ fails this sufficient condition at that width. It passes for $w=\lceil\sqrt n\rceil$ since $1/2+0.2\ln5<1$.
+
+\heading{Test 5 / Necessity and quantifiers} Failure of the sufficient condition supplies no short proof. It only removes the guarantee from this estimate. For a fixed width schedule and instances satisfying the uniform graph conditions, a subexponential family of refutations must exceed every fixed exception budget eventually. Merely exceeding such a budget on a subsequence would be too weak. No uniform finite starting index over all possible growth schedules is asserted.
+
+\heading{Verdict} The stated sufficient condition survives these tests. Neither its base five nor its transition scale is claimed optimal.
+
+\page{Audit of inherited tools, Appendices A--E}
+\heading{A.1 / Completing a witness} Removing literals from a propagation target is unsafe in general. Here every newly assigned variable belongs to the falsified clause, hence is absent from the restricted premise. Dropping the corresponding assumptions cannot remove a reason for propagation. This step is necessary for the near-total tree.
+
+\heading{A.2 / Propagation and subsumption} A shorter stored reason might omit the propagated literal. It then conflicts at once. Resolve the actual conflict backwards in reverse propagation order so eliminated pivots never return. Initial assumptions require no reason clauses. This is where the stronger $n-|E|$ count is used.
+
+\heading{B.1 / Overwritten assignments} Copy only answers outside the witness domain into the witness. A leaf closed by a violated original clause needs that clause still active. Resolution storage may be stronger, but it is never the database on which PR validity is assumed.
+
+\heading{B.2 / Binary detection} At every leaf the difference set contains at least one flipped clause variable. Its weight may include the entire clause as well as the additional witness positions. The required detection cap is $h+\delta$, not just $\delta$. The detecting row may depend on the branch. Near-total witnesses use unsatisfiability and completion instead.
+
+\heading{C.1 / Local implication} A violated sum has at most $h$ support variables, but may have more than $h$ rows. The E1 estimate pays for up to $5h$ rows, hence at most $15h$ queries. No large-scale use of E0 enters here.
+
+\heading{C.2 / Which row does the certificate reach?} A partial triple always admits a wrong completion. Its residual variables are outside the clause by completion. The violated component need only share one variable with the original row. If its entire support lay in the clause, the clause-falsifying assignment would already be locally inconsistent.
+
+\heading{D.1 / Greedy union} Boundary variables are traced through their unique row, without assuming the certificates are disjoint. The candidate next union fits $r$ before E1 is applied. Charging ten fresh rows instead of eleven would give coefficient $1/5-2/10=0$ and fail.
+
+\heading{D.2 / First-hit distance} Stop a shortest internal path at its first encounter with the selected union. The extra edge from the bad row raises the radius to eleven. The two triples $123,124$ have sum support $\{3,4\}$ inside $345$. All pairs occupy at least four variables but the three together occupy only five. E0 on triples excludes exactly this obstruction.
+
+\heading{E.1 and E.2 / Components and per-step cost} A bound on each small component must also hold for their union. The first excessive partial union would fit $r$ by the factor two slack. A second large component would violate E2. With the resulting dichotomy the cost bound applies only to ordinary additions and RUP. Exceptional steps cost zero additional storage because their premises were already counted.
+
+\page{Audit of inherited tools, Appendices F--H}
+\heading{F.1 / Width versus size} Fix $d$ and the original variable bound throughout induction. Lifting both branches would increase width repeatedly. Lift only the branch that reduces the wide-line count. Its derived unit supplies the other branch's restricted axioms. The base case with zero wide lines uses the input proof. For positive $z$, shrinking to at most $(1-p)z$ lowers the floor by at least one or takes the count to zero.
+
+\heading{G.1 / Conditioning} A triple edge generates overlapping pair events. In a compatible overlapping list of distinct double-edge events, every involved vertex has degree at least two and some vertex has degree at least three. Counting distinct prescribed edges rather than pair events forces the overlap contribution to vanish. Use fixed truncation order before sending the order to infinity.
+
+\heading{G.2 / Small expansion} Count exactly-once sockets before conditioning. Fewer than $s/5$ such variables implies fewer than $1.6s$ occupied variables. The floor only enlarges the bad event. The split of the sum gives a vanishing small-size contribution and a geometric tail.
+
+\heading{H.1 / Large cuts} For fixed $p$ the chosen socket set is uniform. Comparison to full socket blocks costs at most four differences per shared variable. The minimum $p$ is bounded away from zero by $3\rho/4$, so continuity gives one cut constant for the entire interval. A pointwise bound alone would be insufficient.
+
+\heading{H.2 / Kernel detection} Even occupancy in a triple means zero or two. A support of size $s$ must therefore touch $2s$ rows. The counting bound deliberately allows more placements within those rows, which is valid for an upper bound. No full-rank result over the real numbers is transferred to the binary field.
+
+\section{What remains open}
+The asymptotic proof has no practical benchmark threshold. The new cutoff alone requires $45(h+k+2)/4+5\le\floor{\lambda n}$. The theorem makes no claim for arbitrary-width proof families that violate the sufficient condition, or for a system allowing input deletion.
+
+A referee should independently check three points first. Verify the left-kernel argument in Lemma 3 with overlapping certificates. Trace a future exceptional premise through Theorem 10 without assuming monotonicity of PR. Finally, examine the uniformity of the growing-budget loss over all possible proof histories. Literature priority remains unassessed.
+
+\page{Reproducible finite checks}
+\noindent The source package includes \texttt{checks14.py} and the recorded output \texttt{checks14.txt}. Run the script with Python 3.10 or later, with assertions enabled. No additional Python packages are required.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test population & Count\\
+\midrule
+Qualifying four-row systems & 66,780\\
+Nonempty assignment supports & 17,028,900\\
+Supports with at least one singleton projection & 14,662,620\\
+Width multisets around recurrence thresholds & 1,000,785\\
+Boundary and slack pairs & 300\\
+Surviving restricted resolution steps & 10,125\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Forcing} Enumerate all four distinct triples on eight labelled variables whose union covers all eight and whose three-row subsets each cover at least six. These are precisely the E* tests at these sizes because pairs of distinct triples cover at least four. Enumerate the binary span of the rows. For each nonempty domain $S$ count distinct singleton projections outside $S$, in parallel using bit masks. The count never exceeded $|S|$ in this finite sample. This stronger observation is not used in the proof.
+
+The tests concern support geometry. They do not enumerate consistent assignment values, arbitrary right-hand sides or the random regular ensemble. The four-row examples do not have the global degree-four requirement, which is unnecessary for the two counting inequalities.
+
+\heading{Width separation} Use starting widths $1,2,5,31,100$ and budgets zero through six. Include each initial width and its successor and all three integer positions around each subsequent threshold. Enumerate multisets of size $k$ with repetition and check the separation and closed-form upper bounds. The separate boundary tests take $q=1,\ldots,300$ and compare $k=q$ with $k=\floor{q/2}$ at $n=5^{2q}$. These are arithmetic tests, independent of graph divisibility.
+
+\heading{Restriction} Fix a pivot on four variables. Enumerate all non-tautological parent pairs resolving on it with a non-tautological resolvent, then all partial assignments. Skip satisfied children. For an unset pivot test every pair of retained parent subclauses. For a fixed pivot check containment of the full false-pivot residual, which suffices for every subclause.
+
+\heading{Interpretation} All recorded assertions passed. These tests can expose implementation or direction mistakes in finite cases. They neither verify the entire manuscript mechanically nor replace independent mathematical review.
+\end{document}

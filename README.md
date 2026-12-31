@@ -15,10 +15,12 @@ What started as an interactive experiment with Boolean locks grew into a researc
 | **100%** | **5,403** | **38.8×** |
 | 2,855 records across 23 families, including six supplemental decisions | Every answer returned by the two flagships checked out | 543 inputs certified before search, up from 14 |
 
-> **[Paper 13 · Extending the lower bound to all sublinear widths](research-papers/13/)**<br>
-> *Working paper pending independent review*<br>
-> Paper 13 proposes an exponential lower bound on refutation length for random parity systems at every sublinear width, including $\sqrt n$ and $n/\ln n$. It applies to proofs that keep the input clauses and introduce no new variables. Only non-RUP steps are width-limited.<br>
-> [Read the paper](research-papers/13/LockLab-13.pdf) · [Adversarial audit](research-papers/13/LockLab-13-Audit.pdf) · [Verification package](research-papers/13/LockLab-13-Source-and-Checks.zip)
+> **[Paper 14 · Can a few wide clauses shorten a refutation?](research-papers/14/)**<br>
+> *Working paper pending independent review*
+>
+> On random 4-regular 3-XOR systems, Paper 14 proposes that [Paper 13’s exponential lower bound](research-papers/13/) still holds with **any fixed number of arbitrarily wide exceptions** to a sublinear width limit $w$. The number of exceptions $k$ **can also grow** when $5^k(w+k+2)=o(n)$.
+>
+> [Read the paper](research-papers/14/LockLab-14.pdf) · [Adversarial audit](research-papers/14/LockLab-14-Audit.pdf) · [Verification package](research-papers/14/LockLab-14-Source-and-Checks.zip) · [Scope and examples](#wide-exceptions)
 
 > ### ▶ [Open the interactive guide to the solvers](https://helenristov.github.io/pnp-lab/solver-guide.html)
 > Step through how Unified-SCC, Native-SCC and Frontier solve real formulas: hidden 2-SAT, hidden parity, Horn chaining, model repair, and a 22-variable formula where Frontier says UNKNOWN and both general solvers search. Every solver result is a recorded run, and solution counts are recomputed in your browser.
@@ -67,7 +69,7 @@ One central finding was that the requirements placed on a representation can cha
 | Complete solution set | Exactly which combinations work |
 | Satisfiability | Whether at least one combination works |
 
-A limit on compression under one requirement does not automatically carry over to another. This distinction runs through LockLab’s **44 research notes and 13 working papers**.
+A limit on compression under one requirement does not automatically carry over to another. This distinction runs through LockLab’s **44 research notes and 14 working papers**.
 
 [Research notes](research-notes/) · [Working papers](research-papers/) · [Evidence and open claims](research-notes/REVIEW.md)
 
@@ -297,7 +299,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 |---|---|
 | Interactive Boolean satisfiability laboratory | ✅ Published |
 | 44 research notes | ✅ Published |
-| 13 working papers | ✅ Published, pending independent review |
+| 14 working papers | ✅ Published, pending independent review |
 | Three principal research solvers | ✅ Implemented |
 | Restricted polynomial-time guarantees | ✅ Established under stated assumptions |
 | Seven structural recognition methods | ✅ Implemented |
@@ -306,6 +308,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 | Machine-checked mathematical verification | ✅ Established within verified models |
 | [Exponential lower bound for narrow PR refutations of random parity systems](research-papers/12/) | ✅ Proved, pending independent review |
 | [Paper 13 · Extension to all sublinear widths in the same restricted proof system](research-papers/13/) | Working paper pending independent review |
+| [Paper 14 · Bounded and growing numbers of wide PR additions](research-papers/14/) | Working paper pending independent review |
 | Independent certificate verification | ✅ Demonstrated |
 | 5,403 verified flagship answers | ✅ Completed |
 | 100% combined benchmark coverage | ✅ Achieved |
@@ -334,7 +337,20 @@ A fifth question continues to motivate the research.
 
 **How much computational effort is fundamentally necessary to find that answer?**
 
+<a name="wide-exceptions"></a>
+
+### How many wide steps can a proof use?
+
 [Paper 12](research-papers/12/) studies how many steps are needed to prove that a random parity system has no solution. [Paper 13](research-papers/13/) proposes extending its exponential lower bound from a logarithmic width limit to **every sublinear width** $w(n)=o(n)$. In this setting, proofs using propagation redundancy (PR) must keep the original clauses and use only the original variables. Additions justified by reverse unit propagation (RUP) can have any width.
+
+[Paper 14](research-papers/14/) asks how many non-RUP additions can exceed the ordinary width limit $w$ while the proposed exponential bound still holds. Width counts the literals in a clause.
+
+| Result | How many exceptions? |
+|---|---|
+| **Theorem 1 · Bounded** | Any fixed number $k$ for every $w=o(n)$. |
+| **Corollary 12 · Growing** | A growing $k$ is allowed if $5^k(w+k+2)=o(n)$. For example, $w=\lceil\sqrt n\rceil$ and $k=\lfloor 0.2\ln n\rfloor$ qualify. |
+
+Both claims apply with probability tending to one on the specified random parity systems. The growth condition is sufficient. The paper leaves open how far it can be relaxed.
 
 Gaussian elimination solves these systems in polynomial time. The lower bound concerns the length of a proof in this restricted system. The unrestricted question remains open.
 
