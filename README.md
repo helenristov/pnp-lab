@@ -16,7 +16,7 @@ What started as an interactive experiment with Boolean locks grew into a researc
 | 2,855 records across 23 families, including six supplemental decisions | Every answer returned by the two flagships checked out | 543 inputs certified before search, up from 14 |
 
 > ### ▶ [Open the interactive guide to the solvers](https://helenristov.github.io/pnp-lab/solver-guide.html)
-> Step through how Unified-SCC, Native-SCC and Frontier solve real formulas: hidden 2-SAT, hidden parity, Horn chaining, model repair, and a 22-variable formula where Frontier says UNKNOWN and both general solvers search. Every result is a recorded solver run, and every count is recomputed in your browser.
+> Step through how Unified-SCC, Native-SCC and Frontier solve real formulas: hidden 2-SAT, hidden parity, Horn chaining, model repair, and a 22-variable formula where Frontier says UNKNOWN and both general solvers search. Every solver result is a recorded run, and solution counts are recomputed in your browser.
 
 [Interactive guide](https://helenristov.github.io/pnp-lab/solver-guide.html) · [Try the lock](https://boolean-lock-lab.helen-ristov.chatgpt.site/) · [Compare solvers](#solver-guide) · [Polynomial-time guarantees](#three-sat-families) · [Reproduce the results](#run) · [Research status](#research-achievements)
 
@@ -127,7 +127,7 @@ Frontier returns **UNKNOWN** when its polynomial-time procedures cannot establis
 
 **An unestablished polynomial-time guarantee does not imply that exponential time is necessary.** It means the current procedures have yet to establish a polynomial-time decision guarantee for that family.
 
-[Seven mathematical walkthroughs](https://github.com/helenristov/pnp-lab/blob/d2367085742ddabbc0f929aae4f6e3c6dde6fadb/README.md#mathematical-procedures) · [Runnable examples](solvers/frontier/worked-examples/) · [Recognition methods and limits](solvers/frontier/#the-frontier-pipeline)
+[Step-by-step walkthroughs](https://helenristov.github.io/pnp-lab/solver-guide.html#examples) · [Runnable examples](solvers/frontier/worked-examples/) · [Recognition methods and limits](solvers/frontier/#the-frontier-pipeline)
 
 ---
 
@@ -177,7 +177,6 @@ LockLab investigated this question at several levels, from the reasoning behind 
 | [Paper 08](research-papers/08/) | Mathematical analysis of search reductions through model repair |
 | [Paper 09](research-papers/09/) | Production-code correspondence, execution safety and outstanding proof obligations |
 | [Paper 11](research-papers/11/) | Independently checkable proof certificates for a modified Native engine |
-| [Paper 12](research-papers/12/) | Claimed exponential proof-length bounds under restrictions on propagation redundancy |
 
 ### How compact were the proofs?
 
@@ -241,7 +240,7 @@ A separate Glucose3 run resolved the final six unanswered inputs. Two assignment
 
 Complete benchmark coverage establishes the recorded answers. Universal production correctness and polynomial-time solving for arbitrary 3-SAT remain separate questions.
 
-[Results by family](https://github.com/helenristov/pnp-lab/blob/d2367085742ddabbc0f929aae4f6e3c6dde6fadb/README.md#three-sat-families) · [Benchmark data](solvers/frontier/) · [Consolidated proofs](solvers/frontier/consolidated/) · [Final six certificates](solvers/frontier/completion/)
+[Per-input results](solvers/frontier/results/runs.csv) · [Benchmark data](solvers/frontier/) · [Consolidated proofs](solvers/frontier/consolidated/) · [Final six certificates](solvers/frontier/completion/)
 
 ---
 
@@ -300,6 +299,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 | 38.8× structural certification improvement | ✅ Demonstrated on the benchmark |
 | Mathematical model repair | ✅ Demonstrated |
 | Machine-checked mathematical verification | ✅ Established within verified models |
+| [Exponential lower bound for narrow PR refutations of random parity systems](research-papers/12/) | ✅ Proved, pending independent review |
 | Independent certificate verification | ✅ Demonstrated |
 | 5,403 verified flagship answers | ✅ Completed |
 | 100% combined benchmark coverage | ✅ Achieved |
@@ -327,6 +327,8 @@ The engineering work separates four distinct accomplishments.
 A fifth question continues to motivate the research.
 
 **How much computational effort is fundamentally necessary to find that answer?**
+
+[Paper 12](research-papers/12/) takes a first step on this question for one proof system. It proves that narrow propagation-redundancy (PR) refutations of random parity systems must be exponentially long, as a step toward PR lower bounds without new variables. The general question remains open.
 
 LockLab brings these questions together in a public research project with mathematical arguments, executable software, reproducible experiments and independently checkable evidence.
 
