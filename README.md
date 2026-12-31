@@ -13,7 +13,7 @@ What started as an interactive experiment with Boolean locks grew into a researc
 | [Benchmark coverage](#benchmark-results) | [Verified flagship answers](#flagship-answers) | [Structural certification](#solver-guide) |
 |:---:|:---:|:---:|
 | **100%** | **5,403** | **38.8×** |
-| 2,855 records across 23 families, including six supplemental decisions | Every answer returned by the two flagships checked out | 543 inputs certified before search, up from 14 |
+| Adaptive Frontier certified all 2,855 records across 23 families, including retries | Every answer returned by the two flagships checked out | 543 inputs certified before search, up from 14 |
 
 > **[Paper 15 · An exponential lower bound for unrestricted PR⁻](research-papers/15/)**<br>
 > *Working paper pending independent review*
@@ -89,17 +89,17 @@ Experiments with individual mathematical techniques led to three principal resea
 |---|---|---|
 | **[Unified-SCC](solvers/scc/unified_scc.py)** | Study how deductions affect search | Algebraic reasoning and model repair |
 | **[Native-SCC](solvers/scc/native_scc.py)** | Solve a broad range of benchmark inputs | Optimized C++ execution and variable selection |
-| **[Frontier](solvers/frontier/)** | Recognize structure in polynomial time | Independently checkable certificates without general search |
+| **[Frontier](solvers/frontier/)** | Recognize structure in polynomial time | Direct certificates and optional [adaptive search](solvers/frontier/BACKDOORS.md) |
 
 **Unified-SCC** combines mathematical inference, structural recognition and model repair. It provides a way to study how individual deductions affect the search tree.
 
-**Native-SCC** achieved the widest benchmark coverage of the three individual solvers. Its fallback engine supports up to 256 variables, compared with 128 for Unified-SCC.
+**Native-SCC** answered 2,842 benchmark records in the original flagship comparison. Its fallback engine supports up to 256 variables, compared with 128 for Unified-SCC.
 
-**Frontier** combines seven structural recognition methods. When it reaches a decision, it supplies a satisfying assignment or a refutation that a separate checker can verify.
+**Frontier** combines seven structural recognition methods. Direct Frontier returns a checkable assignment, a refutation or `UNKNOWN`. **[Adaptive Frontier](solvers/frontier/BACKDOORS.md)** is its optional search mode. When a formula resists direct recognition, the tree branches on a variable and applies Frontier again. Different branches can use different variables.
 
 > **38.8× as many inputs certified before search.** On the same 2,855 benchmark records, Frontier certified 543, including all 14 recognized by [Paper 06’s binary certification stage](research-papers/06/) and 529 additional cases. This comparison measures coverage. The flagship totals in Section 7 also include general search.
 
-[Solver guide](solvers/scc/) · [Frontier research](solvers/frontier/) · [Per-input results](solvers/frontier/results/runs.csv) · [Earlier engines](solvers/)
+[Solver guide](solvers/scc/) · [Frontier research](solvers/frontier/) · [Direct Frontier results](solvers/frontier/results/runs.csv) · [Adaptive results](#adaptive-results) · [Earlier engines](solvers/)
 
 ---
 
@@ -109,33 +109,42 @@ Experiments with individual mathematical techniques led to three principal resea
 
 ## <img src="docs/section.svg" width="5" height="21" alt=""> 4. Establishing polynomial-time guarantees
 
-LockLab investigates which Boolean formulas can be recognized, solved and certified in polynomial time using mathematical structure. A polynomial-time guarantee bounds the work by a fixed polynomial in the input size.
+> **LockLab’s backdoor procedures expanded Frontier’s independently verified certification coverage from 543 to 2,855 benchmark records, achieving [100% coverage across all 23 families](#adaptive-results).** The adaptive procedure supplied **1,216 additional SAT assignments** and **1,096 additional UNSAT refutations** across the primary run and follow-ups.
+>
+> Separately, the [fixed-class backdoor procedure](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors) establishes polynomial-time solving for 3-SAT families with logarithmic-size deletion backdoors into **2-CNF, Horn or dual Horn**.
 
-The first seven rows describe Frontier’s direct methods. The next row uses a separate backdoor search. These families can overlap. The SAT and UNSAT columns show where the stated procedures give polynomial-time guarantees.
+**How to read the table**　Each row describes a family of formulas. The SAT and UNSAT columns indicate whether the procedure has a polynomial-time guarantee for that verdict. A checked answer settles one input. A guarantee bounds the work as the whole family grows.
 
-| Mathematical family | SAT | UNSAT | Current polynomial-time status |
-|---|:---:|:---:|---|
-| 2-SAT | ✅ | ✅ | Established through strongly connected components |
-| Horn / dual Horn | ✅ | ✅ | Established through unit propagation |
-| Renamable Horn | ✅ | ✅ | Established through variable complementation and 2-SAT |
-| Certified binary-equivalent 3-SAT | ✅ | ✅ | Established when the binary equivalence check succeeds |
-| Affine / XOR | ✅ | ✅ | Established through Gaussian elimination on recognized parity constraints |
-| Clause–variable matching | ✅ | — | A covering matching certifies SAT only |
-| Bounded elimination | ✅ | ✅ | Established when elimination finishes within the stated limits |
-| **[3-SAT with a logarithmic-size deletion backdoor](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors)** | ✅ | ✅ | Established for 2-CNF, Horn or dual Horn with sufficient search and leaf budgets |
-| Sparse random 3-SAT | ◐ | ◐ | Depends on recognized structure |
-| Hidden algebraic structures | ◐ | ◐ | Depends on successful recognition |
-| Mixed parity and random triples | ❓ | ❓ | Backdoor trees certified sampled inputs. No family-wide bound established. |
-| [Random 3-SAT near the phase transition](solvers/frontier/ratio-4.26/) | ❓ | ❓ | Native-SCC search grew roughly exponentially on the 4.26 sample. No family-wide bound established. |
-| Dense random 3-SAT | ❓ | ❓ | Backdoor trees certified sampled inputs at ratio 5.0. No family-wide bound established. |
-| Pigeonhole formulas | — | ◐ | Experimental symmetry repairs helped on tested encodings. A general runtime bound for the implementation remains unestablished. |
-| Arbitrary unrestricted 3-SAT | ❓ | ❓ | Backdoor methods accept arbitrary 3-CNF inputs. A polynomial-time guarantee for every input remains open. |
+| Mathematical family | Mathematical procedure | SAT | UNSAT | Polynomial-time guarantee |
+|---|---|:---:|:---:|---|
+| 2-SAT | Strongly connected components | ✅ | ✅ | Established |
+| Horn / dual Horn | Unit propagation | ✅ | ✅ | Established |
+| Renamable Horn | 2-SAT renaming test, then propagation | ✅ | ✅ | Established |
+| Certified binary-equivalent 3-SAT | Verified reduction to 2-SAT | ✅ | ✅ | When the reduction succeeds |
+| Affine / XOR systems | Gaussian elimination | ✅ | ✅ | For recognized parity systems |
+| Formulas with a covering clause–variable matching | Bipartite matching | ✅ | — | SAT only |
+| Formulas admitting bounded elimination | Bounded Davis–Putnam elimination | ✅ | ✅ | Within the stated limits |
+| **[3-SAT with logarithmic-size deletion backdoors](solvers/frontier/BACKDOORS.md#exact-minimum-backdoors)** | **Find the set and try its assignments** | ✅ | ✅ | **For the three target classes above** |
+| Sparse random 3-SAT | Structural recognition | ◐ | ◐ | Depends on structure |
+| Hidden algebraic structures | Algebraic recognition | ◐ | ◐ | Depends on recognition |
+| Mixed parity and random triples | Adaptive branching | ❓ | ❓ | Unestablished |
+| [Random 3-SAT near ratio 4.26](solvers/frontier/ratio-4.26/) | Adaptive branching | ❓ | ❓ | Unestablished |
+| Dense random 3-SAT | Adaptive branching | ❓ | ❓ | Unestablished |
+| Pigeonhole formulas with more pigeons than holes | Adaptive branching and refutation | — | ❓ | Unestablished for this proof procedure |
+| **Arbitrary unrestricted 3-SAT** | All current procedures | ❓ | ❓ | **Open** |
 
-**Key**　✅ Established within scope　·　◐ Conditional or restricted　·　❓ Unestablished　·　— Unsupported or inapplicable
+**Key**　✅ Established within scope　·　◐ Restricted cases　·　❓ Unestablished　·　— Unsupported or inapplicable
 
-**What changes with a backdoor?** If deleting a set of $k$ variables leaves 2-CNF, Horn or dual Horn, every assignment to those variables leaves a formula in that class. Finding a minimum set and trying its assignments takes $2^{O(k)}\,\mathrm{poly}(N)$ time for input size $N$. This gives a polynomial bound on families with $k = O(\log N)$.
+<details>
+<summary><strong>Why the two backdoor results differ</strong></summary>
 
-Direct Frontier returns **UNKNOWN** when its methods cannot decide a formula. Its optional **adaptive backdoor tree** can try different variables on different branches. The flagship solvers can also continue with general search. A checked answer establishes the verdict on one input. An **UNKNOWN** result leaves the verdict open.
+A **deletion backdoor** is a fixed set of variables whose removal from every clause puts the formula in a target class. For 2-CNF, Horn and dual Horn, every assignment to those variables also leaves a formula in that class.
+
+For 3-SAT with minimum deletion size $k$ and input length $N$, finding a set and trying its assignments takes $2^{O(k)}\,\mathrm{poly}(N)$ time. This is polynomial when $k \le c \log_2 N$ for one fixed constant $c$ across the family. The implementation needs sufficient search and leaf budgets to finish.
+
+The **adaptive tree** can use a different set of variables on each path. A single satisfying path suffices for SAT. An UNSAT refutation must close every branch. A small observed tree does not tell us the minimum size of a fixed deletion set or bound the number of nodes on larger inputs.
+
+</details>
 
 <details>
 <summary><strong>Why test random 3-SAT at 4.26?</strong> · Search growth and checked answers</summary>
@@ -143,7 +152,7 @@ Direct Frontier returns **UNKNOWN** when its methods cannot decide a formula. It
 Clause density is the number of clauses divided by the number of variables. For example, **426 clauses ÷ 100 variables = 4.26**. Near this density, the random sample contains both satisfiable and unsatisfiable formulas. At 250 variables, 11 of 20 were SAT and nine were UNSAT.
 
 - **Where the time went.** From 150 to 250 variables, Native-SCC visited 35.2× as many nodes across 20 formulas per size. Time per node stayed near 30 microseconds. On UNSAT inputs, the share of possible nodes reached at depth eight rose from 44.6% to 98.5%.
-- **What branching added.** The tree increased coverage from 433 to 723 decisions on a separate 725-formula sample. Direct Frontier also returned UNKNOWN on 40 fresh formulas across five densities. The tree supplied 25 assignments and 15 refutations. A separate checker accepted all 40.
+- **What branching added.** In the earlier 725-record benchmark subset, the tree increased coverage from 433 to 723 decisions. Direct Frontier also returned UNKNOWN on 40 fresh formulas across five densities. The tree supplied 25 assignments and 15 refutations. A separate checker accepted all 40.
 - **Where the limits mattered.** At 175 variables, the archived tree run completed nine of ten SAT cases and none of ten UNSAT cases. Native-SCC and Z3 agreed on all 20 outcomes.
 
 These measurements do not establish that exponential time is necessary.
@@ -234,6 +243,49 @@ A controlled replay matched all 3,583 archived line counts. The 238 extra lines 
 
 The benchmark spans **23 families**, including SATLIB, random 3-SAT, parity equations, hidden structures, mixed constraints, banded formulas, pigeonhole problems and experimental inputs from the repository.
 
+<a name="adaptive-results"></a>
+
+### Adaptive Frontier results
+
+Adaptive Frontier produced its own checked answers for **2,855 records representing 2,804 distinct ordered inputs**. Each row below is cumulative. The final total includes longer retries on the records left unresolved at each stage.
+
+| Stage | SAT | UNSAT | Certified | Coverage |
+|---|---:|---:|---:|---:|
+| Direct Frontier | 323 | 220 | 543 | 19.02% |
+| Adaptive Frontier, primary run | 1,533 | 1,309 | 2,842 | 99.54% |
+| After retrying 13 records | 1,537 | 1,315 | 2,852 | 99.89% |
+| **After the final three checks** | **1,539** | **1,316** | **2,855** | **100%** |
+
+<details>
+<summary><strong>Where the 2,312 additional certificates came from</strong></summary>
+
+| Benchmark family | Direct | Adaptive with retries | Added SAT | Added UNSAT | Total added |
+|---|---:|---:|---:|---:|---:|
+| SATLIB | 0 | 2,000 | 1,000 | 1,000 | 2,000 |
+| Mixed parity and random triples | 0 | 80 | 55 | 25 | 80 |
+| Repository CNFs | 102 | 130 | 22 | 6 | 28 |
+| Random 3-SAT, ratio 2.0 | 0 | 40 | 40 | 0 | 40 |
+| Random 3-SAT, ratio 3.0 | 0 | 40 | 40 | 0 | 40 |
+| Random 3-SAT, ratio 3.5 | 0 | 40 | 40 | 0 | 40 |
+| Random 3-SAT, ratio 4.26 | 0 | 40 | 19 | 21 | 40 |
+| Random 3-SAT, ratio 5.0 | 0 | 40 | 0 | 40 | 40 |
+| Pigeonhole encodings | 1 | 5 | 0 | 4 | 4 |
+| Other benchmark families | 440 | 440 | 0 | 0 | 0 |
+| **Total** | **543** | **2,855** | **1,216** | **1,096** | **2,312** |
+
+The 2,312 added records represent 2,302 distinct ordered inputs. The five pigeonhole encodings contain clauses wider than three literals.
+
+</details>
+
+<details>
+<summary><strong>Run limits and independent checks</strong></summary>
+
+All runs of the [adaptive tree](solvers/frontier/backdoor.py) retained the 4,096-leaf cap. The primary run checked elapsed time at each node against a 30-second budget, with a 60-second cutoff including verification. The first retries allowed 150 seconds with a 240-second search cutoff. The final three searches allowed 1,200 seconds each. The retries used separate verification time.
+
+The default pipeline supplied fresh assignments for [mixed1120.cnf](experiments/hidden-links/instances/mixed1120.cnf) and [shuffled1152.cnf](experiments/hidden-links/instances/shuffled1152.cnf). A separate verifier checked all 22,796 original clauses. For nine pigeons and eight holes, the tree visited 2,461 leaves. Both drat-trim and dpr-trim accepted the 290,486-line refutation.
+
+</details>
+
 <a name="flagship-answers"></a>
 
 ### Flagship solver results
@@ -246,9 +298,9 @@ The benchmark spans **23 families**, including SATLIB, random 3-SAT, parity equa
 
 **Every returned flagship answer was correct on this benchmark.** The solvers agreed on all 2,561 inputs they both answered. This table counts each solver’s answer separately and excludes skipped inputs.
 
-### Complete benchmark reconciliation
+### Original combined benchmark reconciliation
 
-The next table counts each benchmark record once, crediting the first source of an answer.
+The original study credited each record to its first source of a checked answer. It covers the same inputs as the adaptive study above. The two totals overlap completely.
 
 | Source | SAT | UNSAT | Additional records covered |
 |---|---:|---:|---:|
@@ -330,6 +382,7 @@ python3 -BS solvers/frontier/worked-examples/truth_tables.py
 | [Paper 15 · Exponential lower bound for unrestricted PR⁻ on random 3-XOR](research-papers/15/) | Working paper pending independent review |
 | Independent certificate verification | ✅ Demonstrated |
 | 5,403 verified flagship answers | ✅ Completed |
+| [100% Adaptive Frontier coverage](#adaptive-results) | ✅ 2,855 checked records including retries |
 | 100% combined benchmark coverage | ✅ Achieved |
 | Universal production-code correctness | 🔬 Open |
 | Universal polynomial-time 3-SAT guarantee | 🔬 Open |
